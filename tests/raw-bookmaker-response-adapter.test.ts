@@ -121,4 +121,53 @@ describe("raw bookmaker response adapter", () => {
     )).toBe(true);
   });
 
+
+  it("keeps the disputed first-half result + BTTS label quarantined even if payload fields claim native provenance", () => {
+    const result = captureRawBookmakerResponse({
+      bookmaker: "iddaa",
+      sourceEventId: "event-conflicted-market",
+      fetchedAt: "2026-12-04T10:00:00Z",
+      payloadVersion: "provider-v1",
+      sourceUrl: "https://feed.example.test/v1/odds",
+      responseBody: new TextEncoder().encode(JSON.stringify({
+        labelProvenance: "operator_native",
+        bookmaker: "iddaa",
+        markets: [{
+          name: "İlk Yarı Sonucu ve İlk Yarı Karşılıklı Gol",
+          sourceBookmakerKey: "iddaa",
+          sourceMarketId: "first-half-result-btts",
+          period: "first_half",
+          selections: [{ name: "2 ve Yok", sourceSelectionId: "2-no", odds: "2.15" }],
+        }],
+      })),
+      parseMarkets: raw => {
+        const parsed = JSON.parse(new TextDecoder().decode(raw)) as {
+          markets: Array<{
+            name: string;
+            sourceBookmakerKey: string;
+            sourceMarketId: string;
+            period: string;
+            selections: Array<{ name: string; sourceSelectionId: string; odds: string }>;
+          }>;
+        };
+        return parsed.markets;
+      },
+    }, registry);
+
+    expect(result.status).toBe("captured");
+    if (result.status !== "captured") return;
+    expect(result.accepted).toHaveLength(0);
+    expect(result.quarantined).toHaveLength(1);
+    expect(result.quarantined[0]).toMatchObject({
+      labelProvenance: "aggregator_normalized",
+      rawMarketName: "İlk Yarı Sonucu ve İlk Yarı Karşılıklı Gol",
+      rawSelectionName: "2 ve Yok",
+      sourceBookmakerKey: "iddaa",
+      sourceMarketId: "first-half-result-btts",
+      sourceSelectionId: "2-no",
+      mappingStatus: "unknown",
+      reason: "Aggregator-normalized labels are not operator-native evidence",
+    });
+  });
+
 });
