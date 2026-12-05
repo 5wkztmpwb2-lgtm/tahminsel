@@ -53,3 +53,43 @@ jobs:
           path: bsd-ten-league-backfill.json
           if-no-files-found: error
           retention-days: 30
+
+  publish-dashboard:
+    needs: backfill
+    if: needs.backfill.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: tahminsel-pages
+      cancel-in-progress: true
+    steps:
+      - name: Checkout V2 branch
+        uses: actions/checkout@v4
+        with:
+          ref: v2-clean-start
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install PostgreSQL client
+        run: npm install --no-save pg
+      - name: Read live Supabase archive counts
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: node scripts/publish-pool-stats.mjs
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Prepare dashboard site
+        run: |
+          mkdir -p _site
+          cp index.html pool-stats.json _site/
+      - name: Upload dashboard
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Publish dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4
