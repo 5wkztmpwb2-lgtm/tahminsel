@@ -87,6 +87,16 @@ assert.ok(outcomes.includes("Alt"));
 assert.ok(outcomes.includes("Var"));
 assert.ok(outcomes.includes("Yok"));
 
+const periodSeparated = toBookmakers([
+  { market: "Over/Under", period: "First Half", line: 1.5, outcome: "Over", price: 1.9, market_id: 101 },
+  { market: "Over/Under", period: "Full Time", line: 1.5, outcome: "Over", price: 1.8, market_id: 102 }
+], match)[0].markets;
+assert.equal(periodSeparated.length, 2, "İlk yarı ve maç geneli aynı çizgi olsa bile ayrı pazarlar olarak korunmalı.");
+assert.notEqual(periodSeparated[0].period, periodSeparated[1].period,
+  "Birleştirilen pazarlar kendi dönem bilgisini korumalı.");
+assert.notEqual(periodSeparated[0].providerMarketId, periodSeparated[1].providerMarketId,
+  "Farklı dönemlerdeki sağlayıcı pazar kimlikleri birbirine karışmamalı.");
+
 const unknownMarket = normalizeMarket(
   { market: "Player Shots On Target", outcome: "Over", line: 1.5, price: 1.95 },
   match
