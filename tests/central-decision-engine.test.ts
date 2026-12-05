@@ -113,7 +113,8 @@ describe("central decision engine", () => {
     expect(result.candidates.map((item) => item.marketId).sort()).toEqual([
       "match-result", "total-corners-over-under",
     ]);
-    expect(result.rejected.some((item) => item.botId === "player-performance" && item.reason.includes("player_betting_disabled_analysis_only"))).toBe(true);
+    expect(result.rejected.some((item) => item.botId === "player-performance")).toBe(false);
+    expect(result.warnings).toContain("player-performance:no_usable_forecasts");
   });
 
   it("accepts only valid forecasts from the owning specialist bot", () => {
