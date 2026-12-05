@@ -39,12 +39,6 @@ const MATCH_STAT_MARKETS = new Set([
   "total-offsides-over-under", "first-half-offsides-over-under",
   "total-fouls", "first-half-fouls-committed", "second-half-fouls-committed",
 ]);
-const PLAYER_MARKETS = new Set([
-  "player-goals", "player-assists", "player-shots",
-  "player-shots-on-target", "player-passes", "player-tackles",
-  "player-cards", "player-offsides", "player-saves",
-  "first-goalscorer", "last-goalscorer",
-]);
 
 function blocked(marketId: string, selectionId: string, reason: string): ExpertForecast {
   return { marketId, selectionId, status: "blocked", rationaleCodes: [],
