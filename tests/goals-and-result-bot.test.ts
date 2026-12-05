@@ -75,6 +75,22 @@ const model: GoalResultModel = {
 };
 
 describe("goals and result bot", () => {
+  it("does not call the model for a copied, unissued selection", () => {
+    const predict = vi.fn(() => ({
+      probability: 0.6, confidence: "medium" as const,
+      rationaleCodes: ["should_not_run"], evidenceIds: ["evidence-1"],
+    }));
+    const copied = { ...baseInput.selections[0]! };
+    const result = runGoalsAndResultBot({ ...baseInput, selections: [copied] }, {
+      generatedAt: "2026-12-04T12:00:00.000Z",
+      model: { ...model, supportedMarketIds: [copied.marketId], predict },
+    });
+    expect(predict).not.toHaveBeenCalled();
+    expect(result.status).toBe("blocked");
+    expect(result.forecasts[0]?.blockedReason).toBe("selection_not_runtime_issued");
+  });
+
+
   it("prices only meaning-verified markets explicitly supported by a validated model", () => {
     const result = runGoalsAndResultBot(baseInput, {
       generatedAt: "2026-12-04T12:00:00.000Z",
