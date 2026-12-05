@@ -34,6 +34,27 @@ assert.equal(parsed.halfTimeHomeScore,1);
 assert.equal(parsed.halfTimeAwayScore,0);
 assert.equal(resolveLeague(parsed,leagues).slug,"tur.1");
 assert.equal(resolveLeague({...parsed,country:"England",mackolikLeague:"Premier Lig"},[{slug:"eng.1",country:"İngiltere",name:"Premier League"}]).slug,"eng.1");
+const aliasLeagues=[
+ {slug:"por.1",country:"Portekiz",name:"Primeira Liga"},
+ {slug:"esp.2",country:"İspanya",name:"La Liga 2"},
+ {slug:"gre.1",country:"Yunanistan",name:"Super League"},
+ {slug:"sui.1",country:"İsviçre",name:"Super League"},
+ {slug:"rus.1",country:"Rusya",name:"Premier League"},
+ {slug:"swe.1",country:"İsveç",name:"Allsvenskan"},
+ {slug:"nor.2",country:"Norveç",name:"1. Division"}
+];
+for(const [country,league,slug] of [
+ ["Portekiz","Premier Lig","por.1"],
+ ["İspanya","2.Lig","esp.2"],
+ ["Yunanistan","Süper Lig","gre.1"],
+ ["İsviçre","Süper Lig","sui.1"],
+ ["Rusya","Premier Lig","rus.1"],
+ ["İsveç","Allsvenskan Play-Off 1/2 1.Tur","swe.1"],
+ ["Norveç","1.Lig Play Off 2/3","nor.2"]
+]){
+ const found=resolveLeague({...parsed,country,mackolikLeague:league},aliasLeagues);
+ assert.equal(found?.slug,slug,`Maçkolik lig takma adı eşleşmeli: ${country} / ${league}`);
+}
 
 const uefaChampions=resolveLeague({country:"UEFA Şampiyonlar Ligi",mackolikLeague:"Lig Aşaması"},[
  {slug:"uefa.champions",country:"Avrupa",name:"Şampiyonlar Ligi"}
