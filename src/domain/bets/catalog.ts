@@ -269,6 +269,8 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"away-second_half-clean-sheet",family:"team_goals",labelTr:"Deplasman İkinci Yarı Gol Yemez (Clean Sheet)",verification:"unverified",evidence:iddaaGoalAndBttsRulesEvidence,selections:[]},
  {id:"away-full_time-to-score",family:"team_goals",labelTr:"Deplasman Maç Geneli Gol Atar / Atamaz",verification:"unverified",evidence:iddaaGoalAndBttsRulesEvidence,selections:[]},
  {id:"away-full_time-clean-sheet",family:"team_goals",labelTr:"Deplasman Maç Geneli Gol Yemez (Clean Sheet)",verification:"verified",timeScope:"regulation_90_plus_stoppage",evidence:[...nesineFootballProgramEvidence,...iddaaAwayCleanSheetEvidence],selections:selections([["yes","Evet"],["no","Hayır"]]).map(selection=>({...selection,verification:"verified" as const,evidence:[...nesineFootballProgramEvidence,...iddaaAwayCleanSheetEvidence]}))},
+ {id:"home-team-concede-half-pattern",family:"team_goals",labelTr:"Ev Sahibi İlk Yarı / İkinci Yarı Gol Yeme Kombinasyonu",verification:"unverified",selections:[]},
+ {id:"away-team-concede-half-pattern",family:"team_goals",labelTr:"Deplasman İlk Yarı / İkinci Yarı Gol Yeme Kombinasyonu",verification:"unverified",selections:[]},
  {id:"home-half-goals-and-full-time-result",family:"team_goals",labelTr:"Ev Sahibi İlk/İkinci Yarı Gol Atma Kombinasyonu ve Maç Sonucu",verification:"unverified",selections:[]},
  {id:"home-half-conceded-and-full-time-result",family:"team_goals",labelTr:"Ev Sahibi İlk/İkinci Yarı Gol Yeme Kombinasyonu ve Maç Sonucu",verification:"unverified",selections:[]},
  {id:"away-half-goals-and-full-time-result",family:"team_goals",labelTr:"Deplasman İlk/İkinci Yarı Gol Atma Kombinasyonu ve Maç Sonucu",verification:"unverified",selections:[]},
