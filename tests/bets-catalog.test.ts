@@ -562,10 +562,10 @@ describe("canonical betting vocabulary",()=>{
 
 
  it("distinguishes first-half and second-half settlement clocks",()=>{
-  for(const id of ["first-half-goals-over-under","first-half-result","first-half-btts","first-half-corners-over-under","first-half-corners-odd-even","first-half-total-cards-over-under","first-half-offsides-over-under","first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","first-half-fouls-committed","first-half-fouls-won","first-half-passes-attempted","first-half-passes-completed","first-half-passes-failed","first-half-team-possession"]){
+  for(const id of ["first-half-goals-over-under","first-half-result","first-half-score-odd-even","first-half-double-chance","first-half-btts","first-half-corners-over-under","first-half-corners-odd-even","first-half-total-cards-over-under","first-half-offsides-over-under","first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","first-half-fouls-committed","first-half-fouls-won","first-half-passes-attempted","first-half-passes-completed","first-half-passes-failed","first-half-team-possession"]){
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("first_half_plus_stoppage");
   }
-  for(const id of ["second-half-goals-over-under","second-half-result","second-half-btts","second-half-goals-odd-even","second-half-corners-odd-even","second-half-throw-ins","second-half-fouls-committed","second-half-fouls-won","second-half-passes-attempted","second-half-passes-completed","second-half-passes-failed","second-half-team-possession"]){
+  for(const id of ["second-half-goals-over-under","second-half-result","second-half-double-chance","second-half-btts","second-half-goals-odd-even","second-half-corners-odd-even","second-half-throw-ins","second-half-fouls-committed","second-half-fouls-won","second-half-passes-attempted","second-half-passes-completed","second-half-passes-failed","second-half-team-possession"]){
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("second_half_plus_stoppage");
   }
  });
