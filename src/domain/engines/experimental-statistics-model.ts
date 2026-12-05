@@ -45,8 +45,9 @@ export function createExperimentalStatisticsModel(): ObservationBotModel {
 
       const byMatch = new Map<string, (typeof observations)[number][]>();
       for (const row of observations) {
-        if (row.matchId === match.matchId ||
-            (row.subjectId !== match.homeTeamId && row.subjectId !== match.awayTeamId)) return null;
+        if (row.matchId === match.matchId || !row.matchId.trim() ||
+            (row.teamSide !== "home" && row.teamSide !== "away") ||
+            !Number.isFinite(row.value) || row.value < 0) return null;
         const rows = byMatch.get(row.matchId) ?? [];
         rows.push(row);
         byMatch.set(row.matchId, rows);
@@ -55,10 +56,11 @@ export function createExperimentalStatisticsModel(): ObservationBotModel {
       const samples: { total: number; evidenceIds: string[] }[] = [];
       for (const [matchId, rows] of byMatch) {
         if (!matchId.trim() || rows.length !== 2) continue;
-        const home = rows.filter(row => row.subjectId === match.homeTeamId);
-        const away = rows.filter(row => row.subjectId === match.awayTeamId);
+        const home = rows.filter(row => row.teamSide === "home");
+        const away = rows.filter(row => row.teamSide === "away");
         if (home.length !== 1 || away.length !== 1) continue;
-        if (home[0]!.metricDefinitionId !== away[0]!.metricDefinitionId ||
+        if (home[0]!.metric !== away[0]!.metric ||
+            home[0]!.metricDefinitionId !== away[0]!.metricDefinitionId ||
             home[0]!.unit !== away[0]!.unit) continue;
         samples.push({
           total: home[0]!.value + away[0]!.value,
