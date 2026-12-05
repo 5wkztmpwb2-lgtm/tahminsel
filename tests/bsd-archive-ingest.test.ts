@@ -17,14 +17,12 @@ describe("BSD archive ingestion", () => {
           "/events/77/": { id: 77, status: "finished", has_play_by_play: true },
           "/events/77/availability/": {
             event_id: 77, status: "finished",
-            available: { stats: true, lineups: false, incidents: true, shotmap: true,
-              player_stats: true, odds: true, heatmaps: false },
+            available: { stats: true, lineups: false, incidents: true, shotmap: true, odds: true, heatmaps: false },
             stat_keys: ["corner_kicks"], odds_markets: ["1x2"]
           },
           "/events/77/stats/": { home: { total_shots: 4 }, shotmap: [{ id: "s1" }] },
           "/events/77/incidents/": { incidents: [{ id: "i1" }] },
           "/events/77/commentary/": { commentary: [{ id: "c1" }] },
-          "/events/77/player-stats/": { players: [{ player_id: 9 }] },
           "/events/77/odds/": { markets: [{ market: "1x2" }] }
         };
         if (!(path in values)) throw new Error(`Unexpected request: ${path}`);
@@ -40,7 +38,6 @@ describe("BSD archive ingestion", () => {
         expect(record.leagueId).toBe(4);
         expect(record.seasonId).toBe(2026);
         expect(record.presentSections).toContain("shotmap");
-        expect(record.presentSections).toContain("playerStats");
         expect(record.presentSections).not.toContain("lineups");
         expect(record.sections.shotmap).toEqual([{ id: "s1" }]);
       },
@@ -48,7 +45,7 @@ describe("BSD archive ingestion", () => {
     }, { maxEvents: 1, maxApiRequests: 10, fetchedAt: "2026-12-04T02:00:00Z" });
 
     expect(result.eventCount).toBe(1);
-    expect(result.apiRequests).toBe(8);
+    expect(result.apiRequests).toBe(7);
     expect(result.checkpoint.status).toBe("complete");
     expect(writes).toEqual(["event:77", "checkpoint:1"]);
     expect(requests).not.toContain("/events/77/lineups/");
@@ -67,7 +64,7 @@ describe("BSD archive ingestion", () => {
           "/events/88/": { id: 88, status: "finished" },
           "/events/88/availability/": {
             event_id: 88, status: "finished",
-            available: { stats: true, incidents: true, odds: true, lineups: false, shotmap: false, player_stats: false, heatmaps: false }
+            available: { stats: true, incidents: true, odds: true, lineups: false, shotmap: false, heatmaps: false }
           },
           "/events/88/stats/": { home: { shots: 7 } },
           "/events/88/incidents/": { incidents: [] }
@@ -125,14 +122,12 @@ describe("BSD archive ingestion", () => {
       "/events/78/": { id: 78, status: "finished", has_play_by_play: true },
       "/events/78/availability/": {
         event_id: 78, status: "finished",
-        available: { stats: true, lineups: true, incidents: true, shotmap: true,
-          player_stats: true, odds: true, heatmaps: true }
+        available: { stats: true, lineups: true, incidents: true, shotmap: true, odds: true, heatmaps: true }
       },
       "/events/78/stats/": { home: { total_shots: 5 }, shotmap: [{ id: "shot-1" }] },
       "/events/78/lineups/": { lineups: [] },
       "/events/78/incidents/": { incidents: [] },
       "/events/78/commentary/": { commentary: [] },
-      "/events/78/player-stats/": { players: [] },
       "/events/78/odds/": { markets: [] },
       "/events/78/heatmaps/": { heatmaps: [] }
     };
@@ -149,8 +144,8 @@ describe("BSD archive ingestion", () => {
       async saveCheckpoint(next) { writes.push(`checkpoint:${next.nextOffset}`); }
     }, { maxEvents: 1, maxApiRequests: 10 });
 
-    expect(result.apiRequests).toBe(10);
-    expect(requests).toHaveLength(10);
+    expect(result.apiRequests).toBe(9);
+    expect(requests).toHaveLength(9);
     expect(writes).toEqual(["event:78", "checkpoint:1"]);
   });
 
