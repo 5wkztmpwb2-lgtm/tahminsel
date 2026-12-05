@@ -166,7 +166,7 @@ describe("statistics and player specialist bots", () => {
       model: { ...model, supportedMarketIds: [selection.marketId], predict },
     });
     expect(predict).not.toHaveBeenCalled();
-    expect(result.forecasts[0]?.status).toBe("insufficient_data");
+    expect(result.forecasts[0]?.status).toBe("blocked");
 
     const unhealthy = runMatchStatisticsBot({
       ...base, selections: [selection],
