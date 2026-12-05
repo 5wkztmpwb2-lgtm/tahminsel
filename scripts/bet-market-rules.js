@@ -45,7 +45,28 @@
     {key:"first_half_away_total_goals",name:"İlk Yarı Deplasman Gol Var/Yok",type:"binary",meaning:"Yalnızca deplasman takımının ilk yarıda attığı gol sayısının belirtilen çizgiyle karşılaştırılması."},
     {key:"most_goals_half",name:"En Çok Gol Atılan Yarı",type:"halfComparison",meaning:"İlk yarı ve ikinci yarıda atılan gol sayıları karşılaştırılır; eşitlik ayrı seçenektir."},
     {key:"first_goal",name:"İlk Golü Atan Takım",type:"firstGoal",meaning:"Maçta ilk golü atan taraf veya maçta gol olmaması seçilir."},
-    {key:"odd_even_goals",name:"Toplam Gol Tek/Çift",type:"oddEven",meaning:"Normal sürede atılan toplam gol sayısının tek veya çift olması."}
+    {key:"odd_even_goals",name:"Toplam Gol Tek/Çift",type:"oddEven",meaning:"Normal sürede atılan toplam gol sayısının tek veya çift olması."},
+    {key:"player_goals",name:"Oyuncu Gol",type:"playerTotal",meaning:"Belirtilen oyuncunun attığı gol sayısı."},
+    {key:"player_assists",name:"Oyuncu Asist",type:"playerTotal",meaning:"Belirtilen oyuncunun yaptığı asist sayısı."},
+    {key:"player_shots",name:"Oyuncu Şut",type:"playerTotal",meaning:"Belirtilen oyuncunun çektiği toplam şut sayısı."},
+    {key:"player_shots_on_target",name:"Oyuncu İsabetli Şut",type:"playerTotal",meaning:"Belirtilen oyuncunun kaleyi bulan şut sayısı."},
+    {key:"player_cards",name:"Oyuncu Kart",type:"playerTotal",meaning:"Belirtilen oyuncunun gördüğü kart sayısı."},
+    {key:"player_passes",name:"Oyuncu Pas",type:"playerTotal",meaning:"Belirtilen oyuncunun tamamladığı pas sayısı."},
+    {key:"player_fouls",name:"Oyuncu Yaptığı Faul",type:"playerTotal",meaning:"Belirtilen oyuncunun yaptığı faul sayısı."},
+    {key:"player_fouled",name:"Oyuncu Maruz Kalınan Faul",type:"playerTotal",meaning:"Belirtilen oyuncunun maruz kaldığı faul sayısı."},
+    {key:"player_goal_or_assist",name:"Oyuncu Gol veya Asist",type:"playerBinary",meaning:"Belirtilen oyuncunun en az bir gol veya asist yapması."},
+    {key:"player_to_score",name:"Oyuncu Gol Atar",type:"playerBinary",meaning:"Belirtilen oyuncunun en az bir gol atması."},
+    {key:"player_to_assist",name:"Oyuncu Asist Yapar",type:"playerBinary",meaning:"Belirtilen oyuncunun en az bir asist yapması."},
+    {key:"player_to_be_booked",name:"Oyuncu Kart Görür",type:"playerBinary",meaning:"Belirtilen oyuncunun kart görmesi."},
+    {key:"penalty_awarded",name:"Penaltı Verilir",type:"binary",meaning:"Maçta en az bir penaltı kararı verilmesi."},
+    {key:"penalty_scored",name:"Penaltıdan Gol",type:"binary",meaning:"Penaltı vuruşundan gol atılması."},
+    {key:"red_card",name:"Kırmızı Kart",type:"binary",meaning:"Maçta en az bir kırmızı kart gösterilmesi."},
+    {key:"own_goal",name:"Kendi Kalesine Gol",type:"binary",meaning:"Maçta en az bir kendi kalesine gol atılması."},
+    {key:"comeback_win",name:"Geri Dönüş Galibiyeti",type:"binary",meaning:"Geride olan takımın maçı kazanması."},
+    {key:"home_win_both_halves",name:"Ev Sahibi İki Yarıyı Kazanır",type:"binary",meaning:"Ev sahibinin iki yarıyı ayrı ayrı kazanması."},
+    {key:"away_win_both_halves",name:"Deplasman İki Yarıyı Kazanır",type:"binary",meaning:"Deplasmanın iki yarıyı ayrı ayrı kazanması."},
+    {key:"home_score_both_halves",name:"Ev Sahibi İki Yarıda Gol Atar",type:"binary",meaning:"Ev sahibinin iki yarıda da gol atması."},
+    {key:"away_score_both_halves",name:"Deplasman İki Yarıda Gol Atar",type:"binary",meaning:"Deplasmanın iki yarıda da gol atması."}
   ];
   const KEY_ALIASES={
     "h2h_3_way":["h2h_3_way"],"h2h_3_way_h1":["h2h_3_way_h1"],"h2h_3_way_h2":["h2h_3_way_h2"],
@@ -65,13 +86,31 @@
     "first_half_away_goal":["first_half_away_goal","first_half_goal_away","first_half_goal_yes_away"],
     "home_team_total_goals":["home_team_total_goals"],"away_team_total_goals":["away_team_total_goals"],
     "first_half_home_total_goals":["first_half_home_total_goals"],"first_half_away_total_goals":["first_half_away_total_goals"],
-    "most_goals_half":["most_goals_half"],"first_goal":["first_goal"],"odd_even_goals":["odd_even_goals"]
+    "most_goals_half":["most_goals_half"],"first_goal":["first_goal"],"odd_even_goals":["odd_even_goals"],
+    "player_goals":["player_goals","player_goal","player_total_goals","player_goals_scored"],
+    "player_assists":["player_assists","player_assist"],
+    "player_shots":["player_shots","player_total_shots"],
+    "player_shots_on_target":["player_shots_on_target","player_shots_on_goal"],
+    "player_cards":["player_cards","player_yellow_cards"],
+    "player_passes":["player_passes","player_total_passes","player_passes_completed"],
+    "player_fouls":["player_fouls","player_fouls_committed"],
+    "player_fouled":["player_fouled","player_fouls_suffered"],
+    "player_goal_or_assist":["player_goal_or_assist","player_goal_assist"],
+    "player_to_score":["player_to_score","player_anytime_goalscorer","player_goalscorer"],
+    "player_to_assist":["player_to_assist","player_to_record_assist"],
+    "player_to_be_booked":["player_to_be_booked","player_card"],
+    "penalty_awarded":["penalty_awarded","penalty"],"penalty_scored":["penalty_scored","penalty_goal"],
+    "red_card":["red_card","match_red_card"],"own_goal":["own_goal"],"comeback_win":["comeback_win","comeback"],
+    "home_win_both_halves":["home_win_both_halves"],"away_win_both_halves":["away_win_both_halves"],
+    "home_score_both_halves":["home_score_both_halves"],"away_score_both_halves":["away_score_both_halves"]
   };
   function normalize(value){
     return String(value||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9/+.-]+/g," ").trim().replace(/\s+/g," ");
   }
   function normalizeSelection(value,type,match){
     const raw=normalize(value),compact=raw.replace(/\s+/g,"");
+    if(type==="playerTotal")return normalizeSelection(value,"total",match);
+    if(type==="playerBinary")return normalizeSelection(value,"binary",match);
     if(type==="drawNoBet"){
       if(["1","home","ev sahibi"].includes(raw)||normalize(match?.home)===raw)return "1";
       if(["2","away","deplasman"].includes(raw)||normalize(match?.away)===raw)return "2";
@@ -190,9 +229,23 @@
     const key=String(market?.key||market?.market_key||market?.marketKey||"").toLowerCase();
     const name=normalize(market?.name||market?.market||"");
     if(name&&(/^(nesine )?pazari? \d+$/.test(name)||/^(bilyoner|oley|misli|iddaa) pazari/.test(name)))return null;
-    // Player props are supporting data only; never reinterpret an individual player's shots/goals as team markets.
     const category=normalize(market?.category||market?.group||"");
-    if(/(^| )oyuncu( |$)|player/.test(category)||/^(bsd_)?player[_-]/.test(key)||/player (shots|goals|assists|cards|to score)/.test(name))return null;
+    const playerMarket=/oyuncu|player/.test(category)||/^(bsd_)?player[_-]/.test(key)||/player/.test(name);
+    if(playerMarket){
+      const playerRule=DEFINITIONS.find(item=>item.key.startsWith("player_")&&(KEY_ALIASES[item.key]||[]).includes(key));
+      if(playerRule)return playerRule;
+      if(/isabetli sut|shots on target|shots on goal/.test(name))return DEFINITIONS.find(x=>x.key==="player_shots_on_target");
+      if(/asist|assist/.test(name)&&/(gol|goal|score)/.test(name))return DEFINITIONS.find(x=>x.key==="player_goal_or_assist");
+      if(/asist|assist/.test(name))return DEFINITIONS.find(x=>x.key==="player_assists");
+      if(/pas|pass/.test(name))return DEFINITIONS.find(x=>x.key==="player_passes");
+      if(/maruz.*faul|fouled|fouls suffered/.test(name))return DEFINITIONS.find(x=>x.key==="player_fouled");
+      if(/faul|foul/.test(name))return DEFINITIONS.find(x=>x.key==="player_fouls");
+      if(/sari kart|kirmizi kart|kart|booked|card/.test(name))return DEFINITIONS.find(x=>x.key==="player_cards");
+      if(/sut|shots/.test(name))return DEFINITIONS.find(x=>x.key==="player_shots");
+      if(/gol atar|golcu|to score|anytime goalscorer|goalscorer/.test(name))return DEFINITIONS.find(x=>x.key==="player_to_score");
+      if(/gol|goal/.test(name))return DEFINITIONS.find(x=>x.key==="player_goals");
+      return null;
+    }
     // Explicit half-specific names override generic provider keys such as h2h_3_way or alternate_totals.
     if(/iy\s*\/?\s*ms|halftime fulltime|1\. yari\s*\/\s*mac sonucu|ilk yari\s*\/\s*mac sonucu/.test(name))return DEFINITIONS.find(x=>x.key==="halftime_fulltime");
     if(/1\. yari.*2\. yari.*karsilikli gol|both halves btts|both teams.*score.*both halves|both halves.*both teams|her iki yari.*karsilikli gol|her iki yari(da)? kg/.test(name))return DEFINITIONS.find(x=>x.key==="both_halves_btts");
@@ -220,6 +273,15 @@
     if(/ev sahibi.*(1\. yari|ilk yari).*0\.5/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_home_goal");
     if(/deplasman.*(1\. yari|ilk yari).*0\.5/.test(name))return DEFINITIONS.find(x=>x.key==="first_half_away_goal");
     if(/en cok gol/.test(name))return DEFINITIONS.find(x=>x.key==="most_goals_half");
+    if(/penalti.*(verilir|award)|penalty awarded/.test(name))return DEFINITIONS.find(x=>x.key==="penalty_awarded");
+    if(/penalti.*gol|penalty.*scored/.test(name))return DEFINITIONS.find(x=>x.key==="penalty_scored");
+    if(/kirmizi kart/.test(name))return DEFINITIONS.find(x=>x.key==="red_card");
+    if(/kendi kalesine|own goal/.test(name))return DEFINITIONS.find(x=>x.key==="own_goal");
+    if(/geri donus|comeback/.test(name))return DEFINITIONS.find(x=>x.key==="comeback_win");
+    if(/ev sahibi.*iki yari.*(kazan|galip)/.test(name))return DEFINITIONS.find(x=>x.key==="home_win_both_halves");
+    if(/deplasman.*iki yari.*(kazan|galip)/.test(name))return DEFINITIONS.find(x=>x.key==="away_win_both_halves");
+    if(/ev sahibi.*iki yari.*gol/.test(name))return DEFINITIONS.find(x=>x.key==="home_score_both_halves");
+    if(/deplasman.*iki yari.*gol/.test(name))return DEFINITIONS.find(x=>x.key==="away_score_both_halves");
     if(/ilk gol/.test(name))return DEFINITIONS.find(x=>x.key==="first_goal");
     if(/tek.?cift|tek cift/.test(name))return DEFINITIONS.find(x=>x.key==="odd_even_goals");
     // Explicit market names take precedence over generic provider keys.
@@ -294,6 +356,7 @@
     }
     if(rule.type==="sixPlus")return {period:"MS",metric:"goals",operator:"gte",threshold:6};
     if(rule.type==="total")return {period,metric:rule.key,operator:canonical,line:Number.isFinite(line)?line:null};
+    if(rule.type==="playerTotal"||rule.type==="playerBinary")return {period:"MS",entityType:"player",playerId:market.playerId??market.player_id??market.entityId??null,playerName:market.playerName??market.player_name??market.player??market.entityName??null,metric:rule.key,operator:canonical,line:Number.isFinite(line)?line:null};
     if(rule.type==="score")return {period,exactScore:canonical==="diger"?null:canonical,other:canonical==="diger"};
     if(rule.type==="threeway")return {period,result:canonical};
     if(rule.type==="doublechance")return {period,coveredResults:canonical==="1x"?["1","x"]:canonical==="x2"?["x","2"]:["1","2"]};
@@ -366,7 +429,8 @@
     if(rule.type==="sixPlus")return rows.length===1&&unique.size===1&&unique.has("6plus");
     if(rule.type==="combo")return rows.length===9&&unique.size===9&&["11","1x","12","x1","xx","x2","21","2x","22"].every(value=>unique.has(value));
     if(rule.type==="binary")return rows.length===2&&unique.size===2&&unique.has("yes")&&unique.has("no");
-    if(rule.type==="total")return rows.length===2&&unique.size===2&&unique.has("over")&&unique.has("under");
+    if(rule.type==="total"||rule.type==="playerTotal")return rows.length===2&&unique.size===2&&unique.has("over")&&unique.has("under");
+    if(rule.type==="playerBinary")return rows.length===2&&unique.size===2&&unique.has("yes")&&unique.has("no");
     if(rule.type==="firstHalfCombo")return rows.length===6&&unique.size===6&&["1_yes","1_no","x_yes","x_no","2_yes","2_no"].every(value=>unique.has(value));
     if(rule.type==="bothHalvesBtts")return rows.length===4&&unique.size===4&&["yes_yes","yes_no","no_yes","no_no"].every(value=>unique.has(value));
     if(rule.type==="halfComparison")return rows.length===3&&unique.size===3&&["first","second","tie"].every(value=>unique.has(value));
@@ -428,8 +492,8 @@
     }
     if(rule.type==="threeway")return sides[value];
     if(rule.type==="doublechance")return ({ "1x":"Ev sahibi veya beraberlik","12":"Ev sahibi veya deplasman","x2":"Beraberlik veya deplasman" })[value]||null;
-    if(rule.type==="binary")return value==="yes"?"Var":"Yok";
-    if(rule.type==="total")return value==="over"?"Belirtilen çizginin üstü":"Belirtilen çizginin altı";
+    if(rule.type==="binary"||rule.type==="playerBinary")return value==="yes"?"Evet / Var":"Hayır / Yok";
+    if(rule.type==="total"||rule.type==="playerTotal")return value==="over"?"Belirtilen çizginin üstü":"Belirtilen çizginin altı";
     if(rule.type==="score")return value==="diger"?"Listelenen skorların dışındaki skor":"Skor "+String(selection);
     if(rule.type==="halfComparison")return ({first:"İlk yarı",second:"İkinci yarı",tie:"Eşit"})[value];
     if(rule.type==="oddEven")return value==="odd"?"Tek":"Çift";
