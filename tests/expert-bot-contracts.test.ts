@@ -182,4 +182,29 @@ describe("expert bot contracts", () => {
       errors: ["blocked_forecast_missing_reason"],
     });
   });
+
+  it("rejects duplicate source-health rows instead of allowing an available row to override an unavailable one", () => {
+    const result = validateExpertBotOutput({
+      ...input,
+      sources: [
+        { sourceId: "official-feed", status: "unavailable", checkedAt: "2026-12-04T11:00:00.000Z" },
+        { sourceId: "official-feed", status: "available", checkedAt: "2026-12-04T11:01:00.000Z" },
+      ],
+    }, output);
+    expect(result.valid).toBe(false);
+    if (!result.valid) {
+      expect(result.errors).toContain("duplicate_source_health");
+      expect(result.errors).toContain("priced_forecast_source_health_missing");
+    }
+  });
+
+  it("rejects source-health timestamps later than the forecast generation time", () => {
+    const result = validateExpertBotOutput({
+      ...input,
+      sources: [{ sourceId: "official-feed", status: "available", checkedAt: "2026-12-04T13:00:00.000Z" }],
+    }, output);
+    expect(result.valid).toBe(false);
+    if (!result.valid) expect(result.errors).toContain("invalid_source_health_timestamp");
+  });
+
 });
