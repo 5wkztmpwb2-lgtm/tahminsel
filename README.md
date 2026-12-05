@@ -12,7 +12,7 @@
 2. **Maç İstatistikleri Botu:** korner, kart, şut, faul ve BSD'nin sağladığı diğer takım/maç istatistikleri.
 3. **Merkez Karar Botu:** ilk iki botun sonuçlarını, veri yeterliliğini, pazar anlamını ve gerçek oran eşleşmesini denetler; uygun seçimlerden kupon oluşturur. Bağımsız tahmin üretmez.
 
-Uzman botlar yalnızca anlamı doğrulanmış bahis seçimleri ve kaynak/kanıt kimliği bulunan gözlemlerle çalışır. Eksik veya çelişkili veri tahmin olarak sunulmaz.
+Uzman botlar yalnızca anlamı doğrulanmış bahis seçimleri ve kaynak/kanıt kimliği bulunan gözlemlerle çalışır. BSD, Tahminsel'in kanonik lisanslı sağlayıcısı olarak `primary_provider` kabul edilir; bu, federasyonun resmî kaynağı olduğu anlamına gelmez. Resmî kaynak ve doğrulanmış birincil sağlayıcı verileri kullanılabilir; ikincil kaynaklar tahmin kanıtı olarak kabul edilmez. Eksik veya çelişkili veri tahmin olarak sunulmaz.
 
 ## Veri tabanı ve arşiv
 - BSD geçmiş maç verileri Supabase/PostgreSQL arşiv katmanında saklanır.
