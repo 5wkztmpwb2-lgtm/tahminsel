@@ -109,11 +109,13 @@ describe("central decision engine", () => {
       },
     });
 
-    expect(result.status).toBe("ready");
+    expect(result.status).toBe("partial");
     expect(result.candidates.map((item) => item.marketId).sort()).toEqual([
-      "match-result", "player-goals", "total-corners-over-under",
+      "match-result", "total-corners-over-under",
     ]);
-    expect(result.rejected).toHaveLength(0);
+    expect(result.rejected).toContainEqual({
+      botId: "player-performance", reason: "market_outside_bot_ownership",
+    });
   });
 
   it("accepts only valid forecasts from the owning specialist bot", () => {
@@ -122,9 +124,12 @@ describe("central decision engine", () => {
       output("match-statistics", "total-corners-over-under", "over:8.5"),
       output("player-performance", "player-goals", "p1"),
     ]);
-    expect(result.status).toBe("ready");
-    expect(result.candidates).toHaveLength(3);
-    expect(result.rejected).toHaveLength(0);
+    expect(result.status).toBe("partial");
+    expect(result.candidates).toHaveLength(2);
+    expect(result.candidates.some((item) => item.marketId.startsWith("player-"))).toBe(false);
+    expect(result.rejected).toContainEqual({
+      botId: "player-performance", reason: "market_outside_bot_ownership",
+    });
   });
 
   it("accepts canonical specialist statistic market IDs owned by the statistics bot", () => {
