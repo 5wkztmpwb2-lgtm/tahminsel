@@ -185,7 +185,9 @@ describe("whole canonical market catalog audit", () => {
     expect(validateProductionMapping(valid, [dynamic]).ready).toBe(true);
     expect(validateProductionMapping({ ...valid, line: 22.25 }, [dynamic]).ready).toBe(false);
     expect(validateProductionMapping({ ...valid, threshold: 22 }, [dynamic]).ready).toBe(false);
-    expect(validateProductionMapping({ ...valid, line: undefined }, [dynamic]).ready).toBe(false);
+    const withoutLine: SourceMarketLabel = { ...valid };
+    delete withoutLine.line;
+    expect(validateProductionMapping(withoutLine, [dynamic]).ready).toBe(false);
   });
 
   it("rejects static selections attached to a dynamic threshold market", () => {
