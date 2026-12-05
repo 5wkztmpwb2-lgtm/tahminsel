@@ -44,8 +44,10 @@ export function createBsdApiClient(options: BsdApiClientOptions) {
   if (!token) throw new Error("BSD API token is required");
 
   const baseUrl = new URL(options.baseUrl ?? "https://sports.bzzoiro.com/api/v2/");
-  if (baseUrl.protocol !== "https:" || baseUrl.pathname !== "/api/v2/") {
-    throw new Error("BSD baseUrl must be the HTTPS Football v2 API root");
+  if (baseUrl.protocol !== "https:" || baseUrl.hostname !== "sports.bzzoiro.com" ||
+      baseUrl.port.length > 0 || baseUrl.username.length > 0 || baseUrl.password.length > 0 ||
+      baseUrl.pathname !== "/api/v2/" || baseUrl.search.length > 0 || baseUrl.hash.length > 0) {
+    throw new Error("BSD baseUrl must be the official HTTPS Football v2 API root");
   }
   const fetcher = options.fetcher ?? fetch;
   const timeoutMs = options.timeoutMs ?? 30_000;
