@@ -51,6 +51,23 @@ describe("match statistics bot", () => {
     });
   });
 
+  it("accepts complete observations from the canonical BSD provider", () => {
+    const predict = vi.fn(({ observations }) => ({
+      probability: 0.55, confidence: "medium" as const,
+      rationaleCodes: ["bsd_history"], evidenceIds: [observations[0]!.evidenceId],
+    }));
+    const result = runMatchStatisticsBot({
+      ...base,
+      observations: base.observations.map(item => ({ ...item, authority: "primary_provider" as const, sourceId: "bsd-archive" })),
+      sources: [{ sourceId: "bsd-archive", status: "available", checkedAt: "2026-12-04T11:00:00Z" }],
+    }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      model: { ...model, predict },
+    });
+    expect(predict).toHaveBeenCalledTimes(1);
+    expect(result.forecasts[0]).toMatchObject({ status: "priced", probability: 0.55 });
+  });
+
   it("routes the exact canonical total and first-half shots-on-target market IDs", () => {
     const predict = vi.fn(({ observations }) => ({
       probability: 0.61, confidence: "medium" as const,
