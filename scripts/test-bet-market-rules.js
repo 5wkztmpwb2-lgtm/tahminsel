@@ -435,3 +435,22 @@ for (const [market,key] of [
 ]) assert.equal(rules.identifyMarket(market)?.key,key,"Özel pazar tanınmalı: "+key);
 
 console.log("player and special market interpretation tests: PASS");
+
+
+for (const [name,key] of [
+  ["Ev Sahibi Korner Alt/Üst","home_total_corners"],
+  ["Deplasman Korner Alt/Üst","away_total_corners"],
+  ["Ev Sahibi Sarı Kart","home_total_yellow_cards"],
+  ["Deplasman Toplam Kart","away_total_cards"],
+  ["Home Shots on Target","home_total_shots_on_target"],
+  ["Away Shots","away_total_shots"],
+  ["Ev Sahibi Faul","home_total_fouls"],
+  ["Deplasman Ofsayt","away_total_offsides"]
+]) {
+  const rule=rules.identifyMarket({name});
+  assert.equal(rule?.key,key,"Takım istatistik pazarı doğru ayrılmalı: "+name);
+  assert.equal(rules.expectedPeriod(rule),"MS");
+  assert.equal(rules.normalizeSelection("2.5 Üst",rule.type,match),"over");
+}
+
+console.log("team statistic market tests: PASS");
