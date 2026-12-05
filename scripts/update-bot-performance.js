@@ -330,7 +330,7 @@ function picksFor(match,feature,rows){
    sourceIdentity:"model|other"
   };
  });
- return [...modelRowsWithOdds,...firstHalfOtherRows,...providerRows,...playerPicks];
+ return [...modelRowsWithOdds,...firstHalfOtherRows,...providerRows];
 }
 function numericStat(stat){
  const raw=stat?.value??stat?.displayValue??stat?.display_value;
@@ -409,13 +409,6 @@ function settleStatMarket(snapshot,match,hg,ag,htH,htA){
   if(desc&&home&&desc===norm(match.home))actual=h;
   else if(desc&&away&&desc===norm(match.away))actual=a;
   else if(h!==null&&a!==null)actual=h+a;
-  if(actual!==null)return compare(actual);
- }
- const playerRows=match.statistics?.playerStatistics||[];
- const playerName=String(snapshot.description||snapshot.selection||"");
- const player=playerRows.find(p=>norm(p.player||p.name||"")===norm(playerName));
- if(player&&isTotalLine&&definition){
-  const actual=statValue(player,definition.patterns);
   if(actual!==null)return compare(actual);
  }
  return null;
@@ -643,7 +636,7 @@ for(const row of file.snapshots){
 }
 function performanceCategory(row){
  const value=norm([row.marketKey,row.settlementMarketKey,row.market,row.description,row.selection].join(" "));
- if(/player|oyuncu|anytimegoalscorer|firstgoalscorer|lastgoalscorer|playergoals|playerassists|playercards|playershots|oyuncugol|oyuncuasist|oyuncukart|assist|scorer/.test(value))return "Oyuncu Bahisleri";
+ if(/player|oyuncu|anytimegoalscorer|firstgoalscorer|lastgoalscorer|playergoals|playerassists|playercards|playershots|oyuncugol|oyuncuasist|oyuncukart|assist|scorer/.test(value))return "Türü Belirlenemeyen";
  if(/macozelbahisleri|kombineistatistikbahisleri/.test(value))return "Özel Bahisler";
  if(/corner|korner/.test(value))return "Korner";
  if(/yellowcard|redcard|totalcards|cards|kart|booking|bookings|card/.test(value))return "Kart";
@@ -655,7 +648,7 @@ function performanceCategory(row){
  if(/goal|gol|btts|correctscore|iyms|half|result|h2h|doublechance|totals|macsonucu|ilkyarisonucu|ikinciyarisonucu|1ysonucu|2ysonucu|1y[12x]|2y[12x]|ilkyarimacsonucu|macsonudogruskor|ilkyaridogruskor|karsilikligol|ciftesans|ciftsans|cskg|tekcift|hndms|handicap|handikap|asianhandicap|1yarisonucu|2yarisonucu|1yariskoru|1yaritekcift|macskoru|ms25|hangitakimkacfarklakazanir|hangitakimturatlar|1ypuan|(^iy$)|bilyoneriy|bilyoneriymarket|bilyoneriy|bilyoneri|1ypuan|turatlar|ust|alt|beraberlik|evsahibi|deplasman/.test(value))return "Gol ve Maç Sonucu";
  return "Türü Belirlenemeyen";
 }
-const categoryGroups=new Map(["Gol ve Maç Sonucu","Korner","Kart","Oyuncu Bahisleri","Şut","Faul","Ofsayt","Taç","Kaleci / Kale Vuruşu","Özel Bahisler","Türü Belirlenemeyen"].map(category=>[category,{category,total:0,correct:0,wrong:0,pending:0}]));
+const categoryGroups=new Map(["Gol ve Maç Sonucu","Korner","Kart","Şut","Faul","Ofsayt","Taç","Kaleci / Kale Vuruşu","Özel Bahisler","Türü Belirlenemeyen"].map(category=>[category,{category,total:0,correct:0,wrong:0,pending:0}]));
 for(const row of file.snapshots){
  const category=performanceCategory(row);
  if(!categoryGroups.has(category))categoryGroups.set(category,{category,total:0,correct:0,wrong:0,pending:0});
