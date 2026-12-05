@@ -183,6 +183,26 @@ function runObservationBot(
 export function runMatchStatisticsBot(input: SharedExpertBotInput, options: ObservationBotOptions): ExpertBotOutput {
   return runObservationBot(input, options, "match-statistics", MATCH_STAT_MARKETS, false);
 }
+/**
+ * Player betting is disabled by product policy. Player performance is handled
+ * by runPlayerPerformanceAnalysis(), which returns evidence-backed summaries
+ * without probabilities, selections, or coupon candidates.
+ */
 export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: ObservationBotOptions): ExpertBotOutput {
-  return runObservationBot(input, options, "player-performance", PLAYER_MARKETS, true);
+  const forecasts = input.selections
+    .filter((selection) => PLAYER_MARKETS.has(selection.marketId))
+    .map((selection) => blocked(
+      selection.marketId,
+      selection.selectionId,
+      "player_betting_disabled_analysis_only",
+    ));
+  return {
+    contractVersion: "1",
+    botId: "player-performance",
+    matchId: input.match.matchId,
+    generatedAt: options.generatedAt,
+    status: forecasts.length > 0 ? "blocked" : "blocked",
+    forecasts,
+    warnings: ["player_performance_analysis_only"],
+  };
 }
