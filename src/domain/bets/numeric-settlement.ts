@@ -546,6 +546,15 @@ export function settleFirstGoalTeam(events:readonly TeamGoalEvent[]):{status:"se
  }
  return {status:"invalid",reason:"First-goal outcome could not be resolved"};
 }
+export function settleLastGoalTeam(events:readonly TeamGoalEvent[]):{status:"settled";winningSelectionId:"1"|"2"|"none"}|{status:"invalid";reason:string} {
+ const selections:[FirstLastGoalSelection,"1"|"2"|"none"][]=[["home","1"],["away","2"],["no_goal","none"]];
+ for(const [selection,winningSelectionId] of selections){
+  const result=settleFirstOrLastGoalTeam(events,"last",selection);
+  if(result.status==="invalid")return {status:"invalid",reason:result.reason};
+  if(result.outcome==="win")return {status:"settled",winningSelectionId};
+ }
+ return {status:"invalid",reason:"Last-goal outcome could not be resolved"};
+}
 export type FirstLastGoalTeamPeriodSelection=
  | "home-first_half"|"home-second_half"
  | "away-first_half"|"away-second_half"
