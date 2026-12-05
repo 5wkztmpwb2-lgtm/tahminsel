@@ -2727,7 +2727,7 @@ function renderMatches() {
         </summary>
         <div class="match-list">
           ${group.matches.map(match => `
-            <button class="match" onclick="selectMatch('${safe(match.id)}')">
+            <button class="match" onclick="window.selectMatch('${safe(match.id)}')">
               <div class="teams">${safe(match.home)} – ${safe(match.away)}</div>
               <div class="meta">
                 ${isRecentlyCompleted(match) ? "✓ TAMAMLANDI · " + (match.homeScore ?? "—") + " - " + (match.awayScore ?? "—") + " · 24 SAATLİK İNCELEME" : new Date(match.date).toLocaleString("tr-TR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})} · ${getMarkets(match).filter(market => market.isOddsOnly).reduce((total, market) => total + (market.outcomes || []).length, 0)} bahis seçeneği
