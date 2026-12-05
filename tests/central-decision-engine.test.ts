@@ -255,7 +255,12 @@ describe("central decision engine", () => {
     expect(result.status).toBe("partial");
     expect(result.warnings).toContain("goals-and-result:partial_output");
     expect(result.warnings).toContain("match-statistics:empty_forecast_set");
-    expect(result.candidates).toHaveLength(2);
+    expect(result.candidates).toHaveLength(1);
+    expect(result.candidates[0]?.marketId).toBe("match-result");
+    expect(result.candidates.some((candidate) => candidate.marketId.startsWith("player-"))).toBe(false);
+    expect(result.rejected).toContainEqual({
+      botId: "player-performance", reason: "market_outside_bot_ownership",
+    });
   });
 
 });
