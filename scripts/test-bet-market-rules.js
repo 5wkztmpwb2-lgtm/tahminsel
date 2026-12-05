@@ -464,3 +464,25 @@ for (const [name,key] of [
   ["Ev Sahibi Kaleci Kurtarışı","home_total_saves"],
   ["Away Saves","away_total_saves"]
 ]) assert.equal(rules.identifyMarket({name})?.key,key,"Ek takım istatistiği tanınmalı: "+name);
+
+
+const validGoalLineAudit=rules.auditMarkets([{
+  key:"alternate_totals",name:"Toplam Gol",point:2.5,
+  outcomes:[{name:"2.5 Üst"},{name:"2.5 Alt"}]
+}],match);
+assert.equal(validGoalLineAudit.recognized[0].valid,true);
+assert.equal(validGoalLineAudit.recognized[0].quarterGoalLine,false);
+const quarterGoalLineAudit=rules.auditMarkets([{
+  key:"alternate_totals",name:"Toplam Gol",point:1.75,
+  outcomes:[{name:"1.75 Üst"},{name:"1.75 Alt"}]
+}],match);
+assert.equal(quarterGoalLineAudit.recognized[0].quarterGoalLine,true);
+assert.equal(quarterGoalLineAudit.recognized[0].valid,false,
+  "Asya çeyrek gol çizgileri Tahminsel pazarına alınmamalı.");
+const missingTotalLineAudit=rules.auditMarkets([{
+  key:"alternate_totals",name:"Toplam Gol",
+  outcomes:[{name:"Üst"},{name:"Alt"}]
+}],match);
+assert.equal(missingTotalLineAudit.recognized[0].missingLine,true);
+assert.equal(missingTotalLineAudit.recognized[0].valid,false,
+  "Çizgisi olmayan alt/üst pazarı tahmine hazır sayılmamalı.");
