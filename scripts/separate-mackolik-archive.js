@@ -27,6 +27,7 @@ function merge(target,rows){
  }
  return [...map.values()].sort((a,b)=>Date.parse(b.date||0)-Date.parse(a.date||0));
 }
+// Idempotent: safe to run before every Maçkolik fixture refresh.
 function main(){
  const archive=read(FILES.archive,{matches:[]}),publicArchive=read(FILES.publicArchive,{matches:[]});
  const mackolik=read(FILES.mackolik,{matches:[]}),publicMackolik=read(FILES.publicMackolik,{matches:[]});
