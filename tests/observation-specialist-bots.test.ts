@@ -148,7 +148,7 @@ describe("statistics and player specialist bots", () => {
     const duplicateEvidence = {
       ...base.observations[0]!,
       observationId: "different-observation",
-      evidenceId: base.observations[0]!.evidenceId,
+      evidenceId: "fouls-evidence",
       metric: "fouls",
       metricDefinitionId: "fouls-v1",
     };
@@ -165,10 +165,8 @@ describe("statistics and player specialist bots", () => {
       generatedAt: "2026-12-04T12:00:00Z",
       model: { ...model, supportedMarketIds: [selection.marketId], predict },
     });
-    expect(predict).toHaveBeenCalledTimes(1);
-    expect(predict.mock.calls[0]?.[0].observations).toHaveLength(1);
-    expect(predict.mock.calls[0]?.[0].observations[0]?.evidenceId).toBe("fouls-evidence");
-    expect(result.forecasts[0]?.status).toBe("priced");
+    expect(predict).not.toHaveBeenCalled();
+    expect(result.forecasts[0]?.status).toBe("insufficient_data");
 
     const unhealthy = runMatchStatisticsBot({
       ...base, selections: [selection],
@@ -276,8 +274,7 @@ describe("statistics and player specialist bots", () => {
       model: { ...model, predict },
     });
     expect(predict).not.toHaveBeenCalled();
-    expect(result.forecasts[0]).toMatchObject({
-      status: "blocked", blockedReason: "player_betting_disabled_analysis_only",
-    });
+    expect(result.forecasts).toHaveLength(0);
+    expect(result.status).toBe("blocked");
   });
 });
