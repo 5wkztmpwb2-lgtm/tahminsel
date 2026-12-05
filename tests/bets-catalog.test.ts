@@ -665,6 +665,13 @@ describe("canonical betting vocabulary",()=>{
    expect(market.selections).toEqual([]);
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
   }
+  const playerPasses=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-passes-completed")!;
+  const playerPassesTotal=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-passes")!;
+  const playerTackles=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-tackles")!;
+  expect(playerPasses.labelTr).toContain("Orta, Kale Vuruşu ve Taç Hariç");
+  expect(playerPassesTotal.labelTr).toContain("Başarılı + Başarısız");
+  expect(playerTackles.labelTr).toContain("Pas Arası Hariç");
+  expect(playerPasses.evidence?.some(e=>(e.notes ?? "").includes("orta, kale vuruşu ve taç atışı") && (e.notes ?? "").includes("pas arası sayılmaz"))).toBe(true);
   expect(INITIAL_MARKET_CATALOG.filter(x=>x.family==="player_stats").length).toBeGreaterThanOrEqual(ids.length);
  });
 });
