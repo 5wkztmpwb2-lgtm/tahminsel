@@ -26,7 +26,7 @@ export interface BsdArchiveRepairResult {
 
 const endpoints: Partial<Record<Exclude<BsdArchiveSection, "event">, string>> = {
   stats: "stats", lineups: "lineups", incidents: "incidents",
-  commentary: "commentary", playerStats: "player-stats",
+  commentary: "commentary",
   odds: "odds", heatmaps: "heatmaps"
 };
 
