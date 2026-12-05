@@ -83,6 +83,56 @@ describe("statistics and player specialist bots", () => {
     expect(predict).toHaveBeenCalledTimes(2);
   });
 
+
+  it("routes canonical total/half-time offsides and fouls markets only to matching observations", () => {
+    const selections = [
+      { marketId: "total-offsides-over-under", selectionId: "over:2.5",
+        marketLabelTr: "Toplam ofsayt", selectionLabelTr: "Üst 2.5", semanticVersion: "1", period: "match" as const },
+      { marketId: "first-half-offsides-over-under", selectionId: "over:0.5",
+        marketLabelTr: "İlk yarı ofsayt", selectionLabelTr: "Üst 0.5", semanticVersion: "1", period: "first_half" as const },
+      { marketId: "total-fouls", selectionId: "over:20.5",
+        marketLabelTr: "Toplam faul", selectionLabelTr: "Üst 20.5", semanticVersion: "1", period: "match" as const },
+      { marketId: "first-half-fouls-committed", selectionId: "over:9.5",
+        marketLabelTr: "İlk yarı faul", selectionLabelTr: "Üst 9.5", semanticVersion: "1", period: "first_half" as const },
+      { marketId: "second-half-fouls-committed", selectionId: "over:9.5",
+        marketLabelTr: "İkinci yarı faul", selectionLabelTr: "Üst 9.5", semanticVersion: "1", period: "second_half" as const },
+    ];
+    const metricPeriods = [
+      ["offsides", "full_time"], ["offsides", "first_half"],
+      ["fouls", "full_time"], ["fouls", "first_half"], ["fouls", "second_half"],
+    ] as const;
+    const observations = metricPeriods.flatMap(([metric, period], index) =>
+      ["home", "away"].map((subjectId, side) => ({
+        ...base.observations[0]!,
+        observationId: `stat-${index}-${side}`,
+        matchId: `past-${index}-${side}`,
+        subjectId,
+        metric,
+        metricDefinitionId: `${metric}-v1`,
+        period,
+        evidenceId: `evidence-${index}-${side}`,
+      })),
+    );
+    const predict = vi.fn(({ observations: rows }) => ({
+      probability: 0.57, confidence: "medium" as const,
+      rationaleCodes: ["matching_stat_history"],
+      evidenceIds: rows.map((item) => item.evidenceId),
+    }));
+    const result = runMatchStatisticsBot({ ...base, selections, observations }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      model: { ...model, supportedMarketIds: selections.map(item => item.marketId), predict },
+    });
+    expect(result.forecasts).toHaveLength(5);
+    expect(result.forecasts.every(item => item.status === "priced")).toBe(true);
+    expect(result.forecasts.map(item => item.marketId)).toEqual(selections.map(item => item.marketId));
+    expect(predict).toHaveBeenCalledTimes(5);
+    for (const call of predict.mock.calls) {
+      expect(call[0].observations).toHaveLength(2);
+      expect(new Set(call[0].observations.map(item => item.metric)).size).toBe(1);
+      expect(new Set(call[0].observations.map(item => item.period)).size).toBe(1);
+    }
+  });
+
   it("excludes observations recorded after generation even when they precede kickoff", () => {
     const predict = vi.fn(({ observations }) => ({
       probability: 0.58, confidence: "medium" as const,
