@@ -364,7 +364,7 @@ describe("canonical betting vocabulary",()=>{
   expect(market.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf"))).toBe(true);
  });
  it("attaches official iddaa rulebook sections 19-22 to goal and clean-sheet markets without promoting them",()=>{
-  const ids=["home-first_half-to-score","home-first_half-clean-sheet","home-second_half-to-score","home-second_half-clean-sheet","home-full_time-to-score","away-first_half-to-score","away-first_half-clean-sheet","away-second_half-to-score","away-second_half-clean-sheet","away-full_time-to-score"];
+  const ids=["home-first_half-goal-band","home-second_half-goal-band","home-full_time-goal-band","away-first_half-goal-band","away-second_half-goal-band","away-full_time-goal-band","home-first_half-to-score","home-first_half-clean-sheet","home-second_half-to-score","home-second_half-clean-sheet","home-full_time-to-score","away-first_half-to-score","away-first_half-clean-sheet","away-second_half-to-score","away-second_half-clean-sheet","away-full_time-to-score","home-team-concede-half-pattern","away-team-concede-half-pattern","home-half-goals-and-full-time-result","home-half-conceded-and-full-time-result","away-half-goals-and-full-time-result","away-half-conceded-and-full-time-result","home-team-goals-and-match-result","away-team-goals-and-match-result"];
   for(const id of ids){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
