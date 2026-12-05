@@ -496,3 +496,23 @@ assert.equal(rules.identifyMarket({category:"Player",name:"Player Yellow Cards"}
 assert.equal(rules.identifyMarket({category:"Player",name:"Player Red Cards"})?.key,"player_red_cards");
 assert.equal(rules.identifyMarket({category:"Player",name:"Player to be booked"})?.key,"player_to_be_booked",
   "Oyuncu kart görür mü pazarı kart adedinden ayrı tutulmalı.");
+
+
+// Composite period labels and decimal-comma lines must be audited without false negatives.
+const compositePeriodAudit = rules.auditMarkets([{
+  key: "halftime_fulltime", name: "İY/MS", period: "İY/MS",
+  outcomes: allHtFt.map(name => ({ name }))
+}], match);
+assert.equal(compositePeriodAudit.recognized[0].canonicalPeriod, "MS");
+assert.equal(compositePeriodAudit.recognized[0].periodUnknown, false);
+assert.equal(compositePeriodAudit.recognized[0].periodMismatch, false);
+assert.equal(compositePeriodAudit.recognized[0].valid, true);
+
+const decimalCommaAudit = rules.auditMarkets([{
+  key: "alternate_totals", name: "Toplam Gol", point: "2,5",
+  outcomes: [{name:"2,5 Üst"},{name:"2,5 Alt"}]
+}], match);
+assert.equal(decimalCommaAudit.recognized[0].line, 2.5);
+assert.equal(decimalCommaAudit.recognized[0].missingLine, false);
+assert.equal(decimalCommaAudit.recognized[0].valid, true);
+console.log("composite period and decimal-comma line tests: PASS");
