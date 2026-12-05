@@ -454,3 +454,13 @@ for (const [name,key] of [
 }
 
 console.log("team statistic market tests: PASS");
+
+
+for (const [name,key] of [
+  ["Ev Sahibi Kırmızı Kart","home_total_red_cards"],
+  ["Deplasman Kırmızı Kart","away_total_red_cards"],
+  ["Ev Sahibi Taç Atışı","home_total_throw_ins"],
+  ["Deplasman Aut Atışı","away_total_goal_kicks"],
+  ["Ev Sahibi Kaleci Kurtarışı","home_total_saves"],
+  ["Away Saves","away_total_saves"]
+]) assert.equal(rules.identifyMarket({name})?.key,key,"Ek takım istatistiği tanınmalı: "+name);
