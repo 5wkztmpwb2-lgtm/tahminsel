@@ -10,7 +10,8 @@ describe("canonical betting vocabulary",()=>{
    if(market.selectionModel!==undefined){
     expect(market.selections).toEqual([]);
     expect(market.selectionTemplates?.length).toBeGreaterThan(0);
-    expect(market.thresholdPolicy).toBeDefined();
+    if(market.selectionModel==="player_selection") expect(market.thresholdPolicy).toBeUndefined();
+    else expect(market.thresholdPolicy).toBeDefined();
    }
    if(market.linePolicy!==undefined) expect(market.linePolicy).toBe("european_half");
   }
