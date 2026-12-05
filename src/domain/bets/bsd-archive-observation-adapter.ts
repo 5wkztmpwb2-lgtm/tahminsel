@@ -66,7 +66,7 @@ export function mapBsdArchiveRecordToObservations(
 
   const output: ExpertDataObservation[] = [];
   const metrics = BSD_STAT_MAPPINGS.filter(mapping =>
-    ["corners", "shots", "shots_on_target", "fouls", "offsides"].includes(mapping.metric)
+    ["corners", "shots", "shots_on_target", "fouls", "offsides", "yellow_cards", "red_cards"].includes(mapping.metric)
   );
 
   for (const mapping of metrics) {
