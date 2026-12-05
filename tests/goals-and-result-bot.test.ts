@@ -284,12 +284,12 @@ describe("goals and result bot", () => {
     };
     issueTestSelections([selection]);
     const firstHalf = {
-      ...baseInput.observations[0]!, period: "first_half" as const,
-      evidenceId: "first-half-goal",
+      ...baseInput.observations[0]!, observationId: "obs-first-half",
+      period: "first_half" as const, evidenceId: "first-half-goal",
     };
     const secondHalf = {
-      ...baseInput.observations[0]!, period: "second_half" as const,
-      evidenceId: "second-half-goal",
+      ...baseInput.observations[0]!, observationId: "obs-second-half",
+      period: "second_half" as const, evidenceId: "second-half-goal",
     };
     const fullTime = {
       ...baseInput.observations[0]!, evidenceId: "full-time-goal",
@@ -351,8 +351,8 @@ describe("goals and result bot", () => {
     };
     issueTestSelections([selection]);
     const observations = [
-      { ...baseInput.observations[0]!, period: "first_half" as const, evidenceId: "first-half" },
-      { ...baseInput.observations[0]!, period: "second_half" as const, evidenceId: "second-half" },
+      { ...baseInput.observations[0]!, observationId: "obs-first-half", period: "first_half" as const, evidenceId: "first-half" },
+      { ...baseInput.observations[0]!, observationId: "obs-second-half", period: "second_half" as const, evidenceId: "second-half" },
     ];
     const result = runGoalsAndResultBot({
       ...baseInput, selections: [selection], observations,
@@ -431,6 +431,8 @@ describe("goals and result bot", () => {
       sources: [{ ...baseInput.sources[0]!, status: "unavailable" as const }],
     }, { generatedAt: "2026-12-04T12:00:00.000Z", model: { ...model, predict } });
     expect(predict).not.toHaveBeenCalled();
-    expect(result.forecasts.every(item => item.status === "insufficient_data")).toBe(true);
+    expect(result.status).toBe("blocked");
+    expect(result.warnings).toEqual(["engine_output_validation_failed"]);
+    expect(result.forecasts.every(item => item.status === "blocked")).toBe(true);
   });
 });
