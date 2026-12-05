@@ -107,4 +107,21 @@ describe("exact bookmaker mapping registry",()=>{
   expect(registry.resolve("iddaa","Oyuncu Şut Sayısı","En az",undefined,undefined).status).toBe("unknown");
  });
 
+ it("maps a named player as a dynamic selection without inventing a numeric threshold",()=>{
+  const player:CanonicalMarket={
+   id:"player-to-score",family:"player_stats",labelTr:"Oyuncu Gol Atar",verification:"verified",
+   evidence:[ev],selectionModel:"player_selection",selections:[],
+   selectionTemplates:[{id:"player",labelTr:"Kaynakta belirtilen oyuncu",verification:"verified",evidence:[ev]}]
+  };
+  const playerRow:SourceMarketLabel={
+   bookmaker:"iddaa",rawMarketName:"Gol Atacak Oyuncu",rawSelectionName:"Örnek Oyuncu",
+   marketId:"player-to-score",selectionId:"player",verification:"verified",evidence:[ev]
+  };
+  const registry=new BettingMappingRegistry([playerRow],[player]);
+  expect(registry.resolve("iddaa","Gol Atacak Oyuncu","Örnek Oyuncu")).toEqual({
+   status:"matched",marketId:"player-to-score",selectionId:"player"
+  });
+  expect(registry.resolve("iddaa","Gol Atacak Oyuncu","Örnek Oyuncu",undefined,1).status).toBe("unknown");
+ });
+
 });
