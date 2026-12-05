@@ -3534,7 +3534,9 @@ async function loadData() {
 
     if ($("loadStatus")) $("loadStatus").textContent = `Veri güncellendi: ${data.updated_at || "bilinmiyor"}`;
 
-    render();
+    // Navigation.js owns the final bot screen. Avoid rendering the legacy league list
+    // while that module is still loading; it causes a brief plain-to-flagged screen flash.
+    if (window.tahminselNavigationReady && typeof window.render === "function") window.render();
 
   } catch (error) {
     $("content").innerHTML = `
