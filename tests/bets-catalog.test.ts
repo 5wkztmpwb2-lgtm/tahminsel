@@ -513,9 +513,11 @@ describe("canonical betting vocabulary",()=>{
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market).toBeDefined();
    expect(market.family).toBe("player_stats");
-   expect(market.selectionModel).toBe("player_threshold");
+   const numericPlayerMarkets=new Set(["player-shots","player-shots-on-target","player-fouls-won","player-two-plus-goals"]);
+   expect(market.selectionModel).toBe(numericPlayerMarkets.has(id)?"player_threshold":"player_selection");
    expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["player"]);
-   expect(market.thresholdPolicy).toBe("integer_at_least");
+   if(numericPlayerMarkets.has(id)) expect(market.thresholdPolicy).toBe("integer_at_least");
+   else expect(market.thresholdPolicy).toBeUndefined();
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
