@@ -343,15 +343,16 @@ describe("canonical betting vocabulary",()=>{
    ["first-half-goals-over-under","ilk-yari-toplam-gol-alt-ust-6599"],
    ["home-team-total-goals-over-under","ev-sahibi-a-u-245"],
    ["away-team-total-goals-over-under","deplasman-a-u-246"],
-   ["home-team-score-half-pattern","ev-sahibi-her-iki-yarida-da-gol-atar-35341"],
-   ["away-team-score-half-pattern","deplasman-her-iki-yarida-da-gol-atar-35342"]
+   ["home-team-scores-both-halves","ev-sahibi-her-iki-yarida-da-gol-atar-35341"],
+   ["away-team-scores-both-halves","deplasman-her-iki-yarida-da-gol-atar-35342"]
   ] as const;
   for(const [id,urlPart] of cases){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes(urlPart))).toBe(true);
-   if(id.endsWith("score-half-pattern")){
-    expect(market.verification).toBe("unverified");
-    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
+   if(id.endsWith("scores-both-halves")){
+    expect(market.verification).toBe("verified");
+    expect(market.selections.map(x=>x.id)).toEqual(["yes","no"]);
+    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
    }
   }
  });
