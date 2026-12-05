@@ -148,7 +148,9 @@ assert.ok(navigationSource.includes('onclick="window.selectMatch(this.dataset.ma
 assert.match(html, /function goBack\(\)[\s\S]*?selectedMatch = null;[\s\S]*?render\(\);/, "Maç detayından geri dönüş etkin navigasyon renderını kullanmalı.");
 assert.doesNotMatch(navigationSource, /root\.renderLeagues\(/, "Navigasyon kaldırılmış lig kataloğunu çağırıp ana renderı durdurmamalı.");
 assert.ok(navigationSource.includes("ensureDetailData(match).then"), "Maç detayında bahis ve istatistik verileri gecikmeli yüklenmeli.");
-assert.doesNotMatch(navigationSource, /countryFlag|countryGroups|TÜM MAÇLAR/, "Ana tahmin ekranında ülke/lig grupları ve tüm maçlar listesi bulunmamalı.");
+assert.ok(navigationSource.includes("function renderLeagueGroups(rows)"), "Tahmin Botu ana görünümünde bayraklı ve açılır lig grupları korunmalı.");
+assert.ok(navigationSource.includes("countryFlag(group.country)"), "Tahmin Botu lig başlıklarında ülke bayrağı gösterilmeli.");
+assert.ok(navigationSource.includes("bot-league-group"), "Lig seçildiğinde maçlar aynı bayraklı lig kartının altında açılmalı.");
 assert.ok(navigationSource.includes("function sortMatchesByDate"), "Canlı ve yaklaşan maçlar ortak, güvenli sıralama fonksiyonunu kullanmalı.");
 assert.ok(navigationSource.includes("database.matches.push(syntheticMatch)"),
   "Nesine açık fikstüründen oluşturulan maç ana maç deposuna eklenmeli ki detay ekranı aynı kimlikle bulabilsin.");
@@ -174,7 +176,7 @@ assert.ok(navigationSource.includes('a.country.localeCompare(b.country,"tr")'), 
 assert.match(navigationSource, /botPicksLoading=false;\s*if\(data&&activeMainView==="bot"/, "Bot tahmin isteği başarısız olsa da yükleme kilidi kapatılmalı.");
 const sortingHelpersStart = navigationSource.indexOf("  function matchTimestamp(match){");
 const sortingHelpersEnd = navigationSource.indexOf("  root.filterBotMatches=function(value){", sortingHelpersStart);
-const sortingContext = {Map,Date,Number,String,getMatchCountry:match=>match.country,getLeague:match=>match.league,searchText:value=>String(value||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]+/g," ").trim().replace(/\\s+/g," "),renderRows:rows=>rows.map(match=>match.id).join(","),safe:value=>String(value)};
+const sortingContext = {Map,Date,Number,String,getMatchCountry:match=>match.country,getLeague:match=>match.league,searchText:value=>String(value||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]+/g," ").trim().replace(/\\s+/g," "),renderRows:rows=>rows.map(match=>match.id).join(","),countryFlag:country=>"["+country+"]",safe:value=>String(value)};
 vm.runInNewContext(navigationSource.slice(sortingHelpersStart, sortingHelpersEnd), sortingContext);
 const sortableMatches=[{id:"invalid",date:"not-a-date"},{id:"later",date:"2026-12-03T12:00:00Z"},{id:"same-b",date:"2026-12-02T12:00:00Z"},{id:"same-a",date:"2026-12-02T12:00:00Z"}];
 assert.deepEqual(Array.from(sortingContext.sortMatchesByDate(sortableMatches), match=>match.id),["same-a","same-b","later","invalid"]);
@@ -183,26 +185,26 @@ const groupedHtml=sortingContext.renderLeagueGroups([
 {id:"early-away",date:"2026-12-02T10:00:00Z",country:"İngiltere",league:"Championship"},
 {id:"early-home-b",date:"2026-12-02T10:00:00Z",country:"Türkiye",league:"Süper Lig"},
 {id:"early-home-a",date:"2026-12-02T09:00:00Z",country:"Türkiye",league:"Süper Lig"}]);
-assert.ok(groupedHtml.indexOf("Türkiye · Süper Lig")<groupedHtml.indexOf("İngiltere · Championship"));
+assert.ok(groupedHtml.indexOf("[Türkiye] Süper Lig")<groupedHtml.indexOf("[İngiltere] Championship"), "Bayraklı lig grupları ilk maç saatine göre sıralanmalı.");
 assert.ok(groupedHtml.indexOf("early-home-a")<groupedHtml.indexOf("early-home-b")&&groupedHtml.indexOf("early-home-b")<groupedHtml.indexOf("late-home"));
 const leagueNameGroups=sortingContext.renderLeagueGroups([{id:"league-a",date:"2026-12-02T09:00:00Z",country:"Türkiye",leagueName:"Süper Lig",league:"Genel",leagueSlug:"tur.1"},{id:"league-b",date:"2026-12-02T10:00:00Z",country:"Türkiye",leagueName:"1. Lig",league:"Genel",leagueSlug:"tur.2"}]);
-assert.ok(leagueNameGroups.includes("Türkiye · Süper Lig")&&leagueNameGroups.includes("Türkiye · 1. Lig"),"Lig başlıkları gerçek lig metadata alanına göre ayrılmalı.");
+assert.ok(leagueNameGroups.includes("[Türkiye] Süper Lig")&&leagueNameGroups.includes("[Türkiye] 1. Lig"),"Lig başlıkları bayrak ve gerçek lig metadata alanıyla gösterilmeli.");
 const sameLeagueDifferentSlugs=sortingContext.renderLeagueGroups([
 {id:"league-one",date:"2026-12-03T09:00:00Z",country:"İngiltere",leagueName:"Premier League",leagueSlug:"eng.1"},
 {id:"league-two",date:"2026-12-03T10:00:00Z",country:"İngiltere",leagueName:"Premier League",leagueSlug:"nesine-england-pl"}
 ]);
-assert.equal((sameLeagueDifferentSlugs.match(/class="bot-league-group"/g)||[]).length,1,"Aynı ülke ve lig adı farklı kaynak slug'larıyla gelse de tek başlıkta birleşmeli.");
+assert.equal((sameLeagueDifferentSlugs.match(/bot-league-group/g)||[]).length,1,"Aynı ülke ve lig adı farklı kaynak slug'larıyla gelse de tek başlıkta birleşmeli.");
 const normalizedLeagueAliases=sortingContext.renderLeagueGroups([
 {id:"league-tr",date:"2026-12-03T09:00:00Z",country:"Türkiye",leagueName:"Süper Lig",leagueSlug:"tur.1"},
 {id:"league-source",date:"2026-12-03T10:00:00Z",country:"Turkiye",leagueName:"Super Lig",leagueSlug:"nesine-turkey-super-lig"}
 ]);
-assert.equal((normalizedLeagueAliases.match(/class="bot-league-group"/g)||[]).length,1,"Türkçe karakter ve boşluk farkları aynı lig grubunu bölmemeli.");
+assert.equal((normalizedLeagueAliases.match(/bot-league-group/g)||[]).length,1,"Türkçe karakter ve boşluk farkları aynı lig grubunu bölmemeli.");
 assert.ok(navigationSource.includes('normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ı/g,"i")') && navigationSource.includes('replace(/\\s+/g," ")'),"Lig gruplama normalizasyonu Unicode aksanlarını ve fazla boşlukları doğru temizlemeli.");
 const distinctLeagueNames=sortingContext.renderLeagueGroups([
 {id:"league-one",date:"2026-12-03T09:00:00Z",country:"İngiltere",leagueName:"Premier League",leagueSlug:"eng.1"},
 {id:"league-two",date:"2026-12-03T10:00:00Z",country:"İngiltere",leagueName:"Championship",leagueSlug:"eng.2"}
 ]);
-assert.equal((distinctLeagueNames.match(/class="bot-league-group"/g)||[]).length,2,"Aynı ülkedeki farklı lig adları ayrı başlıklarda kalmalı.");
+assert.equal((distinctLeagueNames.match(/bot-league-group/g)||[]).length,2,"Aynı ülkedeki farklı lig adları ayrı başlıklarda kalmalı.");
 assert.ok(navigationSource.includes("hasResolvedLeague(match)"), "Nesine fikstüründe ülke/lig bilgisi çözülmeden maç gösterilmemeli.");
 assert.ok(navigationSource.includes('leagueGroupPart(country)+"|"+leagueGroupPart(league)'), "Lig grupları kaynak slug yerine normalize ülke ve lig adıyla birleştirilmeli.");
 for (const view of ["systemStatus","bot","coupons","dataPool"]) assert.ok(html.includes("data-view=\"" + view + "\""), "Ana sekme eksik: " + view);
