@@ -1,5 +1,5 @@
 "use strict";
-const VERSION = "tahminsel-shell-v1-matchclick-20261205";
+const VERSION = "tahminsel-shell-v1-detail-render-20261205";
 const BASE = new URL("./", self.registration.scope);
 const SHELL = [
   new URL("./", BASE).href,
