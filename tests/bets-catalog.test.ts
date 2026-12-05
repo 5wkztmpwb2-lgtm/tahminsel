@@ -181,6 +181,15 @@ describe("canonical betting vocabulary",()=>{
   expect(firstHalfCards.selections.map(x=>x.id)).toEqual(["under","over"]);
   expect(firstHalfCards.selections.every(x=>x.verification==="verified" && x.evidence.some(e=>e.sourceUrl.includes("ilk-yari-toplam-kart")))).toBe(true);
  });
+ it("verifies home and away team card Alt/Üst settlement from official iddaa rules",()=>{
+  for(const [id,urlPart] of [["home-team-cards-over-under","ev-sahibi-toplam-kart-alti-ustu-7438"],["away-team-cards-over-under","deplasman-toplam-kart-alti-ustu-7439"]] as const){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market).toMatchObject({verification:"verified",timeScope:"regulation_90_plus_stoppage",settlementPolicy:"iddaa_card_count",linePolicy:"european_half"});
+   expect(market.selections.map(x=>x.id)).toEqual(["under","over"]);
+   expect(market.evidence?.some(e=>e.sourceUrl.includes(urlPart))).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+  }
+ });
  it("verifies iddaa bulletin evidence for mapped result, total and card markets",()=>{
   for(const id of ["match-result","double-chance","match-result-and-total-goals","total-goals-over-under","first-half-goals-over-under","red-card-occurs","total-cards-over-under","first-half-total-cards-over-under","total-corners-over-under"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
