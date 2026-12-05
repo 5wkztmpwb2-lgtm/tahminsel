@@ -263,4 +263,27 @@ describe("central decision engine", () => {
     });
   });
 
+
+  it("reports catalog markets with no active specialist owner instead of silently dropping them", () => {
+    const unownedInput: SharedExpertBotInput = {
+      ...input,
+      selections: [
+        ...input.selections.filter(item => item.marketId === "match-result"),
+        { marketId: "woodwork-count", selectionId: "over:0.5",
+          marketLabelTr: "Direkten dönen top", selectionLabelTr: "Üst 0.5",
+          semanticVersion: "1", period: "match" },
+      ],
+    };
+    const result = runCentralDecisionEngine(unownedInput, [
+      output("goals-and-result", "match-result", "1"),
+    ]);
+    expect(result.warnings).toContain("market_without_specialist_owner:woodwork-count");
+    expect(result.status).toBe("partial");
+  });
+
+  it("marks player betting markets as intentionally disabled", () => {
+    const result = runCentralDecisionEngine(input, []);
+    expect(result.warnings).toContain("player_betting_market_disabled:player-goals");
+  });
+
 });
