@@ -430,6 +430,7 @@ export interface TeamGoalEvent {goalId:string;scoringSide:GoalScoringSide;matchM
 function validTeamGoalEvents(events:readonly TeamGoalEvent[]):boolean {
  if(!Array.isArray(events))return false;
  const ids=new Map<string,TeamGoalEvent>();
+ const sequences=new Set<number>();
  for(const event of events){
   if(!event||typeof event!=="object"||!event.goalId)return false;
   const previous=ids.get(event.goalId);
@@ -442,6 +443,8 @@ function validTeamGoalEvents(events:readonly TeamGoalEvent[]):boolean {
    if(!same)return false;
    continue;
   }
+  if(!Number.isInteger(event.sequence)||event.sequence<0||sequences.has(event.sequence))return false;
+  sequences.add(event.sequence);
   ids.set(event.goalId,event);
   if((event.scoringSide!=="home"&&event.scoringSide!=="away")||
      !Number.isInteger(event.matchMinute)||event.matchMinute<1||event.matchMinute>90||
@@ -449,8 +452,7 @@ function validTeamGoalEvents(events:readonly TeamGoalEvent[]):boolean {
      (event.period==="first_half"&&event.matchMinute>45)||
      (event.period==="second_half"&&event.matchMinute<46)||
      (event.addedTime!==undefined&&(!Number.isInteger(event.addedTime)||event.addedTime<0))||
-     (event.addedTime!==undefined&&event.matchMinute!==45&&event.matchMinute!==90)||
-     !Number.isInteger(event.sequence)||event.sequence<0)return false;
+     (event.addedTime!==undefined&&event.matchMinute!==45&&event.matchMinute!==90))return false;
  }
  return true;
 }
