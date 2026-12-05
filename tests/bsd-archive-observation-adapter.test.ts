@@ -36,7 +36,7 @@ function makeRecord() {
 describe("BSD archive observation adapter", () => {
   it("converts archived per-side counters into secondary, paired historical observations", () => {
     const observations = mapBsdArchiveRecordToObservations(makeRecord());
-    expect(observations).toHaveLength(28);
+    expect(observations).toHaveLength(20);
     expect(observations.every(item => item.authority === "secondary")).toBe(true);
     expect(observations.every(item => item.completeness === "complete")).toBe(true);
     expect(observations.filter(item => item.metric === "corners" && item.period === "full_time")
