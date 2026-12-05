@@ -36,6 +36,13 @@ function leagueWithoutCountry(league, country) {
   return country && label.startsWith(prefix) ? label.slice(prefix.length).trim() : label;
 }
 const today = dateInIstanbul(new Date());
+const activeModelVersion = String(performance.modelVersion || "legacy");
+if (store.modelVersion !== activeModelVersion) {
+  store.coupons = store.coupons.filter(coupon => String(coupon.date || "") >= today);
+  store.archive = [];
+  store.modelVersion = activeModelVersion;
+}
+store.coupons = store.coupons.filter(coupon => String(coupon.date || "") >= today);
 const now = Date.now();
 const horizon = now + 7 * 24 * 60 * 60 * 1000;
 const matchMap = new Map();
