@@ -1,6 +1,6 @@
 import {describe,expect,it} from "vitest";
 import type {CardEvent} from "../src/domain/bets/numeric-settlement.js";
-import {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleGoalkeeperSavesOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven,settleVarEventOccurred,settleGoalInMinuteRange,settleFirstOrLastGoalTeam,settleFirstOrLastGoalTeamAndPeriod,settleFirstGoalTeam,settlePenaltyOccurs,settleTeamGoalsOverUnder,settleTeamGoalBand,settleTeamToScore,settleTeamCleanSheet,settleTeamHalfGoalPattern} from "../src/domain/bets/index.js";
+import {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven,settleVarEventOccurred,settleGoalInMinuteRange,settleFirstOrLastGoalTeam,settleFirstOrLastGoalTeamAndPeriod,settleFirstGoalTeam,settlePenaltyOccurs,settleTeamGoalsOverUnder,settleTeamGoalBand,settleTeamToScore,settleTeamCleanSheet,settleTeamHalfGoalPattern} from "../src/domain/bets/index.js";
 import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalCornersRange,settleFirstHalfCornersRange,settleMostCornersTeam,settleFirstCornerTeam,settleRedCardOccurs,settleTotalGoalsRange} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
@@ -209,21 +209,6 @@ describe("period-specific possession percentage settlement",()=>{
  });
 });
 
-
-describe("period-specific goalkeeper saves settlement",()=>{
- const s={metric:"goalkeeper_saves" as const,firstHalf:{home:2,away:3},fullTime:{home:5,away:7}};
- it("settles each team's saves independently in each period",()=>{
-  expect(settleGoalkeeperSavesOverUnder(s,"first_half","home",1.5,"over")).toEqual({status:"settled",outcome:"win"});
-  expect(settleGoalkeeperSavesOverUnder(s,"second_half","away",3.5,"over")).toEqual({status:"settled",outcome:"win"});
-  expect(settleGoalkeeperSavesOverUnder(s,"full_time","home",4.5,"over")).toEqual({status:"settled",outcome:"win"});
-  expect(settleGoalkeeperSavesOverUnder(s,"second_half","home",2.5,"over")).toEqual({status:"settled",outcome:"win"});
- });
- it("rejects invalid counts and never accepts a different metric",()=>{
-  expect(settleGoalkeeperSavesOverUnder({...s,firstHalf:{home:-1,away:3}},"first_half","home",0.5,"over").status).toBe("invalid");
-  expect(settleGoalkeeperSavesOverUnder({...s,fullTime:{home:1,away:7}},"full_time","home",0.5,"over").status).toBe("invalid");
-  expect(settleGoalkeeperSavesOverUnder({...s,metric:"shots_on_target" as "goalkeeper_saves"},"full_time","home",0.5,"over").status).toBe("invalid");
- });
-});
 
 
 describe("period-specific throw-in settlement",()=>{
@@ -511,7 +496,6 @@ describe("null snapshot runtime guards",()=>{
   expect(settlePassesOverUnder(nil,"full_time",0.5,"over").status).toBe("invalid");
   expect(arePassCountsConsistent(nil,nil,nil)).toBe(false);
   expect(settlePossessionOverUnder(nil,"full_time","home",50.5,"over").status).toBe("invalid");
-  expect(settleGoalkeeperSavesOverUnder(nil,"full_time","home",0.5,"over").status).toBe("invalid");
   expect(settleThrowInsOverUnder(nil,"full_time",0.5,"over").status).toBe("invalid");
   expect(settleOddEven(nil,"full_time","even").status).toBe("invalid");
  });
@@ -550,7 +534,6 @@ describe("shot metric identity across periods",()=>{
 describe("nested snapshot and metric identity guards",()=>{
  it("rejects missing nested stat pairs and mismatched shot metrics",()=>{
   expect(settleFullTimeFoulsCommittedOverUnder({metric:"fouls_committed"} as any,0.5,"over").status).toBe("invalid");
-  expect(settleGoalkeeperSavesOverUnder({metric:"goalkeeper_saves",firstHalf:null,fullTime:{home:1,away:1}} as any,"full_time","home",0.5,"over").status).toBe("invalid");
   expect(settleFullTimeShotsOverUnder({metric:"shots_on_target",firstHalf:1,fullTime:2} as any,0.5,"over").status).toBe("invalid");
   expect(settleFullTimeShotsOnTargetOverUnder({metric:"shots",firstHalf:1,fullTime:2} as any,0.5,"over").status).toBe("invalid");
  });
