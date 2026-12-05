@@ -1,55 +1,55 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T22:58:57.661Z",
+  "generatedAt": "2026-12-05T23:06:37.660Z",
   "overallStatus": "warning",
   "freshness": [
     {
       "id": "fixtures",
       "label": "Fikstür ve maç arşivi",
-      "updatedAt": "2026-12-05T22:25:39.759Z",
+      "updatedAt": "2026-12-05T23:05:18.449Z",
       "maxAgeHours": 0.5,
-      "status": "stale",
-      "ageMinutes": 33
+      "status": "success",
+      "ageMinutes": 1
     },
     {
       "id": "odds",
       "label": "Gerçek bahis oranları",
-      "updatedAt": "2026-12-05T22:25:49.825Z",
+      "updatedAt": "2026-12-05T23:05:26.886Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 33
+      "ageMinutes": 1
     },
     {
       "id": "bot",
       "label": "Bot tahmin ve başarı verisi",
-      "updatedAt": "2026-12-05T22:26:49.105Z",
+      "updatedAt": "2026-12-05T23:06:20.930Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 32
+      "ageMinutes": 0
     },
     {
       "id": "coupons",
       "label": "Sistem kupon havuzu",
-      "updatedAt": "2026-12-05T22:26:59.714Z",
+      "updatedAt": "2026-12-05T23:06:29.512Z",
       "maxAgeHours": 26,
       "status": "success",
-      "ageMinutes": 32
+      "ageMinutes": 0
     }
   ],
   "sources": [
     {
       "id": "mackolik",
       "label": "Maçkolik ana maç kaynağı",
-      "status": "warning",
-      "checkedAt": "2026-12-05T22:25:39.759Z",
-      "detail": "Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor."
+      "status": "success",
+      "checkedAt": "2026-12-05T23:05:18.449Z",
+      "detail": "1071 maç eşleştirildi."
     },
     {
       "id": "espn",
       "label": "ESPN yedek maç kaynağı",
       "status": "success",
-      "checkedAt": "2026-12-05T22:24:43.868Z",
-      "detail": "ESPN: 2745 istekte 0 hata"
+      "checkedAt": "2026-12-05T23:04:25.902Z",
+      "detail": "ESPN: 2806 istekte 0 hata"
     },
     {
       "id": "bsd",
@@ -62,11 +62,47 @@
       "id": "odds_nesine",
       "label": "Nesine bahis sağlayıcısı",
       "status": "success",
-      "checkedAt": "2026-12-05T22:25:51.940Z",
-      "detail": "1744 maç · 49989 pazar · 236502 seçenek · 470 beklenen maç · çalışma: success"
+      "checkedAt": "2026-12-05T23:05:29.626Z",
+      "detail": "1744 maç · 49994 pazar · 236514 seçenek · 470 beklenen maç · çalışma: success"
     }
   ],
   "operations": [
+    {
+      "id": 47580325818,
+      "name": "Tahminsel Otomatik Testler",
+      "label": "Otomatik testler",
+      "branch": "main",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-05T23:03:35Z",
+      "updatedAt": "2026-12-05T23:04:38Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47580325818"
+    },
+    {
+      "id": 47580325711,
+      "name": "Tahminsel Otomatik Veri Güncelleme",
+      "label": "Maç verileri ve arşiv",
+      "branch": "main",
+      "event": "push",
+      "status": "pending",
+      "conclusion": null,
+      "createdAt": "2026-12-05T23:03:35Z",
+      "updatedAt": "2026-12-05T23:03:36Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47580325711"
+    },
+    {
+      "id": 47580325693,
+      "name": "Bet market rules regression",
+      "label": "Bet market rules regression",
+      "branch": "main",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-05T23:03:35Z",
+      "updatedAt": "2026-12-05T23:03:52Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47580325693"
+    },
     {
       "id": 47579653914,
       "name": "Tahminsel V1 - Otomatik Pages Yayını",
@@ -140,18 +176,6 @@
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47577386512"
     },
     {
-      "id": 47576673685,
-      "name": "Tahminsel Otomatik Veri Güncelleme",
-      "label": "Maç verileri ve arşiv",
-      "branch": "main",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-05T22:24:02Z",
-      "updatedAt": "2026-12-05T22:27:30Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47576673685"
-    },
-    {
       "id": 47572341998,
       "name": "Tahminsel Gece Yedekleme",
       "label": "Gece yedeklemesi",
@@ -162,31 +186,7 @@
       "createdAt": "2026-12-05T21:38:33Z",
       "updatedAt": "2026-12-05T21:39:10Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47572341998"
-    },
-    {
-      "id": 47567828313,
-      "name": "Bet market rules regression",
-      "label": "Bet market rules regression",
-      "branch": "main",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-05T20:51:25Z",
-      "updatedAt": "2026-12-05T20:51:37Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47567828313"
-    },
-    {
-      "id": 47567828285,
-      "name": "Tahminsel Otomatik Testler",
-      "label": "Otomatik testler",
-      "branch": "main",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-05T20:51:25Z",
-      "updatedAt": "2026-12-05T20:52:34Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47567828285"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-05T22:25:39.759Z\",\"stale\"],[\"odds\",\"2026-12-05T22:25:49.825Z\",\"success\"],[\"bot\",\"2026-12-05T22:26:49.105Z\",\"success\"],[\"coupons\",\"2026-12-05T22:26:59.714Z\",\"success\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-05T22:25:39.759Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"espn\",\"success\",\"2026-12-05T22:24:43.868Z\",\"ESPN: 2745 istekte 0 hata\"],[\"bsd\",\"warning\",\"2026-12-05T02:04:28.884Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-05T22:25:51.940Z\",\"1744 maç · 49989 pazar · 236502 seçenek · 470 beklenen maç · çalışma: success\"]],\"operations\":[[47579653914,\"completed\",\"success\",\"2026-12-05T22:56:39Z\"],[47579534954,\"completed\",\"success\",\"2026-12-05T22:56:12Z\"],[47579380224,\"completed\",\"success\",\"2026-12-05T22:53:44Z\"],[47578363307,\"completed\",\"success\",\"2026-12-05T22:42:37Z\"],[47578130964,\"completed\",\"success\",\"2026-12-05T22:39:56Z\"],[47577386512,\"completed\",\"success\",\"2026-12-05T22:31:57Z\"],[47576673685,\"completed\",\"success\",\"2026-12-05T22:27:30Z\"],[47572341998,\"completed\",\"success\",\"2026-12-05T21:39:10Z\"],[47567828313,\"completed\",\"success\",\"2026-12-05T20:51:37Z\"],[47567828285,\"completed\",\"success\",\"2026-12-05T20:52:34Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-05T23:05:18.449Z\",\"success\"],[\"odds\",\"2026-12-05T23:05:26.886Z\",\"success\"],[\"bot\",\"2026-12-05T23:06:20.930Z\",\"success\"],[\"coupons\",\"2026-12-05T23:06:29.512Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-05T23:05:18.449Z\",\"1071 maç eşleştirildi.\"],[\"espn\",\"success\",\"2026-12-05T23:04:25.902Z\",\"ESPN: 2806 istekte 0 hata\"],[\"bsd\",\"warning\",\"2026-12-05T02:04:28.884Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-05T23:05:29.626Z\",\"1744 maç · 49994 pazar · 236514 seçenek · 470 beklenen maç · çalışma: success\"]],\"operations\":[[47580325818,\"completed\",\"success\",\"2026-12-05T23:04:38Z\"],[47580325711,\"pending\",null,\"2026-12-05T23:03:36Z\"],[47580325693,\"completed\",\"success\",\"2026-12-05T23:03:52Z\"],[47579653914,\"completed\",\"success\",\"2026-12-05T22:56:39Z\"],[47579534954,\"completed\",\"success\",\"2026-12-05T22:56:12Z\"],[47579380224,\"completed\",\"success\",\"2026-12-05T22:53:44Z\"],[47578363307,\"completed\",\"success\",\"2026-12-05T22:42:37Z\"],[47578130964,\"completed\",\"success\",\"2026-12-05T22:39:56Z\"],[47577386512,\"completed\",\"success\",\"2026-12-05T22:31:57Z\"],[47572341998,\"completed\",\"success\",\"2026-12-05T21:39:10Z\"]]}"
 }
