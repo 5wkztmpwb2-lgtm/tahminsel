@@ -118,24 +118,31 @@ describe("statistics and player specialist bots", () => {
     expect(result.forecasts[0]?.status).toBe("insufficient_data");
   });
 
-  it("player bot only considers player markets and player observations", () => {
-    const result = runPlayerPerformanceBot(base, { generatedAt: "2026-12-04T12:00:00Z", model });
+  it("player bot never prices player betting markets; it is analysis-only", () => {
+    const predict = vi.fn(model.predict);
+    const result = runPlayerPerformanceBot(base, {
+      generatedAt: "2026-12-04T12:00:00Z", model: { ...model, predict },
+    });
     expect(result.botId).toBe("player-performance");
     expect(result.forecasts).toHaveLength(1);
     expect(result.forecasts[0]).toMatchObject({
-      marketId: "player-goals", status: "priced",
-      probability: 0.58, sourceIds: ["official-player-feed"], evidenceIds: ["player-evidence"],
+      marketId: "player-goals", status: "blocked",
+      blockedReason: "player_betting_disabled_analysis_only",
     });
+    expect(predict).not.toHaveBeenCalled();
+    expect(result.warnings).toContain("player_performance_analysis_only");
   });
 
   it("never invents a probability when no validated model is configured", () => {
     const stats = runMatchStatisticsBot(base, { generatedAt: "2026-12-04T12:00:00Z" });
     const players = runPlayerPerformanceBot(base, { generatedAt: "2026-12-04T12:00:00Z" });
-    for (const result of [stats, players]) {
-      expect(result.forecasts.every((item) =>
-        item.status === "insufficient_data" && item.probability === undefined,
-      )).toBe(true);
-    }
+    expect(stats.forecasts.every((item) =>
+      item.status === "insufficient_data" && item.probability === undefined,
+    )).toBe(true);
+    expect(players.forecasts.every((item) =>
+      item.status === "blocked" && item.probability === undefined &&
+      item.blockedReason === "player_betting_disabled_analysis_only",
+    )).toBe(true);
   });
 
   it("blocks experimental models and evidence not present in accepted observations", () => {
@@ -145,13 +152,18 @@ describe("statistics and player specialist bots", () => {
     });
     expect(experimental.forecasts[0]).toMatchObject({ status: "blocked", blockedReason: "model_not_calibrated" });
 
-    const fabricated = runPlayerPerformanceBot(base, {
+    const predict = vi.fn(() => ({
+      probability: 0.9, confidence: "high" as const,
+      rationaleCodes: ["signal"], evidenceIds: ["not-in-input"],
+    }));
+    const player = runPlayerPerformanceBot(base, {
       generatedAt: "2026-12-04T12:00:00Z",
-      model: { ...model, predict: () => ({
-        probability: 0.9, confidence: "high", rationaleCodes: ["signal"], evidenceIds: ["not-in-input"],
-      }) },
+      model: { ...model, predict },
     });
-    expect(fabricated.forecasts[0]).toMatchObject({ status: "blocked", blockedReason: "model_evidence_not_in_input" });
+    expect(player.forecasts[0]).toMatchObject({
+      status: "blocked", blockedReason: "player_betting_disabled_analysis_only",
+    });
+    expect(predict).not.toHaveBeenCalled();
   });
 
   it("refuses player forecasts without an exact player identity", () => {
@@ -160,22 +172,21 @@ describe("statistics and player specialist bots", () => {
     const result = runPlayerPerformanceBot({ ...base, selections }, {
       generatedAt: "2026-12-04T12:00:00Z", model: { ...model, predict },
     });
-    expect(result.forecasts[0]).toMatchObject({ status: "insufficient_data", rationaleCodes: ["player_identity_not_verified"] });
+    expect(result.forecasts[0]).toMatchObject({
+      status: "blocked", blockedReason: "player_betting_disabled_analysis_only",
+    });
     expect(predict).not.toHaveBeenCalled();
   });
 
-  it("rejects secondary, incomplete, same-match and future observations", () => {
+  it("keeps player betting blocked even when player observations are present", () => {
     const predict = vi.fn(model.predict);
-    const result = runPlayerPerformanceBot({
-      ...base,
-      observations: base.observations.map((item) => ({
-        ...item, authority: "secondary" as const,
-      })),
-    }, {
+    const result = runPlayerPerformanceBot(base, {
       generatedAt: "2026-12-04T12:00:00Z",
       model: { ...model, predict },
     });
     expect(predict).not.toHaveBeenCalled();
-    expect(result.forecasts[0]?.status).toBe("insufficient_data");
+    expect(result.forecasts[0]).toMatchObject({
+      status: "blocked", blockedReason: "player_betting_disabled_analysis_only",
+    });
   });
 });
