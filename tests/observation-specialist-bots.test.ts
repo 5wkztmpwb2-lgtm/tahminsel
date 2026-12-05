@@ -222,11 +222,8 @@ describe("statistics and player specialist bots", () => {
       generatedAt: "2026-12-04T12:00:00Z", model: { ...model, predict },
     });
     expect(result.botId).toBe("player-performance");
-    expect(result.forecasts).toHaveLength(1);
-    expect(result.forecasts[0]).toMatchObject({
-      marketId: "player-goals", status: "blocked",
-      blockedReason: "player_betting_disabled_analysis_only",
-    });
+    expect(result.forecasts).toHaveLength(0);
+    expect(result.status).toBe("blocked");
     expect(predict).not.toHaveBeenCalled();
     expect(result.warnings).toContain("player_performance_analysis_only");
   });
@@ -237,10 +234,8 @@ describe("statistics and player specialist bots", () => {
     expect(stats.forecasts.every((item) =>
       item.status === "insufficient_data" && item.probability === undefined,
     )).toBe(true);
-    expect(players.forecasts.every((item) =>
-      item.status === "blocked" && item.probability === undefined &&
-      item.blockedReason === "player_betting_disabled_analysis_only",
-    )).toBe(true);
+    expect(players.forecasts).toHaveLength(0);
+    expect(players.status).toBe("blocked");
   });
 
   it("blocks experimental models and evidence not present in accepted observations", () => {
@@ -258,9 +253,8 @@ describe("statistics and player specialist bots", () => {
       generatedAt: "2026-12-04T12:00:00Z",
       model: { ...model, predict },
     });
-    expect(player.forecasts[0]).toMatchObject({
-      status: "blocked", blockedReason: "player_betting_disabled_analysis_only",
-    });
+    expect(player.forecasts).toHaveLength(0);
+    expect(player.status).toBe("blocked");
     expect(predict).not.toHaveBeenCalled();
   });
 
@@ -270,9 +264,8 @@ describe("statistics and player specialist bots", () => {
     const result = runPlayerPerformanceBot({ ...base, selections }, {
       generatedAt: "2026-12-04T12:00:00Z", model: { ...model, predict },
     });
-    expect(result.forecasts[0]).toMatchObject({
-      status: "blocked", blockedReason: "player_betting_disabled_analysis_only",
-    });
+    expect(result.forecasts).toHaveLength(0);
+    expect(result.status).toBe("blocked");
     expect(predict).not.toHaveBeenCalled();
   });
 
