@@ -500,6 +500,8 @@ describe("canonical betting vocabulary",()=>{
    expect(market).toBeDefined();
    expect(market.family).toBe("player_stats");
    expect(market.selectionModel).toBe("player_threshold");
+   expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["player"]);
+   expect(market.thresholdPolicy).toBe("integer_at_least");
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
