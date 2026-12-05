@@ -174,7 +174,36 @@ export function validateExpertBotOutput(
       .filter((observation) => !duplicateEvidenceIds.has(observation.evidenceId))
       .map((observation) => [observation.evidenceId, observation] as const),
   );
-  const sourceHealth = new Map(input.sources.map((source) => [source.sourceId, source.status]));
+  const sourceCounts = new Map<string, number>();
+  for (const source of input.sources) {
+    if (!source || typeof source.sourceId !== "string" || !source.sourceId.trim()) {
+      errors.push("invalid_source_health");
+      continue;
+    }
+    sourceCounts.set(source.sourceId, (sourceCounts.get(source.sourceId) ?? 0) + 1);
+    if (!["available", "degraded", "unavailable"].includes(source.status)) {
+      errors.push("invalid_source_health");
+    }
+    const checkedAtMs = Date.parse(source.checkedAt);
+    if (!Number.isFinite(checkedAtMs) || checkedAtMs > Date.parse(output.generatedAt)) {
+      errors.push("invalid_source_health_timestamp");
+    }
+  }
+  const duplicateSourceIds = new Set(
+    [...sourceCounts].filter(([, count]) => count > 1).map(([id]) => id),
+  );
+  if (duplicateSourceIds.size > 0) errors.push("duplicate_source_health");
+  // Ambiguous source-health rows are deliberately omitted: no duplicate may
+  // overwrite an unavailable/degraded state with an available one.
+  const sourceHealth = new Map(
+    input.sources
+      .filter((source) =>
+        source && typeof source.sourceId === "string" &&
+        !duplicateSourceIds.has(source.sourceId) &&
+        ["available", "degraded", "unavailable"].includes(source.status),
+      )
+      .map((source) => [source.sourceId, source.status] as const),
+  );
   const seen = new Set<string>();
 
   for (const forecast of output.forecasts) {
