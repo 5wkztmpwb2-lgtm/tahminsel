@@ -174,7 +174,7 @@ function applyFixtures(args){
 
   }
  }
- latest.matches=deduplicateMatchesById(matches);latest.matches_count=latest.matches.length;
+ latest.matches=deduplicateMatchesById(matches.filter(item=>item&&(item.sourceProvider==="Maçkolik"||item.fixtureSource==="Maçkolik"||item.mackolikId!==null&&item.mackolikId!==undefined||(Array.isArray(item.sourceProviders)&&item.sourceProviders.includes("Maçkolik")))));latest.matches_count=latest.matches.length;
  // Clean only records explicitly marked as Maçkolik from the shared historical projections.
  // BSD and unknown-provenance rows are preserved unchanged.
  const isMackolikHistory=item=>item&&(item.source==="Maçkolik"||item.sourceProvider==="Maçkolik"||item.fixtureSource==="Maçkolik");
