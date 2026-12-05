@@ -3433,7 +3433,7 @@ setInterval(() => { if (activeMainView === "systemStatus") refreshSystemStatus()
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") { if (activeMainView === "bot") { if (selectedMatch !== null) refreshOddsData(); loadData(); } if (activeMainView === "coupons") TahminselCouponUI.refresh(); if (activeMainView === "systemStatus") refreshSystemStatus(); }
 });
-setInterval(() => { if (document.visibilityState === "visible" && activeMainView === "bot") loadData(); }, 300000);
+setInterval(() => { if (document.visibilityState === "visible") loadData(); }, 300000);
 </script>
 <script src="scripts/navigation.js"></script>
 </body>
