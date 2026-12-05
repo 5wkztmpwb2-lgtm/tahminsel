@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildMarketMappingReadiness } from "../src/domain/bets/mapping-readiness.js";
+import { buildMarketMappingReadiness, summarizeMarketMappingReadiness } from "../src/domain/bets/mapping-readiness.js";
 import { INITIAL_MARKET_CATALOG } from "../src/domain/bets/catalog.js";
 import type { Bookmaker, CanonicalMarket, SourceMarketLabel } from "../src/domain/bets/types.js";
 
@@ -31,6 +31,39 @@ const row = (rawSelectionName: string, selectionId: string): SourceMarketLabel =
 });
 
 describe("market mapping readiness audit", () => {
+  it("summarizes Nesine market coverage without counting blocked markets as ready", () => {
+    const rows = buildMarketMappingReadiness(INITIAL_MARKET_CATALOG, []);
+    const summary = summarizeMarketMappingReadiness(rows);
+    expect(summary).toHaveLength(1);
+    expect(summary[0]?.bookmaker).toBe("nesine");
+    expect(summary[0]?.totalMarkets).toBe(INITIAL_MARKET_CATALOG.length);
+    expect(summary[0]?.ready).toBe(0);
+    expect(summary[0]?.productionReady).toBe(false);
+    expect(summary[0]!.missing + summary[0]!.catalogUnverified +
+      summary[0]!.conflicted + summary[0]!.partial + summary[0]!.unverified)
+      .toBe(summary[0]!.totalMarkets);
+  });
+
+  it("marks a bookmaker production-ready only when every audited market is ready", () => {
+    const readyRows = buildMarketMappingReadiness(catalog, [
+      row("1", "1"), row("0", "X"), row("2", "2"),
+    ], ["iddaa"]);
+    expect(summarizeMarketMappingReadiness(readyRows)[0]).toMatchObject({
+      totalMarkets: 1, ready: 1, productionReady: true,
+    });
+    expect(summarizeMarketMappingReadiness([
+      ...readyRows,
+      { ...readyRows[0]!, marketId: "another-market", status: "missing" as const },
+    ])[0]).toMatchObject({
+      totalMarkets: 2, ready: 1, missing: 1, productionReady: false,
+    });
+  });
+
+  it("ignores malformed rows and returns an empty summary for empty input", () => {
+    expect(summarizeMarketMappingReadiness([])).toEqual([]);
+    expect(summarizeMarketMappingReadiness([null] as never)).toEqual([]);
+  });
+
   it("defaults production readiness to Nesine only", () => {
     const report = buildMarketMappingReadiness(INITIAL_MARKET_CATALOG, []);
     expect([...new Set(report.map((item) => item.bookmaker))]).toEqual(["nesine"]);
