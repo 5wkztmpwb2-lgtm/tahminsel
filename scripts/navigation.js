@@ -1,6 +1,7 @@
 "use strict";
 (function(root){
   let botPicksData={picks:[]},botPicksLoadedAt=0,botPicksLoading=false,botSearchText="";
+  let bsdArchiveStatusData=null,bsdArchiveStatusLoadedAt=0;
   function setActive(){
     const selectedView=activeMainView==="performance"?"bot":activeMainView;
     document.querySelectorAll(".main-nav-button").forEach(button => button.classList.toggle("active", button.dataset.view === selectedView));
@@ -10,6 +11,17 @@
     const response=await fetch("data/mackolik-archive-lite.json",{cache:"no-cache"});
     if(!response.ok) throw new Error("Arşiv HTTP "+response.status);
     archiveDatabase=await response.json(); archiveDatabaseLoadedAt=Date.now();
+  }
+  async function ensureBsdArchiveStatus(){
+    if(bsdArchiveStatusLoadedAt && Date.now()-bsdArchiveStatusLoadedAt<60*60*1000)return;
+    try{
+      const response=await fetch("data/bsd-archive-status.json",{cache:"no-cache"});
+      if(!response.ok)throw new Error("BSD arşiv özeti HTTP "+response.status);
+      bsdArchiveStatusData=await response.json();
+    }catch(error){
+      bsdArchiveStatusData=null;
+      console.warn("BSD Supabase arşiv özeti henüz yüklenemedi.",error);
+    }finally{bsdArchiveStatusLoadedAt=Date.now();}
   }
   async function ensureDetailData(match){
     const tasks=[];
@@ -126,9 +138,13 @@
   root.loadDataPool=async function(){
     const host=$("dataPoolResults");if(host)host.innerHTML='<div class="empty">Arşiv yükleniyor...</div>';
     try{
-      await ensureArchive();
+      await Promise.all([ensureArchive(),ensureBsdArchiveStatus()]);
       const rows=(archiveDatabase.matches||[]).slice().sort((a,b)=>Date.parse(b.date||0)-Date.parse(a.date||0)).slice(0,30);
-      if(host)host.innerHTML='<div class="match-section-head"><strong>MAÇKOLİK AYRI GEÇMİŞ ARŞİVİ</strong><span>'+(archiveDatabase.matches||[]).length+' kayıt · son 30</span></div><div class="data-pool-list">'+rows.map(match=>'<div class="data-pool-row"><span>'+safe(match.home)+" – "+safe(match.away)+'</span><b>'+safe((match.homeScore??"—")+" - "+(match.awayScore??"—"))+'</b></div>').join("")+'</div>';
+      const bsd=bsdArchiveStatusData||{},totals=bsd.backfillCheckpointTotals||{};
+      const bsdCard=Number(bsd.archiveRowsScanned)>0
+        ? '<div class="data-pool-note"><b>BSD SUPABASE TARİHSEL ARŞİVİ</b><div>'+Number(bsd.archiveRowsScanned).toLocaleString("tr-TR")+' tamamlanmış maç · '+Number(bsd.finishedMatchesWithStats||0).toLocaleString("tr-TR")+' istatistikli · %'+Number(bsd.finishedMatchStatsCoveragePercent||0).toFixed(2)+' kapsam</div><div>Backfill: '+Number(totals.checkpointArchivedMatches||0).toLocaleString("tr-TR")+' / '+Number(totals.expectedFinishedMatches||0).toLocaleString("tr-TR")+' maç · '+Number(totals.pendingSeasons||0).toLocaleString("tr-TR")+' sezon bekliyor</div></div>'
+        : '<div class="data-pool-note"><b>BSD SUPABASE TARİHSEL ARŞİVİ</b><div>Arşiv denetim özeti henüz yüklenmedi.</div></div>';
+      if(host)host.innerHTML=bsdCard+'<div class="match-section-head"><strong>MAÇKOLİK AYRI GEÇMİŞ ARŞİVİ</strong><span>'+(archiveDatabase.matches||[]).length+' kayıt · son 30</span></div><div class="data-pool-list">'+rows.map(match=>'<div class="data-pool-row"><span>'+safe(match.home)+" – "+safe(match.away)+'</span><b>'+safe((match.homeScore??"—")+" - "+(match.awayScore??"—"))+'</b></div>').join("")+'</div>';
     }catch(error){if(host)host.innerHTML='<div class="empty">Arşiv şu anda yüklenemedi. Daha sonra tekrar deneyebilirsin.</div>';}
   };
   root.render=function(){
