@@ -14,7 +14,10 @@ on:
       - .github/workflows/v1-bsd-archive-audit.yml
 
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: tahminsel-v1-data-refresh
+  cancel-in-progress: false
 
 jobs:
   read-only-audit:
@@ -43,3 +46,13 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: npx --yes tsx@4.19.2 scripts/bsd-supabase-archive-understanding-audit.ts
+
+      - name: Publish BSD archive status snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+actions@users.noreply.github.com"
+          git add data/bsd-archive-status.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "V1 BSD Supabase arşiv durum özeti"
+          git pull --rebase origin v1-revival
+          git push origin HEAD:v1-revival
