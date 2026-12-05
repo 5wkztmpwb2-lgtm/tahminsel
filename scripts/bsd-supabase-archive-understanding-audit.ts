@@ -186,7 +186,7 @@ try {
     finishedMatchesWithStatsByLeagueId: Object.fromEntries(leagues),
     finishedArchiveCoverageByLeagueId: leagueCoverage,
     writesPerformed: 0,
-    note: "BSD remains the canonical fixture/archive provider. BSD is the canonical licensed provider; mapped team-stat observations retain primary-provider provenance."
+    note: "Maçkolik supplies upcoming fixtures and live scores. BSD Supabase is the separate historical archive; mapped observations retain BSD primary-provider provenance."
   }, null, 2));
 } finally {
   await pool.end();
