@@ -221,6 +221,7 @@ async function main(){
   const uniqueMatches=[...new Map(rawMatches.map(match=>[match.mackolikId,match])).values()];
   const result=applyFixtures({latest,archive,publicArchive,rawMatches:uniqueMatches,leagues});
   Object.assign(health,{status:result.mapped?"healthy":"reachable_no_mapped_matches",httpStatus,datesRequested:requestedDates.length,matchesFetched:uniqueMatches.length,matchesMapped:result.mapped,matchesMerged:result.merged,matchesAdded:result.added,archiveAdded:result.archivedAdded,unmappedLeagues:result.unmapped,fallbackActive:result.added===0&&result.merged===0});
+  result.latest.updated_at=new Date().toISOString();result.latest.generatedAt=result.latest.updated_at;
   writeJson(FILES.latest,result.latest);writeJson(FILES.archive,result.archive);writeJson(FILES.publicArchive,result.publicArchive);
   writeJson(FILES.feed,{version:1,updatedAt:new Date().toISOString(),datesRequested:requestedDates,matchesFetched:uniqueMatches.length,matchesMapped:result.mapped,matchesMerged:result.merged,matchesAdded:result.added,unmappedLeagues:result.unmapped});
  }catch(error){
