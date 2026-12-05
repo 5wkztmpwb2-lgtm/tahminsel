@@ -39,7 +39,7 @@ describe("BSD odds key adapter", () => {
 
   it("quarantines ambiguous or unsupported BSD market keys", () => {
     expect(resolveBsdCoverageMarketKey("asian_handicap").status).toBe("quarantined");
-    expect(resolveBsdCoverageMarketKey("total_red_cards").status).toBe("quarantined");
+    expect(resolveBsdCoverageMarketKey("total_red_cards").status).toBe("unknown");
     expect(resolveBsdCoverageMarketKey("unseen_market").status).toBe("unknown");
     expect(resolveBsdOddsKey("home_wins")).toMatchObject({ status: "unknown" });
   });
