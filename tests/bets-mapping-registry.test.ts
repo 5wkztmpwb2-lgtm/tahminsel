@@ -42,6 +42,25 @@ describe("exact bookmaker mapping registry",()=>{
   expect(registry.resolve("nesine","Toplam Gol Alt/Üst","Alt",1.5).status).toBe("matched");
   expect(registry.resolve("nesine","Toplam Gol Alt/Üst","Alt",2.5).status).toBe("matched");
  });
+ it("resolves dynamic over-under lines separately from integer thresholds",()=>{
+  const lineMarket:CanonicalMarket={
+   id:"dynamic-line-shots",family:"shots",labelTr:"Toplam Şut Alt/Üst",verification:"verified",
+   linePolicy:"european_half",selectionModel:"over_under_line",selections:[],
+   selectionTemplates:[
+    {id:"under",labelTr:"Alt",verification:"verified",evidence:[ev]},
+    {id:"over",labelTr:"Üst",verification:"verified",evidence:[ev]}
+   ],evidence:[ev]
+  };
+  const rows:SourceMarketLabel[]=[
+   {bookmaker:"iddaa",rawMarketName:"Toplam Şut",rawSelectionName:"Alt",marketId:"dynamic-line-shots",selectionId:"under",line:22.5,verification:"verified",evidence:[ev]},
+   {bookmaker:"iddaa",rawMarketName:"Toplam Şut",rawSelectionName:"Üst",marketId:"dynamic-line-shots",selectionId:"over",line:22.5,verification:"verified",evidence:[ev]}
+  ];
+  const registry=new BettingMappingRegistry(rows,[lineMarket]);
+  expect(registry.resolve("iddaa","Toplam Şut","Alt",22.5)).toMatchObject({status:"matched",marketId:"dynamic-line-shots",selectionId:"under",line:22.5});
+  expect(registry.resolve("iddaa","Toplam Şut","Üst",22.5)).toMatchObject({status:"matched",marketId:"dynamic-line-shots",selectionId:"over",line:22.5});
+  expect(registry.resolve("iddaa","Toplam Şut","Alt",22.25)).toMatchObject({status:"unknown"});
+  expect(registry.resolve("iddaa","Toplam Şut","Alt",22.5,22)).toMatchObject({status:"unknown"});
+ });
  it("resolves dynamic integer and percentage thresholds through reusable selection templates",()=>{
   const dynamic:CanonicalMarket={
    id:"dynamic-shots",family:"shots",labelTr:"Toplam Şut Alt/Üst",verification:"verified",
