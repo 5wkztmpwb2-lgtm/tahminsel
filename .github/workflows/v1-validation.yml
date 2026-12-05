@@ -15,8 +15,7 @@ jobs:
           ref: v1-revival
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: npm
+          node-version: 22
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run typecheck
