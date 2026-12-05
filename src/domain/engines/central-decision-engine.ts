@@ -156,7 +156,7 @@ export function runCentralDecisionEngine(
   }
   const candidateList = [...candidates.values()];
   const status = candidateList.length === 0 ? "blocked"
-    : rejected.length > 0 || warnings.length > 0 || outputs.length < 3 ? "partial"
+    : rejected.length > 0 || warnings.length > 0 || outputs.length < expectedBots.length ? "partial"
     : "ready";
 
   return {
