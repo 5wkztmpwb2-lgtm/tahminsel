@@ -143,13 +143,21 @@ try {
   };
 
   // One catalogue request only; no season or event endpoint is called for any other league.
-  const catalogue = await metadataGet<{ results?: Array<Record<string, unknown>> }>(
-    "/leagues/?limit=200&offset=0"
-  );
-  if (!Array.isArray(catalogue?.results)) throw new Error("BSD league catalogue has an unexpected response shape.");
+  let catalogue: { results?: Array<Record<string, unknown>> } = { results: [] };
+  try {
+    catalogue = await metadataGet<{ results?: Array<Record<string, unknown>> }>(
+      "/leagues/?limit=200&offset=0"
+    );
+  } catch (error) {
+    if (isQuotaStop(error)) quotaStopped = true;
+    else throw error;
+  }
+  if (!quotaStopped && !Array.isArray(catalogue?.results)) {
+    throw new Error("BSD league catalogue has an unexpected response shape.");
+  }
 
   const verifiedLeagues: Array<{ id: number; label: string }> = [];
-  for (const approved of APPROVED_LEAGUES) {
+  if (!quotaStopped) for (const approved of APPROVED_LEAGUES) {
     const matches = catalogue.results.filter(row => Number(row.id) === approved.id);
     if (matches.length !== 1) {
       (report.league_results as unknown[]).push({
@@ -175,7 +183,7 @@ try {
       catalogue_country: textValue(row.country), catalogue_name: textValue(row.name)
     });
   }
-  if (verifiedLeagues.length === 0) throw new Error("No approved league identity could be verified; refusing to ingest.");
+  if (!quotaStopped && verifiedLeagues.length === 0) throw new Error("No approved league identity could be verified; refusing to ingest.");
 
   const seasonTargets: Array<{
     leagueId: number; leagueLabel: string; seasonId: number; seasonName: string; finishedCount: number;
@@ -299,7 +307,7 @@ try {
      ) e ON e.league_id=c.league_id AND e.season_id=c.season_id
      WHERE c.source_id='bsd' AND c.league_id = ANY($1::bigint[])
      GROUP BY c.league_id ORDER BY c.league_id`,
-    [verifiedLeagues.map(x => x.id)]
+    [APPROVED_LEAGUES.map(x => x.id)]
   ));
 
   const seasonReport = seasonTargets.map(target => ({
@@ -318,7 +326,7 @@ try {
     quota_stopped_safely: quotaStopped,
     database_totals_by_league: totals,
     season_results: seasonReport,
-    finished_match_count_total: seasonTargets.reduce((sum, x) => sum + x.finishedCount, 0),
+    finished_match_count_total: totals.reduce((sum, row) => sum + Number(row.expected_finished_matches ?? 0), 0),
     archived_checkpoint_total: totals.reduce((sum, row) => sum + Number(row.checkpoint_archived_matches ?? 0), 0),
     season_report_offset_total: seasonReport.reduce((sum, row) => sum + row.archived_offset, 0),
     season_report_offset_mismatch: seasonReport.reduce((sum, row) => sum + row.archived_offset, 0) !==
