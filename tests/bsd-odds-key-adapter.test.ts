@@ -33,6 +33,11 @@ describe("BSD odds key adapter", () => {
     expect(isBsdOddsKeyCatalogCompatible({status:"matched",rawKey:"home_win",marketId:"match-result",selectionId:"1"},INITIAL_MARKET_CATALOG)).toBe(true);
   });
 
+  it("rejects unknown selection identities even when the market itself is verified", () => {
+    expect(isBsdOddsKeyCatalogCompatible({status:"matched",rawKey:"fabricated",marketId:"match-result",selectionId:"home_wins"},INITIAL_MARKET_CATALOG)).toBe(false);
+    expect(isBsdOddsKeyCatalogCompatible({status:"matched",rawKey:"fabricated",marketId:"total-goals-over-under",selectionId:"over",line:2.5},INITIAL_MARKET_CATALOG)).toBe(true);
+  });
+
   it("recognizes coverage keys as availability only, never as a quoted selection", () => {
     expect(resolveBsdCoverageMarketKey("1x2")).toMatchObject({
       status: "recognized", marketId: "match-result", requiresSelectionPayload: true
