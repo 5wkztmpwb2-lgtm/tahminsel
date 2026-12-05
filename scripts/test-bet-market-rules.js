@@ -385,3 +385,15 @@ assert.equal(drawLabelAudit.recognized[0].normalizedOutcomes[2].canonical, "x_ye
 assert.deepEqual(drawLabelAudit.recognized[0].normalizedOutcomes[2].conditions,
   {period:"IY",firstHalfResult:"x",firstHalfBtts:true});
 console.log("iddaa 0 / provider X first-half combo compatibility tests: PASS");
+
+
+const firstHalfComboLabels = rules.buildFirstHalfComboOutcomes([
+  {hh:0,ha:0,p:0.1},
+  {hh:1,ha:1,p:0.2},
+  {hh:2,ha:1,p:0.3},
+  {hh:0,ha:1,p:0.4}
+]);
+assert.ok(firstHalfComboLabels.some(x => x.name === "0 ve Yok"));
+assert.ok(firstHalfComboLabels.some(x => x.name === "0 ve Var"));
+assert.ok(!firstHalfComboLabels.some(x => /^X ve /.test(x.name)));
+console.log("first-half draw display label 0 tests: PASS");
