@@ -207,4 +207,33 @@ describe("expert bot contracts", () => {
     if (!result.valid) expect(result.errors).toContain("invalid_source_health_timestamp");
   });
 
+
+  it("rejects unknown runtime bot and forecast statuses and confidence values", () => {
+    const invalidBot = validateExpertBotOutput(input, {
+      ...output, status: "ready" as ExpertBotOutput["status"],
+    });
+    expect(invalidBot.valid).toBe(false);
+    if (!invalidBot.valid) expect(invalidBot.errors).toContain("invalid_bot_status");
+
+    const invalidForecast = validateExpertBotOutput(input, {
+      ...output,
+      forecasts: [{
+        ...output.forecasts[0]!,
+        status: "guessed" as ExpertBotOutput["forecasts"][number]["status"],
+        confidence: "certain" as ExpertBotOutput["forecasts"][number]["confidence"],
+      }],
+    });
+    expect(invalidForecast.valid).toBe(false);
+    if (!invalidForecast.valid) {
+      expect(invalidForecast.errors).toContain("invalid_forecast_status");
+      expect(invalidForecast.errors).toContain("invalid_confidence");
+    }
+  });
+
+  it("does not allow an empty forecast set to claim complete status", () => {
+    const result = validateExpertBotOutput(input, { ...output, forecasts: [] });
+    expect(result.valid).toBe(false);
+    if (!result.valid) expect(result.errors).toContain("complete_output_without_forecasts");
+  });
+
 });
