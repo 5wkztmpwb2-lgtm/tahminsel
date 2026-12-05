@@ -156,6 +156,13 @@ describe("canonical betting vocabulary",()=>{
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
   }
  });
+ it("verifies red-card yes/no and its regulation-time scope from iddaa",()=>{
+  const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="red-card-occurs")!;
+  expect(market).toMatchObject({verification:"verified",timeScope:"regulation_90_plus_stoppage"});
+  expect(market.selections.map(x=>x.id)).toEqual(["yes","no"]);
+  expect(market.evidence?.some(e=>e.sourceUrl.endsWith("kirmizi-kart-olur-mu-271"))).toBe(true);
+  expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+ });
  it("verifies home and away team card totals with exact official rules",()=>{
   for(const [id,urlPart] of [["home-team-cards-over-under","ev-sahibi-toplam-kart-alti-ustu-7438"],["away-team-cards-over-under","deplasman-toplam-kart-alti-ustu-7439"]] as const){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
