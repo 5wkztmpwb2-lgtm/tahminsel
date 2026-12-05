@@ -1,3 +1,4 @@
+import { isRuntimeIssuedMeaningSelection } from "./meaning-verified-selection.js";
 import {
   validateExpertBotOutput,
   type ExpertBotOutput,
@@ -79,6 +80,16 @@ function runObservationBot(
 ): ExpertBotOutput {
   const forecasts: ExpertForecast[] = [];
   const model = options.model;
+  if (input.selections.some((selection) => !isRuntimeIssuedMeaningSelection(selection))) {
+    return {
+      contractVersion: "1", botId, matchId: input.match.matchId,
+      generatedAt: options.generatedAt, status: "blocked",
+      forecasts: input.selections.map((selection) => blocked(
+        selection.marketId, selection.selectionId, "selection_not_runtime_issued",
+      )),
+      warnings: ["meaning_selection_provenance_failed"],
+    };
+  }
   for (const selection of input.selections) {
     if (!supportedMarkets.has(selection.marketId)) continue;
     if (!model || model.calibrationStatus === "unavailable") {
