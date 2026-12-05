@@ -33,6 +33,8 @@ const COVERAGE_KEY_MAP: Readonly<Record<string, { marketId: string; line?: numbe
   over_under_25: { marketId: "total-goals-over-under", line: 2.5 },
   over_under_35: { marketId: "total-goals-over-under", line: 3.5 },
   total_corners: { marketId: "total-corners-over-under" },
+  corners_1x2: { marketId: "most-corners-team" },
+  red_card: { marketId: "red-card-occurs" },
 };
 
 const QUARANTINED_COVERAGE_KEYS: Readonly<Record<string, string>> = {
