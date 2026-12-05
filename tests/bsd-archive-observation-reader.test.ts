@@ -47,7 +47,7 @@ describe("read-only BSD archive observation reader", () => {
       scannedRecords: 1, mappedRecords: 1, nextOffset: null
     });
     expect(result.observations).toHaveLength(4);
-    expect(result.observations.every(row => row.authority === "secondary")).toBe(true);
+    expect(result.observations.every(row => row.authority === "primary_provider")).toBe(true);
   });
 
   it("supports bounded paging and rejects unsafe limits", async () => {
