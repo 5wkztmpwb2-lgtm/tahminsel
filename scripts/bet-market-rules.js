@@ -447,6 +447,12 @@
       const suppliedPeriod=market?.period ?? market?.periodName ?? market?.period_name ?? null;
       const canonicalSuppliedPeriod=canonicalPeriod(suppliedPeriod);
       const requiredPeriod=expectedPeriod(rule);
+      const rawLine=market?.point ?? market?.line ?? market?.handicap ?? null;
+      const parsedLine=rawLine===null||rawLine===undefined||rawLine===""?null:Number(rawLine);
+      const lineRequired=Boolean(rule&&(rule.type==="total"||rule.type==="playerTotal"));
+      const missingLine=lineRequired&&!Number.isFinite(parsedLine);
+      const goalLineKeys=new Set(["totals","totals_h1","totals_h2","alternate_totals","alternate_totals_h1","alternate_totals_h2","home_team_total_goals","away_team_total_goals","first_half_home_total_goals","first_half_away_total_goals"]);
+      const quarterGoalLine=Boolean(rule&&goalLineKeys.has(rule.key)&&Number.isFinite(parsedLine)&&Math.abs((parsedLine%1)-0.25)<1e-9||rule&&goalLineKeys.has(rule.key)&&Number.isFinite(parsedLine)&&Math.abs((parsedLine%1)-0.75)<1e-9);
       const periodMismatch=Boolean(suppliedPeriod && requiredPeriod && canonicalSuppliedPeriod && canonicalSuppliedPeriod!==requiredPeriod);
       const periodUnknown=Boolean(suppliedPeriod && !canonicalSuppliedPeriod);
       const row={
@@ -466,7 +472,7 @@
         outcomeCount:outcomes.length,
         invalidOutcomeCount:invalid.length,
         outcomeSetValid,
-        valid:!!rule&&outcomes.length>0&&invalid.length===0&&outcomeSetValid&&!periodMismatch&&!periodUnknown
+        valid:!!rule&&outcomes.length>0&&invalid.length===0&&outcomeSetValid&&!periodMismatch&&!periodUnknown&&!missingLine&&!quarterGoalLine
       };
       (rule?recognized:unrecognized).push({...row,normalizedOutcomes:normalized});
     }
