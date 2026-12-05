@@ -612,7 +612,7 @@ describe("canonical betting vocabulary",()=>{
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("regulation_plus_extra_time");
   }
   const saves=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-goalkeeper-saves")!;
-  expect(saves.evidence?.some(e=>e.sourceUrl.endsWith("kaleci-kurtarisi-36641") && (e.notes ?? "").includes("120 dakikalık"))).toBe(true);
+  expect(saves.evidence?.some(e=>e.sourceUrl.endsWith("kaleci-kurtarisi-36641") && (e.notes ?? "").includes("120 dakikaya"))).toBe(true);
  });
  it("catalogs player markets separately without fabricating live player selections",()=>{
   const ids=[
