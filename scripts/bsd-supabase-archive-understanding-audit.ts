@@ -1,3 +1,4 @@
+// Read-only production archive audit; never writes to Supabase or requests BSD API data.
 import { readFileSync } from "node:fs";
 import { Pool } from "pg";
 import { readBsdArchiveObservationPage } from "../src/domain/bets/bsd-archive-observation-reader.ts";
