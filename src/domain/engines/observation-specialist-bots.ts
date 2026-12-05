@@ -116,6 +116,15 @@ function runObservationBot(
     }
     const kickoffMs = Date.parse(input.match.kickoffAt);
     const generatedAtMs = Date.parse(options.generatedAt);
+    const sourceCounts = new Map<string, number>();
+    for (const source of input.sources) {
+      sourceCounts.set(source.sourceId, (sourceCounts.get(source.sourceId) ?? 0) + 1);
+    }
+    const healthySources = new Set(input.sources.filter((source) => {
+      const checkedAt = Date.parse(source.checkedAt);
+      return source.status === "available" && sourceCounts.get(source.sourceId) === 1 &&
+        Number.isFinite(checkedAt) && checkedAt <= generatedAtMs;
+    }).map((source) => source.sourceId));
     if (requirePlayerSubject && (!selection.playerSubjectId || !selection.playerSubjectId.trim())) {
       forecasts.push(insufficient(selection.marketId, selection.selectionId, "player_identity_not_verified"));
       continue;
@@ -138,16 +147,26 @@ function runObservationBot(
         Number.isFinite(item.value) && item.value >= 0 &&
         Number.isFinite(observedAt) && Number.isFinite(kickoffMs) &&
         Number.isFinite(generatedAtMs) && observedAt < kickoffMs && observedAt <= generatedAtMs &&
-        item.sourceId.trim().length > 0 && item.evidenceId.trim().length > 0 &&
-        item.metricDefinitionId.trim().length > 0;
+        item.sourceId.trim().length > 0 && healthySources.has(item.sourceId) &&
+        item.evidenceId.trim().length > 0 && item.observationId.trim().length > 0 &&
+        item.metricDefinitionId.trim().length > 0 && item.unit.trim().length > 0;
     });
-    if (observations.length === 0) {
+    const evidenceCounts = new Map<string, number>();
+    const observationCounts = new Map<string, number>();
+    for (const item of observations) {
+      evidenceCounts.set(item.evidenceId, (evidenceCounts.get(item.evidenceId) ?? 0) + 1);
+      observationCounts.set(item.observationId, (observationCounts.get(item.observationId) ?? 0) + 1);
+    }
+    const acceptedObservations = observations.filter((item) =>
+      evidenceCounts.get(item.evidenceId) === 1 && observationCounts.get(item.observationId) === 1,
+    );
+    if (acceptedObservations.length === 0) {
       forecasts.push(insufficient(selection.marketId, selection.selectionId, "no_complete_official_observations"));
       continue;
     }
     let prediction: ObservationBotPrediction | null;
     try {
-      prediction = model.predict({ match: input.match, selection, observations });
+      prediction = model.predict({ match: input.match, selection, observations: acceptedObservations });
     } catch {
       forecasts.push(blocked(selection.marketId, selection.selectionId, "model_execution_failed"));
       continue;
@@ -156,13 +175,13 @@ function runObservationBot(
       forecasts.push(insufficient(selection.marketId, selection.selectionId, "model_declined_insufficient_features"));
       continue;
     }
-    const allowedEvidence = new Set(observations.map((item) => item.evidenceId));
+    const allowedEvidence = new Set(acceptedObservations.map((item) => item.evidenceId));
     const evidenceIds = [...new Set(prediction.evidenceIds)];
     if (evidenceIds.length === 0 || evidenceIds.some((id) => !allowedEvidence.has(id))) {
       forecasts.push(blocked(selection.marketId, selection.selectionId, "model_evidence_not_in_input"));
       continue;
     }
-    const cited = observations.filter((item) => evidenceIds.includes(item.evidenceId));
+    const cited = acceptedObservations.filter((item) => evidenceIds.includes(item.evidenceId));
     forecasts.push({
       marketId: selection.marketId, selectionId: selection.selectionId, status: "priced",
       probability: prediction.probability, confidence: prediction.confidence,
