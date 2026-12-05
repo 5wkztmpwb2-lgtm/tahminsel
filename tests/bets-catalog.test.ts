@@ -126,6 +126,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
    expect(market.evidence?.some(e=>e.sourceUrl.endsWith("oyuncu-ozel-bahisleri-45983"))).toBe(true);
+   if(id==="halftime-substitution")expect(market.timeScope).toBe("half_time_interval_only");
   }
  });
  it("keeps undocumented provider markets hidden until a rule source is verified",()=>{
