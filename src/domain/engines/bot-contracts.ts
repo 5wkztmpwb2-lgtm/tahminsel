@@ -11,7 +11,12 @@ export type ExpertBotId =
 export type ExpertBotStatus = "complete" | "partial" | "blocked";
 export type ForecastStatus = "priced" | "insufficient_data" | "blocked";
 export type ForecastConfidence = "low" | "medium" | "high";
-export type ObservationAuthority = "official" | "secondary";
+export type ObservationAuthority = "official" | "primary_provider" | "secondary";
+
+/** BSD is Tahminsel's canonical licensed provider, not the match organizer. */
+export function isPredictionEligibleAuthority(authority: ObservationAuthority): boolean {
+  return authority === "official" || authority === "primary_provider";
+}
 export type ObservationCompleteness = "complete" | "partial" | "unknown";
 export type ObservationPeriod =
   | "first_half"
@@ -153,7 +158,7 @@ export function validateExpertBotOutput(
         const observedAtMs = Date.parse(observation.observedAt);
         return observation.matchId.trim().length > 0 &&
           observation.matchId !== input.match.matchId &&
-          observation.authority === "official" &&
+          isPredictionEligibleAuthority(observation.authority) &&
           observation.completeness === "complete" &&
           Number.isFinite(observation.value) &&
           observation.value >= 0 &&
