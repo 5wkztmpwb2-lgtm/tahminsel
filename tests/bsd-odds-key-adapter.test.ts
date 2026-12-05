@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { INITIAL_MARKET_CATALOG } from "../src/domain/bets/catalog.js";
+import type { CanonicalMarket } from "../src/domain/bets/types.js";
 import {
   isBsdOddsKeyCatalogCompatible,
   resolveBsdCoverageMarketKey,
@@ -36,6 +37,20 @@ describe("BSD odds key adapter", () => {
   it("rejects unknown selection identities even when the market itself is verified", () => {
     expect(isBsdOddsKeyCatalogCompatible({status:"matched",rawKey:"fabricated",marketId:"match-result",selectionId:"home_wins"},INITIAL_MARKET_CATALOG)).toBe(false);
     expect(isBsdOddsKeyCatalogCompatible({status:"matched",rawKey:"fabricated",marketId:"total-goals-over-under",selectionId:"over",line:2.5},INITIAL_MARKET_CATALOG)).toBe(true);
+  });
+
+  it("checks verified dynamic line templates rather than empty static selections", () => {
+    const evidence = {bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol",checkedAt:"2026-12-04T00:00:00Z"};
+    const dynamic:CanonicalMarket = {
+      id:"dynamic-line",family:"shots",labelTr:"Şut Alt/Üst",verification:"verified",
+      linePolicy:"european_half",selectionModel:"over_under_line",selections:[],evidence:[evidence],
+      selectionTemplates:[
+        {id:"under",labelTr:"Alt",verification:"verified",evidence:[evidence]},
+        {id:"over",labelTr:"Üst",verification:"verified",evidence:[evidence]}
+      ]
+    };
+    expect(isBsdOddsKeyCatalogCompatible({status:"matched",rawKey:"over_25",marketId:"dynamic-line",selectionId:"over",line:2.5},[dynamic])).toBe(true);
+    expect(isBsdOddsKeyCatalogCompatible({status:"matched",rawKey:"over_25",marketId:"dynamic-line",selectionId:"over"},[dynamic])).toBe(false);
   });
 
   it("recognizes coverage keys as availability only, never as a quoted selection", () => {
