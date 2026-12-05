@@ -39,6 +39,22 @@ describe("mapImportedArchiveToObservations", () => {
     }));
   });
 
+  it("preserves match-total statistics separately from team statistics", () => {
+    const result = mapImportedArchiveToObservations([{
+      ...baseRecord,
+      stats: { match: { full_time: { corners: 11 } } },
+    }]);
+
+    expect(result.observations).toContainEqual(expect.objectContaining({
+      metric: "corners",
+      value: 11,
+      subjectId: expect.stringContaining("archive:"),
+      period: "full_time",
+      authority: "secondary",
+    }));
+    expect(result.observations.find((item) => item.metric === "corners")?.teamSide).toBeUndefined();
+  });
+
   it("omits absent statistics instead of converting them to zero", () => {
     const result = mapImportedArchiveToObservations([{ ...baseRecord, stats: undefined }]);
 
