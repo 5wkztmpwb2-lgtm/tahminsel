@@ -618,7 +618,7 @@ describe("canonical betting vocabulary",()=>{
   }
  });
  it("pins official operator settlement clocks to the documented match period",()=>{
-  const regulation=["team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","home-team-fouls","away-team-fouls","total-fouls","team-offsides","total-offsides-over-under","team-throw-ins","total-throw-ins","team-possession","total-cards-over-under","home-team-most-goals-half","winning-margin"];
+  const regulation=["team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","home-team-fouls","away-team-fouls","total-fouls","team-offsides","total-offsides-over-under","team-throw-ins","total-throw-ins","team-possession","total-cards-over-under","most-cards-team","total-penalties-over-under","home-team-most-goals-half","winning-margin"];
   for(const id of regulation){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
    if(market?.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes("karsilasma-ozel-bahisleri"))){
