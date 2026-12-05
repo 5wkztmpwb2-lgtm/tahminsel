@@ -4,6 +4,7 @@ import {
   type ObservationBotModel,
 } from "../src/domain/engines/observation-specialist-bots.js";
 import type { ExpertDataObservation, SharedExpertBotInput } from "../src/domain/engines/bot-contracts.js";
+import { issueTestSelections } from "./helpers/meaning-selection-fixtures.js";
 
 const base: SharedExpertBotInput = {
   contractVersion: "1",
@@ -29,6 +30,7 @@ const base: SharedExpertBotInput = {
     { sourceId: "official-stats", status: "available", checkedAt: "2026-12-04T11:00:00Z" },
   ],
 };
+issueTestSelections(base.selections);
 
 const model: ObservationBotModel = {
   modelId: "test-observation-model", modelVersion: "1",
@@ -62,6 +64,7 @@ describe("match statistics bot", () => {
       { marketId: "first-half-shots-on-target-over-under", selectionId: "over:1.5",
         marketLabelTr: "İlk yarı isabetli şut", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "first_half" as const },
     ];
+    issueTestSelections(selections);
     const observations = [
       { ...base.observations[0]!, metric: "shots_on_target", metricDefinitionId: "shots-on-target-v1", period: "full_time" as const, evidenceId: "shots-on-target-full" },
       { ...base.observations[0]!, metric: "shots_on_target", metricDefinitionId: "shots-on-target-v1", period: "first_half" as const, evidenceId: "shots-on-target-half" },
@@ -89,6 +92,7 @@ describe("match statistics bot", () => {
       { marketId: "second-half-fouls-committed", selectionId: "over:9.5",
         marketLabelTr: "İkinci yarı faul", selectionLabelTr: "Üst 9.5", semanticVersion: "1", period: "second_half" as const },
     ];
+    issueTestSelections(selections);
     const metricPeriods = [
       ["offsides", "full_time"], ["offsides", "first_half"],
       ["fouls", "full_time"], ["fouls", "first_half"], ["fouls", "second_half"],
@@ -137,6 +141,7 @@ describe("match statistics bot", () => {
       marketLabelTr: "Toplam faul", selectionLabelTr: "Üst 20.5",
       semanticVersion: "1", period: "match" as const,
     };
+    issueTestSelections([selection]);
     const duplicateEvidence = {
       ...base.observations[0]!,
       observationId: "different-observation",
