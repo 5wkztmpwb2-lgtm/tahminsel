@@ -1,0 +1,64 @@
+import { describe, expect, it } from "vitest";
+import { createBsdArchivedEventRecord } from "../src/domain/bets/bsd-archive-record.js";
+import { createBsdEventCoverageSnapshot } from "../src/domain/bets/bsd-data-coverage.js";
+import { mapBsdArchiveRecordToObservations } from "../src/domain/bets/bsd-archive-observation-adapter.js";
+
+function makeRecord() {
+  const eventId = 9081;
+  const coverage = createBsdEventCoverageSnapshot({
+    event_id: eventId, status: "finished", available: { stats: true }
+  });
+  return createBsdArchivedEventRecord({
+    eventId,
+    fetchedAt: "2026-12-05T01:00:00Z",
+    event: {
+      id: eventId, status: "finished", kickoff_at: "2026-11-30T18:00:00Z",
+      home_team_id: 101, away_team_id: 202
+    },
+    coverage,
+    sections: {
+      stats: {
+        event_id: eventId,
+        stats: {
+          first_half: {
+            home: { corner_kicks: 3, total_shots: 5, shots_on_target: 2, fouls: 4, offsides: 1, yellow_cards: 1, red_cards: 0 },
+            away: { corner_kicks: 2, total_shots: 4, shots_on_target: 1, fouls: 3, offsides: 0, yellow_cards: 2, red_cards: 0 }
+          },
+          home: { corner_kicks: 6, total_shots: 10, shots_on_target: 4, fouls: 8, offsides: 2, yellow_cards: 2, red_cards: 0 },
+          away: { corner_kicks: 4, total_shots: 8, shots_on_target: 3, fouls: 7, offsides: 1, yellow_cards: 3, red_cards: 1 }
+        }
+      }
+    },
+    sectionFetchStatus: { stats: { state: "fetched" } }
+  });
+}
+
+describe("BSD archive observation adapter", () => {
+  it("converts archived per-side counters into secondary, paired historical observations", () => {
+    const observations = mapBsdArchiveRecordToObservations(makeRecord());
+    expect(observations).toHaveLength(28);
+    expect(observations.every(item => item.authority === "secondary")).toBe(true);
+    expect(observations.every(item => item.completeness === "complete")).toBe(true);
+    expect(observations.filter(item => item.metric === "corners" && item.period === "full_time")
+      .map(item => [item.teamSide, item.subjectId, item.value]))
+      .toEqual([["home", "101", 6], ["away", "202", 4]]);
+    expect(observations.every(item => item.matchId === "bsd:event:9081")).toBe(true);
+  });
+
+  it("does not invent zero for null or missing counters", () => {
+    const record = makeRecord();
+    const stats = record.sections.stats as { stats: { home: { corner_kicks: number | null } } };
+    stats.stats.home.corner_kicks = null;
+    const observations = mapBsdArchiveRecordToObservations(record);
+    expect(observations.some(item => item.metric === "corners" && item.period === "full_time")).toBe(false);
+    expect(observations.some(item => item.metric === "shots" && item.period === "full_time")).toBe(true);
+  });
+
+  it("rejects records without stable team identities or finished-match provenance", () => {
+    const record = makeRecord();
+    (record.sections.event as Record<string, unknown>).home_team_id = null;
+    expect(mapBsdArchiveRecordToObservations(record)).toEqual([]);
+    const unfinished = { ...makeRecord(), matchStatus: "live" };
+    expect(mapBsdArchiveRecordToObservations(unfinished)).toEqual([]);
+  });
+});
