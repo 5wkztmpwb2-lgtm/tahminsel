@@ -33,7 +33,7 @@ export async function readBsdArchiveObservationPage(
     `SELECT raw_record
      FROM bsd_archive_events
      WHERE source_id = 'bsd' AND match_status = 'finished'
-       AND present_sections @> ARRAY['stats']::text[]
+       AND present_sections @> ARRAY['event']::text[]
      ORDER BY source_event_id
      LIMIT $1 OFFSET $2`,
     [limit, offset],
