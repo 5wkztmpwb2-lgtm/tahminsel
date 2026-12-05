@@ -63,7 +63,16 @@ export function advanceBsdArchiveCheckpoint(
   }
 
   const processed = new Set(checkpoint.processedEventIds);
-  for (const id of page.eventIds) processed.add(id);
+  if (processed.size !== checkpoint.processedEventIds.length) {
+    throw new Error("Checkpoint contains duplicate processed event IDs");
+  }
+  const pageIds = new Set<number>();
+  for (const id of page.eventIds) {
+    if (pageIds.has(id)) throw new Error(`Page contains duplicate event ID ${id}`);
+    if (processed.has(id)) throw new Error(`Page repeats previously processed event ID ${id}`);
+    pageIds.add(id);
+    processed.add(id);
+  }
   const nextOffset = checkpoint.nextOffset + page.eventIds.length;
   if (nextOffset > checkpoint.expectedFinishedCount) throw new Error("Page advanced beyond the expected archive count");
 
