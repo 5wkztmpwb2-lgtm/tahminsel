@@ -3,7 +3,7 @@ export type ReconciledStatMetric = "corners" | "shots" | "shots_on_target" | "fo
 export interface StatCountFeed {
   sourceId: string;
   matchId: string;
-  authority: "official" | "secondary";
+  authority: "official" | "primary_provider" | "secondary";
   completeness: "complete" | "incomplete";
   fetchedAt: string;
   metric: ReconciledStatMetric;
@@ -58,7 +58,7 @@ export function reconcileStatCountFeeds(
     if (!feed || typeof feed.sourceId !== "string" || !feed.sourceId.trim() ||
         typeof feed.matchId !== "string" || !feed.matchId.trim() ||
         !validTimestamp(feed.fetchedAt) ||
-        (feed.authority !== "official" && feed.authority !== "secondary") ||
+        (feed.authority !== "official" && feed.authority !== "primary_provider" && feed.authority !== "secondary") ||
         (feed.completeness !== "complete" && feed.completeness !== "incomplete") ||
         !["corners","shots","shots_on_target","fouls","yellow_cards","red_cards","offsides"].includes(feed.metric) ||
         typeof feed.definitionId !== "string" || !feed.definitionId.trim() ||
