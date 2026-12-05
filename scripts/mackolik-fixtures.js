@@ -9,8 +9,8 @@ const DAYS_BACK=7;
 const DAYS_AHEAD=14;
 const FILES={
  latest:path.join(ROOT,"latest.json"),
- archive:path.join(ROOT,"match-archive.json"),
- publicArchive:path.join(ROOT,"match-archive-lite.json"),
+ archive:path.join(ROOT,"mackolik-archive.json"),
+ publicArchive:path.join(ROOT,"mackolik-archive-lite.json"),
  leagues:path.join(ROOT,"leagues.json"),
  feed:path.join(ROOT,"mackolik-feed.json"),
  health:path.join(ROOT,"mackolik-health.json")
@@ -152,7 +152,7 @@ function mergeFixture(existing,source,league){
 function applyFixtures(args){
  const latest=args.latest,archive=args.archive,publicArchive=args.publicArchive,rawMatches=args.rawMatches,leagues=args.leagues;
  const matches=deduplicateMatchesById(Array.isArray(latest.matches)?latest.matches:[]),archived=Array.isArray(archive.matches)?archive.matches:[],publicRows=Array.isArray(publicArchive.matches)?publicArchive.matches:[];
- let mapped=0,merged=0,added=0,archivedAdded=0;const unmapped=[],completedHistory=[];
+ let mapped=0,merged=0,added=0,archivedAdded=0;const unmapped=[];
  for(const source of rawMatches){
   const league=resolveLeague(source,leagues);
   if(!league){if(unmapped.length<40)unmapped.push({country:source.country,league:source.mackolikLeague});continue;}
@@ -171,21 +171,12 @@ function applyFixtures(args){
    const publicIndex=publicRows.findIndex(item=>sameFixture(item,normalized));
    const publicRecord={id:archiveRecord.id,eventId:null,mackolikId:source.mackolikId,league:normalized.league,country:league.country,leagueName:league.name,leagueSlug:league.slug,home:source.home,away:source.away,date:source.date,completed:true,homeScore:source.homeScore,awayScore:source.awayScore,halfTimeScore,sourceProvider:"Maçkolik"};
    if(publicIndex>=0)publicRows[publicIndex]={...publicRows[publicIndex],...publicRecord};else publicRows.push(publicRecord);
-   completedHistory.push({leagueSlug:league.slug,date:source.date,home:source.home,away:source.away,ft_home:source.homeScore,ft_away:source.awayScore,ht_home:source.halfTimeHomeScore,ht_away:source.halfTimeAwayScore,source:"Maçkolik"});
+
   }
  }
  latest.matches=deduplicateMatchesById(matches);latest.matches_count=latest.matches.length;
- for(const item of completedHistory){
-  latest.stats_history=latest.stats_history||{};
-  const rows=latest.stats_history[item.leagueSlug]||(latest.stats_history[item.leagueSlug]=[]);
-  const key=[String(item.date).slice(0,10),normalize(item.home),normalize(item.away)].join("|");
-  if(!rows.some(row=>[String(row.date||"").slice(0,10),normalize(row.home),normalize(row.away)].join("|")===key))rows.push(item);
- }
- latest.history=Array.isArray(latest.history)?latest.history:[];
- for(const item of completedHistory){
-  const record=matches.find(match=>match.leagueSlug===item.leagueSlug&&normalize(match.home)===normalize(item.home)&&normalize(match.away)===normalize(item.away)&&String(match.date||"").slice(0,10)===String(item.date||"").slice(0,10));
-  if(record&&!latest.history.some(history=>sameFixture(history,record)))latest.history.push(record);
- }
+ // Maçkolik completed matches are stored only in the Maçkolik archive files above.
+ // Never append Maçkolik history into the BSD/Supabase history fields in latest.
  archive.matches=archived;archive.total_matches=archived.length;archive.matches_with_statistics=archived.filter(item=>item.statistics&&item.statistics.available===true).length;
  publicArchive.matches=publicRows;publicArchive.total_matches=publicRows.length;
  return {latest,archive,publicArchive,mapped,merged,added,archivedAdded,unmapped};
@@ -204,7 +195,7 @@ async function fetchDate(dateValue,fetchImpl=fetch){
  return parseLivedata(await response.json());
 }
 async function main(){
- const started=new Date(),health={version:1,checkedAt:started.toISOString(),provider:"Maçkolik",preferredRole:"primary_fixtures_and_recent_history",status:"checking",httpStatus:null,matchesFetched:0,matchesMapped:0,matchesMerged:0,matchesAdded:0,archiveAdded:0,fallbackActive:true,fallbackSources:["ESPN","BSD"],error:null};
+ const started=new Date(),health={version:1,checkedAt:started.toISOString(),provider:"Maçkolik",preferredRole:"fixtures_live_and_separate_mackolik_history",status:"checking",httpStatus:null,matchesFetched:0,matchesMapped:0,matchesMerged:0,matchesAdded:0,archiveAdded:0,fallbackActive:true,fallbackSources:["ESPN","BSD"],error:null};
  const leagues=readJson(FILES.leagues,{leagues:[]}).leagues||[];
  const latest=readJson(FILES.latest,{matches:[],history:[],stats_history:{}});
  const archive=readJson(FILES.archive,{matches:[]}),publicArchive=readJson(FILES.publicArchive,{matches:[]});
