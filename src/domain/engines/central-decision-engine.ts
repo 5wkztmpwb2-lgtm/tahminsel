@@ -8,7 +8,6 @@ import {
   validateExpertBotOutput,
   type ExpertBotOutput,
   type ExpertBotId,
-  type ExpertForecast,
   type SharedExpertBotInput,
 } from "./bot-contracts.js";
 
