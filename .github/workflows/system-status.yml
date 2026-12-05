@@ -4,6 +4,8 @@ name: Tahminsel Sistem Durumu Güncellemesi
 # Bu akış yalnızca elle teşhis/onarım için tutulur.
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "*/5 * * * *"
   push:
     branches: [main]
     paths:
