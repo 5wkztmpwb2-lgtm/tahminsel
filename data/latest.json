@@ -236,7 +236,7 @@
   "odds_failures": [],
   "stats_history_count": 6554,
   "stats_failures": [],
-  "matches_count": 2776,
+  "matches_count": 3343,
   "completed_matches_count": 1066,
   "archive_matches_count": 1894,
   "archive_matches_with_statistics": 1477,
@@ -22600,10 +22600,10 @@
       "homeTeamId": "101",
       "awayTeamId": "1538",
       "date": "2026-12-05T15:15:00.000Z",
-      "status": "NS",
+      "status": "LIVE",
       "completed": false,
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 0,
+      "awayScore": 0,
       "winner": null,
       "markets": [],
       "mackolikId": "4492406",
@@ -23024,10 +23024,10 @@
     {
       "id": "ita.2-401899515",
       "eventId": "401899515",
-      "league": "İtalya · İtalya Serie B",
-      "leagueName": "İtalya Serie B",
+      "league": "İtalya · Serie B",
+      "leagueName": "Serie B",
       "country": "İtalya",
-      "leagueSlug": "nesine-italya-italyaserieb",
+      "leagueSlug": "ita.2",
       "home": "Juve Stabia",
       "away": "Benevento",
       "homeTeamId": "3975",
@@ -23106,10 +23106,10 @@
     {
       "id": "ger.2-401885036",
       "eventId": "401885036",
-      "league": "Almanya · Almanya Bundesliga 2",
-      "leagueName": "Almanya Bundesliga 2",
+      "league": "Almanya · 2. Bundesliga",
+      "leagueName": "2. Bundesliga",
       "country": "Almanya",
-      "leagueSlug": "nesine-almanya-almanyabundesliga2",
+      "leagueSlug": "ger.2",
       "home": "Hannover 96",
       "away": "Hertha Berlin",
       "homeTeamId": "2428",
@@ -23138,10 +23138,10 @@
     {
       "id": "ita.1-401874788",
       "eventId": "401874788",
-      "league": "İtalya · İtalya Serie A",
-      "leagueName": "İtalya Serie A",
+      "league": "İtalya · Serie A",
+      "leagueName": "Serie A",
       "country": "İtalya",
-      "leagueSlug": "nesine-italya-italyaseriea",
+      "leagueSlug": "ita.1",
       "home": "Napoli",
       "away": "Lecce",
       "homeTeamId": "114",
@@ -23297,10 +23297,10 @@
     {
       "id": "esp.1-401882783",
       "eventId": "401882783",
-      "league": "İspanya · İspanya La Liga",
-      "leagueName": "İspanya La Liga",
+      "league": "İspanya · La Liga",
+      "leagueName": "La Liga",
       "country": "İspanya",
-      "leagueSlug": "nesine-ispanya-ispanyalaliga",
+      "leagueSlug": "esp.1",
       "home": "Barcelona",
       "away": "Celta Vigo",
       "homeTeamId": "83",
@@ -48456,7 +48456,12 @@
       "league": "Türkiye · Süper Lig",
       "leagueName": "Süper Lig",
       "leagueSlug": "tur.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542772",
@@ -48484,7 +48489,12 @@
       "league": "Türkiye · Süper Lig",
       "leagueName": "Süper Lig",
       "leagueSlug": "tur.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4481141",
@@ -48512,7 +48522,12 @@
       "league": "İngiltere · Premier League",
       "leagueName": "Premier League",
       "leagueSlug": "eng.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4481147",
@@ -48529,7 +48544,7 @@
       "country": "İngiltere",
       "mackolikLeague": "Premier Lig",
       "season": "2026/2027",
-      "date": "2026-12-05T15:00:00.000Z",
+      "date": "2026-12-05T15:30:00.000Z",
       "status": "NS",
       "completed": false,
       "homeScore": null,
@@ -48540,7 +48555,12 @@
       "league": "İngiltere · Premier League",
       "leagueName": "Premier League",
       "leagueSlug": "eng.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4492405",
@@ -48568,7 +48588,12 @@
       "league": "İspanya · La Liga",
       "leagueName": "La Liga",
       "leagueSlug": "esp.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4475174",
@@ -48593,11 +48618,16 @@
       "winner": null,
       "halfTimeHomeScore": 0,
       "halfTimeAwayScore": 0,
-      "league": "İtalya · İtalya Serie A",
-      "leagueName": "İtalya Serie A",
-      "leagueSlug": "nesine-italya-italyaseriea",
+      "league": "İtalya · Serie A",
+      "leagueName": "Serie A",
+      "leagueSlug": "ita.1",
       "markets": [],
-      "nesineEventId": "3352662"
+      "nesineEventId": "3352662",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4476613",
@@ -48622,11 +48652,16 @@
       "winner": null,
       "halfTimeHomeScore": 0,
       "halfTimeAwayScore": 0,
-      "league": "Fransa · Fransa Ligue 1",
-      "leagueName": "Fransa Ligue 1",
-      "leagueSlug": "nesine-fransa-fransaligue1",
+      "league": "Fransa · Ligue 1",
+      "leagueName": "Ligue 1",
+      "leagueSlug": "fra.1",
       "markets": [],
-      "nesineEventId": "3352029"
+      "nesineEventId": "3352029",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4476616",
@@ -48654,7 +48689,12 @@
       "league": "Fransa · Ligue 1",
       "leagueName": "Ligue 1",
       "leagueSlug": "fra.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4476615",
@@ -48679,11 +48719,16 @@
       "winner": null,
       "halfTimeHomeScore": 0,
       "halfTimeAwayScore": 0,
-      "league": "Fransa · Fransa Ligue 1",
-      "leagueName": "Fransa Ligue 1",
-      "leagueSlug": "nesine-fransa-fransaligue1",
+      "league": "Fransa · Ligue 1",
+      "leagueName": "Ligue 1",
+      "leagueSlug": "fra.1",
       "markets": [],
-      "nesineEventId": "3352491"
+      "nesineEventId": "3352491",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4476612",
@@ -48711,7 +48756,12 @@
       "league": "Fransa · Ligue 1",
       "leagueName": "Ligue 1",
       "leagueSlug": "fra.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4476618",
@@ -48739,7 +48789,12 @@
       "league": "Fransa · Ligue 1",
       "leagueName": "Ligue 1",
       "leagueSlug": "fra.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4495533",
@@ -48767,7 +48822,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4495531",
@@ -48795,7 +48855,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4495536",
@@ -48823,7 +48888,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4495532",
@@ -48851,7 +48921,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4495535",
@@ -48879,7 +48954,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4481617",
@@ -48904,11 +48984,16 @@
       "winner": null,
       "halfTimeHomeScore": 0,
       "halfTimeAwayScore": 0,
-      "league": "Hollanda · Hollanda Eredivisie",
-      "leagueName": "Hollanda Eredivisie",
-      "leagueSlug": "nesine-hollanda-hollandaeredivisie",
+      "league": "Hollanda · Eredivisie",
+      "leagueName": "Eredivisie",
+      "leagueSlug": "ned.1",
       "markets": [],
-      "nesineEventId": "3351957"
+      "nesineEventId": "3351957",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4488901",
@@ -48936,7 +49021,12 @@
       "league": "İngiltere · Championship",
       "leagueName": "Championship",
       "leagueSlug": "eng.2",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4488904",
@@ -48964,7 +49054,12 @@
       "league": "İngiltere · Championship",
       "leagueName": "Championship",
       "leagueSlug": "eng.2",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4488908",
@@ -48992,7 +49087,12 @@
       "league": "İngiltere · Championship",
       "leagueName": "Championship",
       "leagueSlug": "eng.2",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4534824",
@@ -49020,7 +49120,12 @@
       "league": "İtalya · Serie B",
       "leagueName": "Serie B",
       "leagueSlug": "ita.2",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4476935",
@@ -49048,7 +49153,12 @@
       "league": "Fransa · Ligue 2",
       "leagueName": "Ligue 2",
       "leagueSlug": "fra.2",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4495860",
@@ -49076,7 +49186,12 @@
       "league": "Almanya · 2. Bundesliga",
       "leagueName": "2. Bundesliga",
       "leagueSlug": "ger.2",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4495859",
@@ -49104,7 +49219,12 @@
       "league": "Almanya · 2. Bundesliga",
       "leagueName": "2. Bundesliga",
       "leagueSlug": "ger.2",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4480572",
@@ -49132,7 +49252,12 @@
       "league": "İskoçya · Premiership",
       "leagueName": "Premiership",
       "leagueSlug": "sco.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4480575",
@@ -49157,11 +49282,16 @@
       "winner": null,
       "halfTimeHomeScore": 0,
       "halfTimeAwayScore": 0,
-      "league": "İskoçya · İskoçya Premiership",
-      "leagueName": "İskoçya Premiership",
-      "leagueSlug": "nesine-iskocya-iskocyapremiership",
+      "league": "İskoçya · Premiership",
+      "leagueName": "Premiership",
+      "leagueSlug": "sco.1",
       "markets": [],
-      "nesineEventId": "3353529"
+      "nesineEventId": "3353529",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4496543",
@@ -49186,11 +49316,16 @@
       "winner": null,
       "halfTimeHomeScore": 0,
       "halfTimeAwayScore": 0,
-      "league": "Avusturya · Avusturya Bundesliga",
-      "leagueName": "Avusturya Bundesliga",
-      "leagueSlug": "nesine-avusturya-avusturyabundesliga",
+      "league": "Avusturya · Bundesliga",
+      "leagueName": "Bundesliga",
+      "leagueSlug": "aut.1",
       "markets": [],
-      "nesineEventId": "3352280"
+      "nesineEventId": "3352280",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4496542",
@@ -49218,7 +49353,12 @@
       "league": "Avusturya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "aut.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4508224",
@@ -49246,7 +49386,12 @@
       "league": "Ukrayna · Premier Lig",
       "leagueName": "Premier Lig",
       "leagueSlug": "ukr.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4508231",
@@ -49274,7 +49419,12 @@
       "league": "Ukrayna · Premier Lig",
       "leagueName": "Premier Lig",
       "leagueSlug": "ukr.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4508347",
@@ -49302,7 +49452,12 @@
       "league": "Ukrayna · Premier Lig",
       "leagueName": "Premier Lig",
       "leagueSlug": "ukr.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4478117",
@@ -49330,7 +49485,12 @@
       "league": "Sırbistan · Süper Lig",
       "leagueName": "Süper Lig",
       "leagueSlug": "srb.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4480374",
@@ -49358,7 +49518,12 @@
       "league": "İskoçya · Championship",
       "leagueName": "Championship",
       "leagueSlug": "sco.2",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4493282",
@@ -49386,7 +49551,12 @@
       "league": "İspanya · La Liga",
       "leagueName": "La Liga",
       "leagueSlug": "esp.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4493284",
@@ -49411,11 +49581,16 @@
       "winner": null,
       "halfTimeHomeScore": 0,
       "halfTimeAwayScore": 0,
-      "league": "İspanya · İspanya Primera RFEF",
-      "leagueName": "İspanya Primera RFEF",
-      "leagueSlug": "nesine-ispanya-ispanyaprimerarfef",
+      "league": "İspanya · La Liga",
+      "leagueName": "La Liga",
+      "leagueSlug": "esp.1",
       "markets": [],
-      "nesineEventId": "3356309"
+      "nesineEventId": "3356309",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4493667",
@@ -49443,7 +49618,12 @@
       "league": "İspanya · La Liga",
       "leagueName": "La Liga",
       "leagueSlug": "esp.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4493668",
@@ -49471,7 +49651,12 @@
       "league": "İspanya · La Liga",
       "leagueName": "La Liga",
       "leagueSlug": "esp.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4493663",
@@ -49496,11 +49681,16 @@
       "winner": null,
       "halfTimeHomeScore": 0,
       "halfTimeAwayScore": 0,
-      "league": "İspanya · İspanya Primera RFEF",
-      "leagueName": "İspanya Primera RFEF",
-      "leagueSlug": "nesine-ispanya-ispanyaprimerarfef",
+      "league": "İspanya · La Liga",
+      "leagueName": "La Liga",
+      "leagueSlug": "esp.1",
       "markets": [],
-      "nesineEventId": "3356187"
+      "nesineEventId": "3356187",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4541321",
@@ -49528,7 +49718,12 @@
       "league": "Hollanda · Tweede Divisie",
       "leagueName": "Tweede Divisie",
       "leagueSlug": "ned.3",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4541316",
@@ -49556,7 +49751,12 @@
       "league": "Hollanda · Tweede Divisie",
       "leagueName": "Tweede Divisie",
       "leagueSlug": "ned.3",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4541318",
@@ -49584,7 +49784,12 @@
       "league": "Hollanda · Tweede Divisie",
       "leagueName": "Tweede Divisie",
       "leagueSlug": "ned.3",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4541323",
@@ -49612,7 +49817,12 @@
       "league": "Hollanda · Tweede Divisie",
       "leagueName": "Tweede Divisie",
       "leagueSlug": "ned.3",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4541317",
@@ -49640,7 +49850,12 @@
       "league": "Hollanda · Tweede Divisie",
       "leagueName": "Tweede Divisie",
       "leagueSlug": "ned.3",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4541319",
@@ -49668,7 +49883,12 @@
       "league": "Hollanda · Tweede Divisie",
       "leagueName": "Tweede Divisie",
       "leagueSlug": "ned.3",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4541322",
@@ -49696,7 +49916,12 @@
       "league": "Hollanda · Tweede Divisie",
       "leagueName": "Tweede Divisie",
       "leagueSlug": "ned.3",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4541324",
@@ -49721,11 +49946,16 @@
       "winner": null,
       "halfTimeHomeScore": 0,
       "halfTimeAwayScore": 0,
-      "league": "Hollanda · Hollanda 2. Etap",
-      "leagueName": "Hollanda 2. Etap",
-      "leagueSlug": "nesine-hollanda-hollanda2etap",
+      "league": "Hollanda · Tweede Divisie",
+      "leagueName": "Tweede Divisie",
+      "leagueSlug": "ned.3",
       "markets": [],
-      "nesineEventId": "3353263"
+      "nesineEventId": "3353263",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542619",
@@ -49753,7 +49983,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542436",
@@ -49781,7 +50016,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542435",
@@ -49809,7 +50049,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542437",
@@ -49837,7 +50082,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542576",
@@ -49865,7 +50115,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542575",
@@ -49893,7 +50148,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542393",
@@ -49911,17 +50171,22 @@
       "mackolikLeague": "U19 Bundesliga Grup C",
       "season": "2026/2027",
       "date": "2026-12-05T10:00:00.000Z",
-      "status": "NS",
-      "completed": false,
-      "homeScore": null,
-      "awayScore": null,
-      "winner": null,
+      "status": "FT",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 0,
+      "winner": "draw",
       "halfTimeHomeScore": 0,
       "halfTimeAwayScore": 0,
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542394",
@@ -49939,17 +50204,22 @@
       "mackolikLeague": "U19 Bundesliga Grup C",
       "season": "2026/2027",
       "date": "2026-12-05T12:00:00.000Z",
-      "status": "NS",
-      "completed": false,
-      "homeScore": null,
-      "awayScore": null,
-      "winner": null,
+      "status": "FT",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 0,
+      "winner": "draw",
       "halfTimeHomeScore": 0,
       "halfTimeAwayScore": 0,
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542395",
@@ -49977,7 +50247,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542493",
@@ -50005,7 +50280,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542492",
@@ -50033,7 +50313,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542491",
@@ -50061,7 +50346,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542534",
@@ -50089,7 +50379,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542533",
@@ -50117,7 +50412,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542295",
@@ -50145,7 +50445,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542297",
@@ -50173,7 +50478,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542296",
@@ -50201,7 +50511,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542353",
@@ -50219,17 +50534,22 @@
       "mackolikLeague": "U19 Bundesliga Grup B",
       "season": "2026/2027",
       "date": "2026-12-05T12:00:00.000Z",
-      "status": "NS",
-      "completed": false,
-      "homeScore": null,
-      "awayScore": null,
-      "winner": null,
+      "status": "FT",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 0,
+      "winner": "draw",
       "halfTimeHomeScore": 0,
       "halfTimeAwayScore": 0,
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542352",
@@ -50247,17 +50567,22 @@
       "mackolikLeague": "U19 Bundesliga Grup B",
       "season": "2026/2027",
       "date": "2026-12-05T12:00:00.000Z",
-      "status": "NS",
-      "completed": false,
-      "homeScore": null,
-      "awayScore": null,
-      "winner": null,
+      "status": "FT",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 0,
+      "winner": "draw",
       "halfTimeHomeScore": 0,
       "halfTimeAwayScore": 0,
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542659",
@@ -50285,7 +50610,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542661",
@@ -50313,7 +50643,12 @@
       "league": "Almanya · Bundesliga",
       "leagueName": "Bundesliga",
       "leagueSlug": "ger.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4545941",
@@ -50341,7 +50676,12 @@
       "league": "Türkiye · Süper Lig",
       "leagueName": "Süper Lig",
       "leagueSlug": "tur.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4545940",
@@ -50369,7 +50709,12 @@
       "league": "Türkiye · Süper Lig",
       "leagueName": "Süper Lig",
       "leagueSlug": "tur.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4545934",
@@ -50397,7 +50742,12 @@
       "league": "Türkiye · Süper Lig",
       "leagueName": "Süper Lig",
       "leagueSlug": "tur.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4545935",
@@ -50425,7 +50775,12 @@
       "league": "Türkiye · Süper Lig",
       "leagueName": "Süper Lig",
       "leagueSlug": "tur.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4570057",
@@ -50453,7 +50808,12 @@
       "league": "Türkiye · Süper Lig",
       "leagueName": "Süper Lig",
       "leagueSlug": "tur.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4570058",
@@ -50481,7 +50841,12 @@
       "league": "Türkiye · Süper Lig",
       "leagueName": "Süper Lig",
       "leagueSlug": "tur.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4570059",
@@ -50509,7 +50874,12 @@
       "league": "Türkiye · Süper Lig",
       "leagueName": "Süper Lig",
       "leagueSlug": "tur.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4578373",
@@ -50537,7 +50907,12 @@
       "league": "İtalya · Serie A",
       "leagueName": "Serie A",
       "leagueSlug": "ita.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4583836",
@@ -50565,7 +50940,12 @@
       "league": "İspanya · La Liga",
       "leagueName": "La Liga",
       "leagueSlug": "esp.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4583837",
@@ -50593,7 +50973,12 @@
       "league": "İspanya · La Liga",
       "leagueName": "La Liga",
       "leagueSlug": "esp.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4583838",
@@ -50621,7 +51006,12 @@
       "league": "İspanya · La Liga",
       "leagueName": "La Liga",
       "leagueSlug": "esp.1",
-      "markets": []
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     },
     {
       "id": "mackolik-4542778",
@@ -100737,6 +101127,138 @@
       "leagueName": "Süper Lig",
       "leagueSlug": "tur.1",
       "markets": []
+    },
+    {
+      "id": "mackolik-4542393",
+      "eventId": null,
+      "sourceProvider": "Maçkolik",
+      "sourceProviders": [
+        "Maçkolik"
+      ],
+      "fixtureSource": "Maçkolik",
+      "mackolikId": "4542393",
+      "mackolikUrl": "https://arsiv.mackolik.com/Futbol-Mac/4542393",
+      "home": "Nürnberg U19",
+      "away": "RB Leipzig U19",
+      "country": "Almanya",
+      "mackolikLeague": "U19 Bundesliga Grup C",
+      "season": "2026/2027",
+      "date": "2026-12-05T10:00:00.000Z",
+      "status": "FT",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 0,
+      "winner": "draw",
+      "halfTimeHomeScore": 0,
+      "halfTimeAwayScore": 0,
+      "league": "Almanya · Bundesliga",
+      "leagueName": "Bundesliga",
+      "leagueSlug": "ger.1",
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
+    },
+    {
+      "id": "mackolik-4542394",
+      "eventId": null,
+      "sourceProvider": "Maçkolik",
+      "sourceProviders": [
+        "Maçkolik"
+      ],
+      "fixtureSource": "Maçkolik",
+      "mackolikId": "4542394",
+      "mackolikUrl": "https://arsiv.mackolik.com/Futbol-Mac/4542394",
+      "home": "Rot-Weiss Erfurt U19",
+      "away": "Erzgebirge Aue U19",
+      "country": "Almanya",
+      "mackolikLeague": "U19 Bundesliga Grup C",
+      "season": "2026/2027",
+      "date": "2026-12-05T12:00:00.000Z",
+      "status": "FT",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 0,
+      "winner": "draw",
+      "halfTimeHomeScore": 0,
+      "halfTimeAwayScore": 0,
+      "league": "Almanya · Bundesliga",
+      "leagueName": "Bundesliga",
+      "leagueSlug": "ger.1",
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
+    },
+    {
+      "id": "mackolik-4542353",
+      "eventId": null,
+      "sourceProvider": "Maçkolik",
+      "sourceProviders": [
+        "Maçkolik"
+      ],
+      "fixtureSource": "Maçkolik",
+      "mackolikId": "4542353",
+      "mackolikUrl": "https://arsiv.mackolik.com/Futbol-Mac/4542353",
+      "home": "Babelsberg U19",
+      "away": "Carl Zeiss Jena U19",
+      "country": "Almanya",
+      "mackolikLeague": "U19 Bundesliga Grup B",
+      "season": "2026/2027",
+      "date": "2026-12-05T12:00:00.000Z",
+      "status": "FT",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 0,
+      "winner": "draw",
+      "halfTimeHomeScore": 0,
+      "halfTimeAwayScore": 0,
+      "league": "Almanya · Bundesliga",
+      "leagueName": "Bundesliga",
+      "leagueSlug": "ger.1",
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
+    },
+    {
+      "id": "mackolik-4542352",
+      "eventId": null,
+      "sourceProvider": "Maçkolik",
+      "sourceProviders": [
+        "Maçkolik"
+      ],
+      "fixtureSource": "Maçkolik",
+      "mackolikId": "4542352",
+      "mackolikUrl": "https://arsiv.mackolik.com/Futbol-Mac/4542352",
+      "home": "Hallescher FC U19",
+      "away": "Eintracht Braunschw. U19",
+      "country": "Almanya",
+      "mackolikLeague": "U19 Bundesliga Grup B",
+      "season": "2026/2027",
+      "date": "2026-12-05T12:00:00.000Z",
+      "status": "FT",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 0,
+      "winner": "draw",
+      "halfTimeHomeScore": 0,
+      "halfTimeAwayScore": 0,
+      "league": "Almanya · Bundesliga",
+      "leagueName": "Bundesliga",
+      "leagueSlug": "ger.1",
+      "markets": [],
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      }
     }
   ],
   "stats_history": {
@@ -244079,6 +244601,50 @@
         "away": "Augsburg U19",
         "ft_home": 0,
         "ft_away": 1,
+        "ht_home": 0,
+        "ht_away": 0,
+        "source": "Maçkolik"
+      },
+      {
+        "leagueSlug": "ger.1",
+        "date": "2026-12-05T10:00:00.000Z",
+        "home": "Nürnberg U19",
+        "away": "RB Leipzig U19",
+        "ft_home": 0,
+        "ft_away": 0,
+        "ht_home": 0,
+        "ht_away": 0,
+        "source": "Maçkolik"
+      },
+      {
+        "leagueSlug": "ger.1",
+        "date": "2026-12-05T12:00:00.000Z",
+        "home": "Rot-Weiss Erfurt U19",
+        "away": "Erzgebirge Aue U19",
+        "ft_home": 0,
+        "ft_away": 0,
+        "ht_home": 0,
+        "ht_away": 0,
+        "source": "Maçkolik"
+      },
+      {
+        "leagueSlug": "ger.1",
+        "date": "2026-12-05T12:00:00.000Z",
+        "home": "Babelsberg U19",
+        "away": "Carl Zeiss Jena U19",
+        "ft_home": 0,
+        "ft_away": 0,
+        "ht_home": 0,
+        "ht_away": 0,
+        "source": "Maçkolik"
+      },
+      {
+        "leagueSlug": "ger.1",
+        "date": "2026-12-05T12:00:00.000Z",
+        "home": "Hallescher FC U19",
+        "away": "Eintracht Braunschw. U19",
+        "ft_home": 0,
+        "ft_away": 0,
         "ht_home": 0,
         "ht_away": 0,
         "source": "Maçkolik"
