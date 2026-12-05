@@ -5,15 +5,17 @@ on:
     paths:
       - ".github/workflows/v1-mackolik-fixtures.yml"
       - "scripts/mackolik-fixtures.js"
+      - "scripts/separate-mackolik-archive.js"
       - "scripts/build-client-data.js"
+      - "scripts/build-match-features.js"
       - "data/leagues.json"
   workflow_dispatch:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "0 * * * *"
 permissions:
   contents: write
 concurrency:
-  group: tahminsel-v1-mackolik-fixtures
+  group: tahminsel-v1-data-refresh
   cancel-in-progress: false
 jobs:
   fixtures:
@@ -27,19 +29,23 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Eski Maçkolik kayıtlarını kendi arşivine ayır
+        run: node scripts/separate-mackolik-archive.js
       - name: Maçkolik fikstür ve kendi geçmiş arşivini yenile
         run: node scripts/mackolik-fixtures.js
       - name: İstemci maç paketini oluştur
         run: node scripts/build-client-data.js
+      - name: Yalnızca BSD geçmişiyle maç özelliklerini hesapla
+        run: node scripts/build-match-features.js
       - name: Kaynakları ayrı tutarak kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+actions@users.noreply.github.com"
-          git add data/latest.json data/latest-lite.json data/mackolik-archive.json data/mackolik-archive-lite.json data/mackolik-feed.json data/mackolik-health.json data/stats-history/
+          git add data/latest.json data/latest-lite.json data/mackolik-archive.json data/mackolik-archive-lite.json data/mackolik-feed.json data/mackolik-health.json data/match-archive.json data/match-archive-lite.json data/match-features.json data/stats-history/
           if git diff --cached --quiet; then
-            echo "Maçkolik fikstür verisinde değişiklik yok."
+            echo "Maçkolik ve BSD verilerinde değişiklik yok."
             exit 0
           fi
-          git commit -m "V1 Maçkolik fikstür ve ayrı geçmiş arşivi"
+          git commit -m "V1 Maçkolik ayrı arşiv ve BSD geçmiş özellikleri"
           git pull --rebase origin v1-revival
           git push origin HEAD:v1-revival
