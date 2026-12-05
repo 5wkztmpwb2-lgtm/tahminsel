@@ -127,7 +127,7 @@ describe("match statistics bot", () => {
 
 
   it("requires a unique healthy source and unambiguous observation evidence", () => {
-    const predict = vi.fn(({ observations: rows }) => ({
+    const predict = vi.fn(({ observations: rows }: { observations: readonly ExpertDataObservation[] }) => ({
       probability: 0.54, confidence: "low" as const,
       rationaleCodes: ["verified_stat_history"],
       evidenceIds: rows.map((item) => item.evidenceId),
