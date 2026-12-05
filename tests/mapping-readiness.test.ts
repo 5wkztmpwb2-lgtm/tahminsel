@@ -1,0 +1,237 @@
+import { describe, expect, it } from "vitest";
+import { buildMarketMappingReadiness } from "../src/domain/bets/mapping-readiness.js";
+import { INITIAL_MARKET_CATALOG } from "../src/domain/bets/catalog.js";
+import type { Bookmaker, CanonicalMarket, SourceMarketLabel } from "../src/domain/bets/types.js";
+
+const evidence = {
+  bookmaker: "iddaa" as const,
+  sourceUrl: "https://www.iddaa.com/yardim/futbol",
+  checkedAt: "2026-12-04T00:00:00Z",
+};
+const catalog: CanonicalMarket[] = [{
+  id: "match-result",
+  family: "match_result",
+  labelTr: "Maç Sonucu",
+  verification: "verified",
+  evidence: [evidence],
+  selections: [
+    { id: "1", labelTr: "Ev sahibi", verification: "verified", evidence: [evidence] },
+    { id: "X", labelTr: "Beraberlik", verification: "verified", evidence: [evidence] },
+    { id: "2", labelTr: "Deplasman", verification: "verified", evidence: [evidence] },
+  ],
+}];
+const row = (rawSelectionName: string, selectionId: string): SourceMarketLabel => ({
+  bookmaker: "iddaa",
+  rawMarketName: "Maç Sonucu",
+  rawSelectionName,
+  marketId: "match-result",
+  selectionId,
+  verification: "verified",
+  evidence: [evidence],
+});
+
+describe("market mapping readiness audit", () => {
+  it("emits one readiness row per bookmaker when inputs contain duplicates", () => {
+    const report = buildMarketMappingReadiness(catalog, [], ["iddaa", "iddaa", "bilyoner", "bilyoner"]);
+    expect(report).toHaveLength(2);
+    expect(report.map((item) => item.bookmaker)).toEqual(["iddaa", "bilyoner"]);
+  });
+
+  it("does not reuse one bookmaker's catalog evidence for another bookmaker", () => {
+    const report = buildMarketMappingReadiness(catalog, [], ["iddaa", "bilyoner"]);
+    expect(report.find((item) => item.bookmaker === "iddaa")?.catalogVerified).toBe(true);
+    expect(report.find((item) => item.bookmaker === "bilyoner")?.catalogVerified).toBe(false);
+    expect(report.find((item) => item.bookmaker === "bilyoner")?.status).toBe("catalog_unverified");
+  });
+
+  it("does not mark catalog evidence verified when its URL is not on the bookmaker's official domain", () => {
+    const invalidCatalog = catalog.map(market => ({
+      ...market,
+      evidence: [{ ...evidence, sourceUrl: "https://example.com/fake-iddaa-help" }],
+      selections: market.selections.map(selection => ({
+        ...selection,
+        evidence: [{ ...evidence, sourceUrl: "https://example.com/fake-iddaa-help" }],
+      })),
+    }));
+    const report = buildMarketMappingReadiness(invalidCatalog, [], ["iddaa"]);
+    expect(report[0]).toMatchObject({ catalogVerified: false, status: "catalog_unverified" });
+  });
+
+  it("fails closed on malformed catalog evidence without throwing", () => {
+    const malformed = [{
+      ...catalog[0],
+      evidence: [null],
+      selections: [{ ...catalog[0]!.selections[0]!, evidence: null }],
+    }] as unknown as CanonicalMarket[];
+    expect(() => buildMarketMappingReadiness(malformed, [], ["iddaa"])).not.toThrow();
+    expect(buildMarketMappingReadiness(malformed, [], ["iddaa"])[0]).toMatchObject({
+      catalogVerified: false,
+      status: "catalog_unverified",
+    });
+  });
+
+  it("rejects selection evidence with missing timezone or invalid calendar dates", () => {
+    for (const checkedAt of ["2026-12-04T00:00:00", "2026-02-30T00:00:00Z", "2026-12-04"]) {
+      const invalidCatalog = catalog.map((market) => ({
+        ...market,
+        selections: market.selections.map((selection, index) => ({
+          ...selection,
+          evidence: index === 0 ? [{ ...evidence, checkedAt }] : selection.evidence,
+        })),
+      }));
+      const report = buildMarketMappingReadiness(invalidCatalog, [], ["iddaa"]);
+      expect(report[0]).toMatchObject({ catalogVerified: false, status: "catalog_unverified" });
+    }
+  });
+
+  it("rejects mixed valid and invalid evidence instead of accepting one valid record", () => {
+    const mixedCatalog = catalog.map((market) => ({
+      ...market,
+      selections: market.selections.map((selection, index) => ({
+        ...selection,
+        evidence: index === 0
+          ? [evidence, { ...evidence, checkedAt: "2026-12-04T00:00:00" }]
+          : selection.evidence,
+      })),
+    }));
+    const report = buildMarketMappingReadiness(mixedCatalog, [], ["iddaa"]);
+    expect(report[0]).toMatchObject({ catalogVerified: false, status: "catalog_unverified" });
+  });
+
+  it("does not report duplicate canonical market IDs as verified", () => {
+    const duplicate = [...catalog, { ...catalog[0]!, labelTr: "Duplicate market" }];
+    const report = buildMarketMappingReadiness(duplicate, [], ["iddaa"]);
+    expect(report).toHaveLength(2);
+    expect(report.every((item) => item.catalogVerified === false && item.status === "catalog_unverified")).toBe(true);
+  });
+
+  it("does not report duplicate canonical selection IDs as verified", () => {
+    const duplicate: CanonicalMarket[] = [{
+      ...catalog[0]!,
+      selections: [...catalog[0]!.selections, { ...catalog[0]!.selections[0]!, labelTr: "Duplicate selection" }],
+    }];
+    const report = buildMarketMappingReadiness(duplicate, [], ["iddaa"]);
+    expect(report[0]).toMatchObject({ catalogVerified: false, status: "catalog_unverified" });
+  });
+
+  it("reports dynamic European line markets ready only after both Alt and Üst source labels are verified",()=>{
+    const market=INITIAL_MARKET_CATALOG.find(item=>item.id==="total-goals-over-under")!;
+    const nesineEvidence={bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol",checkedAt:"2026-12-05T00:00:00Z"};
+    const mappings:SourceMarketLabel[]=["under","over"].map(selectionId=>({bookmaker:"nesine",rawMarketName:"Toplam Gol Alt/Üst",rawSelectionName:selectionId==="under"?"Alt":"Üst",marketId:market.id,selectionId,verification:"verified",evidence:[nesineEvidence]}));
+    const report=buildMarketMappingReadiness([market],mappings,["nesine"]);
+    expect(report[0]).toMatchObject({status:"ready",catalogVerified:true,mappedSelectionIds:["over","under"],missingSelectionIds:[]});
+  });
+  it("reports absent operator mappings as missing", () => {
+    const report = buildMarketMappingReadiness(catalog, [], ["iddaa"]);
+    expect(report[0]).toMatchObject({
+      status: "missing",
+      missingSelectionIds: ["1", "2", "X"],
+      mappedSelectionIds: [],
+    });
+  });
+
+  it("reports partial coverage without treating it as production-ready", () => {
+    const report = buildMarketMappingReadiness(catalog, [row("1", "1")], ["iddaa"]);
+    expect(report[0]).toMatchObject({
+      status: "partial",
+      mappedSelectionIds: ["1"],
+      missingSelectionIds: ["2", "X"],
+    });
+  });
+
+  it("reports ready only when every canonical outcome has verified source evidence", () => {
+    const report = buildMarketMappingReadiness(catalog, [
+      row("1", "1"), row("0", "X"), row("2", "2"),
+    ], ["iddaa"]);
+    expect(report[0]).toMatchObject({
+      status: "ready",
+      mappedSelectionIds: ["1", "2", "X"],
+      missingSelectionIds: [],
+      invalidMappingCount: 0,
+      conflictCount: 0,
+    });
+  });
+
+  it("marks conflicting raw labels as conflicted", () => {
+    const report = buildMarketMappingReadiness(catalog, [
+      row("1", "1"), row("1", "X"), row("0", "X"), row("2", "2"),
+    ], ["iddaa"]);
+    expect(report[0]).toMatchObject({ status: "conflicted", conflictCount: 2 });
+  });
+
+  it("distinguishes present but unverified source labels from absent mappings", () => {
+    const unverifiedRow = { ...row("1", "1"), verification: "unverified" as const };
+    const report = buildMarketMappingReadiness(catalog, [unverifiedRow], ["iddaa"]);
+    expect(report[0]).toMatchObject({
+      status: "unverified",
+      mappedSelectionIds: [],
+      invalidMappingCount: 1,
+    });
+  });
+
+  it("surfaces source-label conflicts even when canonical semantics are unverified", () => {
+    const unverified = catalog.map((market) => ({
+      ...market,
+      verification: "unverified" as const,
+      selections: market.selections.map((selection) => ({
+        ...selection, verification: "unverified" as const, evidence: [],
+      })),
+    }));
+    const report = buildMarketMappingReadiness(unverified, [
+      row("1", "1"), row("1", "X"),
+    ], ["iddaa"]);
+    expect(report[0]).toMatchObject({
+      status: "conflicted",
+      catalogVerified: false,
+      conflictCount: 2,
+    });
+  });
+
+  it("keeps the entire market blocked when canonical semantics are unverified", () => {
+    const unverified = catalog.map((market) => ({
+      ...market,
+      verification: "unverified" as const,
+      selections: market.selections.map((selection) => ({
+        ...selection, verification: "unverified" as const, evidence: [],
+      })),
+    }));
+    const report = buildMarketMappingReadiness(unverified, [
+      row("1", "1"), row("0", "X"), row("2", "2"),
+    ], ["iddaa"]);
+    expect(report[0]?.status).toBe("catalog_unverified");
+  });
+
+  it("ignores malformed runtime mapping and catalog entries without throwing", () => {
+    const malformedCatalog = [null, {
+      ...catalog[0]!,
+      selections: [null, { id: "1" }],
+    }] as unknown as CanonicalMarket[];
+    const malformedMappings = [null, {
+      ...row("1", "1"),
+      rawMarketName: null,
+    }] as unknown as SourceMarketLabel[];
+    expect(() => buildMarketMappingReadiness(
+      malformedCatalog,
+      malformedMappings,
+      ["iddaa"],
+    )).not.toThrow();
+    expect(buildMarketMappingReadiness(
+      malformedCatalog,
+      malformedMappings,
+      ["iddaa"],
+    )).toEqual([]);
+  });
+
+  it("returns an empty audit for non-array runtime inputs", () => {
+    expect(() => buildMarketMappingReadiness(
+      null as unknown as CanonicalMarket[],
+      null as unknown as SourceMarketLabel[],
+      null as unknown as Bookmaker[],
+    )).not.toThrow();
+    expect(buildMarketMappingReadiness(
+      null as unknown as CanonicalMarket[],
+      null as unknown as SourceMarketLabel[],
+      null as unknown as Bookmaker[],
+    )).toEqual([]);
+  });
+});
