@@ -328,12 +328,14 @@ function buildFeatures(latest, archive) {
   const result = {};
   const coverage = {};
   for (const match of fixtures) {
-    const leagueHistory = Array.isArray(historyByLeague[match.leagueSlug])
-      ? historyByLeague[match.leagueSlug] : [];
-    const archiveRows = (archive.matches || []).filter(item =>
-      item.leagueSlug === match.leagueSlug && item.completed &&
-      item.home && item.away && item.homeScore !== null && item.awayScore !== null
-    ).map(item => {
+    const leagueHistory = (Array.isArray(historyByLeague[match.leagueSlug])
+      ? historyByLeague[match.leagueSlug] : []).filter(row =>
+        row && (row.bsd_stats_source === "BSD" || row.sourceProvider === "BSD" || row.source === "BSD")
+      );
+    const archiveRows = (archive.matches || []).filter(item => {
+      const providers = [item.sourceProvider, item.fixtureSource, item.bsdEventId ? "BSD" : null, ...(Array.isArray(item.sourceProviders) ? item.sourceProviders : [])].filter(Boolean).map(value => String(value).toLowerCase());
+      return providers.includes("bsd") && item.leagueSlug === match.leagueSlug && item.completed && item.home && item.away && item.homeScore !== null && item.awayScore !== null;
+    }).map(item => {
       const teams = item.statistics?.teamStatistics || [];
       const homeStats = teams.find(team => normalizeTeam(team.team) === normalizeTeam(item.home));
       const awayStats = teams.find(team => normalizeTeam(team.team) === normalizeTeam(item.away));
