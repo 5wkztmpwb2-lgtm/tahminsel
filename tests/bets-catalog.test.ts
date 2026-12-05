@@ -326,6 +326,14 @@ describe("canonical betting vocabulary",()=>{
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.selections).toEqual([]);
   }
  });
+ it("documents per-period first and last goal markets without fabricating period options",()=>{
+  for(const id of ["first-goal-team-and-period","last-goal-team-and-period"]){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.verification).toBe("unverified");
+   expect(market.selections).toEqual([]);
+   expect(market.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf") && e.notes.includes("Her periyot kendi süresi"))).toBe(true);
+  }
+ });
  it("verifies last-goal team outcomes and excludes extra time",()=>{
   const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="last-goal-team")!;
   expect(market.verification).toBe("verified");
