@@ -82,7 +82,7 @@ function normalizeCountry(value){
 }
 const LEAGUE_ALIASES={
  "tur.1":["superlig","trendyolsuperlig","turkishsuperlig"],
- "tur.2":["1lig","turkiye1lig","firstleague"],
+ "tur.2":["1lig","tff1lig","turkiye1lig","turkey1lig","firstleague"],
  "eng.1":["premierlig","premierleague","ingilterepremierlig"],
  "eng.2":["championship","eflchampionship"],
  "eng.3":["leagueone","eflleagueone"],
