@@ -1,3 +1,4 @@
+import { isPredictionEligibleAuthority } from "./bot-contracts.js";
 import type {
   GoalResultModel,
   GoalResultModelContext,
@@ -23,7 +24,7 @@ function isEligibleGoalObservation(
     (observation.metric === GOALS_FOR || observation.metric === GOALS_AGAINST) &&
     observation.period === "full_time" &&
     observation.unit === "goals" &&
-    observation.authority === "official" &&
+    isPredictionEligibleAuthority(observation.authority) &&
     observation.completeness === "complete" &&
     Number.isInteger(observation.value) &&
     observation.value >= 0 &&
