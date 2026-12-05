@@ -195,7 +195,9 @@ function oddsPicksFor(match){
  return output;
 }
 function picksFor(match,feature,rows){
- const dist=distribution(match,feature,rows);if(!dist||dist.n<1)return oddsPicksFor(match);
+ const quality=feature?.dataQuality||{};
+ if(Number(quality.homeHistoricalMatches||0)<5||Number(quality.awayHistoricalMatches||0)<5)return [];
+ const dist=distribution(match,feature,rows);if(!dist||dist.n<5)return [];
  const cells=dist.cells, markets=[];
  const add=(key,name,outs,point=null)=>{const sorted=outs.filter(x=>Number.isFinite(x.p)).sort((a,b)=>b.p-a.p);if(sorted.length)markets.push({marketKey:key,market:name,point,selection:sorted[0].name,probability:+(sorted[0].p*100).toFixed(2)});};
  const sum=(pred)=>cells.reduce((s,c)=>s+(pred(c)?c.p:0),0);
@@ -523,13 +525,15 @@ file.snapshots=file.snapshots.filter(snapshot=>{
 const filteredUnrecognizedProviderPicks=snapshotsBeforeMarketValidation-file.snapshots.length;
 const byKey=new Map(file.snapshots.map(s=>[s.id,s]));
 const PICK_CUTOFF_MS=0; // Başlamamış tüm maçlarda, başlama saatine bakılmaksızın tercih üret.
-let created=0,settled=0,skippedInsideCutoff=0;
+let created=0,settled=0,skippedInsideCutoff=0,skippedInsufficientHistory=0;
 for(const m of candidateMatches){
  if(m.completed||!m.id||!m.home||!m.away)continue;
  const kickoff=Date.parse(m.date);if(!Number.isFinite(kickoff)||kickoff<Date.now())continue;
  // Başlamamış tüm maçlar için, başlama saatine bakılmaksızın tercih üretilir.
  if(kickoff-Date.now()<=PICK_CUTOFF_MS){skippedInsideCutoff++;continue;}
  const feature=features.features?.[String(m.id)]||null;
+ const quality=feature?.dataQuality||{};
+ if(Number(quality.homeHistoricalMatches||0)<5||Number(quality.awayHistoricalMatches||0)<5){skippedInsufficientHistory++;continue;}
  const baseRows=(latest.stats_history?.[m.leagueSlug]||[]).filter(row=>row&&(row.bsd_stats_source==="BSD"||row.sourceProvider==="BSD"||row.source==="BSD"));
  const archiveRows=(archiveHistoryByLeague.get(m.leagueSlug)||[]).filter(x=>String(x.date)<String(m.date||"").slice(0,10));
  const historyMap=new Map();
@@ -732,6 +736,7 @@ write("bot-performance-summary.json",{version:3,generatedAt:file.generatedAt,sum
 write("bot-picks.json",{version:1,generatedAt:new Date().toISOString(),date:todayDate,timezone:"Europe/Istanbul",matchCount:upcomingPicksByMatch.size,picks:botPicks});
 write("bot-performance.json",file);
 console.log("ANLAMI DOĞRULANMAYAN SAĞLAYICI TAHMİNLERİ FİLTRELENDİ:",filteredUnrecognizedProviderPicks);
+console.log("YETERSİZ BSD GEÇMİŞİ NEDENİYLE ATLANAN MAÇLAR:",skippedInsufficientHistory);
 console.log("YAKLAŞAN MAÇ BOT TAHMİNLERİ:",JSON.stringify({matches:upcomingPicksByMatch.size,picks:botPicks.length}));
 console.log("BOT BAŞARI TAKİP GÜNCELLEMESİ");
 console.log(JSON.stringify(file.summary,null,2));
