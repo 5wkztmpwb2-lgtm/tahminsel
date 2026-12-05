@@ -404,8 +404,20 @@ async function main() {
   ));
   const latest = read(LATEST_PATH, { matches: [] });
   const odds = read(ODDS_PATH, { results: [], failures: [] });
-  const matches = Array.isArray(latest.matches) ? latest.matches : [];
-  const existingNesine = (odds.results || []).filter(row => row.sourceProvider === "Nesine");
+  const matches = (Array.isArray(latest.matches) ? latest.matches : []).filter(match =>
+    match && (match.sourceProvider === "Maçkolik" || match.fixtureSource === "Maçkolik" ||
+      match.mackolikId !== null && match.mackolikId !== undefined ||
+      (Array.isArray(match.sourceProviders) && match.sourceProviders.includes("Maçkolik")))
+  );
+  const matchesMackolikFixture = (fixture, row) =>
+    normalize(fixture.home) === normalize(row.home) &&
+    normalize(fixture.away) === normalize(row.away) &&
+    Number.isFinite(Date.parse(fixture.date)) &&
+    Number.isFinite(Date.parse(row.kickoff || row.date)) &&
+    Math.abs(Date.parse(fixture.date) - Date.parse(row.kickoff || row.date)) < 4 * 60 * 60 * 1000;
+  const existingNesine = (odds.results || []).filter(row =>
+    row.sourceProvider === "Nesine" && matches.some(fixture => matchesMackolikFixture(fixture, row))
+  );
   const observedMarketNames = buildObservedMarketNameIndex(events, marketGroups);
   const repairedStoredMarketNames = backfillStoredMarketNames(existingNesine, marketGroups, observedMarketNames);
   const storedNesineMarketIds = [...new Set(existingNesine.flatMap(row =>
@@ -462,32 +474,9 @@ async function main() {
       normalize(item.away) === away &&
       Math.abs(Date.parse(item.date) - kickoff) < 4 * 60 * 60 * 1000
     );
-    const matchedMackolikFixture = Boolean(match);
     if (!match) {
       unmatchedOddsEvents++;
-      const country = eventCountry;
-      const leagueName = eventLeagueName;
-      const displayLeague = leagueName || "Lig adı doğrulanıyor";
-      match = {
-        id: "nesine-" + String(event.C || event.NID),
-        eventId: String(event.C || event.NID),
-        nesineEventId: String(event.C || event.NID),
-        sourceProvider: "Nesine",
-        league: country ? country + " · " + displayLeague : displayLeague,
-        leagueName: leagueName || null,
-        ...(country ? { country } : {}),
-        leagueSlug: "nesine-" + normalize(country || "unresolved") + "-" + normalize(leagueName || "unresolved").slice(0, 30),
-        home: event.HN,
-        away: event.AN,
-        date: new Date(kickoff).toISOString(),
-        status: "Scheduled",
-        completed: false,
-        homeScore: null,
-        awayScore: null,
-        winner: null,
-        markets: []
-      };
-      // Keep the event only as an odds record. Nesine never creates an upcoming fixture.
+      continue;
     }
     match.nesineEventId = String(event.C || event.NID);
     // Metadata her çalışmada güncellenir; mevcut oran bulundu diye ülke/lig
@@ -496,12 +485,7 @@ async function main() {
     const resolvedLeagueName = eventLeagueName;
     if (resolvedCountry) match.country = resolvedCountry;
     if (resolvedLeagueName) match.leagueName = resolvedLeagueName;
-    if (!matchedMackolikFixture && (match.country || match.leagueName)) {
-      const displayLeague = match.leagueName || "Lig adı doğrulanıyor";
-      match.league = match.country ? match.country + " · " + displayLeague : displayLeague;
-      match.leagueSlug = "nesine-" + normalize(match.country || "unresolved") + "-" +
-        normalize(match.leagueName || "unresolved").slice(0, 30);
-    }
+    // Maçkolik lig kimliği korunur; Nesine yalnızca oran kaydı sağlar.
     const storedRow = existingNesine.find(row =>
       String(row.eventId || "") === String(event.C || event.NID)
     );
@@ -518,7 +502,7 @@ async function main() {
     );
     if (storedRow && !storedHasGenericNames) continue;
     if (!storedRow && (existingNesineIds.has(String(event.C || event.NID)) ||
-        hasExistingOddsForMatch(odds.results, match, kickoff, "Nesine"))) continue;
+        hasExistingOddsForMatch(existingNesine, match, kickoff, "Nesine"))) continue;
     const markets = buildMarkets(event, marketGroups);
     if (!markets.length) continue;
     marketCount += markets.length;
