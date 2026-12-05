@@ -724,6 +724,23 @@ async function main() {
   }
 
   const archiveMatches = [...archiveMap.values()]
+    .map(match => {
+      const { lastPlayerStatisticsAttemptAt, playerStatistics, playerEvents, ...cleanMatch } = match;
+      const oldStats = cleanMatch.statistics;
+      if (!oldStats) return cleanMatch;
+      const teamStatistics = Array.isArray(oldStats.teamStatistics) ? oldStats.teamStatistics : [];
+      const available = teamStatistics.some(team => Array.isArray(team.statistics) && team.statistics.length > 0);
+      return {
+        ...cleanMatch,
+        statistics: {
+          source: oldStats.source || "ESPN public soccer summary API",
+          fetchedAt: oldStats.fetchedAt || cleanMatch.lastStatisticsAttemptAt || null,
+          available,
+          statisticsStatus: available ? "available" : "not_returned",
+          teamStatistics
+        }
+      };
+    })
     .map(enrichLeagueIdentity)
     .sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
