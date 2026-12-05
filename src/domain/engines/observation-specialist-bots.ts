@@ -92,16 +92,16 @@ function runObservationBot(
   }
   for (const selection of input.selections) {
     if (!supportedMarkets.has(selection.marketId)) continue;
+    if (model && !model.supportedMarketIds.includes(selection.marketId)) {
+      forecasts.push(blocked(selection.marketId, selection.selectionId, "market_not_supported_by_model"));
+      continue;
+    }
     if (!model || model.calibrationStatus === "unavailable") {
       forecasts.push(insufficient(selection.marketId, selection.selectionId, "validated_model_unavailable"));
       continue;
     }
     if (model.calibrationStatus !== "validated") {
       forecasts.push(blocked(selection.marketId, selection.selectionId, "model_not_calibrated"));
-      continue;
-    }
-    if (!model.supportedMarketIds.includes(selection.marketId)) {
-      forecasts.push(blocked(selection.marketId, selection.selectionId, "market_not_supported_by_model"));
       continue;
     }
     const kickoffMs = Date.parse(input.match.kickoffAt);
