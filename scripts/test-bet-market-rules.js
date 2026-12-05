@@ -256,8 +256,8 @@ const firstHalfCells = rules.buildFirstHalfComboOutcomes(providerOutcomeShapes);
 assert.equal(firstHalfCells.length, 6);
 assert.ok(Math.abs(firstHalfCells.reduce((sum, item) => sum + item.p, 0) - 1) < 1e-12);
 assert.equal(firstHalfCells.find(item => item.name === "1 ve Yok").p, 0.2);
-assert.equal(firstHalfCells.find(item => item.name === "X ve Var").p, 0.3);
-assert.equal(firstHalfCells.find(item => item.name === "X ve Yok").p, 0.5);
+assert.equal(firstHalfCells.find(item => item.name === "0 ve Var").p, 0.3);
+assert.equal(firstHalfCells.find(item => item.name === "0 ve Yok").p, 0.5);
 
 const bothHalvesCells = rules.bothHalvesBttsOutcomes([
   { hh: 1, ha: 1, sh: 1, sa: 1, probability: 0.4 },
