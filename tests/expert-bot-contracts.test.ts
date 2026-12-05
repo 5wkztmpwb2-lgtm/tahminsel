@@ -210,7 +210,7 @@ describe("expert bot contracts", () => {
 
   it("rejects unknown runtime bot and forecast statuses and confidence values", () => {
     const invalidBot = validateExpertBotOutput(input, {
-      ...output, status: "ready" as ExpertBotOutput["status"],
+      ...output, status: "ready" as unknown as ExpertBotOutput["status"],
     });
     expect(invalidBot.valid).toBe(false);
     if (!invalidBot.valid) expect(invalidBot.errors).toContain("invalid_bot_status");
@@ -219,8 +219,8 @@ describe("expert bot contracts", () => {
       ...output,
       forecasts: [{
         ...output.forecasts[0]!,
-        status: "guessed" as ExpertBotOutput["forecasts"][number]["status"],
-        confidence: "certain" as ExpertBotOutput["forecasts"][number]["confidence"],
+        status: "guessed" as unknown as ExpertBotOutput["forecasts"][number]["status"],
+        confidence: "certain" as unknown as ExpertBotOutput["forecasts"][number]["confidence"],
       }],
     });
     expect(invalidForecast.valid).toBe(false);
