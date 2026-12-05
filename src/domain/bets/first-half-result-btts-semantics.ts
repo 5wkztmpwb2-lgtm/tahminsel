@@ -72,3 +72,20 @@ export function describeFirstHalfResultAndBttsSelection(
     ? meanings[selectionId as FirstHalfResultBttsSelectionId]
     : null;
 }
+
+/**
+ * Derives the canonical outcome from the actual half-time score. The result
+ * describes the mathematical market condition only; provider settlement and
+ * conflicted source selections remain separately registry/evidence gated.
+ */
+export function classifyFirstHalfResultAndBttsScore(
+  homeGoals: number,
+  awayGoals: number
+): FirstHalfResultBttsSelectionId | null {
+  if (!Number.isSafeInteger(homeGoals) || !Number.isSafeInteger(awayGoals) || homeGoals < 0 || awayGoals < 0) {
+    return null;
+  }
+  const result = homeGoals > awayGoals ? "1" : homeGoals < awayGoals ? "2" : "X";
+  const btts = homeGoals > 0 && awayGoals > 0 ? "yes" : "no";
+  return (result + "-" + btts) as FirstHalfResultBttsSelectionId;
+}
