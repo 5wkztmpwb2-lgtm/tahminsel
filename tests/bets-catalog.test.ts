@@ -60,6 +60,26 @@ describe("canonical betting vocabulary",()=>{
   }
   expect(auditCanonicalMarketCatalog(INITIAL_MARKET_CATALOG).filter(x=>x.code==="dynamic_market_missing_selection_templates")).toEqual([]);
  });
+ it("models every dynamic Alt/Üst market as a European half line, not an integer threshold",()=>{
+  const ids=[
+   "second-half-goals-over-under","referee-var-review-count-over-under",
+   "home-team-fouls","away-team-fouls","first-half-offsides-over-under","total-offsides-over-under",
+   "first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under",
+   "first-half-shots-on-target-over-under","team-shots","team-shots-on-target",
+   "first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed",
+   "total-fouls","fouls-won","first-half-fouls-won","second-half-fouls-won",
+   "first-half-passes-attempted","second-half-passes-attempted","total-passes",
+   "first-half-passes-completed","second-half-passes-completed","total-passes-completed",
+   "first-half-passes-failed","second-half-passes-failed","total-passes-failed",
+   "first-half-team-possession","team-possession","total-penalties-over-under","extra-time-goals-over-under"
+  ];
+  for(const id of ids){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market).toMatchObject({selectionModel:"over_under_line",linePolicy:"european_half",selections:[]});
+   expect(market.thresholdPolicy).toBeUndefined();
+   expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["under","over"]);
+  }
+ });
  it("keeps canonical market IDs globally unique",()=>expect(new Set(INITIAL_MARKET_CATALOG.map(x=>x.id)).size).toBe(INITIAL_MARKET_CATALOG.length));
  it("contains all nine HFT outcomes",()=>expect(HALF_TIME_FULL_TIME_MARKET.selections.map(x=>x.id)).toEqual(["1-1","1-X","1-2","X-1","X-X","X-2","2-1","2-X","2-2"]));
  it("normalizes 0 and X as the same draw for match and first-half results",()=>{
