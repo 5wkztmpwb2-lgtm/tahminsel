@@ -9,13 +9,13 @@ export interface BsdArchiveStatisticsPreview {
   confidence?: "low";
   sampleSize: number;
   sourceId: "bsd-archive";
-  authority: "secondary";
+  authority: "primary_provider";
   calibrationStatus: "experimental";
   evidenceIds: readonly string[];
 }
 
 /**
- * Diagnostic-only interpretation of secondary BSD archive observations.
+ * Diagnostic-only interpretation of canonical BSD archive observations.
  * This deliberately does not create ExpertBotOutput or production-ready forecasts.
  */
 export function previewBsdArchiveStatistics(
@@ -31,7 +31,7 @@ export function previewBsdArchiveStatistics(
         return {
           marketId: selection.marketId, selectionId: selection.selectionId,
           status: "insufficient_data", sampleSize: 0, sourceId: "bsd-archive",
-          authority: "secondary", calibrationStatus: "experimental", evidenceIds: [],
+          authority: "primary_provider", calibrationStatus: "experimental", evidenceIds: [],
         };
       }
       const sampleCode = prediction.rationaleCodes.find(code => code.startsWith("sample_size_"));
@@ -39,7 +39,7 @@ export function previewBsdArchiveStatistics(
         marketId: selection.marketId, selectionId: selection.selectionId,
         status: "interpreted", probability: prediction.probability,
         confidence: "low", sampleSize: sampleCode ? Number(sampleCode.slice("sample_size_".length)) : 0,
-        sourceId: "bsd-archive", authority: "secondary",
+        sourceId: "bsd-archive", authority: "primary_provider",
         calibrationStatus: "experimental", evidenceIds: prediction.evidenceIds,
       };
     });
