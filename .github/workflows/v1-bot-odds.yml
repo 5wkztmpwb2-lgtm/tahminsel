@@ -1,5 +1,9 @@
 name: Tahminsel V1 - Nesine Oranları ve Bot Tahminleri
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/v1-bot-odds.yml"
   workflow_dispatch:
   schedule:
     - cron: "*/15 * * * *"
