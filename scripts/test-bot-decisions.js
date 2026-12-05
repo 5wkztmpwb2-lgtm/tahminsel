@@ -74,6 +74,17 @@ function oddsData(key, outcomes, updatedAt = fresh) {
   };
 }
 
+// Oyuncu bahisleri V1 bot motoruna hiçbir şekilde alınmamalı.
+const playerMarkets = Bot.joinModelAndOdds(
+  [],
+  oddsData("player_shots", [
+    { name: "Over 1.5", description: "Example Player", price: 1.80 },
+    { name: "Under 1.5", description: "Example Player", price: 2.00 }
+  ]),
+  match
+);
+assert.deepEqual(playerMarkets, [], "Oyuncu bahis pazarları tamamen kapsam dışı olmalı.");
+
 function totalModel(name, samples = 30) {
   return [{
     category: "Toplam Gol",
