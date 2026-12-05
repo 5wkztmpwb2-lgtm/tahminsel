@@ -1,0 +1,39 @@
+name: Tahminsel V1 - Saatlik Maçkolik ve BSD Veri Yenileme
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+permissions:
+  contents: write
+concurrency:
+  group: tahminsel-v1-data-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: V1 kodunu indir
+        uses: actions/checkout@v4
+        with:
+          ref: v1-revival
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Maçkolik arşivini ayır
+        run: node scripts/separate-mackolik-archive.js
+      - name: Fikstür ve Maçkolik geçmişini yenile
+        run: node scripts/mackolik-fixtures.js
+      - name: İstemci maç verisini hazırla
+        run: node scripts/build-client-data.js
+      - name: BSD kaynaklı geçmiş özelliklerini hesapla
+        run: node scripts/build-match-features.js
+      - name: V1 verilerini kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+actions@users.noreply.github.com"
+          git add data/latest.json data/latest-lite.json data/mackolik-archive.json data/mackolik-archive-lite.json data/mackolik-feed.json data/mackolik-health.json data/match-archive.json data/match-archive-lite.json data/match-features.json data/stats-history/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "V1 saatlik Maçkolik ve BSD veri yenilemesi"
+          git pull --rebase origin v1-revival
+          git push origin HEAD:v1-revival
