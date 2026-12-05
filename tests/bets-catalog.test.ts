@@ -455,12 +455,16 @@ describe("canonical betting vocabulary",()=>{
    expect(market).toMatchObject({verification:"unverified",timeScope:"regulation_90_plus_stoppage",selectionModel:id==="team-goal-kicks"?"team_or_total_threshold":"match_threshold",thresholdPolicy:"integer_at_least",selections:[]});
    expect(market.evidence?.some(e=>e.sourceUrl.includes("takim-kale-vurusu"))).toBe(true);
   }
-  const indexOnly=["team-tackles","team-interceptions","referee-var-review-count-over-under"];
+  const indexOnly=["team-tackles","team-interceptions"];
   for(const id of indexOnly){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
    expect(market?.verification).toBe("unverified");
    expect(market?.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.startsWith("https://www.iddaa.com/yardim/futbol"))).toBe(true);
   }
+  const varCount=INITIAL_MARKET_CATALOG.find(x=>x.id==="referee-var-review-count-over-under")!;
+  expect(varCount.verification).toBe("unverified");
+  expect(varCount.timeScope).toBeUndefined();
+  expect(varCount.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf"))).toBe(true);
   for(const id of ["first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-offsides-over-under","first-half-throw-ins","first-half-fouls-committed","first-half-team-possession"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
    expect(market?.verification).toBe("unverified");
