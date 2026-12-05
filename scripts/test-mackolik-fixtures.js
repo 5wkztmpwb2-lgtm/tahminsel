@@ -77,6 +77,24 @@ assert.equal(result.archive.matches[0].sourceProvider,"Maçkolik","Maçkolik ge�
 assert.equal(result.archive.matches[0].statistics.statisticsStatus,"missing");
 assert.equal(result.publicArchive.matches.length,1);
 
+const isolated = applyFixtures({
+ latest:{
+  matches:[],
+  history:[
+   {id:"m-history",sourceProvider:"Maçkolik"},
+   {id:"bsd-history",sourceProvider:"BSD"}
+  ],
+  stats_history:{
+   "tur.1":[{source:"Maçkolik",home:"A",away:"B"},{source:"BSD",home:"C",away:"D"}]
+  }
+ },
+ archive:{matches:[]},publicArchive:{matches:[]},rawMatches:[],leagues
+});
+assert.equal(isolated.latest.history.length,1,"Yalnızca açıkça Maçkolik olarak işaretlenen geçmiş satırı ayrılmalı.");
+assert.equal(isolated.latest.history[0].sourceProvider,"BSD","BSD geçmiş satırları korunmalı.");
+assert.equal(isolated.latest.stats_history["tur.1"].length,1,"Maçkolik istatistik geçmişi ana havuzdan ayrılmalı.");
+assert.equal(isolated.latest.stats_history["tur.1"][0].source,"BSD","BSD istatistik geçmişi korunmalı.");
+
 assert.equal(sameFixture(baseMatch,{...baseMatch,home:"Fenerbahçe",away:"Galatasaray"}),false,
   "Home/away order must never be reversed.");
 const duplicateIdRows=deduplicateMatchesById([
