@@ -1,0 +1,53 @@
+import { describe, expect, it } from "vitest";
+import {
+  reconcileGoalEventFeeds,
+  settleVerifiedFirstOrLastGoalTeam,
+  settleVerifiedFirstOrLastGoalTeamAndPeriod,
+  settleVerifiedTeamGoalsOverUnder,
+  settleVerifiedTeamToScore
+} from "../src/domain/bets/index.js";
+import type { GoalEventFeed } from "../src/domain/bets/index.js";
+
+const homeGoal = { goalId: "g1", scoringSide: "home" as const, matchMinute: 12, period: "first_half" as const, sequence: 1 };
+const awayGoal = { goalId: "g2", scoringSide: "away" as const, matchMinute: 75, period: "second_half" as const, sequence: 2 };
+const official: GoalEventFeed = {
+  sourceId: "official-feed", matchId: "m-1", authority: "official",
+  completeness: "complete", fetchedAt: "2026-12-04T00:00:00Z", events: [homeGoal, awayGoal]
+};
+const accepted = reconcileGoalEventFeeds("m-1", [official]);
+
+describe("verified goal settlement gate", () => {
+  it("settles first and last scorer markets only after official reconciliation", () => {
+    expect(settleVerifiedFirstOrLastGoalTeam(accepted, "first", "home")).toMatchObject({ status: "settled", outcome: "win", sourceIds: ["official-feed"] });
+    expect(settleVerifiedFirstOrLastGoalTeam(accepted, "last", "away").outcome).toBe("win");
+  });
+
+  it("settles scorer plus half and team-goal totals from the same verified event set", () => {
+    expect(settleVerifiedFirstOrLastGoalTeamAndPeriod(accepted, "first", "home-first_half").outcome).toBe("win");
+    expect(settleVerifiedFirstOrLastGoalTeamAndPeriod(accepted, "last", "away-second_half").outcome).toBe("win");
+    expect(settleVerifiedTeamGoalsOverUnder(accepted, "home", "first_half", 0.5, "over").outcome).toBe("win");
+    expect(settleVerifiedTeamToScore(accepted, "away", "second_half", "yes").outcome).toBe("win");
+  });
+
+  it("blocks unknown, conflicted and invalid source results before settlement", () => {
+    const unknown = reconcileGoalEventFeeds("m-1", []);
+    const conflicted = reconcileGoalEventFeeds("m-1", [official, {
+      ...official, sourceId: "other-source", authority: "secondary" as const,
+      events: [{ ...homeGoal, scoringSide: "away" as const }, awayGoal]
+    }]);
+    const invalid = reconcileGoalEventFeeds("m-1", [{ ...official, matchId: "wrong-match" }]);
+    for (const blocked of [unknown, conflicted, invalid]) {
+      expect(settleVerifiedFirstOrLastGoalTeam(blocked, "first", "home").status).toBe("blocked");
+      expect(settleVerifiedTeamGoalsOverUnder(blocked, "home", "full_time", 0.5, "over").status).toBe("blocked");
+      expect(settleVerifiedTeamToScore(blocked, "away", "full_time", "yes").status).toBe("blocked");
+    }
+  });
+
+  it("carries source identity and confidence into every settled result", () => {
+    const second = { ...official, sourceId: "official-feed-2", events: [awayGoal, homeGoal] };
+    const multi = reconcileGoalEventFeeds("m-1", [official, second]);
+    expect(settleVerifiedFirstOrLastGoalTeam(multi, "first", "home")).toMatchObject({
+      status: "settled", confidence: "multi_source_agreement", sourceIds: ["official-feed", "official-feed-2"]
+    });
+  });
+});
