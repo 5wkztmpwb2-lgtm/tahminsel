@@ -54,7 +54,7 @@ describe("experimental historical statistics model", () => {
     const observations = makeObservations();
     observations.push({ ...observations[0]!, observationId: "duplicate", evidenceId: "duplicate-evidence" });
     const result = model.predict({
-      match: { matchId: "upcoming", homeTeamId: "home", awayTeamId: "away" } as never,
+      match: { matchId: "upcoming", homeTeamId: "home", awayTeamId: "away", kickoffAt: "2026-12-10T18:00:00Z" } as never,
       selection: { marketId: "total-corners-over-under", selectionId: "over:8.5" } as never,
       observations,
     });
