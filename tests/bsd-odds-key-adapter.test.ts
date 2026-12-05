@@ -1,0 +1,52 @@
+import { describe, expect, it } from "vitest";
+import { INITIAL_MARKET_CATALOG } from "../src/domain/bets/catalog.js";
+import {
+  isBsdOddsKeyCatalogCompatible,
+  resolveBsdCoverageMarketKey,
+  resolveBsdOddsKey
+} from "../src/domain/bets/bsd-odds-key-adapter.js";
+
+describe("BSD odds key adapter", () => {
+  it("maps exact aggregate 1X2 and BTTS keys without confusing draw X with UI 0", () => {
+    expect(resolveBsdOddsKey("home_win")).toMatchObject({ status: "matched", marketId: "match-result", selectionId: "1" });
+    expect(resolveBsdOddsKey("draw")).toMatchObject({ status: "matched", marketId: "match-result", selectionId: "X" });
+    expect(resolveBsdOddsKey("away_win")).toMatchObject({ status: "matched", marketId: "match-result", selectionId: "2" });
+    expect(resolveBsdOddsKey("btts_yes")).toMatchObject({ status: "matched", marketId: "both-teams-to-score", selectionId: "yes" });
+    expect(resolveBsdOddsKey("btts_no")).toMatchObject({ status: "matched", marketId: "both-teams-to-score", selectionId: "no" });
+  });
+
+  it("maps only the observed European half goal lines", () => {
+    for (const line of [1.5, 2.5, 3.5]) {
+      expect(resolveBsdOddsKey(`over_${String(line).replace(".", "")}_goals`)).toMatchObject({
+        status: "matched", marketId: "total-goals-over-under", selectionId: "over", line
+      });
+      expect(resolveBsdOddsKey(`under_${String(line).replace(".", "")}_goals`)).toMatchObject({
+        status: "matched", marketId: "total-goals-over-under", selectionId: "under", line
+      });
+    }
+    expect(isBsdOddsKeyCatalogCompatible(resolveBsdOddsKey("over_25_goals"), INITIAL_MARKET_CATALOG)).toBe(true);
+    expect(isBsdOddsKeyCatalogCompatible(resolveBsdOddsKey("over_175_goals"), INITIAL_MARKET_CATALOG)).toBe(false);
+  });
+
+  it("recognizes coverage keys as availability only, never as a quoted selection", () => {
+    expect(resolveBsdCoverageMarketKey("1x2")).toMatchObject({
+      status: "recognized", marketId: "match-result", requiresSelectionPayload: true
+    });
+    expect(resolveBsdCoverageMarketKey("over_under_05")).toMatchObject({
+      status: "recognized", marketId: "total-goals-over-under", line: 0.5, requiresSelectionPayload: true
+    });
+  });
+
+  it("quarantines ambiguous or unsupported BSD market keys", () => {
+    expect(resolveBsdCoverageMarketKey("asian_handicap").status).toBe("quarantined");
+    expect(resolveBsdCoverageMarketKey("total_red_cards").status).toBe("quarantined");
+    expect(resolveBsdCoverageMarketKey("unseen_market").status).toBe("unknown");
+    expect(resolveBsdOddsKey("home_wins")).toMatchObject({ status: "unknown" });
+  });
+
+  it("does not turn market availability into a production prediction mapping", () => {
+    const availability = resolveBsdCoverageMarketKey("btts");
+    expect(availability.status).toBe("recognized");
+    if (availability.status === "recognized") expect(availability.requiresSelectionPayload).toBe(true);
+  });
+});
