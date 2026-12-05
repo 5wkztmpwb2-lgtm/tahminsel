@@ -46,6 +46,8 @@ export interface ExpertDataObservation {
   observationId: string;
   matchId: string;
   subjectId: string;
+  /** Historical team role within this match; required by paired match-stat baselines. */
+  teamSide?: "home" | "away";
   metricDefinitionId: string;
   metric: string;
   value: number;
