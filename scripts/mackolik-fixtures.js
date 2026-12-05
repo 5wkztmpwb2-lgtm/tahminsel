@@ -73,6 +73,9 @@ const COUNTRY_ALIASES={
  "norvec":["norvec","norway"],
  "danimarka":["danimarka","denmark"],
  "iskocya":["iskocya","scotland"],
+ "yunanistan":["yunanistan","greece"],
+ "isvicre":["isvicre","switzerland"],
+ "rusya":["rusya","russia"],
  "avrupa":["avrupa","europe","uefa","uefachampionsleague","uefaeuropaleague","uefaeuropaconferenceleague"]
 };
 function normalizeCountry(value){
@@ -88,15 +91,15 @@ const LEAGUE_ALIASES={
  "eng.3":["leagueone","eflleagueone"],
  "eng.4":["leaguetwo","eflleaguetwo"],
  "esp.1":["laliga","primera","primeraivision"],
- "esp.2":["laliga2","segundadivision"],
+ "esp.2":["laliga2","segundadivision","2lig"],
  "ger.1":["bundesliga"],
  "ger.2":["2bundesliga","zweitebundesliga"],
  "ita.1":["seriea"],"ita.2":["serieb"],
  "fra.1":["ligue1"],"fra.2":["ligue2"],
  "ned.1":["eredivisie"],"ned.2":["eerstedivisie"],
- "por.1":["primeiraliga","ligaportugal"],"por.2":["ligaportugal2"],
+ "por.1":["primeiraliga","ligaportugal","premierlig"],"por.2":["ligaportugal2"],
  "bel.1":["proleague","jupilerproleague"],
- "nor.1":["eliteserien"],"den.1":["superliga","danishsuperliga"],
+ "nor.1":["eliteserien"],"nor.2":["1ligplayoff23","1divisionplayoff23"],"swe.1":["allsvenskan","allsvenskanplayoff12firstround"],"gre.1":["superleague","superlig"],"sui.1":["superleague","superlig"],"rus.1":["premierleague","premierlig"],"den.1":["superliga","danishsuperliga"],
  "sco.1":["premiership","scottishpremiership"],"sco.2":["championship"],
  "usa.1":["mls"],"chn.1":["chinasuperleague"]
 };
