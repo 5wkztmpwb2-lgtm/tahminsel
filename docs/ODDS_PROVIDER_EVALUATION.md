@@ -214,3 +214,11 @@ Decision: add Zporsdata as an **Iddaa demo/sample-payload candidate only**. Befo
 
 Source:
 - Zporsdata public API repository README: https://github.com/zporsdata/SportsDataFeedAPI — lists the named source products, common normalized template, market/data scope and demo/key activation process.
+
+### Zporsdata freshness and demo gate (2026-12-05)
+
+The public GitHub repository for Zporsdata's feed description reports its last update as **24 October 2020**. Treat the published source list and feature claims as historical vendor statements, not confirmation of current service availability or current Iddaa coverage. The README describes a demo activation flow that requires adding the relevant demo product to an order; no public unauthenticated sample payload or field-level schema was found in that repository.
+
+Before spending money or implementing an adapter, request written confirmation that the Iddaa product is currently active and request a time-limited demo key/sample for a current Turkish fixture. Ask the vendor to identify which fields are original upstream source IDs/names versus values translated into its standardized template. Do not infer source-native identity from the product name or a field labelled "Iddaa". If the vendor cannot provide this evidence, keep the feed classified as normalized/unknown and do not create production mappings.
+
+Source freshness check: https://github.com/zporsdata/SportsDataFeedAPI (repository metadata reports last update 2020-10-24).
