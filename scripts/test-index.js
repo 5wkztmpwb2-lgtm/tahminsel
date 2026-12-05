@@ -193,18 +193,18 @@ const sameLeagueDifferentSlugs=sortingContext.renderLeagueGroups([
 {id:"league-one",date:"2026-12-03T09:00:00Z",country:"İngiltere",leagueName:"Premier League",leagueSlug:"eng.1"},
 {id:"league-two",date:"2026-12-03T10:00:00Z",country:"İngiltere",leagueName:"Premier League",leagueSlug:"nesine-england-pl"}
 ]);
-assert.equal((sameLeagueDifferentSlugs.match(/class="bot-league-group"/g)||[]).length,1,"Aynı ülke ve lig adı farklı kaynak slug'larıyla gelse de tek başlıkta birleşmeli.");
+assert.equal((sameLeagueDifferentSlugs.match(/bot-league-group/g)||[]).length,1,"Aynı ülke ve lig adı farklı kaynak slug'larıyla gelse de tek başlıkta birleşmeli.");
 const normalizedLeagueAliases=sortingContext.renderLeagueGroups([
 {id:"league-tr",date:"2026-12-03T09:00:00Z",country:"Türkiye",leagueName:"Süper Lig",leagueSlug:"tur.1"},
 {id:"league-source",date:"2026-12-03T10:00:00Z",country:"Turkiye",leagueName:"Super Lig",leagueSlug:"nesine-turkey-super-lig"}
 ]);
-assert.equal((normalizedLeagueAliases.match(/class="bot-league-group"/g)||[]).length,1,"Türkçe karakter ve boşluk farkları aynı lig grubunu bölmemeli.");
+assert.equal((normalizedLeagueAliases.match(/bot-league-group/g)||[]).length,1,"Türkçe karakter ve boşluk farkları aynı lig grubunu bölmemeli.");
 assert.ok(navigationSource.includes('normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ı/g,"i")') && navigationSource.includes('replace(/\\s+/g," ")'),"Lig gruplama normalizasyonu Unicode aksanlarını ve fazla boşlukları doğru temizlemeli.");
 const distinctLeagueNames=sortingContext.renderLeagueGroups([
 {id:"league-one",date:"2026-12-03T09:00:00Z",country:"İngiltere",leagueName:"Premier League",leagueSlug:"eng.1"},
 {id:"league-two",date:"2026-12-03T10:00:00Z",country:"İngiltere",leagueName:"Championship",leagueSlug:"eng.2"}
 ]);
-assert.equal((distinctLeagueNames.match(/class="bot-league-group"/g)||[]).length,2,"Aynı ülkedeki farklı lig adları ayrı başlıklarda kalmalı.");
+assert.equal((distinctLeagueNames.match(/bot-league-group/g)||[]).length,2,"Aynı ülkedeki farklı lig adları ayrı başlıklarda kalmalı.");
 assert.ok(navigationSource.includes("hasResolvedLeague(match)"), "Nesine fikstüründe ülke/lig bilgisi çözülmeden maç gösterilmemeli.");
 assert.ok(navigationSource.includes('leagueGroupPart(country)+"|"+leagueGroupPart(league)'), "Lig grupları kaynak slug yerine normalize ülke ve lig adıyla birleştirilmeli.");
 for (const view of ["systemStatus","bot","coupons","dataPool"]) assert.ok(html.includes("data-view=\"" + view + "\""), "Ana sekme eksik: " + view);
