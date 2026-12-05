@@ -4,7 +4,7 @@ export type MarketFamily =
   | "match_result" | "double_chance" | "half_time_full_time" | "half_result_and_btts"
   | "both_teams_to_score" | "goals" | "half_goals" | "other_score"
   | "corners" | "cards" | "offsides" | "shots" | "throw_ins"
-  | "fouls" | "passes" | "possession" | "var" | "goal_method" | "goal_time" | "odd_even" | "team_stats" | "team_goals" | "first_last_goal" | "match_events" | "live_match";
+  | "fouls" | "passes" | "possession" | "player_stats" | "var" | "goal_method" | "goal_time" | "odd_even" | "team_stats" | "team_goals" | "first_last_goal" | "match_events" | "live_match";
 export interface RuleEvidence {
   bookmaker: Bookmaker; sourceUrl: string; checkedAt: string; sourceVersion?: string; notes?: string;
 }
@@ -20,7 +20,7 @@ export interface CanonicalMarket {
   /** Reusable semantic outcomes for dynamic thresholds; the numeric threshold arrives separately per source option. */
   selectionTemplates?: CanonicalSelection[];
   /** Dynamic operator choices (team/total thresholds, percentages or handicaps) are not fabricated as static outcomes. */
-  selectionModel?: "team_or_total_threshold" | "team_threshold" | "match_threshold" | "percentage_threshold";
+  selectionModel?: "team_or_total_threshold" | "team_threshold" | "match_threshold" | "percentage_threshold" | "player_threshold";
   thresholdPolicy?: "integer_at_least" | "percentage_point";
   /** Official settlement clock; the provider may expose a different period only with separate evidence. */
   timeScope?: "regulation_90_plus_stoppage" | "first_half_plus_stoppage" | "regulation_plus_extra_time" | "regulation_plus_extra_time_and_shootout";
