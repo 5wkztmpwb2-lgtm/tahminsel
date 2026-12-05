@@ -79,7 +79,8 @@ export function isBsdOddsKeyCatalogCompatible(
 ): boolean {
   if (resolution.status !== "matched") return false;
   const market = catalog.find((item) => item.id === resolution.marketId);
-  if (!market) return false;
+  if (!market || market.verification !== "verified") return false;
+  if (market.selections.length === 0 || market.selections.some(selection => selection.verification !== "verified" || selection.evidence.length === 0)) return false;
   if (market.linePolicy === "european_half") {
     return resolution.line !== undefined && Number.isInteger(resolution.line * 2) && resolution.line > 0;
   }
