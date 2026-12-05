@@ -38,12 +38,9 @@ const healthy = buildProviderHealth({
   },
   now: new Date("2026-12-04T00:00:00Z")
 });
-assert.ok(["nesine","bsd","iddaa","bilyoner"].every(key => healthy.providers[key].status === "success"));
-assert.equal(healthy.providers.oley.status, "unknown");
-assert.equal(healthy.providers.misli.status, "unknown");
-assert.match(healthy.providers.oley.detail, /collector etkin değil/);
+assert.ok(["nesine","bsd"].every(key => healthy.providers[key].status === "success"));
+assert.deepEqual(Object.keys(healthy.providers).sort(), ["bsd","nesine"], "Only Nesine and BSD are tracked as active sources.");
 assert.equal(healthy.providers.nesine.markets, 2);
-assert.equal(healthy.providers.bilyoner.outcomes, 4);
 
 const staleProvider = buildProviderHealth({
   odds,
@@ -56,16 +53,14 @@ assert.equal(staleProvider.providers.nesine.ageMinutes, 46);
 
 
 const failed = buildProviderHealth({
-  odds: {...odds, failures:[{sourceProvider:"Bilyoner",error:"HTTP 503"}]},
-  outcomes: {...{
-    NESINE_OUTCOME:"success", BSD_OUTCOME:"success", IDDAA_OUTCOME:"success", BILYONER_OUTCOME:"failure"
-  }},
+  odds: {...odds, failures:[{sourceProvider:"Nesine",error:"HTTP 503"}]},
+  outcomes: {NESINE_OUTCOME:"failure", BSD_OUTCOME:"success"},
   previous: healthy,
   now: new Date("2026-12-04T00:15:00Z")
 });
-assert.equal(failed.providers.bilyoner.status, "warning");
-assert.match(failed.providers.bilyoner.detail, /HTTP 503/);
-assert.equal(failed.providers.bilyoner.lastSuccessfulAt, healthy.providers.bilyoner.lastSuccessfulAt);
+assert.equal(failed.providers.nesine.status, "warning");
+assert.match(failed.providers.nesine.detail, /HTTP 503/);
+assert.equal(failed.providers.nesine.lastSuccessfulAt, healthy.providers.nesine.lastSuccessfulAt);
 
 const partialFailure = buildProviderHealth({
   odds: {...odds, failures:[{sourceProvider:"Nesine",error:"Bir fikstürün oranları alınamadı"}]},
@@ -110,13 +105,13 @@ const noFixtureWindow = buildProviderHealth({
   outcomes: {NESINE_OUTCOME:"success"},
   now: new Date("2026-12-04T00:45:00Z")
 });
-const unmatchedBilyoner = buildProviderHealth({
-  odds: {results:[],failures:[],bilyoner:{fetchedAt:"2026-12-04T00:50:00Z",eventsSeen:12,matchedFixtures:0}},
-  outcomes: {BILYONER_OUTCOME:"success"},
+const unmatchedNesine = buildProviderHealth({
+  odds: {results:[],failures:[],nesine:{fetchedAt:"2026-12-04T00:50:00Z",eventsSeen:12,matchedFixtures:0}},
+  outcomes: {NESINE_OUTCOME:"success"},
   now: new Date("2026-12-04T00:50:00Z")
 });
-assert.equal(unmatchedBilyoner.providers.bilyoner.status,"warning",
-  "Sağlayıcı bülteni döndürse bile hiçbir Tahminsel fikstürüyle eşleşmediyse uyarı verilmeli.");
+assert.equal(unmatchedNesine.providers.nesine.status,"warning",
+  "Nesine bülteni dönse bile hiçbir Tahminsel fikstürüyle eşleşmediyse uyarı verilmeli.");
 
 assert.equal(noFixtureWindow.providers.nesine.status, "success",
   "Sorgulanacak fikstür yoksa kaynak hatalı sayılmamalı.");
