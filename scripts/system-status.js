@@ -78,26 +78,29 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
   const bsdHealthy = bsdAge.status === "success" && bsd.authenticated === true &&
     bsd.eventsEndpoint?.success === true;
 
-  const fallbackHealthy = espnHealthy && bsdHealthy;
-  const sourcesDetail = [
-    "ESPN: " + (espnHealthy ? espnTotal + " istekte " + espnFailed + " hata" : "güncellik veya istek başarı kontrolü başarısız"),
-    "BSD: " + (bsdHealthy ? "kimlik doğrulama ve fikstür uç noktası başarılı" : "bağlantı veya fikstür kontrolü güncel değil")
-  ].join(" · ");
   sources.push({
-    id: "fallback",
-    label: "ESPN + BSD yedek kaynakları",
-    status: fallbackHealthy ? "success" : "warning",
-    checkedAt: newestTimestamp(latest.updated_at, bsd.checkedAt),
-    detail: sourcesDetail
+    id: "espn",
+    label: "ESPN yedek maç kaynağı",
+    status: espnHealthy ? "success" : "warning",
+    checkedAt: latest.updated_at || null,
+    detail: "ESPN: " + (espnHealthy ? espnTotal + " istekte " + espnFailed + " hata" : "güncellik veya istek başarı kontrolü başarısız")
+  });
+  sources.push({
+    id: "bsd",
+    label: "BSD veri ve istatistik kaynağı",
+    status: bsdHealthy ? "success" : "warning",
+    checkedAt: bsd.checkedAt || null,
+    detail: bsdHealthy
+      ? "Kimlik doğrulama ve fikstür uç noktası başarılı; bahis oranı sağlayıcısı değildir."
+      : "BSD bağlantı veya fikstür kontrolü güncel değil."
   });
 
   const providerStatuses = data.providerHealth?.providers;
-  const expectedProviders = ["nesine","bsd"];
+  const expectedProviders = ["nesine"];
   const recordedProviderKeys = new Set();
   if (providerStatuses && typeof providerStatuses === "object") {
     for (const [key, provider] of Object.entries(providerStatuses)) {
-      if (key !== "bsd" && !PROVIDERS[key]?.enabled) continue;
-      if (key !== "bsd" && PROVIDERS[key]?.role !== "bookmaker_markets_odds") continue;
+      if (!PROVIDERS[key]?.enabled || PROVIDERS[key]?.role !== "bookmaker_markets_odds") continue;
       recordedProviderKeys.add(key);
       const status = provider?.status === "success" ? "success" :
         provider?.status === "warning" ? "warning" : "unknown";
