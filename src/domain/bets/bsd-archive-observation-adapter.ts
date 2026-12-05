@@ -78,10 +78,8 @@ export function mapBsdArchiveRecordToObservations(
     for (const period of periodPaths) {
       const [homePath, awayPath] = period.fields;
       if (!homePath || !awayPath) continue;
-      const normalizedHomePath = homePath.replace(/^stats\\./, "");
-      const normalizedAwayPath = awayPath.replace(/^stats\\./, "");
-      const homeValue = readCount(record.sections.stats, normalizedHomePath);
-      const awayValue = readCount(record.sections.stats, normalizedAwayPath);
+      const homeValue = readCount(record.sections.stats, homePath);
+      const awayValue = readCount(record.sections.stats, awayPath);
       if (homeValue === null || awayValue === null) continue;
       for (const [side, subjectId, value] of [
         ["home", homeId, homeValue], ["away", awayId, awayValue],
