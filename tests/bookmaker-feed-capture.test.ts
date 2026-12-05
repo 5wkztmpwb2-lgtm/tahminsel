@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {BettingMappingRegistry, captureBookmakerSnapshot} from "../src/domain/bets/index.js";
+import {BettingMappingRegistry, captureBookmakerSnapshot, createProductionBettingMappingRegistry} from "../src/domain/bets/index.js";
 import type {CanonicalMarket,SourceMarketLabel} from "../src/domain/bets/index.js";
 
 const evidence={bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol",checkedAt:"2026-12-04T00:00:00Z"};
