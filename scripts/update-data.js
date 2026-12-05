@@ -742,7 +742,7 @@ async function main() {
     matches: archiveMatches
   };
 
-  // Yalnızca takım/maç istatistikleri arşivlenir; oyuncu verisi kapsam dışıdır.
+  // Yalnızca takım ve maç istatistikleri arşivlenir.
   writeJSONFile(ARCHIVE_FILE, archive);
 
   // Her biten karşılaşma bağımsız bir JSON dosyası olarak saklanır.
