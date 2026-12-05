@@ -32,6 +32,10 @@ describe("BSD API client", () => {
   it("rejects missing credentials, unsafe paths, and non-HTTPS API roots", async () => {
     expect(() => createBsdApiClient({ token: " " })).toThrow();
     expect(() => createBsdApiClient({ token: "x", baseUrl: "http://sports.bzzoiro.com/api/v2/" })).toThrow();
+    expect(() => createBsdApiClient({ token: "x", baseUrl: "https://evil.example/api/v2/" })).toThrow();
+    expect(() => createBsdApiClient({ token: "x", baseUrl: "https://user:pass@sports.bzzoiro.com/api/v2/" })).toThrow();
+    expect(() => createBsdApiClient({ token: "x", baseUrl: "https://sports.bzzoiro.com:8443/api/v2/" })).toThrow();
+    expect(() => createBsdApiClient({ token: "x", baseUrl: "https://sports.bzzoiro.com/api/v2/?redirect=1" })).toThrow();
     const client = createBsdApiClient({ token: "x" });
     await expect(client.get("https://evil.example/events/")).rejects.toThrow();
     await expect(client.get("/../private")).rejects.toThrow();
