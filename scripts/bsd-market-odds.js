@@ -6,7 +6,7 @@ const BASE = "https://sports.bzzoiro.com/api/v2";
 const API_KEY = process.env.BSD_API_KEY;
 const HOURS_AHEAD = 72;
 const RETRY_AFTER_MS = 60 * 60 * 1000;
-const PARSER_VERSION = 9;
+const PARSER_VERSION = 10;
 
 const dataDir = path.join(process.cwd(), "data");
 const latestPath = path.join(dataDir, "latest.json");
@@ -182,7 +182,7 @@ function normalizeMarket(row, match) {
   else if (/^(over under|overunder|total goals|goals total|toplam gol|gol sayisi|gol alt ust)$/.test(raw) || /over.?under|total.?goals|goals_total|totale.*gol|total.*goles|gesamt.*tore|toplam gol|gol sayisi/.test(raw)) {
     key = suffix ? "alternate_totals" + suffix : "alternate_totals";
     if (point == null) {
-      const matchLine = raw.match(/(?:over.?under|total.?goals|goals_total|total.?goles|toplam.?gol|gol.?sayisi)[ _-]?(\\d{1,2})(?:[._-]?(\\d))?/);
+      const matchLine = raw.match(/(?:over.?under|total.?goals|goals_total|total.?goles|toplam.?gol|gol.?sayisi)[ _-]?(\d{1,2})(?:[._-]?(\d))?/);
       if (matchLine) {
         const whole = matchLine[1];
         const decimal = matchLine[2];
