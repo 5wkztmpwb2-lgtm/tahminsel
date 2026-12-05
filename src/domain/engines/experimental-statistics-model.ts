@@ -4,7 +4,7 @@ import type {
 
 const MINIMUM_MATCHES = 10;
 
-const MARKET_FEATURES: Readonly<Record<string, { metric: string; period: "first_half" | "full_time" }>> = {
+const MARKET_FEATURES: Readonly<Record<string, { metric: string; period: "first_half" | "second_half" | "full_time" }>> = {
   "total-corners-over-under": { metric: "corners", period: "full_time" },
   "first-half-corners-over-under": { metric: "corners", period: "first_half" },
   "first-half-shots-over-under": { metric: "shots", period: "first_half" },
@@ -15,6 +15,7 @@ const MARKET_FEATURES: Readonly<Record<string, { metric: string; period: "first_
   "first-half-offsides-over-under": { metric: "offsides", period: "first_half" },
   "total-fouls": { metric: "fouls", period: "full_time" },
   "first-half-fouls-committed": { metric: "fouls", period: "first_half" },
+  "second-half-fouls-committed": { metric: "fouls", period: "second_half" },
 };
 
 const SUPPORTED_MARKETS = [
@@ -28,6 +29,7 @@ const SUPPORTED_MARKETS = [
   "first-half-offsides-over-under",
   "total-fouls",
   "first-half-fouls-committed",
+  "second-half-fouls-committed",
 ] as const;
 
 function parseSelection(selectionId: string): { side: "over" | "under"; line: number } | null {
