@@ -275,7 +275,7 @@
     if(/en cok gol/.test(name))return DEFINITIONS.find(x=>x.key==="most_goals_half");
     if(/penalti.*(verilir|award)|penalty awarded/.test(name))return DEFINITIONS.find(x=>x.key==="penalty_awarded");
     if(/penalti.*gol|penalty.*scored/.test(name))return DEFINITIONS.find(x=>x.key==="penalty_scored");
-    if(/kirmizi kart/.test(name))return DEFINITIONS.find(x=>x.key==="red_card");
+    if(/^(?:mac)?ta? ?kirmizi kart(?: cikar)?$|^red card(?: shown)?$/.test(name))return DEFINITIONS.find(x=>x.key==="red_card");
     if(/kendi kalesine|own goal/.test(name))return DEFINITIONS.find(x=>x.key==="own_goal");
     if(/geri donus|comeback/.test(name))return DEFINITIONS.find(x=>x.key==="comeback_win");
     if(/ev sahibi.*iki yari.*(kazan|galip)/.test(name))return DEFINITIONS.find(x=>x.key==="home_win_both_halves");
