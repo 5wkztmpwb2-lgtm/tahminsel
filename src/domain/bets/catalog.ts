@@ -138,7 +138,7 @@ export const HALF_TIME_FULL_TIME_MARKET:CanonicalMarket={
  ] as const).map(([id,labelTr])=>({id,labelTr,verification:"verified" as const,evidence:hftEvidence})),
 };
 const firstHalfResultBttsEvidence = [
- {bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/ilk-yari-sonucu-ve-karsilikli-gol-7449",checkedAt:"2026-12-05T00:00:00Z",notes:"Resmî iddaa sayfası 45 dakika + kayıp zaman kapsamını ve altı seçeneği tanımlar. 2 ve Yok satırındaki açıklama metninde ev sahibi ifadesi geçse de seçim kodu 2, deplasman sonucudur."},
+ {bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/ilk-yari-sonucu-ve-karsilikli-gol-7449",checkedAt:"2026-12-05T19:40:00+03:00",notes:"Resmî iddaa sayfası 45 dakika + kayıp zaman kapsamını ve altı seçeneği tanımlar. Ancak 2 ve Yok seçeneğinin açıklama metni Ev Sahibi derken aynı sayfadaki 2 kodu Deplasman anlamına gelir; bu tek seçeneğin semantiği çelişkili olduğundan 2-no doğrulanmış kabul edilmez."},
  {bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol",checkedAt:"2026-12-05T00:00:00Z",notes:"Nesine resmî futbol programı ilk yarı sonucu ve ilk yarı karşılıklı gol birleşik marketini altı seçenekle listeler."},
 ];
 export const FIRST_HALF_RESULT_MARKET:CanonicalMarket={
@@ -148,8 +148,8 @@ export const FIRST_HALF_RESULT_MARKET:CanonicalMarket={
 };
 export const FIRST_HALF_RESULT_AND_BTTS:CanonicalMarket={
  id:"first-half-result-and-btts",family:"half_result_and_btts",labelTr:"İlk Yarı Sonucu ve İlk Yarı Karşılıklı Gol",
- verification:"verified",evidence:firstHalfResultBttsEvidence,
- selections:selections([["1-yes","1 ve Var"],["1-no","1 ve Yok"],["X-yes","0 ve Var"],["X-no","0 ve Yok"],["2-yes","2 ve Var"],["2-no","2 ve Yok"]]).map(selection=>({...selection,verification:"verified" as const,evidence:firstHalfResultBttsEvidence})),
+ verification:"conflicted",evidence:firstHalfResultBttsEvidence,
+ selections:selections([["1-yes","1 ve Var"],["1-no","1 ve Yok"],["X-yes","0 ve Var"],["X-no","0 ve Yok"],["2-yes","2 ve Var"],["2-no","2 ve Yok"]]).map(selection=>({...selection,verification:(selection.id==="2-no"?"conflicted":"verified") as const,evidence:firstHalfResultBttsEvidence})),
 };
 export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  HALF_TIME_FULL_TIME_MARKET,FIRST_HALF_RESULT_MARKET,FIRST_HALF_RESULT_AND_BTTS,
