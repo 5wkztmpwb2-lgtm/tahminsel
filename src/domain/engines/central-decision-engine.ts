@@ -32,6 +32,12 @@ export interface CentralDecisionResult {
   warnings: readonly string[];
 }
 
+const DISABLED_PLAYER_MARKET_IDS = new Set([
+  "player-goals", "player-assists", "player-shots", "player-shots-on-target",
+  "player-passes", "player-tackles", "player-cards", "player-offsides",
+  "player-saves", "first-goalscorer", "last-goalscorer",
+]);
+
 const OWNED_MARKETS: Record<ExpertBotId, ReadonlySet<string>> = {
   "goals-and-result": new Set([
     "match-result", "double-chance", "half-time-full-time",
@@ -70,7 +76,7 @@ export function runCentralDecisionEngine(
   );
   for (const marketId of unownedMarketIds) {
     const market = catalogById.get(marketId);
-    warnings.push(market?.family === "player"
+    warnings.push(market?.family === "player" || DISABLED_PLAYER_MARKET_IDS.has(marketId)
       ? `player_betting_market_disabled:${marketId}`
       : `market_without_specialist_owner:${marketId}`);
   }
