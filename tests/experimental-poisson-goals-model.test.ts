@@ -73,6 +73,20 @@ describe("experimental Poisson goals model", () => {
     expect(prediction?.rationaleCodes).toContain("independent_poisson_baseline");
   });
 
+  it("accepts canonical BSD primary-provider goal observations for diagnostic backtests", () => {
+    const model = createExperimentalPoissonGoalsModel();
+    const context = buildContext();
+    const bsdContext = {
+      ...context,
+      observations: context.observations.map(item => ({
+        ...item,
+        authority: "primary_provider" as const,
+        sourceId: "bsd-archive",
+      })),
+    };
+    expect(model.predict(bsdContext)).not.toBeNull();
+  });
+
   it("calculates BTTS and European half-goal total selections", () => {
     const model = createExperimentalPoissonGoalsModel();
     const context = buildContext();
