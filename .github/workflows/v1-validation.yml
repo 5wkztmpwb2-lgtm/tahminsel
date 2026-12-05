@@ -20,6 +20,8 @@ jobs:
       - run: node --check scripts/update-data.js
       - run: node --check scripts/bot-decisions.js
       - run: node --check scripts/mackolik-fixtures.js
+      - run: node --check scripts/separate-mackolik-archive.js
+      - run: node scripts/test-separate-mackolik-archive.js
       - run: node scripts/test-mackolik-fixtures.js
       - run: node scripts/test-bot-decisions.js
       - run: npm test
