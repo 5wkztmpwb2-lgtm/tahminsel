@@ -7,6 +7,8 @@ on:
     paths:
       - index.html
       - scripts/publish-pool-stats.mjs
+      - scripts/publish-market-readiness.ts
+      - src/domain/bets/**
       - .github/workflows/tahminsel-pages.yml\n      - .github/workflows/bsd-ten-league-backfill.yml
   workflow_dispatch:
 
@@ -36,6 +38,8 @@ jobs:
           node-version: 22
       - name: Install PostgreSQL client
         run: npm install --no-save pg
+      - name: Generate market mapping readiness report
+        run: npm run report:market-readiness
       - name: Read live Supabase archive counts
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
@@ -45,7 +49,7 @@ jobs:
       - name: Prepare dashboard site
         run: |
           mkdir -p _site
-          cp index.html pool-stats.json _site/
+          cp index.html pool-stats.json market-readiness.json _site/
       - name: Upload dashboard
         uses: actions/upload-pages-artifact@v3
         with:
