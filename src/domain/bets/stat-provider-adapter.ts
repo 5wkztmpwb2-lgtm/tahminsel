@@ -12,7 +12,7 @@ export interface StatProviderMapping {
   providerId: StatProviderId;
   metric: ReconciledStatMetric;
   definitionId: string;
-  authority: "official" | "secondary";
+  authority: "official" | "primary_provider" | "secondary";
   verification: "verified" | "unverified";
   fields: {
     firstHalf: string | readonly string[];
@@ -90,7 +90,7 @@ export function normalizeStatProviderSnapshot(
   if (!["sofascore", "livesport", "mackolik", "sports_bzzoiro", "official_match_report", "custom"].includes(mapping.providerId) ||
       !["corners", "shots", "shots_on_target", "fouls", "yellow_cards", "red_cards", "offsides"].includes(mapping.metric) ||
       typeof mapping.definitionId !== "string" || !mapping.definitionId.trim() ||
-      (mapping.authority !== "official" && mapping.authority !== "secondary") ||
+      (mapping.authority !== "official" && mapping.authority !== "primary_provider" && mapping.authority !== "secondary") ||
       !mapping.fields ||
       !(typeof mapping.fields.firstHalf === "string" ? validPath(mapping.fields.firstHalf) : Array.isArray(mapping.fields.firstHalf) && mapping.fields.firstHalf.length > 0 && mapping.fields.firstHalf.every(validPath)) ||
       !(typeof mapping.fields.fullTime === "string" ? validPath(mapping.fields.fullTime) : Array.isArray(mapping.fields.fullTime) && mapping.fields.fullTime.length > 0 && mapping.fields.fullTime.every(validPath)))
