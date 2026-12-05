@@ -8,7 +8,7 @@ const latest=read("latest.json",{matches:[],stats_history:{}});
 const features=read("match-features.json",{features:{}});
 const archive=read("match-archive.json",{matches:[]});
 const oddsData=read("market-odds.json",{results:[]});
-const MODEL_VERSION="all-markets-v3";
+const MODEL_VERSION="bsd-only-history-v4";
 const { repairNesineSnapshotMarketNames } = require("./market-name-repair.js");
 const { hasRealOdds, matchKey: botPickMatchKey, uniqueRowsForMatch } = require("./bot-pick-output.js");
 const { picksForMatchReview } = require("./match-review.js");
@@ -19,7 +19,7 @@ const {getIstanbulDayWindow}=require("./istanbul-day-window.js");
 const couponMappingDiagnostics = { matches: 0, modelPicks: {}, providerRows: {}, sameTypeRows: {}, matchedRows: {}, unmatchedExamples: [] };
 const file=read("bot-performance.json",{version:2,modelVersion:MODEL_VERSION,generatedAt:null,snapshots:[]});
 file.snapshots=(Array.isArray(file.snapshots)?file.snapshots:[]).filter(row=>!/(player|oyuncu|gol atar|asist|kart gorur)/i.test([row.marketKey,row.settlementMarketKey,row.market,row.description].filter(Boolean).join(" ")));
-if(file.modelVersion!==MODEL_VERSION){file.snapshots=[];file.modelVersion=MODEL_VERSION;file.version=2;}
+if(file.modelVersion!==MODEL_VERSION){file.snapshots=file.snapshots.filter(row=>row.status==="settled"&&String(row.probabilitySource||"").includes("Tahminsel"));file.modelVersion=MODEL_VERSION;file.version=2;}
 const poisson=(lambda,k)=>{let p=Math.exp(-lambda);for(let i=1;i<=k;i++)p*=lambda/i;return p;};
 const clamp=(v,max)=>Math.max(.01,Math.min(max,v));
 function norm(v){return String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]/g,"");}
@@ -732,7 +732,7 @@ console.log("MAÇ SONU EŞLEŞTİRME TEŞHİSİ", JSON.stringify({
  settledSnapshots: file.snapshots.filter(row => row.status === "settled").slice(0, 12).map(row => ({ id: row.matchId, home: row.home, away: row.away, kickoff: row.kickoff, market: row.market }))
 }));
 console.log("TAHMİNSEL MODEL-ORAN EŞLEŞTİRME TEŞHİSİ", JSON.stringify(couponMappingDiagnostics));
-write("bot-performance-summary.json",{version:3,generatedAt:file.generatedAt,summary:file.summary,categoryStats,marketStats,recent,matchReviews});
+write("bot-performance-summary.json",{version:3,modelVersion:MODEL_VERSION,generatedAt:file.generatedAt,summary:file.summary,categoryStats,marketStats,recent,matchReviews});
 write("bot-picks.json",{version:1,generatedAt:new Date().toISOString(),date:todayDate,timezone:"Europe/Istanbul",matchCount:upcomingPicksByMatch.size,picks:botPicks});
 write("bot-performance.json",file);
 console.log("ANLAMI DOĞRULANMAYAN SAĞLAYICI TAHMİNLERİ FİLTRELENDİ:",filteredUnrecognizedProviderPicks);
