@@ -6,11 +6,7 @@ const path = require("node:path");
 const ROOT = path.join(process.cwd(), "data");
 const PROVIDERS = [
   { key: "nesine", label: "Nesine", source: "Nesine", env: "NESINE_OUTCOME", summary: "nesine" },
-  { key: "bsd", label: "BSD", source: "BSD", env: "BSD_OUTCOME", summary: "bsd" },
-  { key: "iddaa", label: "İddaa", source: "iddaa", env: "IDDAA_OUTCOME", summary: "iddaa" },
-  { key: "bilyoner", label: "Bilyoner", source: "Bilyoner", env: "BILYONER_OUTCOME", summary: "bilyoner" },
-  { key: "oley", label: "Oley", source: "Oley", env: "OLEY_OUTCOME", summary: "oley", enabled: false },
-  { key: "misli", label: "Misli", source: "Misli", env: "MISLI_OUTCOME", summary: "misli", enabled: false }
+  { key: "bsd", label: "BSD", source: "BSD", env: "BSD_OUTCOME", summary: "bsd" }
 ];
 
 function readJson(file, fallback = {}) {

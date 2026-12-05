@@ -92,11 +92,11 @@ const providerStatusData = {
   }
 };
 const providerStatus = buildStatus({ now, data: providerStatusData, runs: [] });
-assert.equal(providerStatus.overallStatus, "unknown", "Oley ve Misli sağlık kaydı doğrulanana kadar genel durum yeşil olmamalı.");
-assert.equal(providerStatus.sources.find(item => item.id === "odds_oley").status, "unknown");
-assert.equal(providerStatus.sources.find(item => item.id === "odds_misli").status, "unknown");
+assert.equal(providerStatus.sources.filter(item => item.id.startsWith("odds_")).length, 2,
+  "Only Nesine and BSD may appear as active odds data sources.");
 assert.equal(providerStatus.sources.find(item => item.id === "odds_nesine").status, "success");
-assert.equal(providerStatus.sources.find(item => item.id === "odds_bilyoner").detail, "5 maç kaydı.");
+assert.equal(providerStatus.sources.some(item => ["odds_iddaa","odds_bilyoner","odds_oley","odds_misli"].includes(item.id)), false,
+  "Disabled bookmakers must be hidden even if stale health records remain.");
 const missingProviderStatus = buildStatus({ now, data: healthyData, runs: [] });
 assert.equal(missingProviderStatus.sources.find(item => item.id === "odds_nesine").status, "unknown");
 assert.equal(missingProviderStatus.overallStatus, "unknown",
@@ -115,9 +115,9 @@ const failedProviderStatus = buildStatus({
   },
   runs: []
 });
-assert.equal(failedProviderStatus.sources.find(item => item.id === "odds_iddaa").status, "warning");
-assert.equal(failedProviderStatus.overallStatus, "warning",
-  "Tek bir bahis sağlayıcısındaki hata sistem durumunda görünür kalmalı.");
+assert.equal(failedProviderStatus.sources.find(item => item.id === "odds_nesine").status, "success");
+assert.equal(failedProviderStatus.sources.some(item => item.id === "odds_iddaa"), false,
+  "Disabled iddaa must not affect system health.");
 
 const staleFixtures = buildStatus({
   now,

@@ -18,7 +18,7 @@
 
 ## Field-level ownership
 - Fixtures, kickoff and match status: BSD primary only.
-- Bookmaker markets and odds: Nesine primary; iddaa.com remains the only configured secondary fallback. Bilyoner, Oley and Misli are disabled. BSD odds observations, when present, remain a separate non-bookmaker feed and cannot replace the Nesine/fallback bookmaker record in coupon selection.
+- Bookmaker markets and odds: Nesine is the sole enabled bookmaker source. iddaa.com, Bilyoner, Oley and Misli are disabled and must not be polled or used for new odds. BSD odds observations remain a separate non-bookmaker feed and cannot replace Nesine prices in coupon selection.
 - No provider may overwrite another provider's odds. Every price and selection retains its own provider and bookmaker identity.
 - Match/team/player statistics: provider-specific field ownership registry. BSD team statistics are enabled only for Denmark Superliga (`den.1`) and Norway Eliteserien (`nor.1`) through the authenticated `/events/{id}/stats/` and `/events/{id}/` endpoints (team stats and half-time scores); all other leagues remain disabled until their own coverage benchmark passes.
 - xG/xA and other model-derived metrics: keep provider/model namespaces separate. Never average unlike models or overwrite one provider's metric with another.
@@ -43,8 +43,7 @@
 ## Candidate provider status
 - BSD: primary for fixtures, kickoff and match status; approved team-stat enrichment for `den.1`, `nor.1`, `swe.2`, `ned.2` and `por.2` only. Preserve the league-scoped allowlist.
 - Nesine: primary bookmaker-market collector and preferred odds source.
-- iddaa.com: separately identified bookmaker-market fallback.
-- Bilyoner, Oley and Misli: disabled by product decision; do not collect new records from these providers.
+- iddaa.com, Bilyoner, Oley and Misli: disabled by product decision; do not collect new records from these providers.
 - Oley and Misli: planned fallbacks; disabled until a stable, permitted collector and coverage tests are completed. A record from one source must never suppress collection from another source for the same fixture.
 - The Odds API: optional secondary bookmaker aggregator for Denmark Superliga (`soccer_denmark_superliga`) and Norway Eliteserien (`soccer_norway_eliteserien`), `h2h`, `spreads` and `totals` markets only. Requires `THE_ODDS_API_KEY`; collector is rate-limited to one refresh per league every 8 hours. Keep all returned bookmaker records under `sourceProvider: TheOddsAPI`.
 - Open Matchday CSV history: score/result history for supported leagues. Its Denmark/Norway rows often lack detailed stats; BSD fills only fields it actually returns, preserving existing values and nulls.
