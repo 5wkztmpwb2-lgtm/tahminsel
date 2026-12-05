@@ -16,6 +16,11 @@ const pool = new Pool({
   idleTimeoutMillis: 10_000
 });
 
+const archiveExecutor = {
+  query: (sql: string, values?: readonly unknown[]) =>
+    pool.query(sql, values ? [...values] : undefined)
+};
+
 try {
   const metrics = new Map<string, number>();
   const periods = new Map<string, number>();
@@ -25,7 +30,7 @@ try {
   let mappedRecords = 0;
   let observationCount = 0;
   for (;;) {
-    const page = await readBsdArchiveObservationPage(pool, { limit: 1000, offset });
+    const page = await readBsdArchiveObservationPage(archiveExecutor, { limit: 1000, offset });
     scannedRecords += page.scannedRecords;
     mappedRecords += page.mappedRecords;
     observationCount += page.observations.length;
