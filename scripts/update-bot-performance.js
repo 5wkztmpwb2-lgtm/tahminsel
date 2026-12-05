@@ -490,7 +490,8 @@ for (const item of matches) {
 }
 const archiveHistoryByLeague = new Map();
 for (const item of archive.matches || []) {
- if (!item.completed || !item.leagueSlug || item.statistics?.statisticsStatus !== "available") continue;
+ const providers=[item.sourceProvider,item.fixtureSource,item.bsdEventId?"BSD":null,...(Array.isArray(item.sourceProviders)?item.sourceProviders:[])].filter(Boolean).map(value=>String(value).toLowerCase());
+ if (!providers.includes("bsd") || !item.completed || !item.leagueSlug || item.statistics?.statisticsStatus !== "available") continue;
  const row = {
   date:String(item.date||"").slice(0,10), home:item.home, away:item.away,
   ft_home:item.homeScore, ft_away:item.awayScore, ht_home:null, ht_away:null
@@ -529,7 +530,7 @@ for(const m of candidateMatches){
  // Başlamamış tüm maçlar için, başlama saatine bakılmaksızın tercih üretilir.
  if(kickoff-Date.now()<=PICK_CUTOFF_MS){skippedInsideCutoff++;continue;}
  const feature=features.features?.[String(m.id)]||null;
- const baseRows=latest.stats_history?.[m.leagueSlug]||[];
+ const baseRows=(latest.stats_history?.[m.leagueSlug]||[]).filter(row=>row&&(row.bsd_stats_source==="BSD"||row.sourceProvider==="BSD"||row.source==="BSD"));
  const archiveRows=(archiveHistoryByLeague.get(m.leagueSlug)||[]).filter(x=>String(x.date)<String(m.date||"").slice(0,10));
  const historyMap=new Map();
  for(const row of [...baseRows,...archiveRows]){const k=[String(row.date||"").slice(0,10),norm(row.home),norm(row.away)].join("|");historyMap.set(k,{...(historyMap.get(k)||{}),...row});}
