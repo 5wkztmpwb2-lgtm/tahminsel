@@ -24,6 +24,7 @@ jobs:
       - run: node --check scripts/system-status.js
       - run: node --check scripts/mackolik-fixtures.js
       - run: node --check scripts/nesine-market-odds.js
+      - run: node --check scripts/generate-coupons.js
       - run: node --check scripts/separate-mackolik-archive.js
       - run: node scripts/test-separate-mackolik-archive.js
       - run: node scripts/test-mackolik-fixtures.js
