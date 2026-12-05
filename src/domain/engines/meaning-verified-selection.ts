@@ -75,3 +75,12 @@ export function resolveProductionMeaningSelections(
 export function isRuntimeIssuedMeaningSelection(value: unknown): value is MeaningVerifiedSelection {
   return typeof value === "object" && value !== null && issuedSelections.has(value);
 }
+
+/** Test-only issuer for isolated specialist-engine fixtures; unavailable outside Vitest. */
+export function issueMeaningSelectionForTests<T extends MeaningVerifiedSelection>(selection: T): T {
+  if (process.env.NODE_ENV !== "test") {
+    throw new Error("Test meaning-selection issuer is unavailable outside test runs");
+  }
+  issuedSelections.add(selection);
+  return selection;
+}
