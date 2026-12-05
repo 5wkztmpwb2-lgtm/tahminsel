@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {FIRST_HALF_RESULT_AND_BTTS,HALF_TIME_FULL_TIME_MARKET,INITIAL_MARKET_CATALOG,auditCanonicalMarketCatalog,hasVerifiedCatalogEvidence} from "../src/domain/bets/index.js";
+import {FIRST_HALF_RESULT_AND_BTTS,HALF_TIME_FULL_TIME_MARKET,INITIAL_MARKET_CATALOG,auditCanonicalMarketCatalog,hasVerifiedCatalogEvidence,normalizeMatchResultSelection,normalizeFirstHalfResultSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
 describe("canonical betting vocabulary",()=>{
 
  it("uses at-least templates for official team event-count markets",()=>{
@@ -21,6 +21,32 @@ describe("canonical betting vocabulary",()=>{
  });
  it("keeps canonical market IDs globally unique",()=>expect(new Set(INITIAL_MARKET_CATALOG.map(x=>x.id)).size).toBe(INITIAL_MARKET_CATALOG.length));
  it("contains all nine HFT outcomes",()=>expect(HALF_TIME_FULL_TIME_MARKET.selections.map(x=>x.id)).toEqual(["1-1","1-X","1-2","X-1","X-X","X-2","2-1","2-X","2-2"]));
+ it("normalizes 0 and X as the same draw for match and first-half results",()=>{
+  for(const raw of ["0","X"," x "," 0 "]) {
+   expect(normalizeMatchResultSelection("iddaa",raw)).toMatchObject({status:"matched",marketId:"match-result",selectionId:"X"});
+   expect(normalizeFirstHalfResultSelection("nesine",raw)).toMatchObject({status:"matched",marketId:"first-half-result",selectionId:"X"});
+  }
+  expect(normalizeMatchResultSelection("iddaa","1").selectionId).toBe("1");
+  expect(normalizeMatchResultSelection("iddaa","2").selectionId).toBe("2");
+  for(const raw of ["draw","beraberlik","X0","3"]) expect(normalizeMatchResultSelection("iddaa",raw).status).toBe("unknown");
+ });
+ it("normalizes all nine HFT outcomes across 0, X and mixed draw aliases",()=>{
+  const cases=[
+   ["1/1","1-1"],["1/0","1-X"],["1/X","1-X"],["1/2","1-2"],
+   ["0/1","X-1"],["X/1","X-1"],["0/0","X-X"],["0/X","X-X"],["X/0","X-X"],["X/X","X-X"],
+   ["0/2","X-2"],["X/2","X-2"],["2/1","2-1"],["2/0","2-X"],["2/X","2-X"],["2/2","2-2"]
+  ] as const;
+  for(const [raw,selectionId] of cases) {
+   expect(normalizeHalfTimeFullTimeSelection("iddaa",raw)).toMatchObject({
+    status:"matched",marketId:"half-time-full-time",selectionId
+   });
+  }
+  expect(new Set(HALF_TIME_FULL_TIME_MARKET.selections.map(x=>x.id))).toEqual(
+   new Set(["1-1","1-X","1-2","X-1","X-X","X-2","2-1","2-X","2-2"])
+  );
+  expect(normalizeHalfTimeFullTimeSelection("iddaa","1/3").status).toBe("unknown");
+  expect(normalizeHalfTimeFullTimeSelection("iddaa","1/X/2").status).toBe("unknown");
+ });
  it("keeps first-half result + first-half BTTS separate with six outcomes",()=>expect(FIRST_HALF_RESULT_AND_BTTS.selections).toHaveLength(6));
  it("covers documented major match and statistics families",()=>{
   const families=new Set(INITIAL_MARKET_CATALOG.map(x=>x.family));
