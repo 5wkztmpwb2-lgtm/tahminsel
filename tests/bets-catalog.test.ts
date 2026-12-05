@@ -104,7 +104,7 @@ describe("canonical betting vocabulary",()=>{
   expect(market.timeScope).toBe("extra_time_only");
   expect(market.labelTr).toContain("Yalnızca Uzatma Devreleri");
   expect(market.evidence?.some(e=>(e.notes ?? "").includes("yalnızca uzatma devrelerinde") && (e.notes ?? "").includes("Seri penaltı"))).toBe(true);
-  for(const id of ["extra-time-corners-over-under","extra-time-most-corners-team","extra-time-corner-handicap"]){
+  for(const id of ["extra-time-corners-over-under","extra-time-most-corners-team"]){
    const extra=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(extra.timeScope).toBe("extra_time_only");
    expect(extra.verification).toBe("unverified");
@@ -118,6 +118,7 @@ describe("canonical betting vocabulary",()=>{
   expect(matchHandicap.selections).toEqual([]);
   expect(matchHandicap.timeScope).toBeUndefined();
   expect(matchHandicap.evidence?.some(e=>(e.notes ?? "").includes("tam sayı handikapında sonuç beraberliktir") && (e.notes ?? "").includes("yalnızca uzatma devreleri"))).toBe(true);
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="extra-time-corner-handicap")?.timeScope).toBe("extra_time_only");
   for(const id of ["first-half-corner-handicap","second-half-corner-handicap","total-corner-handicap","extra-time-corner-handicap"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
