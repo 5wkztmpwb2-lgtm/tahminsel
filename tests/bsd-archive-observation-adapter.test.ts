@@ -21,11 +21,11 @@ function makeRecord() {
         event_id: eventId,
         stats: {
           first_half: {
-            home: { corner_kicks: 3, total_shots: 5, shots_on_target: 2, fouls: 4, offsides: 1 },
-            away: { corner_kicks: 2, total_shots: 4, shots_on_target: 1, fouls: 3, offsides: 0 }
+            home: { corner_kicks: 3, total_shots: 5, shots_on_target: 2, fouls: 4, offsides: 1, yellow_cards: 1, red_cards: 0 },
+            away: { corner_kicks: 2, total_shots: 4, shots_on_target: 1, fouls: 3, offsides: 0, yellow_cards: 2, red_cards: 0 }
           },
-          home: { corner_kicks: 6, total_shots: 10, shots_on_target: 4, fouls: 8, offsides: 2 },
-          away: { corner_kicks: 4, total_shots: 8, shots_on_target: 3, fouls: 7, offsides: 1 }
+          home: { corner_kicks: 6, total_shots: 10, shots_on_target: 4, fouls: 8, offsides: 2, yellow_cards: 2, red_cards: 0 },
+          away: { corner_kicks: 4, total_shots: 8, shots_on_target: 3, fouls: 7, offsides: 1, yellow_cards: 3, red_cards: 1 }
         }
       }
     },
@@ -36,7 +36,7 @@ function makeRecord() {
 describe("BSD archive observation adapter", () => {
   it("converts archived per-side counters into secondary, paired historical observations", () => {
     const observations = mapBsdArchiveRecordToObservations(makeRecord());
-    expect(observations).toHaveLength(20);
+    expect(observations).toHaveLength(28);
     expect(observations.every(item => item.authority === "secondary")).toBe(true);
     expect(observations.every(item => item.completeness === "complete")).toBe(true);
     expect(observations.filter(item => item.metric === "corners" && item.period === "full_time")
