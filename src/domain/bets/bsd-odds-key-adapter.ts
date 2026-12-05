@@ -33,13 +33,10 @@ const COVERAGE_KEY_MAP: Readonly<Record<string, { marketId: string; line?: numbe
   over_under_25: { marketId: "total-goals-over-under", line: 2.5 },
   over_under_35: { marketId: "total-goals-over-under", line: 3.5 },
   total_corners: { marketId: "total-corners-over-under" },
-  corners_1x2: { marketId: "most-corners-team" },
-  red_card: { marketId: "red-card-occurs" }
 };
 
 const QUARANTINED_COVERAGE_KEYS: Readonly<Record<string, string>> = {
-  asian_handicap: "Asian handicap source options and settlement contract are not verified; do not route to prediction.",
-  total_red_cards: "The source key does not establish whether this is a count, threshold, or occurrence market."
+  asian_handicap: "Asian handicap source options and settlement contract are not verified; do not route to prediction."
 };
 
 /** Exact BSD aggregate-odds key resolver. It is deliberately separate from bookmaker-native mappings. */
