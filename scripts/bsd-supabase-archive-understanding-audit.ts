@@ -1,3 +1,4 @@
+// V1 release-readiness audit trigger; this script remains strictly read-only.
 // Read-only production archive audit; never writes to Supabase or requests BSD API data.
 import { readFileSync } from "node:fs";
 import { Pool } from "pg";
