@@ -15,6 +15,7 @@ const pool = new Pool({
 });
 
 try {
+  // Read-only check of the previously captured odds-positive event; no API requests or writes.
   const result = await pool.query(
     `SELECT source_event_id, match_status,
        coverage->'oddsMarkets' AS odds_markets,
