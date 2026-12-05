@@ -44,7 +44,7 @@ function matchDate(event: JsonObject): string | null {
 
 /**
  * Converts a finished BSD archive envelope into provenance-preserving team observations.
- * BSD remains explicitly secondary; null/missing counters are never converted to zero.
+ * BSD is Tahminsel's canonical licensed provider; null/missing counters are never converted to zero.
  * Records without stable team IDs or a valid match date are rejected in full.
  */
 export function mapBsdArchiveRecordToObservations(
@@ -95,7 +95,7 @@ export function mapBsdArchiveRecordToObservations(
           value,
           unit: "count",
           period: period.period,
-          authority: "secondary",
+          authority: "primary_provider",
           completeness: "complete",
           sourceId: "bsd-archive",
           evidenceId: key,
