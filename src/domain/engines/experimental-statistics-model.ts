@@ -19,7 +19,7 @@ const MARKET_FEATURES: Readonly<Record<string, { metric: string; period: "first_
 const SUPPORTED_MARKETS = Object.keys(MARKET_FEATURES);
 
 function parseSelection(selectionId: string): { side: "over" | "under"; line: number } | null {
-  const match = /^(over|under):(\\d+\\.5)$/.exec(selectionId);
+  const match = /^(over|under):(\d+\.5)$/.exec(selectionId);
   if (!match) return null;
   const line = Number(match[2]);
   return Number.isFinite(line) && line >= 0.5 && line <= 99.5
