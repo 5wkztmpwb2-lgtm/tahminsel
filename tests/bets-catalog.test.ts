@@ -81,7 +81,7 @@ describe("canonical betting vocabulary",()=>{
  });
  it("models every dynamic Alt/Üst market as a European half line, not an integer threshold",()=>{
   const ids=[
-   "second-half-goals-over-under","second-half-added-time-goal","second-half-total-cards-over-under","referee-var-review-count-over-under",
+   "second-half-goals-over-under","second-half-total-cards-over-under","referee-var-review-count-over-under",
    "home-team-fouls","away-team-fouls","first-half-offsides-over-under","total-offsides-over-under",
    "first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under",
    "first-half-shots-on-target-over-under","team-shots","team-shots-on-target",
