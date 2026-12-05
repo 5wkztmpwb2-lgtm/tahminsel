@@ -123,6 +123,28 @@ describe("goals and result bot", () => {
     )).toBe(true);
   });
 
+  it("reports unsupported markets before model calibration status", () => {
+    const unsupported = {
+      ...model,
+      calibrationStatus: "experimental" as const,
+      supportedMarketIds: ["both-teams-to-score"],
+      predict: vi.fn(),
+    };
+    const result = runGoalsAndResultBot({
+      ...baseInput,
+      selections: [baseInput.selections[0]!],
+    }, {
+      generatedAt: "2026-12-04T12:00:00.000Z",
+      model: unsupported,
+    });
+
+    expect(unsupported.predict).not.toHaveBeenCalled();
+    expect(result.forecasts[0]).toMatchObject({
+      status: "blocked",
+      blockedReason: "market_not_supported_by_model",
+    });
+  });
+
   it("blocks experimental models rather than treating them as calibrated", () => {
     const result = runGoalsAndResultBot(baseInput, {
       generatedAt: "2026-12-04T12:00:00.000Z",
