@@ -1,6 +1,6 @@
 /**
  * Stable boundary between the shared, meaning-verified match input and the
- * three specialist prediction engines. This module contains contracts only;
+ * two specialist prediction engines. This module contains contracts only;
  * it does not infer market meaning, source authority or probabilities.
  */
 
