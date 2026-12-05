@@ -6,7 +6,6 @@ export type BsdArchiveSection =
   | "lineups"
   | "incidents"
   | "commentary"
-  | "playerStats"
   | "shotmap"
   | "odds"
   | "heatmaps";
