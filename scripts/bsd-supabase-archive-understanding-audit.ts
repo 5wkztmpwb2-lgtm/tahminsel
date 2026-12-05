@@ -95,7 +95,7 @@ try {
     rowsMappedToObservations: mappedRecords,
     mappingCoveragePercent: scannedRecords === 0 ? 0 : Number((mappedRecords / scannedRecords * 100).toFixed(2)),
     normalizedObservationRows: observationCount,
-    sourceAuthority: "secondary",
+    sourceAuthority: "primary_provider",
     metricObservationCounts: Object.fromEntries([...metrics].sort(([a], [b]) => a.localeCompare(b))),
     periodObservationCounts: Object.fromEntries([...periods].sort(([a], [b]) => a.localeCompare(b))),
     finishedMatchesWithStatsByLeagueId: Object.fromEntries(leagues),
