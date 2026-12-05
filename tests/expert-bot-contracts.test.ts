@@ -68,6 +68,24 @@ describe("expert bot contracts", () => {
     expect(validateExpertBotOutput(input, output)).toEqual({ valid: true });
   });
 
+  it("rejects observations recorded after forecast generation even when they precede kickoff", () => {
+    const futureObservation = {
+      ...input.observations[0]!,
+      evidenceId: "future-relative-to-generation",
+      observedAt: "2026-12-04T12:30:00.000Z",
+    };
+    const result = validateExpertBotOutput({
+      ...input,
+      observations: [...input.observations, futureObservation],
+    }, {
+      ...output,
+      generatedAt: "2026-12-04T12:00:00.000Z",
+      forecasts: [{ ...output.forecasts[0]!, evidenceIds: ["future-relative-to-generation"] }],
+    });
+    expect(result.valid).toBe(false);
+    if (!result.valid) expect(result.errors).toContain("priced_forecast_evidence_not_in_input");
+  });
+
   it("rejects evidence that is not backed by eligible observations in the shared input", () => {
     const result = validateExpertBotOutput(input, {
       ...output,
