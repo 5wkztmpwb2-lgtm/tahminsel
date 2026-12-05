@@ -29,7 +29,7 @@ function readCount(root: unknown, path: string): number | null {
     current = row[part];
   }
   const value = typeof current === "number" ? current
-    : typeof current === "string" && /^\\d+$/.test(current.trim()) ? Number(current.trim())
+    : typeof current === "string" && /^\d+$/.test(current.trim()) ? Number(current.trim())
       : NaN;
   return Number.isSafeInteger(value) && value >= 0 ? value : null;
 }
