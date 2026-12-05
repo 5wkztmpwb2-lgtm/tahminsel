@@ -39,28 +39,39 @@ function buildStatus({ runs = [], data = {}, now = new Date() } = {}) {
   const mackolik = data.mackolik || {};
   const mackolikStatus = mackolik.status === "healthy" ? "success" :
     ["blocked", "error", "reachable_no_mapped_matches"].includes(mackolik.status) ? "warning" : "unknown";
+  const oddsFreshness = freshness.find(item => item.id === "odds");
+  const bsdRows = Object.values(data.latest?.stats_history || {}).flat().filter(row =>
+    row && (row.bsd_stats_source === "BSD" || row.sourceProvider === "BSD" || row.source === "BSD")
+  ).length;
   const sources = [
     {
       id: "mackolik",
-      label: "Maçkolik ana maç kaynağı",
+      label: "Maçkolik fikstür ve canlı maçlar",
       status: mackolikStatus,
       checkedAt: mackolik.checkedAt || null,
       detail: mackolik.status === "healthy"
-        ? String(mackolik.matchesMapped || 0) + " maç eşleştirildi."
+        ? String(mackolik.matchesMapped || 0) + " maç eşleştirildi; geçmişi ayrı Maçkolik arşivinde."
         : mackolik.status === "blocked"
-          ? "HTTP " + String(mackolik.httpStatus || "erişim engeli") + " · ESPN/BSD fallback aktif."
+          ? "Maçkolik erişimi engellendi; fikstür kaynağı doğrulanamıyor."
           : mackolik.status === "error"
-            ? "Bağlantı hatası · ESPN/BSD fallback aktif."
+            ? "Maçkolik bağlantı hatası."
             : mackolik.status === "reachable_no_mapped_matches"
-              ? "Kaynağa ulaşıldı ancak lig eşleşmesi bulunamadı · fallback aktif."
+              ? "Kaynağa ulaşıldı ancak lig eşleşmesi bulunamadı."
               : "Henüz kontrol edilmedi."
     },
     {
-      id: "fallback",
-      label: "ESPN + BSD yedek kaynakları",
-      status: freshness.find(item => item.id === "fixtures")?.status === "success" ? "success" : "warning",
+      id: "bsd",
+      label: "BSD tarihsel maç verisi",
+      status: bsdRows > 0 ? "success" : "unknown",
       checkedAt: data.latest?.updated_at || data.latest?.generatedAt || null,
-      detail: "Maçkolik erişilemediğinde fikstür ve sonuç akışı devam eder."
+      detail: String(bsdRows) + " BSD kaynaklı yerel istatistik kaydı; ana Supabase arşivi ayrı tutulur."
+    },
+    {
+      id: "nesine",
+      label: "Nesine bahis oranları",
+      status: oddsFreshness?.status === "success" ? "success" : oddsFreshness?.status === "stale" ? "warning" : "unknown",
+      checkedAt: oddsFreshness?.updatedAt || null,
+      detail: "Oranlar yalnızca Nesine verisinden alınır; oran uydurulmaz."
     }
   ];
 
