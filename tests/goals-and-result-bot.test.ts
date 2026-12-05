@@ -397,4 +397,18 @@ describe("goals and result bot", () => {
     });
   });
 
+
+
+  it("rejects unavailable sources and duplicate goal evidence before model execution", () => {
+    const duplicate = { ...baseInput.observations[0]!, observationId: "obs-duplicate" };
+    const predict = vi.fn(() => ({ probability: 0.6, confidence: "medium" as const,
+      rationaleCodes: ["should_not_run"], evidenceIds: ["evidence-1"] }));
+    const result = runGoalsAndResultBot({
+      ...baseInput,
+      observations: [baseInput.observations[0]!, duplicate],
+      sources: [{ ...baseInput.sources[0]!, status: "unavailable" as const }],
+    }, { generatedAt: "2026-12-04T12:00:00.000Z", model: { ...model, predict } });
+    expect(predict).not.toHaveBeenCalled();
+    expect(result.forecasts.every(item => item.status === "insufficient_data")).toBe(true);
+  });
 });
