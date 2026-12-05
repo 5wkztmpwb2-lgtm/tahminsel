@@ -1,0 +1,257 @@
+import { describe, expect, it } from "vitest";
+import {
+  validateExpertBotOutput,
+  type ExpertBotOutput,
+  type SharedExpertBotInput,
+} from "../src/domain/engines/bot-contracts.js";
+
+const input: SharedExpertBotInput = {
+  contractVersion: "1",
+  match: {
+    matchId: "match-1",
+    competitionId: "league-1",
+    competitionName: "Test League",
+    homeTeamId: "home",
+    homeTeamName: "Home",
+    awayTeamId: "away",
+    awayTeamName: "Away",
+    kickoffAt: "2026-12-05T18:00:00+03:00",
+    timezone: "Europe/Istanbul",
+  },
+  selections: [{
+    marketId: "match-result",
+    selectionId: "home",
+    marketLabelTr: "Maç Sonucu",
+    selectionLabelTr: "Ev sahibi",
+    semanticVersion: "1",
+    period: "match",
+  }],
+  observations: [{
+    observationId: "observation-1",
+    matchId: "past-match",
+    subjectId: "home",
+    metricDefinitionId: "team-goals-v1",
+    metric: "goals",
+    value: 2,
+    unit: "goals",
+    period: "full_time",
+    authority: "official",
+    completeness: "complete",
+    sourceId: "official-feed",
+    evidenceId: "evidence-1",
+    observedAt: "2026-12-04T10:00:00.000Z",
+  }],
+  sources: [{ sourceId: "official-feed", status: "available", checkedAt: "2026-12-04T11:00:00.000Z" }],
+};
+
+const output: ExpertBotOutput = {
+  contractVersion: "1",
+  botId: "goals-and-result",
+  matchId: "match-1",
+  generatedAt: "2026-12-04T12:00:00.000Z",
+  status: "complete",
+  forecasts: [{
+    marketId: "match-result",
+    selectionId: "home",
+    status: "priced",
+    probability: 0.42,
+    confidence: "medium",
+    rationaleCodes: ["home_form"],
+    sourceIds: ["official-feed"],
+    evidenceIds: ["evidence-1"],
+  }],
+  warnings: [],
+};
+
+describe("expert bot contracts", () => {
+  it("accepts a priced forecast for a meaning-verified selection", () => {
+    expect(validateExpertBotOutput(input, output)).toEqual({ valid: true });
+  });
+
+  it("rejects observations recorded after forecast generation even when they precede kickoff", () => {
+    const futureObservation = {
+      ...input.observations[0]!,
+      evidenceId: "future-relative-to-generation",
+      observedAt: "2026-12-04T12:30:00.000Z",
+    };
+    const result = validateExpertBotOutput({
+      ...input,
+      observations: [...input.observations, futureObservation],
+    }, {
+      ...output,
+      generatedAt: "2026-12-04T12:00:00.000Z",
+      forecasts: [{ ...output.forecasts[0]!, evidenceIds: ["future-relative-to-generation"] }],
+    });
+    expect(result.valid).toBe(false);
+    if (!result.valid) expect(result.errors).toContain("priced_forecast_evidence_not_in_input");
+  });
+
+  it("rejects evidence that is not backed by eligible observations in the shared input", () => {
+    const result = validateExpertBotOutput(input, {
+      ...output,
+      forecasts: [{ ...output.forecasts[0]!, evidenceIds: ["fabricated-evidence"] }],
+    });
+    expect(result.valid).toBe(false);
+    if (!result.valid) expect(result.errors).toContain("priced_forecast_evidence_not_in_input");
+  });
+
+  it("rejects source IDs that do not match the cited evidence and unavailable sources", () => {
+    const wrongSource = validateExpertBotOutput(input, {
+      ...output,
+      forecasts: [{ ...output.forecasts[0]!, sourceIds: ["another-feed"] }],
+    });
+    expect(wrongSource.valid).toBe(false);
+    if (!wrongSource.valid) expect(wrongSource.errors).toContain("priced_forecast_source_mismatch");
+
+    const unavailable = validateExpertBotOutput({
+      ...input,
+      sources: [{ sourceId: "official-feed", status: "unavailable", checkedAt: "2026-12-04T11:00:00.000Z" }],
+    }, output);
+    expect(unavailable.valid).toBe(false);
+    if (!unavailable.valid) expect(unavailable.errors).toContain("priced_forecast_source_unavailable");
+  });
+
+  it("does not price forecasts that cite a degraded source", () => {
+    const result = validateExpertBotOutput({
+      ...input,
+      sources: [{ sourceId: "official-feed", status: "degraded", checkedAt: "2026-12-04T11:00:00.000Z" }],
+    }, output);
+    expect(result.valid).toBe(false);
+    if (!result.valid) expect(result.errors).toContain("priced_forecast_source_degraded");
+  });
+
+  it("rejects selections that did not pass the meaning engine", () => {
+    const result = validateExpertBotOutput(input, {
+      ...output,
+      forecasts: [{ ...output.forecasts[0]!, selectionId: "guessed-label" }],
+    });
+    expect(result).toEqual({
+      valid: false,
+      errors: ["selection_not_meaning_verified"],
+    });
+  });
+
+  it("rejects probabilities outside the 0..1 range and missing provenance", () => {
+    const result = validateExpertBotOutput(input, {
+      ...output,
+      forecasts: [{
+        ...output.forecasts[0]!,
+        probability: 1.2,
+        sourceIds: [],
+        evidenceIds: [],
+      }],
+    });
+    expect(result.valid).toBe(false);
+    if (!result.valid) {
+      expect(result.errors).toContain("invalid_or_missing_probability");
+      expect(result.errors).toContain("priced_forecast_missing_provenance");
+    }
+  });
+
+  it("rejects match identity mismatch and duplicate forecasts", () => {
+    const forecast = output.forecasts[0]!;
+    const result = validateExpertBotOutput(input, {
+      ...output,
+      matchId: "another-match",
+      forecasts: [forecast, forecast],
+    });
+    expect(result.valid).toBe(false);
+    if (!result.valid) {
+      expect(result.errors).toContain("match_identity_mismatch");
+      expect(result.errors).toContain("duplicate_forecast");
+    }
+  });
+
+  it("does not allow an unpriced forecast to carry a probability", () => {
+    const result = validateExpertBotOutput(input, {
+      ...output,
+      status: "partial",
+      forecasts: [{
+        marketId: "match-result",
+        selectionId: "home",
+        status: "insufficient_data",
+        probability: 0.5,
+        rationaleCodes: [],
+        sourceIds: [],
+        evidenceIds: [],
+      }],
+    });
+    expect(result).toEqual({
+      valid: false,
+      errors: ["unpriced_forecast_has_probability"],
+    });
+  });
+
+  it("requires a reason when a forecast is blocked", () => {
+    const result = validateExpertBotOutput(input, {
+      ...output,
+      status: "blocked",
+      forecasts: [{
+        marketId: "match-result",
+        selectionId: "home",
+        status: "blocked",
+        rationaleCodes: [],
+        sourceIds: [],
+        evidenceIds: [],
+      }],
+    });
+    expect(result).toEqual({
+      valid: false,
+      errors: ["blocked_forecast_missing_reason"],
+    });
+  });
+
+  it("rejects duplicate source-health rows instead of allowing an available row to override an unavailable one", () => {
+    const result = validateExpertBotOutput({
+      ...input,
+      sources: [
+        { sourceId: "official-feed", status: "unavailable", checkedAt: "2026-12-04T11:00:00.000Z" },
+        { sourceId: "official-feed", status: "available", checkedAt: "2026-12-04T11:01:00.000Z" },
+      ],
+    }, output);
+    expect(result.valid).toBe(false);
+    if (!result.valid) {
+      expect(result.errors).toContain("duplicate_source_health");
+      expect(result.errors).toContain("priced_forecast_source_health_missing");
+    }
+  });
+
+  it("rejects source-health timestamps later than the forecast generation time", () => {
+    const result = validateExpertBotOutput({
+      ...input,
+      sources: [{ sourceId: "official-feed", status: "available", checkedAt: "2026-12-04T13:00:00.000Z" }],
+    }, output);
+    expect(result.valid).toBe(false);
+    if (!result.valid) expect(result.errors).toContain("invalid_source_health_timestamp");
+  });
+
+
+  it("rejects unknown runtime bot and forecast statuses and confidence values", () => {
+    const invalidBot = validateExpertBotOutput(input, {
+      ...output, status: "ready" as unknown as ExpertBotOutput["status"],
+    });
+    expect(invalidBot.valid).toBe(false);
+    if (!invalidBot.valid) expect(invalidBot.errors).toContain("invalid_bot_status");
+
+    const invalidForecast = validateExpertBotOutput(input, {
+      ...output,
+      forecasts: [{
+        ...output.forecasts[0]!,
+        status: "guessed" as unknown as ExpertBotOutput["forecasts"][number]["status"],
+        confidence: "certain" as unknown as NonNullable<ExpertBotOutput["forecasts"][number]["confidence"]>,
+      }],
+    });
+    expect(invalidForecast.valid).toBe(false);
+    if (!invalidForecast.valid) {
+      expect(invalidForecast.errors).toContain("invalid_forecast_status");
+      expect(invalidForecast.errors).toContain("invalid_confidence");
+    }
+  });
+
+  it("does not allow an empty forecast set to claim complete status", () => {
+    const result = validateExpertBotOutput(input, { ...output, forecasts: [] });
+    expect(result.valid).toBe(false);
+    if (!result.valid) expect(result.errors).toContain("complete_output_without_forecasts");
+  });
+
+});
