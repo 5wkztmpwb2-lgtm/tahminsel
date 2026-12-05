@@ -220,7 +220,7 @@ describe("expert bot contracts", () => {
       forecasts: [{
         ...output.forecasts[0]!,
         status: "guessed" as unknown as ExpertBotOutput["forecasts"][number]["status"],
-        confidence: "certain" as unknown as ExpertBotOutput["forecasts"][number]["confidence"],
+        confidence: "certain" as unknown as NonNullable<ExpertBotOutput["forecasts"][number]["confidence"]>,
       }],
     });
     expect(invalidForecast.valid).toBe(false);
