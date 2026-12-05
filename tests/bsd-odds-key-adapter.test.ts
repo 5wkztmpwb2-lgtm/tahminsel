@@ -28,6 +28,11 @@ describe("BSD odds key adapter", () => {
     expect(isBsdOddsKeyCatalogCompatible(resolveBsdOddsKey("over_175_goals"), INITIAL_MARKET_CATALOG)).toBe(false);
   });
 
+  it("rejects BSD odds compatibility for any unverified canonical market", () => {
+    expect(isBsdOddsKeyCatalogCompatible({status:"matched",rawKey:"first_half_score",marketId:"first-half-score",selectionId:"1-0"},INITIAL_MARKET_CATALOG)).toBe(false);
+    expect(isBsdOddsKeyCatalogCompatible({status:"matched",rawKey:"home_win",marketId:"match-result",selectionId:"1"},INITIAL_MARKET_CATALOG)).toBe(true);
+  });
+
   it("recognizes coverage keys as availability only, never as a quoted selection", () => {
     expect(resolveBsdCoverageMarketKey("1x2")).toMatchObject({
       status: "recognized", marketId: "match-result", requiresSelectionPayload: true
