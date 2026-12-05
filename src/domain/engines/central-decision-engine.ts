@@ -2,7 +2,6 @@ import { runGoalsAndResultBot, type GoalsAndResultBotOptions } from "./goals-and
 import { INITIAL_MARKET_CATALOG } from "../bets/catalog.js";
 import {
   runMatchStatisticsBot,
-  runPlayerPerformanceBot,
   type ObservationBotOptions,
 } from "./observation-specialist-bots.js";
 import {
@@ -32,12 +31,6 @@ export interface CentralDecisionResult {
   warnings: readonly string[];
 }
 
-const DISABLED_PLAYER_MARKET_IDS = new Set([
-  "player-goals", "player-assists", "player-shots", "player-shots-on-target",
-  "player-passes", "player-tackles", "player-cards", "player-offsides",
-  "player-saves", "first-goalscorer", "last-goalscorer",
-]);
-
 const OWNED_MARKETS: Record<ExpertBotId, ReadonlySet<string>> = {
   "goals-and-result": new Set([
     "match-result", "double-chance", "half-time-full-time",
@@ -54,8 +47,6 @@ const OWNED_MARKETS: Record<ExpertBotId, ReadonlySet<string>> = {
     "total-offsides-over-under", "first-half-offsides-over-under",
     "total-fouls", "first-half-fouls-committed", "second-half-fouls-committed",
   ]),
-  // Player performance is analysis-only. Player betting markets are disabled.
-  "player-performance": new Set([]),
 };
 
 /**
@@ -78,9 +69,7 @@ export function runCentralDecisionEngine(
   );
   for (const marketId of unownedMarketIds) {
     const market = catalogById.get(marketId);
-    warnings.push(market?.family === "player" || DISABLED_PLAYER_MARKET_IDS.has(marketId)
-      ? `player_betting_market_disabled:${marketId}`
-      : `market_without_specialist_owner:${marketId}`);
+    warnings.push(`market_without_specialist_owner:${marketId}`);
   }
   const seenBots = new Set<ExpertBotId>();
   const duplicateBots = new Set<ExpertBotId>();
@@ -88,7 +77,7 @@ export function runCentralDecisionEngine(
   const conflicts = new Set<string>();
 
   const expectedBots: readonly ExpertBotId[] = [
-    "goals-and-result", "match-statistics", "player-performance",
+    "goals-and-result", "match-statistics",
   ];
 
   for (const output of outputs) {
@@ -184,14 +173,11 @@ export function runCentralDecisionEngine(
 export interface ExpertPredictionPipelineOptions {
   goalsAndResult: GoalsAndResultBotOptions;
   matchStatistics: ObservationBotOptions;
-  playerPerformance: ObservationBotOptions;
 }
 
 /**
- * Runs all three specialist bots against the same meaning-verified input,
- * then sends their outputs through the central provenance/ownership gate.
- * Missing or uncalibrated specialist models remain visible as blocked or
- * insufficient forecasts; the pipeline never substitutes another bot.
+ * Runs the two in-scope specialist bots against the same shared input,
+ * then sends their outputs through the central consistency gate.
  */
 export function runExpertPredictionPipeline(
   input: SharedExpertBotInput,
@@ -200,7 +186,6 @@ export function runExpertPredictionPipeline(
   const outputs: ExpertBotOutput[] = [
     runGoalsAndResultBot(input, options.goalsAndResult),
     runMatchStatisticsBot(input, options.matchStatistics),
-    runPlayerPerformanceBot(input, options.playerPerformance),
   ];
   return runCentralDecisionEngine(input, outputs);
 }
