@@ -429,7 +429,7 @@ describe("canonical betting vocabulary",()=>{
 
 
  it("attaches direct iddaa definitions to statistical markets without promoting unsupported lines",()=>{
-  const directlyDocumented=["team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","home-team-fouls","away-team-fouls","total-fouls","team-offsides","total-offsides-over-under","team-throw-ins","total-throw-ins","team-possession","referee-var-review-count-over-under","woodwork-count"];
+  const directlyDocumented=["team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","home-team-fouls","away-team-fouls","total-fouls","team-offsides","total-offsides-over-under","team-throw-ins","total-throw-ins","team-possession","woodwork-count"];
   for(const id of directlyDocumented){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
    expect(market).toBeDefined();
@@ -441,7 +441,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market).toMatchObject({verification:"unverified",timeScope:"regulation_90_plus_stoppage",selectionModel:id==="team-goal-kicks"?"team_or_total_threshold":"match_threshold",thresholdPolicy:"integer_at_least",selections:[]});
    expect(market.evidence?.some(e=>e.sourceUrl.includes("takim-kale-vurusu"))).toBe(true);
   }
-  const indexOnly=["team-tackles","team-interceptions"];
+  const indexOnly=["team-tackles","team-interceptions","referee-var-review-count-over-under"];
   for(const id of indexOnly){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
    expect(market?.verification).toBe("unverified");
