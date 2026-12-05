@@ -175,6 +175,15 @@ function applyFixtures(args){
   }
  }
  latest.matches=deduplicateMatchesById(matches);latest.matches_count=latest.matches.length;
+ // Clean only records explicitly marked as Maçkolik from the shared historical projections.
+ // BSD and unknown-provenance rows are preserved unchanged.
+ const isMackolikHistory=item=>item&&(item.source==="Maçkolik"||item.sourceProvider==="Maçkolik"||item.fixtureSource==="Maçkolik");
+ if(latest.stats_history&&typeof latest.stats_history==="object"){
+  for(const [slug,rows] of Object.entries(latest.stats_history)){
+   if(Array.isArray(rows))latest.stats_history[slug]=rows.filter(item=>!isMackolikHistory(item));
+  }
+ }
+ if(Array.isArray(latest.history))latest.history=latest.history.filter(item=>!isMackolikHistory(item));
  // Maçkolik completed matches are stored only in the Maçkolik archive files above.
  // Never append Maçkolik history into the BSD/Supabase history fields in latest.
  archive.matches=archived;archive.total_matches=archived.length;archive.matches_with_statistics=archived.filter(item=>item.statistics&&item.statistics.available===true).length;
