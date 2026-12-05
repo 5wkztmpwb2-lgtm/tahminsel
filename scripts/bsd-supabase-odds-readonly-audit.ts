@@ -29,6 +29,33 @@ function describeShape(value: unknown, depth = 0): unknown {
   return value === null ? "null" : typeof value;
 }
 
+type LabelRecord = { path: string; value: string | number };
+function collectMarketLabels(value: unknown, path = "$", output: LabelRecord[] = [], depth = 0): LabelRecord[] {
+  if (depth > 12 || output.length >= 1000 || value === null || value === undefined) return output;
+  if (Array.isArray(value)) {
+    value.slice(0, 500).forEach((child, index) =>
+      collectMarketLabels(child, `${path}[${index}]`, output, depth + 1));
+    return output;
+  }
+  if (typeof value !== "object") return output;
+
+  for (const [key, child] of Object.entries(value as Record<string, unknown>)) {
+    const childPath = `${path}.${key}`;
+    const normalizedKey = key.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const isLabelField = /(market|selection|outcome|period|segment|name|label|title|display|type|scope|specifier|handicap|total|line)/.test(normalizedKey);
+    const isScopedId = /(^|\.)(market|selection|outcome)([^.]*)$/i.test(childPath) && /(id|key|code)$/i.test(key);
+    if ((isLabelField || isScopedId) &&
+        (typeof child === "string" || typeof child === "number") &&
+        String(child).trim().length > 0) {
+      output.push({ path: childPath, value: child });
+      if (output.length >= 1000) break;
+    }
+    collectMarketLabels(child, childPath, output, depth + 1);
+    if (output.length >= 1000) break;
+  }
+  return output;
+}
+
 try {
   // Read-only check of the previously captured odds-positive event; no API requests or writes.
   const result = await pool.query(
@@ -59,6 +86,7 @@ try {
   const firstEntryKeys = firstEntry && typeof firstEntry === "object"
     ? Object.keys(firstEntry as Record<string, unknown>)
     : [];
+  const marketLabels = collectMarketLabels(oddsRoot);
 
   console.log(JSON.stringify({
     status: "success",
@@ -72,7 +100,9 @@ try {
     oddsEntryCount,
     oddsShape: describeShape(oddsRoot),
     firstOddsEntryKeys: firstEntryKeys,
-    note: "Read-only Supabase query; no BSD API calls and no database writes. Raw odds values are intentionally not printed."
+    marketLabels,
+    marketLabelCount: marketLabels.length,
+    note: "Read-only Supabase query; no BSD API calls and no database writes. Odds/prices are intentionally not printed."
   }, null, 2));
 } finally {
   await pool.end();
