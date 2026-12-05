@@ -211,6 +211,18 @@ describe("central decision engine", () => {
     expect(result.rejected[0]?.reason).toContain("selection_not_meaning_verified");
   });
 
+  it("rejects prototype-property bot IDs without throwing", () => {
+    const malformed = {
+      ...output("goals-and-result", "match-result", "1"),
+      botId: "toString" as unknown as ExpertBotOutput["botId"],
+    };
+    expect(() => runCentralDecisionEngine(input, [malformed])).not.toThrow();
+    const result = runCentralDecisionEngine(input, [malformed]);
+    expect(result.rejected).toContainEqual({
+      botId: "toString", reason: "unknown_bot_identity",
+    });
+  });
+
   it("blocks duplicate bot outputs and conflicting duplicate forecasts", () => {
     const duplicateBot = output("goals-and-result", "match-result", "1");
     const result = runCentralDecisionEngine(input, [
