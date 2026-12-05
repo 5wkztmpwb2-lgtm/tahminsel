@@ -43,16 +43,24 @@ jobs:
 
           // Strict quota policy: inspect only Nesine-relevant top-tier leagues.
           // IDs were verified from the BSD catalogue; never enumerate other leagues here.
+          // Approved competitions only: six major leagues plus Belgium, Netherlands,
+          // Denmark and Finland. Iceland is explicitly tracked but BSD's verified 110-league
+          // catalogue did not contain an Icelandic top division, so do not invent an ID or call it.
           const leagues = [
             { id: 11, country: "Turkey", name: "Trendyol Super Lig", label: "Türkiye Süper Lig" },
             { id: 1, country: "England", name: "Premier League", label: "İngiltere Premier League" },
             { id: 3, country: "Spain", name: "La Liga", label: "İspanya La Liga" },
             { id: 5, country: "Germany", name: "Bundesliga", label: "Almanya Bundesliga" },
             { id: 4, country: "Italy", name: "Serie A", label: "İtalya Serie A" },
-            { id: 6, country: "France", name: "Ligue 1", label: "Fransa Ligue 1" }
+            { id: 6, country: "France", name: "Ligue 1", label: "Fransa Ligue 1" },
+            { id: 14, country: "Belgium", name: "Pro League", label: "Belçika Pro League" },
+            { id: 10, country: "Netherlands", name: "Eredivisie", label: "Hollanda Eredivisie" },
+            { id: 84, country: "Denmark", name: "Danish Superliga", label: "Danimarka Superliga" },
+            { id: 55, country: "Finland", name: "Veikkausliiga", label: "Finlandiya Veikkausliiga" }
           ];
-          const priorityLeagues = leagues;
-          const missingPriorityLeagues = [];
+          const requestedButUnavailable = [
+            { country: "Iceland", name: "Besta deild karla", status: "not-in-verified-BSD-catalogue" }
+          ];
           const priorityLeagueIds = new Set(leagues.map((league) => league.id));
 
           const seasonResults = [];
@@ -114,8 +122,9 @@ jobs:
 
           const summary = {
             source: "BSD Football API v2",
-            scope: "six Nesine-relevant top-tier leagues only",
+            scope: "ten approved leagues; Iceland tracked but unavailable in verified BSD catalogue",
             league_count_requested: leagues.length,
+            requested_but_unavailable: requestedButUnavailable,
             season_endpoints_checked: seasonResults.length,
             quota_exhausted: quotaExhausted,
             successful_league_season_responses: seasonResults.filter((x) => x.status === "ok").length,
@@ -128,8 +137,9 @@ jobs:
           const lines = [
             "## BSD league and season discovery",
             "",
-            "- Approved league scope: **6 top-tier leagues only**",
-            `- Season endpoints checked: **${seasonResults.length} / 6**`,
+            "- Approved scope: **10 leagues only** (6 major + Belgium, Netherlands, Denmark, Finland)",
+            "- Iceland: **requested, but no Icelandic top-tier league exists in the verified BSD 110-league catalogue; no guessed ID or API call**",
+            `- Season endpoints checked: **${seasonResults.length} / 10**`,
             `- Provider quota exhausted: **${quotaExhausted ? "yes — stopped safely" : "no"}**`,
             `- Successful season responses: **${summary.successful_league_season_responses}**`,
             `- No season data (404): **${summary.leagues_without_season_data}**`,
@@ -140,7 +150,7 @@ jobs:
             "|---:|---|---|---|---:|",
             ...seasonResults.map((x) => `| ${x.id} | ${x.country ?? "—"} | ${x.name ?? "—"} | ${x.status} | ${x.seasons.length} |`),
             "",
-            "Only the six approved top-tier leagues are queried. No other league or country season endpoint is called.",
+            "Only the ten approved league season endpoints are queried. Iceland is tracked as unavailable because it is absent from the verified catalogue; no other league endpoint is called.",
             "This is season metadata discovery only; historical match data has not been downloaded.",
             "Credentials and raw response bodies are not printed."
           ];
