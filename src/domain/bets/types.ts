@@ -19,7 +19,7 @@ export interface CanonicalMarket {
   settlementPolicy?: "iddaa_card_count";
   /** Reusable semantic outcomes for dynamic thresholds or player-name selections; numeric thresholds arrive separately only for threshold models. */
   selectionTemplates?: CanonicalSelection[];
-  /** Dynamic operator choices: numeric threshold models, or player_selection where the raw source option supplies the player name. */
+  /** Dynamic operator choices: reusable over/under line outcomes, numeric threshold models, or player-name selections. */
   selectionModel?: "team_or_total_threshold" | "team_threshold" | "match_threshold" | "percentage_threshold" | "player_threshold" | "player_selection" | "over_under_line";
   thresholdPolicy?: "integer_at_least" | "percentage_point";
   /** Official settlement clock; the provider may expose a different period only with separate evidence. */
