@@ -8,7 +8,6 @@ export type MarketUiCategory =
  | "goals"
  | "corners_cards"
  | "score"
- | "player_special"
  | "team";
 
 export const MARKET_UI_CATEGORY_LABELS: Readonly<Record<MarketUiCategory,string>> = {
@@ -19,13 +18,12 @@ export const MARKET_UI_CATEGORY_LABELS: Readonly<Record<MarketUiCategory,string>
  goals:"Goller",
  corners_cards:"Korner/Kart",
  score:"Skor",
- player_special:"Oyuncu/Özel",
  team:"Takım",
 };
 
 const TEAM_FAMILIES: readonly MarketFamily[] = [
  "team_stats","team_goals","shots","offsides","throw_ins","fouls",
- "passes","possession","goalkeeper_saves"
+ "passes","possession"
 ];
 
 /** Maps canonical markets to the Nesine-style tabs. "New" is only assigned when the source explicitly flags a market as new. */
@@ -38,7 +36,6 @@ export function getMarketUiCategory(
  if(["match_result","double_chance","half_time_full_time"].includes(market.family)) return "side";
  if(market.family==="other_score") return "score";
  if(market.family==="corners" || market.family==="cards") return "corners_cards";
- if(market.family==="player") return "player_special";
  if(TEAM_FAMILIES.includes(market.family)) return "team";
  if(market.family==="half_goals") return "over_under";
  if(market.family==="goals") {
