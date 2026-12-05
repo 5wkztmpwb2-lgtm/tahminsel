@@ -50,7 +50,9 @@
     {key:"player_assists",name:"Oyuncu Asist",type:"playerTotal",meaning:"Belirtilen oyuncunun yaptığı asist sayısı."},
     {key:"player_shots",name:"Oyuncu Şut",type:"playerTotal",meaning:"Belirtilen oyuncunun çektiği toplam şut sayısı."},
     {key:"player_shots_on_target",name:"Oyuncu İsabetli Şut",type:"playerTotal",meaning:"Belirtilen oyuncunun kaleyi bulan şut sayısı."},
-    {key:"player_cards",name:"Oyuncu Kart",type:"playerTotal",meaning:"Belirtilen oyuncunun gördüğü kart sayısı."},
+    {key:"player_cards",name:"Oyuncu Kart",type:"playerTotal",meaning:"Belirtilen oyuncunun gördüğü toplam kart sayısı."},
+    {key:"player_yellow_cards",name:"Oyuncu Sarı Kart",type:"playerTotal",meaning:"Belirtilen oyuncunun gördüğü sarı kart sayısı."},
+    {key:"player_red_cards",name:"Oyuncu Kırmızı Kart",type:"playerTotal",meaning:"Belirtilen oyuncunun gördüğü kırmızı kart sayısı."},
     {key:"player_passes",name:"Oyuncu Pas",type:"playerTotal",meaning:"Belirtilen oyuncunun tamamladığı pas sayısı."},
     {key:"player_fouls",name:"Oyuncu Yaptığı Faul",type:"playerTotal",meaning:"Belirtilen oyuncunun yaptığı faul sayısı."},
     {key:"player_fouled",name:"Oyuncu Maruz Kalınan Faul",type:"playerTotal",meaning:"Belirtilen oyuncunun maruz kaldığı faul sayısı."},
@@ -113,7 +115,7 @@
     "player_assists":["player_assists","player_assist"],
     "player_shots":["player_shots","player_total_shots"],
     "player_shots_on_target":["player_shots_on_target","player_shots_on_goal"],
-    "player_cards":["player_cards","player_yellow_cards"],
+    "player_cards":["player_cards"],"player_yellow_cards":["player_yellow_cards","player_yellow_card"],"player_red_cards":["player_red_cards","player_red_card"],
     "player_passes":["player_passes","player_total_passes","player_passes_completed"],
     "player_fouls":["player_fouls","player_fouls_committed"],
     "player_fouled":["player_fouled","player_fouls_suffered"],
@@ -284,7 +286,10 @@
       if(/pas|pass/.test(name))return DEFINITIONS.find(x=>x.key==="player_passes");
       if(/maruz.*faul|fouled|fouls suffered/.test(name))return DEFINITIONS.find(x=>x.key==="player_fouled");
       if(/faul|foul/.test(name))return DEFINITIONS.find(x=>x.key==="player_fouls");
-      if(/sari kart|kirmizi kart|kart|booked|card/.test(name))return DEFINITIONS.find(x=>x.key==="player_cards");
+      if(/kirmizi kart|red card/.test(name))return DEFINITIONS.find(x=>x.key==="player_red_cards");
+      if(/sari kart|yellow card/.test(name))return DEFINITIONS.find(x=>x.key==="player_yellow_cards");
+      if(/to be booked|kart gorur|kart gosterilir/.test(name))return DEFINITIONS.find(x=>x.key==="player_to_be_booked");
+      if(/kart|booked|card/.test(name))return DEFINITIONS.find(x=>x.key==="player_cards");
       if(/sut|shots/.test(name))return DEFINITIONS.find(x=>x.key==="player_shots");
       if(/gol atar|golcu|to score|anytime goalscorer|goalscorer/.test(name))return DEFINITIONS.find(x=>x.key==="player_to_score");
       if(/gol|goal/.test(name))return DEFINITIONS.find(x=>x.key==="player_goals");
