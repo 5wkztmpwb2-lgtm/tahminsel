@@ -101,7 +101,8 @@ describe("experimental Poisson goals model", () => {
     const context = buildContext();
 
     expect(model.predict({ ...context, selectionId: "X" })?.probability).toBeGreaterThan(0);
-    expect(model.predict({ ...context, selectionId: "0" })).toBeNull();
+    expect(model.predict({ ...context, selectionId: "0" })?.probability).toBeGreaterThan(0);
+    expect(model.predict({ ...context, selectionId: "2" })?.probability).toBeGreaterThan(0);
     expect(model.predict({
       ...context,
       marketId: "total-goals-over-under",
