@@ -474,6 +474,8 @@ for(const result of oddsData.results||[]){
   ?"odds-"+sourceProvider.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+String(result.eventId)
   :"odds-"+sourceProvider.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-"+norm(home)+"-"+norm(away)+"-"+kickoff.slice(0,10);
  if(candidateMap.has(id))continue;
+ // Odds-only events are not allowed to create fixtures; Maçkolik is the sole upcoming-match source.
+ continue;
  candidateMap.set(id,{
   id,eventId:result.eventId||null,league:result.leagueName||"",leagueName:result.leagueName||"",
   country:result.country||null,leagueSlug:sourceLeague||"odds-"+sourceProvider.toLowerCase(),
