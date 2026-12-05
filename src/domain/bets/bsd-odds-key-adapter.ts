@@ -36,7 +36,8 @@ const COVERAGE_KEY_MAP: Readonly<Record<string, { marketId: string; line?: numbe
 };
 
 const QUARANTINED_COVERAGE_KEYS: Readonly<Record<string, string>> = {
-  asian_handicap: "Asian handicap source options and settlement contract are not verified; do not route to prediction."
+  asian_handicap: "Asian handicap source options and settlement contract are not verified; do not route to prediction.",
+  total_red_cards: "The archive key does not identify a verified canonical total-red-cards market or its line/selection settlement."
 };
 
 /** Exact BSD aggregate-odds key resolver. It is deliberately separate from bookmaker-native mappings. */
