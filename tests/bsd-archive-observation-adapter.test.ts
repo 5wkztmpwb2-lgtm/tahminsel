@@ -45,6 +45,24 @@ describe("BSD archive observation adapter", () => {
     expect(observations.every(item => item.matchId === "bsd:event:9081")).toBe(true);
   });
 
+  it("never interprets the archived odds section as statistical observations", () => {
+    const record = makeRecord();
+    const before = mapBsdArchiveRecordToObservations(record);
+    record.sections.odds = {
+      odds: {
+        "1x2": { home: 1.8, draw: 3.4, away: 4.2 },
+        totals: { over: 1.9, under: 1.9 },
+        stats: { corners: { home: 99, away: 88 }, shots: { home: 77, away: 66 } }
+      }
+    };
+    record.presentSections = [...record.presentSections, "odds"];
+    const after = mapBsdArchiveRecordToObservations(record);
+
+    expect(after).toEqual(before);
+    expect(after).toHaveLength(28);
+    expect(after.every(item => item.metric !== "goals" && item.metric !== "odds")).toBe(true);
+  });
+
   it("does not invent zero for null or missing counters", () => {
     const record = makeRecord();
     const stats = record.sections.stats as { stats: { home: { corner_kicks: number | null } } };
