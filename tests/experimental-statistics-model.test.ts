@@ -9,7 +9,8 @@ function makeObservations(): ExpertDataObservation[] {
     for (const [side, value] of [["home", 5 + (i % 2)], ["away", 4]] as const) {
       rows.push({
         observationId: `obs-${i}-${side}`, matchId: `past-${i}`,
-        subjectId: side, metricDefinitionId: "bsd-corners-v2", metric: "corners",
+        subjectId: side === "home" ? "historical-home" : "historical-away",
+        teamSide: side, metricDefinitionId: "bsd-corners-v2", metric: "corners",
         value, unit: "count", period: "full_time", authority: "official",
         completeness: "complete", sourceId: "verified-source",
         evidenceId: `evidence-${i}-${side}`,
