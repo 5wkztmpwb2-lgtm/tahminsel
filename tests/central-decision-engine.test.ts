@@ -113,7 +113,7 @@ describe("central decision engine", () => {
     expect(result.candidates.map((item) => item.marketId).sort()).toEqual([
       "match-result", "total-corners-over-under",
     ]);
-    expect(result.warnings).toContain("player-performance:no_usable_forecasts");
+    expect(result.rejected.some((item) => item.botId === "player-performance" && item.reason.includes("player_betting_disabled_analysis_only"))).toBe(true);
   });
 
   it("accepts only valid forecasts from the owning specialist bot", () => {
@@ -126,7 +126,7 @@ describe("central decision engine", () => {
     expect(result.candidates).toHaveLength(2);
     expect(result.candidates.some((item) => item.marketId.startsWith("player-"))).toBe(false);
     expect(result.rejected).toContainEqual({
-      botId: "player-performance", reason: "market_outside_bot_ownership",
+      botId: "player-performance", reason: "player_betting_disabled_analysis_only",
     });
   });
 
@@ -191,7 +191,7 @@ describe("central decision engine", () => {
     ]);
     expect(result.candidates).toHaveLength(0);
     expect(result.rejected).toContainEqual({
-      botId: "goals-and-result", reason: "market_outside_bot_ownership",
+      botId: "goals-and-result", reason: "player_betting_disabled_analysis_only",
     });
     expect(result.status).toBe("blocked");
   });
@@ -293,7 +293,7 @@ describe("central decision engine", () => {
     expect(result.candidates[0]?.marketId).toBe("match-result");
     expect(result.candidates.some((candidate) => candidate.marketId.startsWith("player-"))).toBe(false);
     expect(result.rejected).toContainEqual({
-      botId: "player-performance", reason: "market_outside_bot_ownership",
+      botId: "player-performance", reason: "player_betting_disabled_analysis_only",
     });
   });
 
