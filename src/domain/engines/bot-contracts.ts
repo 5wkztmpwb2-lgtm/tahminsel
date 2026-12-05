@@ -170,19 +170,30 @@ export function validateExpertBotOutput(
           observedAtMs <= generatedAtMs &&
           observation.sourceId.trim().length > 0 &&
           observation.evidenceId.trim().length > 0 &&
+          observation.observationId.trim().length > 0 &&
+          observation.unit.trim().length > 0 &&
           observation.metricDefinitionId.trim().length > 0;
       });
   const evidenceCounts = new Map<string, number>();
+  const observationCounts = new Map<string, number>();
   for (const observation of eligibleObservations) {
     evidenceCounts.set(observation.evidenceId, (evidenceCounts.get(observation.evidenceId) ?? 0) + 1);
+    observationCounts.set(observation.observationId, (observationCounts.get(observation.observationId) ?? 0) + 1);
   }
   const duplicateEvidenceIds = new Set(
     [...evidenceCounts].filter(([, count]) => count > 1).map(([id]) => id),
   );
+  const duplicateObservationIds = new Set(
+    [...observationCounts].filter(([, count]) => count > 1).map(([id]) => id),
+  );
   if (duplicateEvidenceIds.size > 0) errors.push("ambiguous_evidence_id");
+  if (duplicateObservationIds.size > 0) errors.push("ambiguous_observation_id");
   const validObservations = new Map(
     eligibleObservations
-      .filter((observation) => !duplicateEvidenceIds.has(observation.evidenceId))
+      .filter((observation) =>
+        !duplicateEvidenceIds.has(observation.evidenceId) &&
+        !duplicateObservationIds.has(observation.observationId),
+      )
       .map((observation) => [observation.evidenceId, observation] as const),
   );
   const sourceCounts = new Map<string, number>();
