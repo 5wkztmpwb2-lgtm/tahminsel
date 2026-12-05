@@ -635,6 +635,14 @@ describe("canonical betting vocabulary",()=>{
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("regulation_90_plus_stoppage");
   }
  });
+ it("assigns regulation, live-remaining, extra-time and shootout scopes explicitly",()=>{
+  const regulation=["match-result","double-chance","both-teams-to-score","first-second-half-btts-combination","both-halves-btts","total-goals-over-under","total-goals-range","total-corners-over-under","goal-method","corner-odd-even","total-goals-odd-even","home-team-win-to-nil","away-team-win-to-nil","match-result-and-total-goals","home-team-total-goals-over-under","away-team-total-goals-over-under","match-result-and-btts","most-goals-half","home-team-most-goals-half","away-team-most-goals-half","home-team-wins-both-halves","away-team-wins-both-halves","home-team-wins-a-half","away-team-wins-a-half","penalty-occurs","draw-no-bet","home-team-goals-odd-even","away-team-goals-odd-even","home-team-corners-odd-even","away-team-corners-odd-even","extra-time-occurs"];
+  for(const id of regulation)expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("regulation_90_plus_stoppage");
+  for(const id of ["next-corner-team","remaining-match-result"])expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("remaining_match_only");
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="extra-time-result")?.timeScope).toBe("extra_time_only");
+  for(const id of ["penalty-shootout-occurs","penalty-shootout-winner"])expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("regulation_plus_extra_time_and_shootout");
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="kickoff-team")?.timeScope).toBeUndefined();
+ });
  it("pins official operator settlement clocks to the documented match period",()=>{
   const regulation=["team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","home-team-fouls","away-team-fouls","total-fouls","team-offsides","total-offsides-over-under","team-throw-ins","total-throw-ins","team-possession","total-cards-over-under","most-cards-team","total-penalties-over-under","home-team-most-goals-half","winning-margin"];
   for(const id of regulation){
