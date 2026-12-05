@@ -50,7 +50,7 @@ describe("canonical betting vocabulary",()=>{
   }
  });
  it("gives every dynamic market reusable semantic templates without inventing static threshold options",()=>{
-  const ids=["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","team-shots","team-shots-on-target","first-half-throw-ins","total-throw-ins","first-half-fouls-committed","total-fouls","first-half-team-possession","team-possession"];
+  const ids=["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","team-shots","team-shots-on-target","first-half-throw-ins","total-throw-ins","first-half-fouls-committed","total-fouls","first-half-team-possession","second-half-team-possession","team-possession"];
   for(const id of ids){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.selectionModel).toBeDefined();
