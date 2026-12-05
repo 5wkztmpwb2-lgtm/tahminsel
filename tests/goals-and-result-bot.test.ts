@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { runGoalsAndResultBot, type GoalResultModel, type GoalResultModelContext } from "../src/domain/engines/goals-and-result-bot.js";
 import type { SharedExpertBotInput } from "../src/domain/engines/bot-contracts.js";
+import { issueTestSelections } from "./helpers/meaning-selection-fixtures.js";
 
 const baseInput: SharedExpertBotInput = {
   contractVersion: "1",
@@ -58,6 +59,7 @@ const baseInput: SharedExpertBotInput = {
   }],
   sources: [{ sourceId: "official-feed", status: "available", checkedAt: "2026-12-04T11:00:00.000Z" }],
 };
+issueTestSelections(baseInput.selections);
 
 const model: GoalResultModel = {
   modelId: "test-model",
@@ -203,6 +205,7 @@ describe("goals and result bot", () => {
       marketLabelTr: "İlk yarı gol", selectionLabelTr: "Üst 0.5",
       semanticVersion: "1", period: "first_half" as const,
     };
+    issueTestSelections([selection]);
     const firstHalfGoal = {
       ...baseInput.observations[0]!, metric: "team_goals_scored",
       metricDefinitionId: "team-goals-first-half-v1", period: "first_half" as const,
@@ -241,6 +244,7 @@ describe("goals and result bot", () => {
       marketLabelTr: "Her iki yarı KG", selectionLabelTr: "Var",
       semanticVersion: "1", period: "match" as const,
     };
+    issueTestSelections([selection]);
     const firstHalf = {
       ...baseInput.observations[0]!, period: "first_half" as const,
       evidenceId: "first-half-goal",
@@ -276,6 +280,7 @@ describe("goals and result bot", () => {
       marketLabelTr: "Her iki yarı KG", selectionLabelTr: "Var",
       semanticVersion: "1", period: "match" as const,
     };
+    issueTestSelections([selection]);
     const predict = vi.fn(() => ({
       probability: 0.52, confidence: "low" as const,
       rationaleCodes: ["both_halves_history"], evidenceIds: ["evidence-1"],
@@ -306,6 +311,7 @@ describe("goals and result bot", () => {
       marketLabelTr: "Her iki yarı KG", selectionLabelTr: "Var",
       semanticVersion: "1", period: "match" as const,
     };
+    issueTestSelections([selection]);
     const observations = [
       { ...baseInput.observations[0]!, period: "first_half" as const, evidenceId: "first-half" },
       { ...baseInput.observations[0]!, period: "second_half" as const, evidenceId: "second-half" },
