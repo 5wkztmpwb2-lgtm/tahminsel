@@ -43,7 +43,7 @@ export function createExperimentalStatisticsModel(): ObservationBotModel {
       const parsed = parseSelection(selection.selectionId);
       if (!parsed) return null;
 
-      const byMatch = new Map<string, typeof observations[number][]>();
+      const byMatch = new Map<string, (typeof observations)[number][]>();
       for (const row of observations) {
         if (row.matchId === match.matchId ||
             (row.subjectId !== match.homeTeamId && row.subjectId !== match.awayTeamId)) return null;
