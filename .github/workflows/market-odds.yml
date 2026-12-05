@@ -40,9 +40,6 @@ jobs:
       - name: iddaa.com futbol pazarlarını ve seçeneklerini çek
         run: node scripts/iddaa-market-odds.js
         continue-on-error: true
-      - name: Bilyoner futbol bahis pazarlarını ve oranlarını çek
-        run: node scripts/bilyoner-market-odds.js
-        continue-on-error: true
       - name: The Odds API Danimarka ve Norveç oranlarını tamamla
         run: node scripts/the-odds-api.js
         continue-on-error: true
