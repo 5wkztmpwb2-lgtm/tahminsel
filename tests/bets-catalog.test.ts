@@ -81,7 +81,7 @@ describe("canonical betting vocabulary",()=>{
  });
  it("models every dynamic Alt/Üst market as a European half line, not an integer threshold",()=>{
   const ids=[
-   "second-half-goals-over-under","second-half-total-cards-over-under","referee-var-review-count-over-under",
+   "second-half-goals-over-under","second-half-added-time-goal","second-half-total-cards-over-under","referee-var-review-count-over-under",
    "home-team-fouls","away-team-fouls","first-half-offsides-over-under","total-offsides-over-under",
    "first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under",
    "first-half-shots-on-target-over-under","team-shots","team-shots-on-target",
@@ -623,7 +623,7 @@ describe("canonical betting vocabulary",()=>{
 
 
  it("distinguishes first-half and second-half settlement clocks",()=>{
-  for(const id of ["first-half-goals-over-under","home-first_half-goal-band","away-first_half-goal-band","home-first_half-to-score","home-first_half-clean-sheet","away-first_half-to-score","away-first_half-clean-sheet","first-half-result","first-half-score-odd-even","first-half-double-chance","first-half-btts","first-half-corners-over-under","first-half-corners-odd-even","first-half-total-cards-over-under","first-half-most-cards-team","first-half-penalties-over-under","first-half-offsides-over-under","first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","first-half-fouls-committed","first-half-fouls-won","first-half-passes-attempted","first-half-passes-completed","first-half-passes-failed","first-half-team-possession"]){
+  for(const id of ["first-half-goals-over-under","first-half-added-time-goal","home-first_half-goal-band","away-first_half-goal-band","home-first_half-to-score","home-first_half-clean-sheet","away-first_half-to-score","away-first_half-clean-sheet","first-half-result","first-half-score-odd-even","first-half-double-chance","first-half-btts","first-half-corners-over-under","first-half-corners-odd-even","first-half-total-cards-over-under","first-half-most-cards-team","first-half-penalties-over-under","first-half-offsides-over-under","first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","first-half-fouls-committed","first-half-fouls-won","first-half-passes-attempted","first-half-passes-completed","first-half-passes-failed","first-half-team-possession"]){
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("first_half_plus_stoppage");
   }
   for(const id of ["second-half-goals-over-under","second-half-total-cards-over-under","second-half-most-cards-team","second-half-penalties-over-under","second-half-corners-over-under","second-half-most-corners-team","home-second_half-goal-band","away-second_half-goal-band","home-second_half-to-score","home-second_half-clean-sheet","away-second_half-to-score","away-second_half-clean-sheet","second-half-result","second-half-double-chance","second-half-btts","second-half-goals-odd-even","second-half-corners-odd-even","second-half-throw-ins","second-half-fouls-committed","second-half-fouls-won","second-half-passes-attempted","second-half-passes-completed","second-half-passes-failed","second-half-team-possession"]){
