@@ -378,7 +378,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"three-substitutions-same-time",family:"player_stats",labelTr:"Aynı Değişiklik Sekansında veya Devre Arasında 3 Oyuncu Değişikliği",verification:"unverified",evidence:iddaaPlayerAndMatchSpecialEvidence,selections:[]},
  {id:"direct-red-card",family:"cards",labelTr:"Herhangi Bir Oyuncu Direkt Kırmızı Kart Görür",verification:"unverified",evidence:iddaaPlayerAndMatchSpecialEvidence,selections:[]},
  {id:"goalkeeper-opponent-half-touch",family:"player_stats",labelTr:"Kaleci Rakip Yarı Sahada Topa Değer",verification:"unverified",evidence:iddaaPlayerAndMatchSpecialEvidence,selections:[]},
- {id:"halftime-substitution",family:"player_stats",labelTr:"Devre Arasında Oyuncu Değişikliği Olur",verification:"unverified",evidence:iddaaPlayerAndMatchSpecialEvidence,selections:[]},
+ {id:"halftime-substitution",family:"player_stats",labelTr:"Devre Arasında Oyuncu Değişikliği Olur",verification:"unverified",timeScope:"half_time_interval_only",evidence:iddaaPlayerAndMatchSpecialEvidence,selections:[]},
  {id:"any-player-two-plus-assists",family:"player_stats",labelTr:"Herhangi Bir Oyuncu 2+ Asist Yapar",verification:"unverified",evidence:iddaaPlayerAndMatchSpecialEvidence,selections:[]},
  {id:"team-running-distance",family:"team_stats",labelTr:"Ev/Deplasman Takım Koşu Mesafesi",verification:"unverified",evidence:iddaaPlayerAndMatchSpecialEvidence,selections:[]},
  {id:"total-running-distance",family:"team_stats",labelTr:"Maç Toplam Koşu Mesafesi",verification:"unverified",evidence:iddaaPlayerAndMatchSpecialEvidence,selections:[]},
