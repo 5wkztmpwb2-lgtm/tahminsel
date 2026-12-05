@@ -1,5 +1,5 @@
 import type { CanonicalMarket, MarketMappingResult, SourceMarketLabel } from "./types.js";
-import { findConflictingRawLabels, isEuropeanHalfLine, validateProductionMapping } from "./validation.js";
+import { findConflictingRawLabels, hasVerifiedCatalogEvidence, isEuropeanHalfLine, validateProductionMapping } from "./validation.js";
 
 function validText(value: unknown): value is string {
  return typeof value === "string" && value.trim().length > 0;
@@ -36,6 +36,7 @@ export class BettingMappingRegistry {
   const market=this.catalog.find(item=>item.id===mapping.marketId);
   if(!market)return {status:"unknown",reason:"Canonical market does not exist"};
   if(market.family==="player")return {status:"unknown",reason:"Player betting markets are disabled; player performance is analysis-only"};
+  if(!hasVerifiedCatalogEvidence(market,bookmaker))return {status:"unknown",marketId:mapping.marketId,reason:"The entire canonical market and every selection require verified bookmaker-specific evidence"};
   if(market.linePolicy==="european_half" && line===undefined)return {status:"unknown",reason:"Dynamic European half-line value is required"};
   if(market.selectionModel!==undefined){
    const validThreshold=market.thresholdPolicy==="integer_at_least"
