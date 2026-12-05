@@ -3,7 +3,7 @@ import {getMarketUiCategory,INITIAL_MARKET_CATALOG,MARKET_UI_CATEGORY_LABELS} fr
 
 describe("market UI categories",()=>{
  it("assigns every canonical market to a supported category",()=>{
-  const allowed=new Set(["general","new","side","over_under","goals","corners_cards","score","team"]);
+  const allowed=new Set(["general","new","side","over_under","goals","corners_cards","score","player_special","team"]);
   for(const market of INITIAL_MARKET_CATALOG) expect(allowed.has(getMarketUiCategory(market))).toBe(true);
  });
  it.each([
@@ -14,17 +14,26 @@ describe("market UI categories",()=>{
   ["match-score","score"],
   ["team-shots","team"],
   ["home-team-goals-odd-even","team"],
-  ["var-check","general"]
+  ["var-check","general"],
+  ["player-shots","player_special"]
  ] as const)("routes %s to %s", (id,expected)=>{
   const market=INITIAL_MARKET_CATALOG.find(item=>item.id===id)!;
   expect(getMarketUiCategory(market)).toBe(expected);
  });
  it("preserves the nine Turkish market tab labels",()=>{
-  expect(Object.values(MARKET_UI_CATEGORY_LABELS)).toEqual(["Genel","Yeni","Taraf","Alt Üst","Goller","Korner/Kart","Skor","Takım"]);
+  expect(Object.values(MARKET_UI_CATEGORY_LABELS)).toEqual(["Genel","Yeni","Taraf","Alt Üst","Goller","Korner/Kart","Skor","Oyuncu/Özel","Takım"]);
  });
  it("uses the New tab only when the source explicitly marks a market as new",()=>{
   const market=INITIAL_MARKET_CATALOG.find(item=>item.id==="match-result")!;
   expect(getMarketUiCategory(market)).toBe("side");
   expect(getMarketUiCategory(market,true)).toBe("new");
+ });
+});
+
+
+describe("player market category",()=>{
+ it("routes player performance markets to Oyuncu/Özel",()=>{
+  expect(getMarketUiCategory({id:"player-shots",family:"player_stats"})).toBe("player_special");
+  expect(MARKET_UI_CATEGORY_LABELS.player_special).toBe("Oyuncu/Özel");
  });
 });
