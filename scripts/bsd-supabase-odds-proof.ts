@@ -11,6 +11,7 @@ if (!databaseUrl || !token) throw new Error("DATABASE_URL and BSD_API_KEY must b
 
 const leagueId = 29;
 const seasonId = 1900;
+// Narrow proof only: verifies one known odds-positive event without bulk-importing its season.
 const expectedEventId = 656535;
 const pageSize = 1;
 const ca = readFileSync(new URL("./certs/supabase-prod-ca-2021.crt", import.meta.url), "utf8");
