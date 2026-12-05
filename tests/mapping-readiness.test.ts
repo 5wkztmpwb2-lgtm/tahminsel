@@ -31,6 +31,11 @@ const row = (rawSelectionName: string, selectionId: string): SourceMarketLabel =
 });
 
 describe("market mapping readiness audit", () => {
+  it("defaults production readiness to Nesine only", () => {
+    const report = buildMarketMappingReadiness(INITIAL_MARKET_CATALOG, []);
+    expect([...new Set(report.map((item) => item.bookmaker))]).toEqual(["nesine"]);
+  });
+
   it("emits one readiness row per bookmaker when inputs contain duplicates", () => {
     const report = buildMarketMappingReadiness(catalog, [], ["iddaa", "iddaa", "bilyoner", "bilyoner"]);
     expect(report).toHaveLength(2);
