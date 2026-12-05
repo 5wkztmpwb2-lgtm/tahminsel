@@ -29,4 +29,17 @@ describe("production bookmaker mapping registry", () => {
       )).toMatchObject({ catalogVerified: true, status: "missing" });
     }
   });
+
+  it("blocks the entire first-half result + BTTS market while one outcome has conflicting official meaning", () => {
+    const row = getProductionMarketMappingReadiness(["iddaa"]).find(
+      item => item.marketId === "first-half-result-and-btts",
+    );
+    expect(row).toMatchObject({
+      bookmaker: "iddaa",
+      status: "catalog_unverified",
+      catalogVerified: false,
+      requiredSelectionIds: ["1-no", "1-yes", "2-no", "2-yes", "X-no", "X-yes"],
+      mappedSelectionIds: [],
+    });
+  });
 });
