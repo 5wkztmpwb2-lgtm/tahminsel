@@ -89,4 +89,22 @@ describe("exact bookmaker mapping registry",()=>{
   expect(result.status).toBe("unknown");
   expect(result.reason).toContain("entire canonical market and every selection");
  });
+ it("allows a player-performance market only when its operator evidence and selection are verified",()=>{
+  const player:CanonicalMarket={
+   id:"player-shots",family:"player_stats",labelTr:"Oyuncu Şut Sayısı",verification:"verified",
+   evidence:[ev],
+   selectionModel:"player_threshold",thresholdPolicy:"integer_at_least",selections:[],
+   selectionTemplates:[{id:"over",labelTr:"En az",verification:"verified",evidence:[ev]}]
+  };
+  const playerRow:SourceMarketLabel={
+   bookmaker:"iddaa",rawMarketName:"Oyuncu Şut Sayısı",rawSelectionName:"En az",
+   marketId:"player-shots",selectionId:"over",verification:"verified",evidence:[ev]
+  };
+  const registry=new BettingMappingRegistry([playerRow],[player]);
+  expect(registry.resolve("iddaa","Oyuncu Şut Sayısı","En az",undefined,2)).toEqual({
+   status:"matched",marketId:"player-shots",selectionId:"over",threshold:2
+  });
+  expect(registry.resolve("iddaa","Oyuncu Şut Sayısı","En az",undefined,undefined).status).toBe("unknown");
+ });
+
 });
