@@ -262,7 +262,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market).toBeDefined();
    expect(market?.verification).toBe(verified.has(id)?"verified":"unverified");
   }
-  for(const id of ["handicap-match-result","next-goal-team"]){
+  for(const id of ["handicap-match-result"]){
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.selections).toEqual([]);
   }
  });
@@ -363,7 +363,8 @@ describe("canonical betting vocabulary",()=>{
    expect(market.verification).toBe("unverified");
   }
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="remaining-match-result")).toMatchObject({verification:"unverified",selections:[]});
-  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="next-goal-team")?.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf"))).toBe(true);
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="next-goal-team")?.evidence?.some(e=>e.sourceUrl.endsWith("siradaki-golu-kim-atar-278"))).toBe(true);
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="next-goal-team")).toMatchObject({verification:"verified",selections:[{id:"home"},{id:"no-goal"},{id:"away"}]});
   for(const id of ["goal-time","corner-time","card-time"]){
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf"))).toBe(true);
   }
