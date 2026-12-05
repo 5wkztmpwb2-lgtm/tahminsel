@@ -1,0 +1,45 @@
+name: Tahminsel V1 - Maçkolik Fikstür ve Ayrı Arşiv
+on:
+  push:
+    branches: [v1-revival]
+    paths:
+      - ".github/workflows/v1-mackolik-fixtures.yml"
+      - "scripts/mackolik-fixtures.js"
+      - "scripts/build-client-data.js"
+      - "data/leagues.json"
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+permissions:
+  contents: write
+concurrency:
+  group: tahminsel-v1-mackolik-fixtures
+  cancel-in-progress: false
+jobs:
+  fixtures:
+    runs-on: ubuntu-latest
+    steps:
+      - name: V1 deposunu indir
+        uses: actions/checkout@v4
+        with:
+          ref: v1-revival
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Maçkolik fikstür ve kendi geçmiş arşivini yenile
+        run: node scripts/mackolik-fixtures.js
+      - name: İstemci maç paketini oluştur
+        run: node scripts/build-client-data.js
+      - name: Kaynakları ayrı tutarak kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+actions@users.noreply.github.com"
+          git add data/latest.json data/latest-lite.json data/mackolik-archive.json data/mackolik-archive-lite.json data/mackolik-feed.json data/mackolik-health.json data/stats-history/
+          if git diff --cached --quiet; then
+            echo "Maçkolik fikstür verisinde değişiklik yok."
+            exit 0
+          fi
+          git commit -m "V1 Maçkolik fikstür ve ayrı geçmiş arşivi"
+          git pull --rebase origin v1-revival
+          git push origin HEAD:v1-revival
