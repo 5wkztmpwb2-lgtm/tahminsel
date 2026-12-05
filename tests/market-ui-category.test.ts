@@ -3,7 +3,7 @@ import {getMarketUiCategory,INITIAL_MARKET_CATALOG,MARKET_UI_CATEGORY_LABELS} fr
 
 describe("market UI categories",()=>{
  it("assigns every canonical market to a supported category",()=>{
-  const allowed=new Set(["general","new","side","over_under","goals","corners_cards","score","player_special","team"]);
+  const allowed=new Set(["general","new","side","over_under","goals","corners_cards","score","team"]);
   for(const market of INITIAL_MARKET_CATALOG) expect(allowed.has(getMarketUiCategory(market))).toBe(true);
  });
  it.each([
@@ -20,7 +20,7 @@ describe("market UI categories",()=>{
   expect(getMarketUiCategory(market)).toBe(expected);
  });
  it("preserves the nine Turkish market tab labels",()=>{
-  expect(Object.values(MARKET_UI_CATEGORY_LABELS)).toEqual(["Genel","Yeni","Taraf","Alt Üst","Goller","Korner/Kart","Skor","Oyuncu/Özel","Takım"]);
+  expect(Object.values(MARKET_UI_CATEGORY_LABELS)).toEqual(["Genel","Yeni","Taraf","Alt Üst","Goller","Korner/Kart","Skor","Takım"]);
  });
  it("uses the New tab only when the source explicitly marks a market as new",()=>{
   const market=INITIAL_MARKET_CATALOG.find(item=>item.id==="match-result")!;
