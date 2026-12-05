@@ -172,3 +172,28 @@ The catalogue defines normalized response shapes: `moneyline`, `line`, `outcomes
 4. Keep all mappings unverified until a captured Iddaa payload supplies bookmaker identity, event ID, market/selection identifiers and labels, timestamps and provenance. No code integration or credentials added from this catalogue comparison alone.
 
 Source: https://odds-api.io/markets/football (catalogue states 146 football market names; last updated 4 December 2026).
+
+
+## BSD odds capability clarification — official support response and current docs (2026-12-05)
+
+A review of the current BSD Football v2 documentation and BSD product/support response clarifies the odds provenance boundary:
+
+- The standard odds endpoint provides **consensus prices** across the bookmakers BSD covers. The response may include the number of bookmakers contributing to that consensus.
+- Per-bookmaker prices/comparison require the Football Unlimited entitlement. A named bookmaker request without that entitlement is rejected rather than silently returning consensus under that bookmaker's name.
+- BSD describes its odds product as data for display, analysis and modelling, not a betting-grade feed. It does not provide the suspension flags, odds-version/revalidation endpoint, settlement feed or latency guarantees required to treat it as a bet-acceptance/settlement source.
+- The documented odds catalogue is limited: 1X2, selected full-time and half-specific goal totals/BTTS, double chance, draw-no-bet, selected Asian handicap and total corners, clean sheet and win-to-nil. Correct score, HT/FT, goalscorers, combo markets, team totals and cards are explicitly not priced in the cited support response.
+- Therefore, even if a BSD archive row contains a real odds payload and multiple market keys, that alone does not prove a particular Turkish operator supplied the labels or prices. A per-bookmaker name is useful attribution metadata, but does not prove the original operator market/selection IDs and labels were preserved.
+
+Implementation decision:
+1. Keep BSD archived odds as a separate, clearly labelled consensus/secondary odds dataset unless a specific bookmaker-level entitlement and payload are actually captured.
+2. Do not feed BSD consensus odds into the production operator mapping registry or label them Nesine.
+3. Keep BSD statistics and odds as separate archive sections and separate adapters.
+4. Do not use BSD odds for bet acceptance, settlement, or market-meaning verification.
+5. If a per-bookmaker BSD sample is later captured, inspect its exact bookmaker slug, market/outcome vocabulary, timestamps and source contract. It still must pass Tahminsel's operator-native evidence gate before any market is enabled.
+
+Sources:
+- BSD Football API overview and endpoint catalogue: https://sports.bzzoiro.com/docs/football/
+- BSD support response clarifying consensus vs per-bookmaker prices and explicitly stating the feed is not betting-grade: https://sports.bzzoiro.com/support/442/
+- BSD odds endpoint documentation and consensus example: https://sports.bzzoiro.com/docs/football/events/
+- BSD conventions and Football Unlimited entitlement: https://sports.bzzoiro.com/docs/conventions/
+- BSD current plan comparison: https://sports.bzzoiro.com/pricing/
