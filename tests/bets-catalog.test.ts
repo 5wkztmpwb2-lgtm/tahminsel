@@ -109,7 +109,7 @@ describe("canonical betting vocabulary",()=>{
    expect(extra.timeScope).toBe("extra_time_only");
    expect(extra.verification).toBe("unverified");
    expect(extra.selections).toEqual([]);
-   expect(extra.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf#page=14"))).toBe(true);
+   expect(extra.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf#page=14") && (e.notes ?? "").includes("eşitse beraberlik"))).toBe(true);
   }
  });
  it("keeps newly documented period cards, penalties and corners hidden until bulletin options are verified",()=>{
