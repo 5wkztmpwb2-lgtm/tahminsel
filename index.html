@@ -856,7 +856,7 @@ function getMatches() {
   );
 }
 
-const UPCOMING_FIXTURE_DAYS = 30;
+const UPCOMING_FIXTURE_DAYS = 3; // Yalnızca oranların yayımlanmasının beklendiği yakın fikstür penceresi
 
 function isWithinUpcomingWindow(match) {
   const kickoff = Date.parse(match.date);
