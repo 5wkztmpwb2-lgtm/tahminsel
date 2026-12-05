@@ -9,7 +9,7 @@ describe("canonical betting vocabulary",()=>{
   }
  });
  it("gives every dynamic market reusable semantic templates without inventing static threshold options",()=>{
-  const ids=["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","team-shots","team-shots-on-target","first-half-throw-ins","total-throw-ins","first-half-fouls-committed","total-fouls","first-half-team-possession","team-possession","goalkeeper-saves"];
+  const ids=["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","team-shots","team-shots-on-target","first-half-throw-ins","total-throw-ins","first-half-fouls-committed","total-fouls","first-half-team-possession","team-possession"];
   for(const id of ids){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.selectionModel).toBeDefined();
@@ -24,7 +24,7 @@ describe("canonical betting vocabulary",()=>{
  it("keeps first-half result + first-half BTTS separate with six outcomes",()=>expect(FIRST_HALF_RESULT_AND_BTTS.selections).toHaveLength(6));
  it("covers documented major match and statistics families",()=>{
   const families=new Set(INITIAL_MARKET_CATALOG.map(x=>x.family));
-  for(const family of ["match_result","double_chance","half_time_full_time","half_result_and_btts","both_teams_to_score","goals","half_goals","other_score","corners","cards","offsides","shots","throw_ins","fouls","passes","possession","goalkeeper_saves","var","goal_method","odd_even","team_stats","match_events","live_match"]) expect(families.has(family as never)).toBe(true);
+  for(const family of ["match_result","double_chance","half_time_full_time","half_result_and_btts","both_teams_to_score","goals","half_goals","other_score","corners","cards","offsides","shots","throw_ins","fouls","passes","possession","var","goal_method","odd_even","team_stats","match_events","live_match"]) expect(families.has(family as never)).toBe(true);
  });
  it("defines separate home and away team both-halves scoring markets",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="home-team-scores-both-halves")?.selections.map(x=>x.id)).toEqual(["yes","no"]);
@@ -77,7 +77,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market.selections).toEqual([]);
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
   }
-  for(const id of ["team-shots","team-shots-on-target","team-possession","goalkeeper-saves","home-team-corners-over-under","away-team-corners-over-under"]){
+  for(const id of ["team-shots","team-shots-on-target","team-possession","home-team-corners-over-under","away-team-corners-over-under"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
@@ -292,7 +292,7 @@ describe("canonical betting vocabulary",()=>{
   expect(INITIAL_MARKET_CATALOG.some(x=>x.id==="home-team-win-margin"||x.id==="away-team-win-margin")).toBe(false);
  });
  it("does not reuse full-match stat definitions as proof for half-specific markets",()=>{
-  for(const id of ["first-half-offsides-over-under","first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed","first-half-team-possession","second-half-team-possession","first-half-goalkeeper-saves","second-half-goalkeeper-saves"]){
+  for(const id of ["first-half-offsides-over-under","first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed","first-half-team-possession","second-half-team-possession"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market).toBeDefined();
    expect(market.verification).toBe("unverified");
@@ -345,7 +345,7 @@ describe("canonical betting vocabulary",()=>{
 
 
  it("attaches direct iddaa definitions to statistical markets without promoting unsupported lines",()=>{
-  const directlyDocumented=["team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","home-team-fouls","away-team-fouls","total-fouls","team-offsides","total-offsides-over-under","goalkeeper-saves","team-throw-ins","total-throw-ins","team-possession","referee-var-review-count-over-under","woodwork-count"];
+  const directlyDocumented=["team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","home-team-fouls","away-team-fouls","total-fouls","team-offsides","total-offsides-over-under","team-throw-ins","total-throw-ins","team-possession","referee-var-review-count-over-under","woodwork-count"];
   for(const id of directlyDocumented){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
    expect(market).toBeDefined();
@@ -363,7 +363,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market?.verification).toBe("unverified");
    expect(market?.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.startsWith("https://www.iddaa.com/yardim/futbol"))).toBe(true);
   }
-  for(const id of ["first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-offsides-over-under","first-half-goalkeeper-saves","first-half-throw-ins","first-half-fouls-committed","first-half-team-possession"]){
+  for(const id of ["first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-offsides-over-under","first-half-throw-ins","first-half-fouls-committed","first-half-team-possession"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
    expect(market?.verification).toBe("unverified");
    expect((market?.evidence ?? []).some(e=>e.sourceUrl.includes("karsilasma-ozel-bahisleri"))).toBe(false);
@@ -408,7 +408,7 @@ describe("canonical betting vocabulary",()=>{
 
 
  it("pins official operator settlement clocks to the documented match period",()=>{
-  const regulation=["team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","home-team-fouls","away-team-fouls","total-fouls","team-offsides","total-offsides-over-under","goalkeeper-saves","team-throw-ins","total-throw-ins","team-possession","total-cards-over-under","home-team-most-goals-half","winning-margin"];
+  const regulation=["team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","home-team-fouls","away-team-fouls","total-fouls","team-offsides","total-offsides-over-under","team-throw-ins","total-throw-ins","team-possession","total-cards-over-under","home-team-most-goals-half","winning-margin"];
   for(const id of regulation){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
    if(market?.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes("karsilasma-ozel-bahisleri"))){
