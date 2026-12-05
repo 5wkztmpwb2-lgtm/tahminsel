@@ -254,7 +254,9 @@ describe("central decision engine", () => {
     ]);
     expect(result.status).toBe("partial");
     expect(result.warnings).toContain("goals-and-result:partial_output");
-    expect(result.warnings).toContain("match-statistics:empty_forecast_set");
+    expect(result.rejected).toContainEqual({
+      botId: "match-statistics", reason: "complete_output_without_forecasts",
+    });
     expect(result.candidates).toHaveLength(1);
     expect(result.candidates[0]?.marketId).toBe("match-result");
     expect(result.candidates.some((candidate) => candidate.marketId.startsWith("player-"))).toBe(false);
