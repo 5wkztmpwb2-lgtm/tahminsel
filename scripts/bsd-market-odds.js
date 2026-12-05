@@ -182,8 +182,14 @@ function normalizeMarket(row, match) {
   else if (/^(over under|overunder|total goals|goals total|toplam gol|gol sayisi|gol alt ust)$/.test(raw) || /over.?under|total.?goals|goals_total|totale.*gol|total.*goles|gesamt.*tore|toplam gol|gol sayisi/.test(raw)) {
     key = suffix ? "alternate_totals" + suffix : "alternate_totals";
     if (point == null) {
-      const matchLine = raw.match(/(?:over.?under|total.?goals|goals_total|total.?goles|toplam.?gol|gol.?sayisi)[ _-]?(\d)[ _.-]?(\d)?/);
-      if (matchLine) point = Number(matchLine[1]) + Number("0." + (matchLine[2] || "0"));
+      const matchLine = raw.match(/(?:over.?under|total.?goals|goals_total|total.?goles|toplam.?gol|gol.?sayisi)[ _-]?(\\d{1,2})(?:[._-]?(\\d))?/);
+      if (matchLine) {
+        const whole = matchLine[1];
+        const decimal = matchLine[2];
+        if (decimal !== undefined) point = Number(whole) + Number("0." + decimal);
+        else if (whole.length >= 2) point = Number(whole.slice(0, -1)) + Number("0." + whole.slice(-1));
+        else point = Number(whole);
+      }
     }
   }
 
