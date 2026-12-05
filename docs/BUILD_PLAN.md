@@ -162,3 +162,10 @@
 - [x] Require every specialist output to include a result (priced, insufficient or blocked) for every meaning-verified selection owned by that specialist; missing selections are rejected.
 - [x] Reject bot IDs that collide with inherited JavaScript object properties; malformed runtime identities are handled as unknown bots without throwing.
 - [ ] Market coverage remains incomplete: the canonical catalog currently contains 167 market definitions, while the active specialist ownership tables explicitly route 14 goal/result and 8 match-statistics market IDs. The remaining markets require reviewed ownership, source semantics and settlement/model support before production use.
+
+## 2026-12-05 — player specialist policy and analysis boundary
+- [x] Add an analysis-only player performance summary API. It aggregates exact player/metric/definition/period histories and exposes averages, maxima, latest values, match counts and evidence/source provenance.
+- [x] Exclude secondary, partial, future, same-upcoming-match, unhealthy-source and ambiguous duplicate observations from player summaries.
+- [x] Ensure player analysis emits no probabilities, forecasts, betting recommendations or coupon candidates.
+- [x] Disable player betting forecasts at the player specialist boundary, even if a validated model is supplied; keep the player bot visible as analysis-only.
+- [ ] Bind player analysis summaries to the UI after the historical pool and player-stat coverage are verified.
