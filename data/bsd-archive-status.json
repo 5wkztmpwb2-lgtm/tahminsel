@@ -1,0 +1,220 @@
+{
+  "status": "success",
+  "mode": "read-only-archive-understanding-audit",
+  "totalFinishedArchiveRows": 1446,
+  "quotaWindows": [
+    {
+      "quotaWindowKey": "utc-2026-12-05",
+      "dailyLimit": 7500,
+      "consumedCount": 7500,
+      "serverRemaining": 23,
+      "blocked": false,
+      "updatedAt": "2026-12-05T02:14:34.436Z",
+      "nextAllowedAt": "2026-12-05T02:14:34.637Z"
+    },
+    {
+      "quotaWindowKey": "utc-2026-12-04",
+      "dailyLimit": 7500,
+      "consumedCount": 4230,
+      "serverRemaining": 3275,
+      "blocked": false,
+      "updatedAt": "2026-12-04T20:13:49.071Z",
+      "nextAllowedAt": "2026-12-04T20:13:49.272Z"
+    }
+  ],
+  "backfillCheckpointTotals": {
+    "seasonCount": 439,
+    "expectedFinishedMatches": 138728,
+    "checkpointArchivedMatches": 1445,
+    "completedSeasons": 0,
+    "pendingSeasons": 439,
+    "storedEventRows": 1445
+  },
+  "backfillCheckpointByLeague": [
+    {
+      "leagueId": 1,
+      "seasonCount": 35,
+      "expectedFinishedMatches": 13297,
+      "checkpointArchivedMatches": 105,
+      "completedSeasons": 0,
+      "pendingSeasons": 35,
+      "storedEventRows": 105
+    },
+    {
+      "leagueId": 3,
+      "seasonCount": 58,
+      "expectedFinishedMatches": 20592,
+      "checkpointArchivedMatches": 357,
+      "completedSeasons": 0,
+      "pendingSeasons": 58,
+      "storedEventRows": 357
+    },
+    {
+      "leagueId": 4,
+      "seasonCount": 62,
+      "expectedFinishedMatches": 19060,
+      "checkpointArchivedMatches": 186,
+      "completedSeasons": 0,
+      "pendingSeasons": 62,
+      "storedEventRows": 186
+    },
+    {
+      "leagueId": 5,
+      "seasonCount": 57,
+      "expectedFinishedMatches": 17362,
+      "checkpointArchivedMatches": 171,
+      "completedSeasons": 0,
+      "pendingSeasons": 57,
+      "storedEventRows": 171
+    },
+    {
+      "leagueId": 6,
+      "seasonCount": 57,
+      "expectedFinishedMatches": 20725,
+      "checkpointArchivedMatches": 171,
+      "completedSeasons": 0,
+      "pendingSeasons": 57,
+      "storedEventRows": 171
+    },
+    {
+      "leagueId": 10,
+      "seasonCount": 39,
+      "expectedFinishedMatches": 12016,
+      "checkpointArchivedMatches": 101,
+      "completedSeasons": 0,
+      "pendingSeasons": 39,
+      "storedEventRows": 101
+    },
+    {
+      "leagueId": 11,
+      "seasonCount": 47,
+      "expectedFinishedMatches": 14337,
+      "checkpointArchivedMatches": 140,
+      "completedSeasons": 0,
+      "pendingSeasons": 47,
+      "storedEventRows": 140
+    },
+    {
+      "leagueId": 14,
+      "seasonCount": 46,
+      "expectedFinishedMatches": 14021,
+      "checkpointArchivedMatches": 138,
+      "completedSeasons": 0,
+      "pendingSeasons": 46,
+      "storedEventRows": 138
+    },
+    {
+      "leagueId": 55,
+      "seasonCount": 19,
+      "expectedFinishedMatches": 3476,
+      "checkpointArchivedMatches": 38,
+      "completedSeasons": 0,
+      "pendingSeasons": 19,
+      "storedEventRows": 38
+    },
+    {
+      "leagueId": 84,
+      "seasonCount": 19,
+      "expectedFinishedMatches": 3842,
+      "checkpointArchivedMatches": 38,
+      "completedSeasons": 0,
+      "pendingSeasons": 19,
+      "storedEventRows": 38
+    }
+  ],
+  "finishedMatchesWithStats": 625,
+  "finishedMatchStatsCoveragePercent": 43.22,
+  "archiveRowsScanned": 1446,
+  "rowsMappedToObservations": 1446,
+  "mappingCoveragePercent": 100,
+  "normalizedObservationRows": 14558,
+  "sourceAuthority": "primary_provider",
+  "metricObservationCounts": {
+    "corners": 220,
+    "fouls": 220,
+    "offsides": 208,
+    "red_cards": 1274,
+    "shots": 220,
+    "shots_on_target": 220,
+    "team_goals_conceded": 5420,
+    "team_goals_scored": 5420,
+    "yellow_cards": 1356
+  },
+  "periodObservationCounts": {
+    "first_half": 3192,
+    "full_time": 8838,
+    "second_half": 2528
+  },
+  "finishedMatchesWithStatsByLeagueId": {
+    "1": 48,
+    "3": 232,
+    "4": 48,
+    "5": 48,
+    "6": 48,
+    "10": 48,
+    "11": 47,
+    "14": 47,
+    "29": 1,
+    "55": 28,
+    "84": 30
+  },
+  "finishedArchiveCoverageByLeagueId": {
+    "1": {
+      "totalFinishedMatches": 105,
+      "finishedMatchesWithStats": 48,
+      "statsCoveragePercent": 45.71
+    },
+    "3": {
+      "totalFinishedMatches": 357,
+      "finishedMatchesWithStats": 232,
+      "statsCoveragePercent": 64.99
+    },
+    "4": {
+      "totalFinishedMatches": 186,
+      "finishedMatchesWithStats": 48,
+      "statsCoveragePercent": 25.81
+    },
+    "5": {
+      "totalFinishedMatches": 171,
+      "finishedMatchesWithStats": 48,
+      "statsCoveragePercent": 28.07
+    },
+    "6": {
+      "totalFinishedMatches": 171,
+      "finishedMatchesWithStats": 48,
+      "statsCoveragePercent": 28.07
+    },
+    "10": {
+      "totalFinishedMatches": 101,
+      "finishedMatchesWithStats": 48,
+      "statsCoveragePercent": 47.52
+    },
+    "11": {
+      "totalFinishedMatches": 140,
+      "finishedMatchesWithStats": 47,
+      "statsCoveragePercent": 33.57
+    },
+    "14": {
+      "totalFinishedMatches": 138,
+      "finishedMatchesWithStats": 47,
+      "statsCoveragePercent": 34.06
+    },
+    "29": {
+      "totalFinishedMatches": 1,
+      "finishedMatchesWithStats": 1,
+      "statsCoveragePercent": 100
+    },
+    "55": {
+      "totalFinishedMatches": 38,
+      "finishedMatchesWithStats": 28,
+      "statsCoveragePercent": 73.68
+    },
+    "84": {
+      "totalFinishedMatches": 38,
+      "finishedMatchesWithStats": 30,
+      "statsCoveragePercent": 78.95
+    }
+  },
+  "writesPerformed": 0,
+  "note": "Maçkolik supplies upcoming fixtures and live scores. BSD Supabase is the separate historical archive; mapped observations retain BSD primary-provider provenance."
+}
