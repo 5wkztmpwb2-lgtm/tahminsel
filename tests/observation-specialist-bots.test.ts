@@ -126,7 +126,10 @@ describe("match statistics bot", () => {
         evidenceId: `evidence-${index}-${side}`,
       })),
     );
-    const predict = vi.fn(({ observations: rows }: { observations: readonly ExpertDataObservation[] }) => ({
+    const predict = vi.fn(({ observations: rows }: {
+      selection: SharedExpertBotInput["selections"][number];
+      observations: readonly ExpertDataObservation[];
+    }) => ({
       probability: 0.57, confidence: "medium" as const,
       rationaleCodes: ["matching_stat_history"],
       evidenceIds: rows.map((item) => item.evidenceId),
