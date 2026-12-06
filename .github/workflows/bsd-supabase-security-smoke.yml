@@ -62,8 +62,14 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y postgresql-client
-      - name: Report the credential owner role
-        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -X -c "select current_user as credential_role, session_user as session_role;"
+      - name: Require the restricted archive login credential
+        run: |
+          ROLE="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -X -Atc "select current_user;")"
+          echo "Connected database role: $ROLE"
+          test "$ROLE" = "bsd_archive_login" || {
+            echo "::error::DATABASE_URL must authenticate as bsd_archive_login, not $ROLE"
+            exit 1
+          }
       - name: Run archive and quota smoke test under restricted worker role
         run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -X -c "SET ROLE bsd_archive_worker" -f docs/storage/002_bsd_archive_smoke_test.sql
       - name: Verify protected archive tables under restricted worker role
