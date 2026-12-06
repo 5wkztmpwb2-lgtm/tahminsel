@@ -106,7 +106,7 @@ describe("exact bookmaker mapping registry",()=>{
   const hftRow:SourceMarketLabel={bookmaker:"bilyoner",rawMarketName:"İlk Yarı / Maç Sonucu",rawSelectionName:"1/0",marketId:"half-time-full-time",selectionId:"1-X",verification:"verified",evidence:[{bookmaker:"bilyoner",sourceUrl:"https://yardim.bilyoner.com/hc/tr/articles/20499263696017-Yeni-Bahis-Marketleri",checkedAt:"2026-12-04T00:00:00Z"}]};
   const result=new BettingMappingRegistry([hftRow],[hft]).resolve("bilyoner","İlk Yarı / Maç Sonucu","1/0");
   expect(result.status).toBe("unknown");
-  expect(result.reason).toContain("entire canonical market and every selection");
+  expect(result.reason).toContain("market and selected outcome require verified bookmaker-specific evidence");
  });
  it("allows a player-performance market only when its operator evidence and selection are verified",()=>{
   const player:CanonicalMarket={
