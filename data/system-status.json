@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-05T23:29:44.017Z",
+  "generatedAt": "2026-12-06T00:10:36.040Z",
   "overallStatus": "warning",
   "freshness": [
     {
       "id": "fixtures",
       "label": "Fikstür ve maç arşivi",
-      "updatedAt": "2026-12-05T22:56:05.341Z",
+      "updatedAt": "2026-12-05T23:54:29.824Z",
       "maxAgeHours": 12,
       "status": "success",
-      "ageMinutes": 34
+      "ageMinutes": 16
     },
     {
       "id": "odds",
       "label": "Gerçek bahis oranları",
-      "updatedAt": "2026-12-05T23:29:39.817Z",
+      "updatedAt": "2026-12-06T00:10:31.841Z",
       "maxAgeHours": 2,
       "status": "success",
       "ageMinutes": 0
@@ -22,7 +22,7 @@
     {
       "id": "bot",
       "label": "Bot tahmin ve başarı verisi",
-      "updatedAt": "2026-12-05T23:29:41.034Z",
+      "updatedAt": "2026-12-06T00:10:32.879Z",
       "maxAgeHours": 2,
       "status": "success",
       "ageMinutes": 0
@@ -30,7 +30,7 @@
     {
       "id": "coupons",
       "label": "Sistem kupon havuzu",
-      "updatedAt": "2026-12-05T23:29:41.188Z",
+      "updatedAt": "2026-12-06T00:10:33.062Z",
       "maxAgeHours": 26,
       "status": "success",
       "ageMinutes": 0
@@ -41,145 +41,109 @@
       "id": "mackolik",
       "label": "Maçkolik fikstür ve canlı maçlar",
       "status": "success",
-      "checkedAt": "2026-12-05T22:56:05.417Z",
+      "checkedAt": "2026-12-05T23:54:29.934Z",
       "detail": "749 maç eşleştirildi; geçmişi ayrı Maçkolik arşivinde."
     },
     {
       "id": "bsd",
       "label": "BSD Supabase tarihsel arşivi",
       "status": "warning",
-      "checkedAt": "2026-12-05T22:56:05.341Z",
+      "checkedAt": "2026-12-05T23:54:29.824Z",
       "detail": "1.446 arşiv maçı · 625 istatistikli (%43.22) · backfill 1.445 / 138.728 · 439 sezon bekliyor."
     },
     {
       "id": "nesine",
       "label": "Nesine bahis oranları",
       "status": "success",
-      "checkedAt": "2026-12-05T23:29:39.817Z",
+      "checkedAt": "2026-12-06T00:10:31.841Z",
       "detail": "Oranlar yalnızca Nesine verisinden alınır; oran uydurulmaz."
     }
   ],
   "operations": [
     {
-      "id": 47582682904,
+      "id": 47586322017,
+      "name": "Tahminsel Maçkolik Canlı Maç Güncelleme",
+      "label": "Tahminsel Maçkolik Canlı Maç Güncelleme",
+      "branch": "main",
+      "event": "schedule",
+      "status": "pending",
+      "conclusion": null,
+      "createdAt": "2026-12-06T00:10:23Z",
+      "updatedAt": "2026-12-06T00:10:24Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47586322017"
+    },
+    {
+      "id": 47586308106,
       "name": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
       "label": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
       "branch": "main",
       "event": "schedule",
       "status": "in_progress",
       "conclusion": null,
-      "createdAt": "2026-12-05T23:29:22Z",
-      "updatedAt": "2026-12-05T23:29:25Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47582682904"
+      "createdAt": "2026-12-06T00:10:14Z",
+      "updatedAt": "2026-12-06T00:10:17Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47586308106"
     },
     {
-      "id": 47582403047,
-      "name": "Tahminsel Maçkolik Canlı Maç Güncelleme",
-      "label": "Tahminsel Maçkolik Canlı Maç Güncelleme",
-      "branch": "main",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-05T23:26:05Z",
-      "updatedAt": "2026-12-05T23:26:34Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47582403047"
-    },
-    {
-      "id": 47582345711,
+      "id": 47586218166,
       "name": "Tahminsel V1 - Otomatik Pages Yayını",
       "label": "Tahminsel V1 - Otomatik Pages Yayını",
       "branch": "main",
       "event": "workflow_run",
       "status": "completed",
       "conclusion": "success",
-      "createdAt": "2026-12-05T23:25:26Z",
-      "updatedAt": "2026-12-05T23:25:54Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47582345711"
+      "createdAt": "2026-12-06T00:09:17Z",
+      "updatedAt": "2026-12-06T00:09:45Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47586218166"
     },
     {
-      "id": 47582305130,
+      "id": 47586185197,
       "name": "Tahminsel V1 - Beş Dakikalık Maçkolik Canlı Akış",
       "label": "Tahminsel V1 - Beş Dakikalık Maçkolik Canlı Akış",
       "branch": "main",
       "event": "schedule",
       "status": "completed",
       "conclusion": "success",
-      "createdAt": "2026-12-05T23:25:02Z",
-      "updatedAt": "2026-12-05T23:25:24Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47582305130"
+      "createdAt": "2026-12-06T00:08:55Z",
+      "updatedAt": "2026-12-06T00:09:15Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47586185197"
     },
     {
-      "id": 47581973511,
+      "id": 47586149677,
       "name": "Tahminsel Veri Güncellik Gözcüsü",
       "label": "Tahminsel Veri Güncellik Gözcüsü",
       "branch": "main",
       "event": "schedule",
       "status": "completed",
       "conclusion": "success",
-      "createdAt": "2026-12-05T23:21:23Z",
-      "updatedAt": "2026-12-05T23:21:44Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47581973511"
+      "createdAt": "2026-12-06T00:08:29Z",
+      "updatedAt": "2026-12-06T00:08:58Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47586149677"
     },
     {
-      "id": 47581972122,
+      "id": 47586133120,
       "name": "Tahminsel Otomatik Veri Güncelleme",
       "label": "Maç verileri ve arşiv",
       "branch": "main",
       "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-05T23:21:22Z",
-      "updatedAt": "2026-12-05T23:23:46Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47581972122"
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-06T00:08:18Z",
+      "updatedAt": "2026-12-06T00:08:21Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47586133120"
     },
     {
-      "id": 47580774746,
-      "name": "Bet market rules regression",
-      "label": "Bet market rules regression",
-      "branch": "main",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-05T23:08:27Z",
-      "updatedAt": "2026-12-05T23:08:41Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47580774746"
-    },
-    {
-      "id": 47580774671,
-      "name": "Tahminsel Otomatik Testler",
-      "label": "Otomatik testler",
-      "branch": "main",
-      "event": "push",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-05T23:08:27Z",
-      "updatedAt": "2026-12-05T23:09:37Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47580774671"
-    },
-    {
-      "id": 47579534954,
+      "id": 47584798029,
       "name": "Tahminsel V1 - Saatlik Maçkolik ve BSD Veri Yenileme",
       "label": "Tahminsel V1 - Saatlik Maçkolik ve BSD Veri Yenileme",
       "branch": "main",
       "event": "schedule",
       "status": "completed",
       "conclusion": "success",
-      "createdAt": "2026-12-05T22:54:58Z",
-      "updatedAt": "2026-12-05T22:56:12Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47579534954"
-    },
-    {
-      "id": 47572341998,
-      "name": "Tahminsel Gece Yedekleme",
-      "label": "Gece yedeklemesi",
-      "branch": "main",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-05T21:38:33Z",
-      "updatedAt": "2026-12-05T21:39:10Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47572341998"
+      "createdAt": "2026-12-05T23:53:17Z",
+      "updatedAt": "2026-12-05T23:54:37Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47584798029"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-05T22:56:05.341Z\",\"success\"],[\"odds\",\"2026-12-05T23:29:39.817Z\",\"success\"],[\"bot\",\"2026-12-05T23:29:41.034Z\",\"success\"],[\"coupons\",\"2026-12-05T23:29:41.188Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-05T22:56:05.417Z\",\"749 maç eşleştirildi; geçmişi ayrı Maçkolik arşivinde.\"],[\"bsd\",\"warning\",\"2026-12-05T22:56:05.341Z\",\"1.446 arşiv maçı · 625 istatistikli (%43.22) · backfill 1.445 / 138.728 · 439 sezon bekliyor.\"],[\"nesine\",\"success\",\"2026-12-05T23:29:39.817Z\",\"Oranlar yalnızca Nesine verisinden alınır; oran uydurulmaz.\"]],\"operations\":[[47582682904,\"in_progress\",null,\"2026-12-05T23:29:25Z\"],[47582403047,\"completed\",\"success\",\"2026-12-05T23:26:34Z\"],[47582345711,\"completed\",\"success\",\"2026-12-05T23:25:54Z\"],[47582305130,\"completed\",\"success\",\"2026-12-05T23:25:24Z\"],[47581973511,\"completed\",\"success\",\"2026-12-05T23:21:44Z\"],[47581972122,\"completed\",\"success\",\"2026-12-05T23:23:46Z\"],[47580774746,\"completed\",\"success\",\"2026-12-05T23:08:41Z\"],[47580774671,\"completed\",\"success\",\"2026-12-05T23:09:37Z\"],[47579534954,\"completed\",\"success\",\"2026-12-05T22:56:12Z\"],[47572341998,\"completed\",\"success\",\"2026-12-05T21:39:10Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-05T23:54:29.824Z\",\"success\"],[\"odds\",\"2026-12-06T00:10:31.841Z\",\"success\"],[\"bot\",\"2026-12-06T00:10:32.879Z\",\"success\"],[\"coupons\",\"2026-12-06T00:10:33.062Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-05T23:54:29.934Z\",\"749 maç eşleştirildi; geçmişi ayrı Maçkolik arşivinde.\"],[\"bsd\",\"warning\",\"2026-12-05T23:54:29.824Z\",\"1.446 arşiv maçı · 625 istatistikli (%43.22) · backfill 1.445 / 138.728 · 439 sezon bekliyor.\"],[\"nesine\",\"success\",\"2026-12-06T00:10:31.841Z\",\"Oranlar yalnızca Nesine verisinden alınır; oran uydurulmaz.\"]],\"operations\":[[47586322017,\"pending\",null,\"2026-12-06T00:10:24Z\"],[47586308106,\"in_progress\",null,\"2026-12-06T00:10:17Z\"],[47586218166,\"completed\",\"success\",\"2026-12-06T00:09:45Z\"],[47586185197,\"completed\",\"success\",\"2026-12-06T00:09:15Z\"],[47586149677,\"completed\",\"success\",\"2026-12-06T00:08:58Z\"],[47586133120,\"in_progress\",null,\"2026-12-06T00:08:21Z\"],[47584798029,\"completed\",\"success\",\"2026-12-05T23:54:37Z\"]]}"
 }
