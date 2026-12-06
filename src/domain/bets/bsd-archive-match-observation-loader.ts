@@ -21,9 +21,9 @@ export async function attachBsdArchiveObservations(
   const leagueId = input.match.competitionId;
   if (!Number.isFinite(kickoffMs)) throw new Error("Target match kickoffAt must be a valid date");
   if (!Number.isFinite(checkedAtMs)) throw new Error("BSD archive checkedAt must be a valid date");
-  if (!/^\\d+$/.test(leagueId) || Number(leagueId) <= 0)
+  if (!/^\d+$/.test(leagueId) || Number(leagueId) <= 0)
     throw new Error("Target match competitionId must contain the BSD numeric league_id");
-  if (input.match.seasonId !== undefined && (!/^\\d+$/.test(input.match.seasonId) || Number(input.match.seasonId) <= 0))
+  if (input.match.seasonId !== undefined && (!/^\d+$/.test(input.match.seasonId) || Number(input.match.seasonId) <= 0))
     throw new Error("Target match seasonId must be a positive numeric BSD season ID");
   if (!Number.isSafeInteger(maxPages) || maxPages < 1 || maxPages > 25) throw new Error("BSD archive maxPages must be between 1 and 25");
   if (!Number.isSafeInteger(pageSize) || pageSize < 1 || pageSize > 5000) throw new Error("BSD archive pageSize must be between 1 and 5000");
