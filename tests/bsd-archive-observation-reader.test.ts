@@ -45,6 +45,7 @@ describe("read-only BSD archive observation reader", () => {
     expect(query).toContain("raw_record");
     expect(query).toContain("league_id = $1");
     expect(result.rejectedRecords).toBe(0);
+    expect(result.rejectedRecords).toBe(0);
     expect(result).toMatchObject({
       scannedRecords: 1, mappedRecords: 1, nextOffset: null
     });
@@ -56,7 +57,7 @@ describe("read-only BSD archive observation reader", () => {
     const offsets: unknown[] = [];
     const executor = {
       async query(_sql: string, values?: readonly unknown[]) {
-        offsets.push(values?.[1]);
+        offsets.push(values?.[3]);
         const record = archivedRecord(78); return { rows: [{ record_key: record.recordKey, source_event_id: record.sourceEventId, league_id: 4, season_id: 2026, match_status: "finished", present_sections: record.presentSections, raw_record: record }] };
       }
     };
