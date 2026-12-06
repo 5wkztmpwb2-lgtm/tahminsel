@@ -8,6 +8,7 @@ import {
   type ExpertPredictionPipelineOptions,
 } from "./central-decision-engine.js";
 import type { SharedExpertBotInput } from "./bot-contracts.js";
+import { classifyMeaningVerifiedMarkets } from "../bets/expert-market-routing.js";
 
 /**
  * Read-only BSD-backed entry point for the existing expert pipeline.
@@ -26,9 +27,15 @@ export async function runBsdBackedExpertPredictionPipeline(params: {
     params.input,
     params.archiveOptions,
   );
+  const classification = classifyMeaningVerifiedMarkets(archive.input.selections);
+  const botSelections = [
+    ...classification.accepted.goals_and_result,
+    ...classification.accepted.match_statistics,
+  ];
+  const routedInput = { ...archive.input, selections: botSelections };
   const decision = runExpertPredictionPipeline(
-    archive.input,
+    routedInput,
     params.predictionOptions,
   );
-  return { archive, decision };
+  return { archive, classification, decision };
 }
