@@ -92,7 +92,13 @@ export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: Pl
   const mappedSelections = selections.filter(selection => Object.prototype.hasOwnProperty.call(PLAYER_MARKET_METRICS, selection.marketId));
   if (mappedSelections.length === 0) return skipped(input, options.generatedAt, "player_market_metric_mapping_missing");
   const rows = verifiedPlayerRows(input, options.generatedAt);
-  if (rows.length === 0) return skipped(input, options.generatedAt, "verified_player_observations_unavailable");
+  const hasSelectedPlayerMetricEvidence = mappedSelections.some(selection => {
+    const metric = PLAYER_MARKET_METRICS[selection.marketId];
+    return Boolean(metric && rows.some(row => row.metric === metric && row.subjectId === selection.selectionId));
+  });
+  if (!hasSelectedPlayerMetricEvidence) {
+    return skipped(input, options.generatedAt, "verified_selected_player_metric_unavailable");
+  }
   const model = options.model;
   if (!model || model.calibrationStatus !== "validated") {
     return skipped(input, options.generatedAt, model ? "player_model_not_validated" : "validated_player_model_unavailable");
@@ -104,21 +110,19 @@ export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: Pl
       forecasts.push(insufficient(selection.marketId, selection.selectionId, "player_market_metric_mapping_missing"));
       continue;
     }
-    const marketRows = rows.filter(row => row.metric === metric);
+    // selectionId is the canonical selected player identity. Never treat
+    // another player's matching metric as evidence for this selection.
+    const marketRows = rows.filter(row => row.metric === metric && row.subjectId === selection.selectionId);
     if (!marketRows.length) {
-      forecasts.push(insufficient(selection.marketId, selection.selectionId, "verified_player_metric_unavailable"));
+      forecasts.push(insufficient(selection.marketId, selection.selectionId, "verified_selected_player_metric_unavailable"));
       continue;
     }
     if (!model.supportedMarketIds.includes(selection.marketId)) {
       forecasts.push(insufficient(selection.marketId, selection.selectionId, "player_market_not_supported_by_model"));
       continue;
     }
-    const playerId = [...new Set(marketRows.map(row => row.subjectId))].find(id => id === selection.selectionId);
-    if (!playerId) {
-      forecasts.push(insufficient(selection.marketId, selection.selectionId, "selection_player_identity_not_verified"));
-      continue;
-    }
-    const playerRows = marketRows.filter(row => row.subjectId === playerId);
+    const playerId = selection.selectionId;
+    const playerRows = marketRows;
     let prediction: PlayerPerformancePrediction | null;
     try { prediction = model.predict({ match: input.match, selection, playerId, observations: playerRows }); }
     catch { forecasts.push(blocked(selection.marketId, selection.selectionId, "player_model_execution_failed")); continue; }
