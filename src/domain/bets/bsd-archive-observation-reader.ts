@@ -31,7 +31,7 @@ export interface BsdArchiveObservationPage {
 }
 export interface BsdArchiveObservationReadOptions {
   leagueId: string;
-  seasonId?: string;
+  seasonId: string;
   limit?: number;
   offset?: number;
 }
@@ -41,9 +41,9 @@ export async function readBsdArchiveObservationPage(
   options: BsdArchiveObservationReadOptions,
 ): Promise<BsdArchiveObservationPage> {
   const limit = options.limit ?? 500, offset = options.offset ?? 0;
-  const leagueId = positiveId(options.leagueId), seasonId = options.seasonId === undefined ? null : positiveId(options.seasonId);
-  if (!leagueId || (options.seasonId !== undefined && !seasonId))
-    throw new Error("BSD archive reader requires a positive target leagueId and optional positive seasonId");
+  const leagueId = positiveId(options.leagueId), seasonId = positiveId(options.seasonId);
+  if (!leagueId || !seasonId)
+    throw new Error("BSD archive reader requires positive target leagueId and seasonId; cross-season reads are disabled");
   if (!Number.isSafeInteger(limit) || limit < 1 || limit > 5000 ||
       !Number.isSafeInteger(offset) || offset < 0)
     throw new Error("BSD archive observation page requires limit 1..5000 and non-negative offset");
@@ -54,11 +54,11 @@ export async function readBsdArchiveObservationPage(
      FROM bsd_archive_events
      WHERE source_id = 'bsd' AND match_status = 'finished'
        AND league_id = $1
-       AND ($2::bigint IS NULL OR season_id = $2)
+       AND season_id = $2
        AND present_sections @> ARRAY['stats']::text[]
      ORDER BY source_event_id
      LIMIT $3 OFFSET $4`,
-    [Number(leagueId), seasonId === null ? null : Number(seasonId), limit, offset],
+    [Number(leagueId), Number(seasonId), limit, offset],
   );
   const rows = rowsFrom<{
     record_key: string; source_id: string; source_event_id: number | string; league_id: number | string;
@@ -87,7 +87,7 @@ export async function readBsdArchiveObservationPage(
       Number(rowLeagueId) === Number(leagueId) &&
       envelopeLeagueId === rowLeagueId &&
       (row.season_id === null ? record.seasonId === null : !!rowSeasonId && !!envelopeSeasonId && envelopeSeasonId === rowSeasonId) &&
-      (seasonId === null || rowSeasonId === seasonId) &&
+      rowSeasonId === seasonId &&
       row.match_status === "finished" && record.matchStatus === "finished" &&
       rowSections.includes("stats") && recordSections.includes("stats") && sectionsMatch;
     if (!valid || !record || !sourceEventId || seen.has(sourceEventId)) {
