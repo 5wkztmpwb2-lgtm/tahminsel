@@ -7,7 +7,7 @@ describe("pre-bot market classification", () => {
     const result = classifyMeaningVerifiedMarkets([
       issueMeaningSelectionForTests({ marketId: "match-result", selectionId: "1", marketLabelTr: "Maç Sonucu", selectionLabelTr: "1", semanticVersion: "test", period: "full_time" }),
       issueMeaningSelectionForTests({ marketId: "total-corners-over-under", selectionId: "over", marketLabelTr: "Toplam Korner", selectionLabelTr: "Üst", semanticVersion: "test", period: "full_time" }),
-      issueMeaningSelectionForTests({ marketId: "player-goals-and-team-win-combo", selectionId: "player-1", marketLabelTr: "Oyuncu gol", selectionLabelTr: "Oyuncu", semanticVersion: "test", period: "full_time" }),
+      issueMeaningSelectionForTests({ marketId: "player-goals-and-team-win-combo", selectionId: "player", marketLabelTr: "Oyuncu gol", selectionLabelTr: "Oyuncu", semanticVersion: "test", period: "full_time" }),
     ]);
     expect(result.accepted.goals_and_result).toHaveLength(1);
     expect(result.accepted.match_statistics).toHaveLength(1);
