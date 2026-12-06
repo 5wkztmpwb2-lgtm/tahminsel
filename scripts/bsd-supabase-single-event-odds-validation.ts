@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { Pool } from "pg";
 import { resolveBsdCoverageMarketKey, resolveBsdOddsKey } from "../src/domain/bets/bsd-odds-key-adapter.ts";
-import { issueMeaningSelectionFromBsdOddsKey } from "../src/domain/engines/meaning-verified-selection.ts";
+import { issueMeaningSelectionFromBsdOddsPayload } from "../src/domain/engines/meaning-verified-selection.ts";
 import { classifyMeaningVerifiedMarkets } from "../src/domain/bets/expert-market-routing.ts";
 
 const databaseUrl = process.env.DATABASE_URL?.trim();
@@ -87,14 +87,13 @@ try {
   const coverageKeys=row.odds_markets.filter((x):x is string=>typeof x==="string");
   const coverageResolutions=coverageKeys.map(key=>resolveBsdCoverageMarketKey(key));
   const oddsKeyResolutions=marketKeys.map(key=>resolveBsdOddsKey(key));
-  const runtimeMeaningResults=marketKeys.map(key=>issueMeaningSelectionFromBsdOddsKey(key));
-  const runtimeSelections=runtimeMeaningResults.flatMap(result=>result.status==="matched"?[result.selection]:[]);
-  const expertRouting=classifyMeaningVerifiedMarkets(runtimeSelections);
+  const meaningBatch=issueMeaningSelectionsFromBsdOddsPayload(oddsSection);
+  const expertRouting=classifyMeaningVerifiedMarkets(meaningBatch.accepted);
   const routedCount=expertRouting.accepted.goals_and_result.length+
     expertRouting.accepted.match_statistics.length+expertRouting.accepted.player_performance.length;
   const strictPass=coverageResolutions.every(item=>item.status!=="unknown") &&
     oddsKeyResolutions.every(item=>item.status==="matched") &&
-    runtimeMeaningResults.every(item=>item.status==="matched") &&
+    meaningBatch.accepted.length===marketKeys.length && meaningBatch.quarantined.length===0 &&
     routedCount===marketKeys.length && expertRouting.rejected.length===0;
   console.log(JSON.stringify({
     status:strictPass?"success":"blocked",
@@ -106,7 +105,8 @@ try {
     coverageResolutions,
     oddsPayloadMarketKeys:marketKeys,
     oddsKeyResolutions,
-    runtimeMeaningCount:runtimeSelections.length,
+    runtimeMeaningCount:meaningBatch.accepted.length,
+    meaningQuarantine:meaningBatch.quarantined,
     expertRouting,
     routedCount,
     rejectedCount:expertRouting.rejected.length,
