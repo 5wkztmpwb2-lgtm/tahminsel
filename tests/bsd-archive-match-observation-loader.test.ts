@@ -115,6 +115,16 @@ describe("attachBsdArchiveObservations", () => {
     expect(queried).toBe(false);
   });
 
+  it("rejects unsafe numeric season IDs before querying", async () => {
+    let queried = false;
+    await expect(attachBsdArchiveObservations({
+      async query() { queried = true; return { rows: [] }; },
+    }, {
+      ...input, match: { ...input.match, seasonId: "9007199254740992" },
+    })).rejects.toThrow(/seasonId must be a positive numeric BSD season ID/);
+    expect(queried).toBe(false);
+  });
+
   it("rejects an excessive page count before querying", async () => {
     let queried = false;
     await expect(attachBsdArchiveObservations({
