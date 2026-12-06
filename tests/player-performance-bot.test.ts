@@ -71,6 +71,36 @@ describe("player performance bot", () => {
     });
   });
 
+  it("skips with a reason when selected-player evidence exists but the model supports none of the selected markets", () => {
+    const selectedPlayerObservation = {
+      observationId: "player-goal-history-unsupported-market",
+      matchId: "past-match-player-unsupported-market",
+      subjectId: "player-17", metricDefinitionId: "player-goals-v1",
+      metric: "player_goals", value: 1, unit: "goals", period: "full_time" as const,
+      authority: "official" as const, completeness: "complete" as const,
+      sourceId: "official-source", evidenceId: "player-goal-evidence-unsupported-market",
+      observedAt: "2026-12-04T10:00:00Z",
+    };
+    const result = runPlayerPerformanceBot({
+      ...input,
+      observations: [...input.observations, selectedPlayerObservation],
+    }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      model: {
+        modelId: "validated-player-model", modelVersion: "1", calibrationStatus: "validated",
+        supportedMarketIds: [],
+        predict: () => { throw new Error("must not execute for an unsupported market"); },
+      },
+    });
+
+    expect(result).toMatchObject({
+      botId: "player-performance",
+      status: "skipped",
+      reason: "player_market_not_supported_by_model",
+      forecasts: [],
+    });
+  });
+
   it("skips when only another player's matching metric is available", () => {
     const otherPlayerObservation = {
       observationId: "other-player-goal-history", matchId: "past-match-other-player",
