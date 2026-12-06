@@ -14,11 +14,15 @@ jobs:
   dependency-audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out Tahminsel implementation branch
+        uses: actions/checkout@v4
+        with:
+          ref: adapt-external-betting-examples
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies without hiding audit results
+          cache: npm
+      - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Capture dependency audit details
         run: |
@@ -51,7 +55,10 @@ jobs:
     steps:
       - name: Require the Supabase Session Pooler connection
         run: test -n "$DATABASE_URL" || { echo "::error::DATABASE_URL secret is missing"; exit 1; }
-      - uses: actions/checkout@v4
+      - name: Check out Tahminsel implementation branch
+        uses: actions/checkout@v4
+        with:
+          ref: adapt-external-betting-examples
       - name: Install PostgreSQL client
         run: |
           sudo apt-get update
