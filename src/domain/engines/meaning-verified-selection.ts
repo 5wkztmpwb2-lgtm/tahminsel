@@ -1,4 +1,8 @@
-import type { MeaningVerifiedSelection } from "./bot-contracts.js";
+import { INITIAL_MARKET_CATALOG } from "../bets/catalog.js";
+import { getCanonicalMarketSelections } from "../bets/validation.js";
+import { createProductionBettingMappingRegistry } from "../bets/production-mappings.js";
+import type { Bookmaker } from "../bets/types.js";
+import type { MeaningVerifiedSelection, ObservationPeriod } from "./bot-contracts.js";
 
 const issuedSelections = new WeakSet<object>();
 
@@ -7,11 +11,88 @@ export function isRuntimeIssuedMeaningSelection(value: unknown): value is Meanin
   return typeof value === "object" && value !== null && issuedSelections.has(value);
 }
 
+function periodForTimeScope(scope: string | undefined): ObservationPeriod {
+  switch (scope) {
+    case "first_half_plus_stoppage":
+    case "first_half_added_time_only":
+    case "half_time_interval_only":
+      return "first_half";
+    case "second_half_plus_stoppage":
+    case "second_half_added_time_only":
+      return "second_half";
+    case "regulation_90_plus_stoppage":
+    case "regulation_plus_extra_time":
+    case "extra_time_only":
+    case "regulation_plus_extra_time_and_shootout":
+      return "full_time";
+    default:
+      return "unknown";
+  }
+}
+
+export type MeaningSelectionIssueResult =
+  | { status: "matched"; selection: MeaningVerifiedSelection }
+  | { status: "unknown" | "conflicted"; reason: string };
+
 /**
- * No production issuer is exposed yet: the current ingestion layer only
- * captures aggregator-normalized labels. An operator-native adapter must be
- * implemented before it can mint bot-facing selections.
+ * The only production issuer. It resolves exact operator-native labels against
+ * the production mapping registry, then mints the canonical catalog meaning.
+ * Until verified production mappings exist, every request safely remains blocked.
  */
+export function issueMeaningSelectionFromProductionSource(input: {
+  bookmaker: Bookmaker;
+  rawMarketName: string;
+  rawSelectionName: string;
+  line?: number;
+  threshold?: number;
+}): MeaningSelectionIssueResult {
+  if (!input || typeof input !== "object" ||
+      typeof input.rawMarketName !== "string" || !input.rawMarketName.trim() ||
+      typeof input.rawSelectionName !== "string" || !input.rawSelectionName.trim()) {
+    return { status: "unknown", reason: "Operator market and selection labels are required" };
+  }
+
+  const registry = createProductionBettingMappingRegistry();
+  const resolved = registry.resolve(
+    input.bookmaker,
+    input.rawMarketName,
+    input.rawSelectionName,
+    input.line,
+    input.threshold,
+  );
+  if (resolved.status !== "matched" || !resolved.marketId || !resolved.selectionId) {
+    return {
+      status: resolved.status === "conflicted" ? "conflicted" : "unknown",
+      reason: resolved.reason ?? "Production market mapping is not verified",
+    };
+  }
+
+  const market = INITIAL_MARKET_CATALOG.find((item) => item.id === resolved.marketId);
+  if (!market) return { status: "unknown", reason: "Canonical market is missing" };
+  const canonicalSelection = getCanonicalMarketSelections(market)
+    .find((item) => item.id === resolved.selectionId);
+  if (!canonicalSelection) {
+    return { status: "unknown", reason: "Canonical selection is missing" };
+  }
+
+  const suffix = resolved.line !== undefined
+    ? ` (${resolved.line})`
+    : resolved.threshold !== undefined
+      ? ` (en az ${resolved.threshold})`
+      : "";
+  const selection: MeaningVerifiedSelection = {
+    marketId: market.id,
+    selectionId: canonicalSelection.id,
+    marketLabelTr: market.labelTr,
+    selectionLabelTr: canonicalSelection.labelTr + suffix,
+    semanticVersion: "canonical-catalog-v1",
+    period: periodForTimeScope(market.timeScope),
+  };
+  issuedSelections.add(selection);
+  return { status: "matched", selection };
+}
+
+/** Test-only issuer. It cannot be used by application code outside test runs. */
 export function issueMeaningSelectionForTests<T extends MeaningVerifiedSelection>(selection: T): T {
   if (process.env.NODE_ENV !== "test") {
     throw new Error("Test meaning-selection issuer is unavailable outside test runs");
