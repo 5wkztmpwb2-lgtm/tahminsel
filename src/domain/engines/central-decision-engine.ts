@@ -102,7 +102,7 @@ export function runCentralDecisionEngine(
       continue;
     }
     if (output.status === "skipped") {
-      warnings.push(`${output.botId}:skipped:${output.reason}`);
+      if (output.reason !== "no_supported_player_markets") warnings.push(`${output.botId}:skipped:${output.reason}`);
       continue;
     }
     if (output.status === "skipped") {
@@ -161,7 +161,8 @@ export function runCentralDecisionEngine(
   }
 
   for (const botId of expectedBots) {
-    if (!seenBots.has(botId)) warnings.push(`${botId}:missing_bot_output`);
+    const hasOwnedSelection = input.selections.some(selection => OWNED_MARKETS[botId].has(selection.marketId));
+    if (hasOwnedSelection && !seenBots.has(botId)) warnings.push(`${botId}:missing_bot_output`);
   }
 
   for (const key of conflicts) candidates.delete(key);
@@ -187,7 +188,7 @@ export function runCentralDecisionEngine(
 export interface ExpertPredictionPipelineOptions {
   goalsAndResult: GoalsAndResultBotOptions;
   matchStatistics: ObservationBotOptions;
-  playerPerformance: PlayerPerformanceBotOptions;
+  playerPerformance?: PlayerPerformanceBotOptions;
 }
 
 /**
@@ -201,7 +202,7 @@ export function runExpertPredictionPipeline(
   const outputs: ExpertBotOutput[] = [
     runGoalsAndResultBot(input, options.goalsAndResult),
     runMatchStatisticsBot(input, options.matchStatistics),
-    runPlayerPerformanceBot(input, options.playerPerformance),
+    runPlayerPerformanceBot(input, options.playerPerformance ?? { generatedAt: options.goalsAndResult.generatedAt }),
   ];
   return runCentralDecisionEngine(input, outputs);
 }
