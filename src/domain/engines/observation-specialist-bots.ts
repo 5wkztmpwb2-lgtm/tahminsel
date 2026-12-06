@@ -174,6 +174,12 @@ function runObservationBot(
       sourceIds: [...new Set(cited.map((item) => item.sourceId))], evidenceIds,
     });
   }
+  if (forecasts.length === 0 || forecasts.every(item => item.status === "insufficient_data")) {
+    const reason = forecasts[0]?.rationaleCodes[0] ?? "no_eligible_verified_statistics_markets";
+    return { contractVersion: "1", botId, matchId: input.match.matchId,
+      generatedAt: options.generatedAt, status: "skipped", reason, forecasts: [], warnings: ["statistics_data_not_prediction_ready"] };
+  }
+
   const status = forecasts.length === 0 ? "blocked"
     : forecasts.every((item) => item.status === "priced") ? "complete"
     : forecasts.every((item) => item.status === "blocked") ? "blocked" : "partial";
