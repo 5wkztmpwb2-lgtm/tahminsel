@@ -50,6 +50,7 @@ const OWNED_MARKETS: Record<ExpertBotId, ReadonlySet<string>> = {
     "total-offsides-over-under", "first-half-offsides-over-under",
     "total-fouls", "first-half-fouls-committed", "second-half-fouls-committed",
   ]),
+  "player-performance": new Set(Object.keys(PLAYER_MARKET_METRICS)),
 };
 
 /**
@@ -80,7 +81,7 @@ export function runCentralDecisionEngine(
   const conflicts = new Set<string>();
 
   const expectedBots: readonly ExpertBotId[] = [
-    "goals-and-result", "match-statistics",
+    "goals-and-result", "match-statistics", "player-performance",
   ];
 
   for (const output of outputs) {
@@ -98,6 +99,10 @@ export function runCentralDecisionEngine(
     const validation = validateExpertBotOutput(input, output);
     if (!validation.valid) {
       rejected.push({ botId: output.botId, reason: validation.errors.join(",") });
+      continue;
+    }
+    if (output.status === "skipped") {
+      warnings.push(`${output.botId}:skipped:${output.reason}`);
       continue;
     }
     const forecastKeys = new Set(
@@ -178,10 +183,11 @@ export function runCentralDecisionEngine(
 export interface ExpertPredictionPipelineOptions {
   goalsAndResult: GoalsAndResultBotOptions;
   matchStatistics: ObservationBotOptions;
+  playerPerformance: PlayerPerformanceBotOptions;
 }
 
 /**
- * Runs the two in-scope specialist bots against the same shared input,
+ * Runs three isolated specialist bots against the immutable shared input,
  * then sends their outputs through the central consistency gate.
  */
 export function runExpertPredictionPipeline(
@@ -191,6 +197,7 @@ export function runExpertPredictionPipeline(
   const outputs: ExpertBotOutput[] = [
     runGoalsAndResultBot(input, options.goalsAndResult),
     runMatchStatisticsBot(input, options.matchStatistics),
+    runPlayerPerformanceBot(input, options.playerPerformance),
   ];
   return runCentralDecisionEngine(input, outputs);
 }
