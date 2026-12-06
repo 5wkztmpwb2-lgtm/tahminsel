@@ -17,8 +17,6 @@ const archived = createBsdArchivedEventRecord({
     away_team_id: 202,
     home_score: 2,
     away_score: 1,
-    home_score: 2,
-    away_score: 1,
   },
   coverage: createBsdEventCoverageSnapshot({
     event_id: 7001,
