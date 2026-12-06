@@ -12,7 +12,7 @@ function rowsFrom<T>(result: unknown): T[] {
 }
 function positiveId(value: unknown): string | null {
   const parsed = typeof value === "number" ? value :
-    typeof value === "string" && /^\\d+$/.test(value) ? Number(value) : NaN;
+    typeof value === "string" && /^\d+$/.test(value) ? Number(value) : NaN;
   return Number.isSafeInteger(parsed) && parsed > 0 ? String(parsed) : null;
 }
 function parseRecord(value: unknown): BsdArchivedEventRecord | null {
