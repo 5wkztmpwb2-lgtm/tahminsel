@@ -123,6 +123,50 @@ export function issueMeaningSelectionFromBsdOddsKey(rawKey: string): MeaningSele
   return { status: "matched", selection };
 }
 
+
+export interface BsdOddsMeaningBatchResult {
+  accepted: readonly MeaningVerifiedSelection[];
+  quarantined: readonly { rawKey: string; reason: string }[];
+}
+
+/**
+ * Converts an archived BSD odds section into exact runtime meanings.
+ * Only present numeric quotes above 1.0 are considered; coverage-only keys
+ * never enter this function and unknown/unsupported keys remain quarantined.
+ */
+export function issueMeaningSelectionsFromBsdOddsPayload(payload: unknown): BsdOddsMeaningBatchResult {
+  const root = payload && typeof payload === "object" && !Array.isArray(payload)
+    ? (payload as Record<string, unknown>).odds
+    : undefined;
+  if (!root || typeof root !== "object" || Array.isArray(root)) {
+    return { accepted: [], quarantined: [{ rawKey: "<odds-payload>", reason: "BSD odds payload must contain a keyed odds object" }] };
+  }
+
+  const accepted: MeaningVerifiedSelection[] = [];
+  const quarantined: Array<{ rawKey: string; reason: string }> = [];
+  const seen = new Set<string>();
+  for (const [rawKey, quote] of Object.entries(root as Record<string, unknown>)) {
+    if (typeof quote !== "number" || !Number.isFinite(quote) || quote <= 1) {
+      quarantined.push({ rawKey, reason: "BSD odds quote must be a finite decimal number greater than 1" });
+      continue;
+    }
+    const issued = issueMeaningSelectionFromBsdOddsKey(rawKey);
+    if (issued.status !== "matched") {
+      quarantined.push({ rawKey, reason: issued.reason });
+      continue;
+    }
+    const selection = issued.selection;
+    const identity = `${selection.marketId}::${selection.selectionId}::${selection.line ?? ""}::${selection.threshold ?? ""}`;
+    if (seen.has(identity)) {
+      quarantined.push({ rawKey, reason: "Duplicate BSD key resolves to an already-issued market selection and line" });
+      continue;
+    }
+    seen.add(identity);
+    accepted.push(selection);
+  }
+  return { accepted, quarantined };
+}
+
 /** Test-only issuer. It cannot be used by application code outside test runs. */
 export function issueMeaningSelectionForTests<T extends MeaningVerifiedSelection>(selection: T): T {
   if (process.env.NODE_ENV !== "test") {
