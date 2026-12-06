@@ -1,0 +1,106 @@
+import { describe, expect, it } from "vitest";
+import { attachBsdArchiveObservations } from "../src/domain/bets/bsd-archive-match-observation-loader.js";
+import { createBsdArchivedEventRecord } from "../src/domain/bets/bsd-archive-record.js";
+import { createBsdEventCoverageSnapshot } from "../src/domain/bets/bsd-data-coverage.js";
+import type { SharedExpertBotInput } from "../src/domain/engines/bot-contracts.js";
+
+const archived = createBsdArchivedEventRecord({
+  eventId: 7001,
+  leagueId: 39,
+  seasonId: 2026,
+  fetchedAt: "2026-12-05T22:00:00Z",
+  event: {
+    id: 7001,
+    status: "finished",
+    event_date: "2026-12-04T18:00:00Z",
+    home_team_id: 101,
+    away_team_id: 202,
+  },
+  coverage: createBsdEventCoverageSnapshot({
+    event_id: 7001,
+    status: "finished",
+    available: { stats: true },
+  }),
+  sections: {
+    stats: {
+      first_half: {
+        home: { corner_kicks: 2, total_shots: 4, shots_on_target: 1, fouls: 3, yellow_cards: 1, red_cards: 0, offsides: 0 },
+        away: { corner_kicks: 1, total_shots: 3, shots_on_target: 1, fouls: 4, yellow_cards: 0, red_cards: 0, offsides: 1 },
+      },
+      home: { corner_kicks: 6, total_shots: 10, shots_on_target: 4, fouls: 8, yellow_cards: 2, red_cards: 0, offsides: 1 },
+      away: { corner_kicks: 3, total_shots: 7, shots_on_target: 2, fouls: 10, yellow_cards: 2, red_cards: 0, offsides: 2 },
+    },
+  },
+  sectionFetchStatus: { stats: { state: "fetched" } },
+});
+
+const input: SharedExpertBotInput = {
+  contractVersion: "1",
+  match: {
+    matchId: "upcoming-9001",
+    competitionId: "39",
+    competitionName: "Test League",
+    homeTeamId: "101",
+    homeTeamName: "Home",
+    awayTeamId: "202",
+    awayTeamName: "Away",
+    kickoffAt: "2026-12-06T18:00:00Z",
+    timezone: "Europe/Istanbul",
+  },
+  selections: [],
+  observations: [],
+  sources: [],
+};
+
+describe("attachBsdArchiveObservations", () => {
+  it("reads existing finished archive rows and attaches only target-team pre-kickoff observations", async () => {
+    const calls: Array<{ sql: string; values?: readonly unknown[] }> = [];
+    const executor = {
+      async query(sql: string, values?: readonly unknown[]) {
+        calls.push({ sql, values });
+        return { rows: [{ raw_record: archived }] };
+      },
+    };
+
+    const result = await attachBsdArchiveObservations(executor, input, {
+      pageSize: 50,
+      maxPages: 2,
+      checkedAt: "2026-12-06T10:00:00Z",
+    });
+
+    expect(calls).toHaveLength(1);
+    expect(calls[0]?.sql).toContain("FROM bsd_archive_events");
+    expect(calls[0]?.sql).toContain("raw_record");
+    expect(result.scannedRecords).toBe(1);
+    expect(result.mappedRecords).toBe(1);
+    expect(result.attachedObservations).toBeGreaterThan(0);
+    expect(result.input.observations.every(item =>
+      item.subjectId === "101" || item.subjectId === "202",
+    )).toBe(true);
+    expect(result.input.observations.every(item => item.authority === "secondary")).toBe(true);
+    expect(result.input.sources).toEqual([{
+      sourceId: "bsd-archive",
+      status: "available",
+      checkedAt: "2026-12-06T10:00:00.000Z",
+    }]);
+  });
+
+  it("does not attach observations from after kickoff or unrelated teams", async () => {
+    const result = await attachBsdArchiveObservations({
+      async query() { return { rows: [{ raw_record: archived }] }; },
+    }, {
+      ...input,
+      match: { ...input.match, homeTeamId: "999", awayTeamId: "888",
+        kickoffAt: "2026-12-04T12:00:00Z" },
+    }, { checkedAt: "2026-12-06T10:00:00Z" });
+    expect(result.attachedObservations).toBe(0);
+  });
+
+  it("rejects an excessive page count before querying", async () => {
+    let queried = false;
+    await expect(attachBsdArchiveObservations({
+      async query() { queried = true; return { rows: [] }; },
+    }, input, { maxPages: 26 })).rejects.toThrow();
+    expect(queried).toBe(false);
+  });
+});
