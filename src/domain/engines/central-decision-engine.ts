@@ -11,6 +11,7 @@ import {
   type SharedExpertBotInput,
 } from "./bot-contracts.js";
 import { meaningSelectionIdentityKey } from "./bot-contracts.js";
+import { runPlayerPerformanceBot, PLAYER_MARKET_METRICS, type PlayerPerformanceBotOptions } from "./player-performance-bot.js";
 
 export interface CentralDecisionCandidate {
   marketId: string;
