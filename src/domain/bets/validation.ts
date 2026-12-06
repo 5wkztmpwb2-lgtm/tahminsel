@@ -255,7 +255,7 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
     if (!["unverified", "verified", "conflicted"].includes(market.verification)) {
       issues.push({ code: "invalid_market_verification", marketId, message: "Market verification status is invalid" });
     }
-    const dynamicSelectionModels = ["team_or_total_threshold", "team_threshold", "match_threshold", "percentage_threshold", "player_threshold", "player_selection", "over_under_line"];
+    const dynamicSelectionModels = ["team_or_total_threshold", "team_threshold", "match_threshold", "percentage_threshold", "player_threshold", "player_selection", "over_under_line", "handicap_result"];
     if (market.selectionModel !== undefined && !dynamicSelectionModels.includes(market.selectionModel)) {
       issues.push({ code: "invalid_selection_model", marketId, message: "Dynamic selection model is unsupported" });
     }
@@ -287,7 +287,7 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
     if (market.settlementPolicy !== undefined && market.settlementPolicy !== "iddaa_card_count") {
       issues.push({ code: "invalid_settlement_policy", marketId, message: "Market settlement policy is unsupported" });
     }
-    if (market.linePolicy !== undefined && market.linePolicy !== "european_half") {
+    if (market.linePolicy !== undefined && market.linePolicy !== "european_half" && market.linePolicy !== "european_handicap") {
       issues.push({ code: "invalid_line_policy", marketId, message: "Market line policy is unsupported" });
     }
     if (market.verification === "verified") {
