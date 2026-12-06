@@ -24,7 +24,10 @@ export type ObservationPeriod =
 
 export interface ExpertMatchIdentity {
   matchId: string;
+  /** BSD numeric league identifier used for strict archive isolation. */
   competitionId: string;
+  /** Optional BSD numeric season identifier; when present, archive reads must match it. */
+  seasonId?: string;
   competitionName: string;
   homeTeamId: string;
   homeTeamName: string;
