@@ -125,6 +125,17 @@ describe("attachBsdArchiveObservations", () => {
     expect(queried).toBe(false);
   });
 
+  it("blocks archive reads when the target season is missing", async () => {
+    let queried = false;
+    await expect(attachBsdArchiveObservations({
+      async query() { queried = true; return { rows: [] }; },
+    }, {
+      ...input,
+      match: { ...input.match, seasonId: undefined },
+    })).rejects.toThrow(/cross-season archive reads are disabled/);
+    expect(queried).toBe(false);
+  });
+
   it("rejects an excessive page count before querying", async () => {
     let queried = false;
     await expect(attachBsdArchiveObservations({
