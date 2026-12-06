@@ -13,7 +13,7 @@ function makeRecord() {
     fetchedAt: "2026-12-05T01:00:00Z",
     event: {
       id: eventId, status: "finished", kickoff_at: "2026-11-30T18:00:00Z",
-      home_team_id: 101, away_team_id: 202
+      home_team_id: 101, away_team_id: 202, home_score: 2, away_score: 1
     },
     coverage,
     sections: {
