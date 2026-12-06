@@ -141,6 +141,13 @@ export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: Pl
       probability: prediction.probability, confidence: prediction.confidence, rationaleCodes: prediction.rationaleCodes,
       sourceIds: [...new Set(cited.map(row => row.sourceId))], evidenceIds });
   }
+  // No player selection is prediction-ready when every market is unsupported,
+  // missing usable features, or otherwise has insufficient data. Preserve
+  // blocked results: they represent security/provenance failures, not skips.
+  if (forecasts.length > 0 && forecasts.every(row => row.status === "insufficient_data")) {
+    const reason = forecasts[0]?.rationaleCodes[0] ?? "no_eligible_verified_player_markets";
+    return skipped(input, options.generatedAt, reason);
+  }
   const status = forecasts.every(row => row.status === "priced") ? "complete"
     : forecasts.every(row => row.status === "blocked") ? "blocked" : "partial";
   const output: ExpertBotOutput = { contractVersion: "1", botId: "player-performance", matchId: input.match.matchId,
