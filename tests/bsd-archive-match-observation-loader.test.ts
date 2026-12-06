@@ -15,6 +15,8 @@ const archived = createBsdArchivedEventRecord({
     event_date: "2026-12-04T18:00:00Z",
     home_team_id: 101,
     away_team_id: 202,
+    home_score: 2,
+    away_score: 1,
   },
   coverage: createBsdEventCoverageSnapshot({
     event_id: 7001,
@@ -39,6 +41,7 @@ const input: SharedExpertBotInput = {
   match: {
     matchId: "upcoming-9001",
     competitionId: "39",
+    seasonId: "2026",
     competitionName: "Test League",
     homeTeamId: "101",
     homeTeamName: "Home",
@@ -58,7 +61,7 @@ describe("attachBsdArchiveObservations", () => {
     const executor = {
       async query(sql: string, values?: readonly unknown[]) {
         calls.push(values === undefined ? { sql } : { sql, values });
-        return { rows: [{ record_key: archived.recordKey, source_event_id: archived.sourceEventId, league_id: 39, season_id: 2026, match_status: "finished", present_sections: archived.presentSections, raw_record: archived }] };
+        return { rows: [{ record_key: archived.recordKey, source_id: "bsd", source_event_id: archived.sourceEventId, league_id: 39, season_id: 2026, match_status: "finished", present_sections: archived.presentSections, raw_record: archived }] };
       },
     };
 
@@ -72,7 +75,7 @@ describe("attachBsdArchiveObservations", () => {
     expect(calls[0]?.sql).toContain("FROM bsd_archive_events");
     expect(calls[0]?.sql).toContain("raw_record");
     expect(calls[0]?.sql).toContain("league_id = $1");
-    expect(calls[0]?.values).toEqual([39, null, 50, 0]);
+    expect(calls[0]?.values).toEqual([39, 2026, 50, 0]);
     expect(result.scannedRecords).toBe(1);
     expect(result.mappedRecords).toBe(1);
     expect(result.attachedObservations).toBeGreaterThan(0);
