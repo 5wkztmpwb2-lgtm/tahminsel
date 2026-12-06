@@ -17,6 +17,8 @@ const archived = createBsdArchivedEventRecord({
     away_team_id: 202,
     home_score: 2,
     away_score: 1,
+    home_score: 2,
+    away_score: 1,
   },
   coverage: createBsdEventCoverageSnapshot({
     event_id: 7001,
@@ -42,7 +44,7 @@ describe("readBsdArchiveObservationPage", () => {
     const executor: Pick<BsdPostgresExecutor, "query"> = {
       async query(sql, values) {
         calls.push(values === undefined ? { sql } : { sql, values });
-        return { rows: [{ record_key: archived.recordKey, source_event_id: archived.sourceEventId, league_id: 39, season_id: 2026, match_status: "finished", present_sections: archived.presentSections, raw_record: archived }] };
+        return { rows: [{ record_key: archived.recordKey, source_id: "bsd", source_event_id: archived.sourceEventId, league_id: 39, season_id: 2026, match_status: "finished", present_sections: archived.presentSections, raw_record: archived }] };
       },
     };
 
@@ -66,7 +68,7 @@ describe("readBsdArchiveObservationPage", () => {
 
   it("does not promote BSD archive observations to official bot evidence", async () => {
     const executor: Pick<BsdPostgresExecutor, "query"> = {
-      async query() { return { rows: [{ record_key: archived.recordKey, source_event_id: archived.sourceEventId, league_id: 39, season_id: 2026, match_status: "finished", present_sections: archived.presentSections, raw_record: archived }] }; },
+      async query() { return { rows: [{ record_key: archived.recordKey, source_id: "bsd", source_event_id: archived.sourceEventId, league_id: 39, season_id: 2026, match_status: "finished", present_sections: archived.presentSections, raw_record: archived }] }; },
     };
     const page = await readBsdArchiveObservationPage(executor, { leagueId: "39", seasonId: "2026", limit: 10 });
     expect(page.observations.length).toBeGreaterThan(0);
