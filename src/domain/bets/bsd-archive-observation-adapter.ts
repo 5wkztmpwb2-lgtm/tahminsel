@@ -32,10 +32,14 @@ function matchDate(event: JsonObject): string | null {
 }
 /** BSD data remains secondary. Missing, failed, unavailable or unconfirmed sections are never interpreted as zero. */
 export function mapBsdArchiveRecordToObservations(record: BsdArchivedEventRecord): ExpertDataObservation[] {
-  if (record.sourceId !== "bsd" || record.matchStatus !== "finished" ||
+  if (!record || typeof record !== "object" || Array.isArray(record) ||
+      record.sourceId !== "bsd" || record.matchStatus !== "finished" ||
       record.coverage?.sourceId !== "bsd" || record.coverage?.eventId !== record.sourceEventId ||
+      !Array.isArray(record.presentSections) || !record.presentSections.every(item => typeof item === "string") ||
       !record.presentSections.includes("stats") || record.sectionFetchStatus?.stats?.state !== "fetched") return [];
-  const event = object(record.sections.event), stats = object(record.sections.stats);
+  const sections = object(record.sections);
+  if (!sections) return [];
+  const event = object(sections.event), stats = object(sections.stats);
   if (!event || !stats || positiveId(event.id) !== positiveId(record.sourceEventId)) return [];
   const statsRoot = object(stats.stats) ?? stats;
   const homeId = teamId(event, "home"), awayId = teamId(event, "away"), observedAt = matchDate(event);
