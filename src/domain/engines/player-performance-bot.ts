@@ -79,7 +79,7 @@ function verifiedPlayerRows(input: SharedExpertBotInput, generatedAt: string): E
 
 /** Player-only evidence boundary; team observations are never borrowed. */
 export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: PlayerPerformanceBotOptions): ExpertBotOutput {
-  const selections = input.selections.filter(selection => Object.prototype.hasOwnProperty.call(PLAYER_MARKET_METRICS, selection.marketId));
+  const selections = input.selections.filter(selection => selection.marketId.startsWith("player-"));
   if (selections.some(selection => !isRuntimeIssuedMeaningSelection(selection))) {
     return { contractVersion: "1", botId: "player-performance", matchId: input.match.matchId,
       generatedAt: options.generatedAt, status: "blocked",
@@ -87,6 +87,8 @@ export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: Pl
       warnings: ["meaning_selection_provenance_failed"] };
   }
   if (selections.length === 0) return skipped(input, options.generatedAt, "no_supported_player_markets");
+  const mappedSelections = selections.filter(selection => Object.prototype.hasOwnProperty.call(PLAYER_MARKET_METRICS, selection.marketId));
+  if (mappedSelections.length === 0) return skipped(input, options.generatedAt, "player_market_metric_mapping_missing");
   const rows = verifiedPlayerRows(input, options.generatedAt);
   if (rows.length === 0) return skipped(input, options.generatedAt, "verified_player_observations_unavailable");
   const model = options.model;
@@ -95,7 +97,11 @@ export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: Pl
   }
   const forecasts: ExpertForecast[] = [];
   for (const selection of selections) {
-    const metric = PLAYER_MARKET_METRICS[selection.marketId]!;
+    const metric = PLAYER_MARKET_METRICS[selection.marketId];
+    if (!metric) {
+      forecasts.push(insufficient(selection.marketId, selection.selectionId, "player_market_metric_mapping_missing"));
+      continue;
+    }
     const marketRows = rows.filter(row => row.metric === metric);
     if (!marketRows.length) {
       forecasts.push(insufficient(selection.marketId, selection.selectionId, "verified_player_metric_unavailable"));
