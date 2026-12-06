@@ -79,6 +79,13 @@ describe("mapBsdArchiveRecordToObservations", () => {
     expect(observations.some((item) => item.metric === "corners")).toBe(false);
   });
 
+  it("fails closed instead of throwing on malformed archive envelopes", () => {
+    const malformedSections = { ...record, sections: undefined };
+    const malformedPresence = { ...record, presentSections: undefined };
+    expect(mapBsdArchiveRecordToObservations(malformedSections as never)).toEqual([]);
+    expect(mapBsdArchiveRecordToObservations(malformedPresence as never)).toEqual([]);
+  });
+
   it("rejects records without stable team IDs", () => {
     const invalid: BsdArchivedEventRecord = {
       ...record,
