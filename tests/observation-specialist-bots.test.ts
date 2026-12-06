@@ -337,7 +337,10 @@ describe("match statistics bot", () => {
       cardObservation("red-ft-home", "past-red", "h", "home", "red_card_events", "red_card_events_v1", "events", "full_time", "red-ft-home-evidence"),
       cardObservation("red-ft-away", "past-red", "a", "away", "red_card_events", "red_card_events_v1", "events", "full_time", "red-ft-away-evidence"),
     ];
-    const predict = vi.fn(({ observations: rows }: { observations: readonly ExpertDataObservation[] }) => ({
+    const predict = vi.fn(({ observations: rows }: {
+      selection: SharedExpertBotInput["selections"][number];
+      observations: readonly ExpertDataObservation[];
+    }) => ({
       probability: 0.57, confidence: "medium" as const,
       rationaleCodes: ["verified_card_history"],
       evidenceIds: rows.map(item => item.evidenceId),
