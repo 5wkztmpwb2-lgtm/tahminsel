@@ -194,7 +194,7 @@ describe("goals and result bot", () => {
     });
 
     expect(predict).not.toHaveBeenCalled();
-    expect(result.forecasts.every((item) => item.status === "insufficient_data")).toBe(true);
+    expect(result).toMatchObject({ status: "skipped", reason: "no_complete_official_observations", forecasts: [] });
   });
 
 
