@@ -37,6 +37,24 @@ describe("normalizeLegacyArchiveMatches", () => {
     expect(observations.observations.some((item) => item.metric === "yellow_cards" || item.metric === "red_cards")).toBe(false);
   });
 
+
+  it("rejects incomplete half-time score pairs instead of silently importing a partial fixture", () => {
+    const normalized = normalizeLegacyArchiveMatches([{
+      home_team: "Galatasaray",
+      away_team: "Fenerbahçe",
+      home_goals: 2,
+      away_goals: 1,
+      ht_home_goals: 1,
+      match_date: "2025-02-24",
+    }], options);
+
+    expect(normalized.records).toEqual([]);
+    expect(normalized.rejected).toContainEqual({
+      row: 1,
+      reason: "invalid_or_incomplete_half_time_score",
+    });
+  });
+
   it("does not fuzzy-match unresolved team names", () => {
     const normalized = normalizeLegacyArchiveMatches([{
       home_team: "Galatasaray SK",
