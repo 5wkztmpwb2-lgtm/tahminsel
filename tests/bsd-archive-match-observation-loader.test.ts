@@ -58,7 +58,7 @@ describe("attachBsdArchiveObservations", () => {
     const executor = {
       async query(sql: string, values?: readonly unknown[]) {
         calls.push({ sql, values });
-        return { rows: [{ raw_record: archived }] };
+        return { rows: [{ record_key: archived.recordKey, source_event_id: archived.sourceEventId, league_id: 39, season_id: 2026, match_status: "finished", present_sections: archived.presentSections, raw_record: archived }] };
       },
     };
 
@@ -71,6 +71,8 @@ describe("attachBsdArchiveObservations", () => {
     expect(calls).toHaveLength(1);
     expect(calls[0]?.sql).toContain("FROM bsd_archive_events");
     expect(calls[0]?.sql).toContain("raw_record");
+    expect(calls[0]?.sql).toContain("league_id = $1");
+    expect(calls[0]?.values).toEqual([39, null, 50, 0]);
     expect(result.scannedRecords).toBe(1);
     expect(result.mappedRecords).toBe(1);
     expect(result.attachedObservations).toBeGreaterThan(0);
@@ -87,7 +89,7 @@ describe("attachBsdArchiveObservations", () => {
 
   it("does not attach observations from after kickoff or unrelated teams", async () => {
     const result = await attachBsdArchiveObservations({
-      async query() { return { rows: [{ raw_record: archived }] }; },
+      async query() { return { rows: [{ record_key: archived.recordKey, source_event_id: archived.sourceEventId, league_id: 39, season_id: 2026, match_status: "finished", present_sections: archived.presentSections, raw_record: archived }] }; },
     }, {
       ...input,
       match: { ...input.match, homeTeamId: "999", awayTeamId: "888",
