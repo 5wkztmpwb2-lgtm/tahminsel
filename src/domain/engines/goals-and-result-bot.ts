@@ -106,6 +106,11 @@ export function runGoalsAndResultBot(
     };
   }
 
+  if (!input.selections.some(selection => SUPPORTED_MARKETS.has(selection.marketId))) {
+    return { contractVersion: "1", botId: "goals-and-result", matchId: input.match.matchId,
+      generatedAt: options.generatedAt, status: "skipped", reason: "no_supported_goal_markets", forecasts: [], warnings: [] };
+  }
+
   for (const selection of input.selections) {
     if (!SUPPORTED_MARKETS.has(selection.marketId)) continue;
     if (selection.period === "unknown") {
