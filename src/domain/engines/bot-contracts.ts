@@ -26,7 +26,7 @@ export interface ExpertMatchIdentity {
   matchId: string;
   /** BSD numeric league identifier used for strict archive isolation. */
   competitionId: string;
-  /** Optional BSD numeric season identifier; when present, archive reads must match it. */
+  /** BSD numeric season identifier; BSD archive reads are blocked when it is absent. */
   seasonId?: string;
   competitionName: string;
   homeTeamId: string;
