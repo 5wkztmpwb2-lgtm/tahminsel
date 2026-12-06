@@ -190,7 +190,7 @@ describe("match statistics bot", () => {
       generatedAt: "2026-12-04T12:00:00Z",
       model: { ...model, supportedMarketIds: [selection.marketId], predict },
     });
-    expect(unhealthy.forecasts[0]?.status).toBe("insufficient_data");
+    expect(unhealthy).toMatchObject({ status: "skipped", reason: "no_complete_official_observations", forecasts: [] });
   });
 
   it("excludes observations recorded after generation even when they precede kickoff", () => {
@@ -225,14 +225,12 @@ describe("match statistics bot", () => {
       ],
     }, { generatedAt: "2026-12-04T12:00:00Z", model: { ...model, predict } });
     expect(predict).not.toHaveBeenCalled();
-    expect(result.forecasts[0]?.status).toBe("insufficient_data");
+    expect(result).toMatchObject({ status: "skipped", reason: "no_complete_official_observations", forecasts: [] });
   });
 
   it("never invents a probability when no validated model is configured", () => {
     const stats = runMatchStatisticsBot(base, { generatedAt: "2026-12-04T12:00:00Z" });
-    expect(stats.forecasts.every((item) =>
-      item.status === "insufficient_data" && item.probability === undefined,
-    )).toBe(true);
+    expect(stats).toMatchObject({ status: "skipped", reason: "validated_model_unavailable", forecasts: [] });
   });
 
   it("blocks experimental models and evidence not present in accepted observations", () => {
