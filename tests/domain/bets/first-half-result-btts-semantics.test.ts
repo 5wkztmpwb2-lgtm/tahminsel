@@ -17,7 +17,7 @@ describe("first-half result + BTTS meaning", () => {
 
   it("classifies every valid first-half score into exactly one of six outcomes", () => {
     for (const item of cases) {
-      expect(classifyFirstHalfResultAndBttsScore(...item.score)).toBe(item.id);
+      expect(classifyFirstHalfResultAndBttsScore(item.score[0], item.score[1])).toBe(item.id);
       expect(describeFirstHalfResultAndBttsSelection(item.id)?.displayLabel).toBe(item.label);
     }
   });
