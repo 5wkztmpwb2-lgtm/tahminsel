@@ -167,6 +167,7 @@ function runObservationBot(
         (!cardRule || (item.metricDefinitionId === cardRule.metricDefinitionId && item.unit === cardRule.unit)) &&
         item.authority === "official" && item.completeness === "complete" &&
         Number.isFinite(item.value) && item.value >= 0 &&
+        (!cardRule || Number.isInteger(item.value)) &&
         Number.isFinite(observedAt) && Number.isFinite(kickoffMs) &&
         Number.isFinite(generatedAtMs) && observedAt < kickoffMs && observedAt <= generatedAtMs &&
         item.sourceId.trim().length > 0 && healthySources.has(item.sourceId) &&
@@ -182,7 +183,7 @@ function runObservationBot(
     let acceptedObservations = observations.filter((item) =>
       evidenceCounts.get(item.evidenceId) === 1 && observationCounts.get(item.observationId) === 1,
     );
-    if (cardRule?.scope === "paired") {
+    if (cardRule?.scope === "paired" || cardRule?.scope === "team") {
       const byHistoricalMatch = new Map<string, ExpertDataObservation[]>();
       for (const item of acceptedObservations) {
         const rows = byHistoricalMatch.get(item.matchId) ?? [];
@@ -190,6 +191,7 @@ function runObservationBot(
         byHistoricalMatch.set(item.matchId, rows);
       }
       acceptedObservations = [...byHistoricalMatch.values()].flatMap((rows) => {
+        if (cardRule.scope === "team") return rows.length === 1 ? rows : [];
         const homeRows = rows.filter((item) => item.teamSide === "home");
         const awayRows = rows.filter((item) => item.teamSide === "away");
         if (rows.length !== 2 || homeRows.length !== 1 || awayRows.length !== 1 ||
