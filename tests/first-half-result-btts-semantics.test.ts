@@ -20,8 +20,19 @@ describe("first-half result + first-half BTTS exact meanings", () => {
     expect(describeFirstHalfResultAndBttsSelection("X-no")?.displayLabel).toBe("0 ve Yok");
   });
 
+  it("accepts both 0 and X as equivalent draw inputs", () => {
+    expect(describeFirstHalfResultAndBttsSelection("0-yes")).toMatchObject({
+      selectionId: "X-yes", displayLabel: "0 ve Var"
+    });
+    expect(describeFirstHalfResultAndBttsSelection("0-no")).toMatchObject({
+      selectionId: "X-no", displayLabel: "0 ve Yok"
+    });
+    expect(describeFirstHalfResultAndBttsSelection("X-yes")).toMatchObject({
+      selectionId: "X-yes", displayLabel: "0 ve Var"
+    });
+  });
+
   it("does not guess unknown or malformed canonical selections", () => {
-    expect(describeFirstHalfResultAndBttsSelection("0-yes")).toBeNull();
     expect(describeFirstHalfResultAndBttsSelection("1-X")).toBeNull();
     expect(describeFirstHalfResultAndBttsSelection("")).toBeNull();
   });
