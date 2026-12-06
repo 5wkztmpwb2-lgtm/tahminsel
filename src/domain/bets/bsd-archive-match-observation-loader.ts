@@ -28,7 +28,7 @@ export async function attachBsdArchiveObservations(
       !/^\d+$/.test(awayTeamId) || !Number.isSafeInteger(Number(awayTeamId)) || Number(awayTeamId) <= 0 ||
       homeTeamId === awayTeamId)
     throw new Error("Target match homeTeamId and awayTeamId must be distinct positive BSD numeric team IDs");
-  if (input.match.seasonId !== undefined && (!/^\d+$/.test(input.match.seasonId) || Number(input.match.seasonId) <= 0))
+  if (input.match.seasonId !== undefined && (!/^\d+$/.test(input.match.seasonId) || !Number.isSafeInteger(Number(input.match.seasonId)) || Number(input.match.seasonId) <= 0))
     throw new Error("Target match seasonId must be a positive numeric BSD season ID");
   if (!Number.isSafeInteger(maxPages) || maxPages < 1 || maxPages > 25) throw new Error("BSD archive maxPages must be between 1 and 25");
   if (!Number.isSafeInteger(pageSize) || pageSize < 1 || pageSize > 5000) throw new Error("BSD archive pageSize must be between 1 and 5000");
