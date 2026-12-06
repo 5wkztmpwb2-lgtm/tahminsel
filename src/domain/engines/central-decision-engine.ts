@@ -105,7 +105,7 @@ export function runCentralDecisionEngine(
       continue;
     }
     if (output.status === "skipped") {
-      if (output.reason !== "no_supported_player_markets") warnings.push(`${output.botId}:skipped:${output.reason}`);
+      if (!output.reason.startsWith("no_supported_")) warnings.push(`${output.botId}:skipped:${output.reason}`);
       continue;
     }
     const forecastKeys = new Set(
