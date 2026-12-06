@@ -38,7 +38,7 @@ describe("canonical betting vocabulary",()=>{
     else expect(market.thresholdPolicy).toBeDefined();
     if(market.selectionModel==="over_under_line") expect(market.linePolicy).toBe("european_half");
    }
-   if(market.linePolicy!==undefined) expect(market.linePolicy).toBe("european_half");
+   if(market.linePolicy!==undefined) expect(market.linePolicy).toBe(market.selectionModel==="handicap_result"?"european_handicap":"european_half");
   }
  });
 
