@@ -108,10 +108,6 @@ export function runCentralDecisionEngine(
       if (output.reason !== "no_supported_player_markets") warnings.push(`${output.botId}:skipped:${output.reason}`);
       continue;
     }
-    if (output.status === "skipped") {
-      warnings.push(`${output.botId}:skipped:${output.reason}`);
-      continue;
-    }
     const forecastKeys = new Set(
       output.forecasts.map(meaningSelectionIdentityKey),
     );
@@ -173,8 +169,11 @@ export function runCentralDecisionEngine(
     if (candidate.contributingBots.some((botId) => duplicateBots.has(botId))) candidates.delete(key);
   }
   const candidateList = [...candidates.values()];
+  const missingExpectedBot = expectedBots.some(botId =>
+    input.selections.some(selection => OWNED_MARKETS[botId].has(selection.marketId)) && !seenBots.has(botId),
+  );
   const status = candidateList.length === 0 ? "blocked"
-    : rejected.length > 0 || warnings.length > 0 || outputs.length < expectedBots.length ? "partial"
+    : rejected.length > 0 || warnings.length > 0 || missingExpectedBot ? "partial"
     : "ready";
 
   return {
