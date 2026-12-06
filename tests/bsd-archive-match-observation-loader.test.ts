@@ -25,6 +25,7 @@ const archived = createBsdArchivedEventRecord({
   }),
   sections: {
     stats: {
+      event_id: 7001,
       first_half: {
         home: { corner_kicks: 2, total_shots: 4, shots_on_target: 1, fouls: 3, yellow_cards: 1, red_cards: 0, offsides: 0 },
         away: { corner_kicks: 1, total_shots: 3, shots_on_target: 1, fouls: 4, yellow_cards: 0, red_cards: 0, offsides: 1 },
