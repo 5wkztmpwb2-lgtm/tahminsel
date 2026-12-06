@@ -41,6 +41,10 @@ export interface MeaningVerifiedSelection {
   /** Canonical IDs are issued by the Bahis Anlamlandırma Motoru. */
   marketId: string;
   selectionId: string;
+  /** Exact European line or handicap value for dynamic line markets. */
+  line?: number;
+  /** Exact numeric threshold for threshold-based markets; not a goal line. */
+  threshold?: number;
   marketLabelTr: string;
   selectionLabelTr: string;
   semanticVersion: string;
@@ -84,6 +88,10 @@ export interface SharedExpertBotInput {
 export interface ExpertForecast {
   marketId: string;
   selectionId: string;
+  /** Must exactly match the line carried by the meaning-verified input selection. */
+  line?: number;
+  /** Must exactly match the threshold carried by the meaning-verified input selection. */
+  threshold?: number;
   status: ForecastStatus;
   /** Probability is present only when status is priced; range is 0..1. */
   probability?: number;
@@ -120,6 +128,8 @@ export function validateExpertBotOutput(
 ): ExpertBotOutputValidation {
   const errors: string[] = [];
   const selectionKeys = new Set<string>();
+  const selectionKey = (item: {marketId:string;selectionId:string;line?:number;threshold?:number}) =>
+    `${item.marketId}::${item.selectionId}::${item.line ?? ""}::${item.threshold ?? ""}`;
   const validPeriods = new Set<ObservationPeriod>([
     "first_half", "second_half", "full_time", "match", "unknown",
   ]);
@@ -129,10 +139,13 @@ export function validateExpertBotOutput(
       errors.push("selection_not_runtime_issued");
       continue;
     }
-    const key = `${selection.marketId}::${selection.selectionId}`;
+    const key = selectionKey(selection);
     if (!selection.marketId.trim() || !selection.selectionId.trim() ||
         !selection.marketLabelTr.trim() || !selection.selectionLabelTr.trim() ||
-        !selection.semanticVersion.trim() || !validPeriods.has(selection.period)) {
+        !selection.semanticVersion.trim() || !validPeriods.has(selection.period) ||
+        (selection.line !== undefined && (!Number.isFinite(selection.line) || selection.line <= 0)) ||
+        (selection.threshold !== undefined && (!Number.isSafeInteger(selection.threshold) || selection.threshold < 0)) ||
+        (selection.line !== undefined && selection.threshold !== undefined)) {
       errors.push("invalid_meaning_verified_selection");
     }
     if (selectionKeys.has(key)) errors.push("duplicate_meaning_verified_selection");
@@ -152,9 +165,7 @@ export function validateExpertBotOutput(
     errors.push("invalid_generated_at");
   }
 
-  const allowedSelections = new Set(
-    input.selections.map(({ marketId, selectionId }) => `${marketId}::${selectionId}`),
-  );
+  const allowedSelections = new Set(input.selections.map(selectionKey));
   const kickoffMs = Date.parse(input.match.kickoffAt);
   const generatedAtMs = Date.parse(output.generatedAt);
   const eligibleObservations = input.observations
@@ -239,7 +250,12 @@ export function validateExpertBotOutput(
         !["low", "medium", "high"].includes(forecast.confidence)) {
       errors.push("invalid_confidence");
     }
-    const key = `${forecast.marketId}::${forecast.selectionId}`;
+    const key = selectionKey(forecast);
+    if ((forecast.line !== undefined && (!Number.isFinite(forecast.line) || forecast.line <= 0)) ||
+        (forecast.threshold !== undefined && (!Number.isSafeInteger(forecast.threshold) || forecast.threshold < 0)) ||
+        (forecast.line !== undefined && forecast.threshold !== undefined)) {
+      errors.push("invalid_forecast_line_or_threshold");
+    }
     if (!allowedSelections.has(key)) errors.push("selection_not_meaning_verified");
     if (seen.has(key)) errors.push("duplicate_forecast");
     seen.add(key);
