@@ -57,3 +57,5 @@ jobs:
           path: bsd-ten-league-backfill.json
           if-no-files-found: error
           retention-days: 30
+
+# Trigger checkpoint resume after the daily quota reset.
