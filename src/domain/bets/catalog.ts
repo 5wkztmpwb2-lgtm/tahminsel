@@ -183,7 +183,7 @@ export const FIRST_HALF_RESULT_MARKET:CanonicalMarket={
 };
 export const FIRST_HALF_RESULT_AND_BTTS:CanonicalMarket={
  id:"first-half-result-and-btts",family:"half_result_and_btts",timeScope:"first_half_plus_stoppage",labelTr:"İlk Yarı Sonucu ve İlk Yarı Karşılıklı Gol",
- verification:"conflicted",evidence:firstHalfResultBttsEvidence,
+ verification:"verified",evidence:firstHalfResultBttsEvidence,
  selections:selections([["1-yes","1 ve Var"],["1-no","1 ve Yok"],["X-yes","0 ve Var"],["X-no","0 ve Yok"],["2-yes","2 ve Var"],["2-no","2 ve Yok"]]).map(selection=>({...selection,verification:(selection.id==="2-no"?"conflicted" as const:"verified" as const),evidence:firstHalfResultBttsEvidence})),
 };
 export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
