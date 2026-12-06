@@ -198,7 +198,7 @@ describe("canonical betting vocabulary",()=>{
    expect(meaning?.exampleHalfTimeScores).toContain(example);
    expect(meaning?.fullMeaning.length).toBeGreaterThan(10);
   }
-  expect(describeFirstHalfResultAndBttsSelection("0-yes")).toBeNull();
+  expect(describeFirstHalfResultAndBttsSelection("0-yes")).toMatchObject({selectionId:"X-yes",displayLabel:"0 ve Var"});
   expect(describeFirstHalfResultAndBttsSelection("X-unknown")).toBeNull();
  });
 
