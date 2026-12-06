@@ -42,6 +42,35 @@ describe("player performance bot", () => {
     });
   });
 
+  it("uses only the selected player's matching metric and cited evidence", () => {
+    const playerObservation = {
+      observationId: "player-goal-history", matchId: "past-match-player",
+      subjectId: "player-17", metricDefinitionId: "player-goals-v1",
+      metric: "player_goals", value: 1, unit: "goals", period: "full_time" as const,
+      authority: "official" as const, completeness: "complete" as const,
+      sourceId: "official-source", evidenceId: "player-goal-evidence",
+      observedAt: "2026-12-04T10:00:00Z",
+    };
+    const result = runPlayerPerformanceBot({ ...input, observations: [...input.observations, playerObservation] }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      model: {
+        modelId: "validated-player-model", modelVersion: "1", calibrationStatus: "validated",
+        supportedMarketIds: ["player-to-score"],
+        predict: ({ playerId, observations }) => {
+          expect(playerId).toBe("player-17");
+          expect(observations.map(row => row.evidenceId)).toEqual(["player-goal-evidence"]);
+          return { probability: 0.31, confidence: "medium", rationaleCodes: ["verified_player_goal_history"],
+            evidenceIds: ["player-goal-evidence"] };
+        },
+      },
+    });
+    expect(result).toMatchObject({ status: "complete", botId: "player-performance" });
+    expect(result.forecasts[0]).toMatchObject({
+      marketId: "player-to-score", selectionId: "player-17", status: "priced",
+      probability: 0.31, evidenceIds: ["player-goal-evidence"],
+    });
+  });
+
   it("does not substitute team observations for player observations", () => {
     const result = runPlayerPerformanceBot(input, {
       generatedAt: "2026-12-04T12:00:00Z",
