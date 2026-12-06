@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { classifyMeaningVerifiedMarkets } from "../../../src/domain/bets/expert-market-routing.js";
-import { issueMeaningSelectionForTests } from "../../../src/domain/engines/meaning-verified-selection.js";
+import { issueMeaningSelectionForTests, issueMeaningSelectionFromBsdOddsKey } from "../../../src/domain/engines/meaning-verified-selection.js";
 
 describe("pre-bot market classification", () => {
   it("routes only runtime-issued canonical meanings into their expert groups", () => {
@@ -12,6 +12,15 @@ describe("pre-bot market classification", () => {
     expect(result.accepted.goals_and_result).toHaveLength(1);
     expect(result.accepted.match_statistics).toHaveLength(1);
     expect(result.accepted.player_performance).toHaveLength(1);
+    expect(result.rejected).toHaveLength(0);
+  });
+
+  it("keeps distinct BSD European goal lines distinct when routing verified meanings", () => {
+    const selections = ["over_15_goals", "over_25_goals", "over_35_goals"]
+      .map(key => issueMeaningSelectionFromBsdOddsKey(key))
+      .flatMap(result => result.status === "matched" ? [result.selection] : []);
+    const result = classifyMeaningVerifiedMarkets(selections);
+    expect(result.accepted.goals_and_result.map(selection => selection.line)).toEqual([1.5, 2.5, 3.5]);
     expect(result.rejected).toHaveLength(0);
   });
 
