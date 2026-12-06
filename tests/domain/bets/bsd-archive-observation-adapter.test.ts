@@ -27,6 +27,7 @@ const record: BsdArchivedEventRecord = {
   sections: {
     event: {
       id: 9001,
+      status: "finished",
       event_date: "2026-12-04T18:00:00Z",
       home_team_id: 101,
       away_team_id: 202,
@@ -34,6 +35,7 @@ const record: BsdArchivedEventRecord = {
       away_score: 1,
     },
     stats: {
+      event_id: 9001,
       first_half: {
         home: { corner_kicks: 3, total_shots: 5, shots_on_target: 2, fouls: 4, yellow_cards: 1, red_cards: 0, offsides: 1 },
         away: { corner_kicks: 2, total_shots: 4, shots_on_target: 1, fouls: 6, yellow_cards: 2, red_cards: 0, offsides: 0 },
