@@ -105,6 +105,10 @@ export function runCentralDecisionEngine(
       warnings.push(`${output.botId}:skipped:${output.reason}`);
       continue;
     }
+    if (output.status === "skipped") {
+      warnings.push(`${output.botId}:skipped:${output.reason}`);
+      continue;
+    }
     const forecastKeys = new Set(
       output.forecasts.map(meaningSelectionIdentityKey),
     );
