@@ -34,8 +34,16 @@ describe("first-half result + BTTS meaning", () => {
   });
 
   it("normalizes Turkish yes/no aliases without changing the outcome", () => {
-    expect(normalizeFirstHalfResultAndBttsSelection("iddaa", "1 ve Evet").selectionId).toBe("1-yes");
-    expect(normalizeFirstHalfResultAndBttsSelection("iddaa", "2 ve Hayır").selectionId).toBe("2-no");
+    expect(normalizeFirstHalfResultAndBttsSelection("iddaa", "1 ve Evet")).toEqual({
+      status: "matched",
+      marketId: "first-half-result-and-btts",
+      selectionId: "1-yes",
+    });
+    expect(normalizeFirstHalfResultAndBttsSelection("iddaa", "2 ve Hayır")).toEqual({
+      status: "matched",
+      marketId: "first-half-result-and-btts",
+      selectionId: "2-no",
+    });
   });
 
   it("fails closed for unknown, incomplete, or malformed selections", () => {
