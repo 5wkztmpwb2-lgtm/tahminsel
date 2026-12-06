@@ -22,6 +22,12 @@ export type ObservationPeriod =
   | "match"
   | "unknown";
 
+export function meaningSelectionIdentityKey(item: {
+  marketId: string; selectionId: string; line?: number; threshold?: number;
+}): string {
+  return `${item.marketId}::${item.selectionId}::${item.line ?? ""}::${item.threshold ?? ""}`;
+}
+
 export interface ExpertMatchIdentity {
   matchId: string;
   /** BSD numeric league identifier used for strict archive isolation. */
@@ -128,8 +134,7 @@ export function validateExpertBotOutput(
 ): ExpertBotOutputValidation {
   const errors: string[] = [];
   const selectionKeys = new Set<string>();
-  const selectionKey = (item: {marketId:string;selectionId:string;line?:number;threshold?:number}) =>
-    `${item.marketId}::${item.selectionId}::${item.line ?? ""}::${item.threshold ?? ""}`;
+  const selectionKey = meaningSelectionIdentityKey;
   const validPeriods = new Set<ObservationPeriod>([
     "first_half", "second_half", "full_time", "match", "unknown",
   ]);
