@@ -302,4 +302,108 @@ describe("match statistics bot", () => {
     expect(result.forecasts.every(item => item.status === "blocked" &&
       item.blockedReason === "market_not_supported_by_model")).toBe(true);
   });
+
+  it("routes all five card markets only to exact card metric, team pair and period evidence", () => {
+    const selections = [
+      { marketId: "total-cards-over-under", selectionId: "over:3.5",
+        marketLabelTr: "Toplam kart", selectionLabelTr: "Üst 3.5", semanticVersion: "1", period: "match" as const },
+      { marketId: "first-half-total-cards-over-under", selectionId: "over:1.5",
+        marketLabelTr: "İlk yarı toplam kart", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "first_half" as const },
+      { marketId: "home-team-cards-over-under", selectionId: "over:1.5",
+        marketLabelTr: "Ev sahibi kart", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "match" as const },
+      { marketId: "away-team-cards-over-under", selectionId: "over:1.5",
+        marketLabelTr: "Deplasman kart", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "match" as const },
+      { marketId: "red-card-occurs", selectionId: "yes",
+        marketLabelTr: "Kırmızı kart", selectionLabelTr: "Evet", semanticVersion: "1", period: "match" as const },
+    ];
+    issueTestSelections(selections);
+    const cardObservation = (
+      observationId: string, matchId: string, subjectId: string,
+      teamSide: "home" | "away", metric: string, metricDefinitionId: string,
+      unit: string, period: "full_time" | "first_half", evidenceId: string,
+    ): ExpertDataObservation => ({
+      observationId, matchId, subjectId, teamSide, metric, metricDefinitionId,
+      value: 2, unit, period, authority: "official", completeness: "complete",
+      sourceId: "official-stats", evidenceId, observedAt: "2026-12-04T10:00:00Z",
+    });
+    const observations = [
+      cardObservation("cards-ft-home", "past-ft", "h", "home", "iddaa_card_count", "iddaa_card_count_v1", "iddaa_card_points", "full_time", "cards-ft-home-evidence"),
+      cardObservation("cards-ft-away", "past-ft", "a", "away", "iddaa_card_count", "iddaa_card_count_v1", "iddaa_card_points", "full_time", "cards-ft-away-evidence"),
+      cardObservation("cards-h1-home", "past-h1", "h", "home", "iddaa_card_count", "iddaa_card_count_v1", "iddaa_card_points", "first_half", "cards-h1-home-evidence"),
+      cardObservation("cards-h1-away", "past-h1", "a", "away", "iddaa_card_count", "iddaa_card_count_v1", "iddaa_card_points", "first_half", "cards-h1-away-evidence"),
+      cardObservation("red-ft-home", "past-red", "h", "home", "red_card_events", "red_card_events_v1", "events", "full_time", "red-ft-home-evidence"),
+      cardObservation("red-ft-away", "past-red", "a", "away", "red_card_events", "red_card_events_v1", "events", "full_time", "red-ft-away-evidence"),
+    ];
+    const predict = vi.fn(({ observations: rows }: { observations: readonly ExpertDataObservation[] }) => ({
+      probability: 0.57, confidence: "medium" as const,
+      rationaleCodes: ["verified_card_history"],
+      evidenceIds: rows.map(item => item.evidenceId),
+    }));
+    const result = runMatchStatisticsBot({ ...base, selections, observations }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      model: { ...model, supportedMarketIds: selections.map(item => item.marketId), predict },
+    });
+    expect(result.forecasts).toHaveLength(5);
+    expect(result.forecasts.every(item => item.status === "priced")).toBe(true);
+    expect(predict).toHaveBeenCalledTimes(5);
+    const byMarket = new Map(predict.mock.calls.map(call => [
+      call[0].selection.marketId, call[0].observations,
+    ]));
+    expect(byMarket.get("total-cards-over-under")?.map(item => item.period)).toEqual(["full_time", "full_time"]);
+    expect(byMarket.get("first-half-total-cards-over-under")?.map(item => item.period)).toEqual(["first_half", "first_half"]);
+    expect(byMarket.get("home-team-cards-over-under")?.map(item => item.subjectId)).toEqual(["h"]);
+    expect(byMarket.get("away-team-cards-over-under")?.map(item => item.subjectId)).toEqual(["a"]);
+    expect(byMarket.get("red-card-occurs")?.every(item => item.metric === "red_card_events")).toBe(true);
+    expect(byMarket.get("red-card-occurs")?.every(item => item.metric !== "iddaa_card_count")).toBe(true);
+  });
+
+  it("never derives red-card forecasts from total-card aggregates", () => {
+    const selection = {
+      marketId: "red-card-occurs", selectionId: "yes",
+      marketLabelTr: "Kırmızı kart", selectionLabelTr: "Evet",
+      semanticVersion: "1", period: "match" as const,
+    };
+    issueTestSelections([selection]);
+    const observations = ["h", "a"].map((subjectId, index) => ({
+      ...base.observations[0]!,
+      observationId: `total-card-${index}`, matchId: "past-cards",
+      subjectId, teamSide: (index === 0 ? "home" : "away") as "home" | "away",
+      metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+      unit: "iddaa_card_points", evidenceId: `total-card-evidence-${index}`,
+    }));
+    const predict = vi.fn();
+    const result = runMatchStatisticsBot({ ...base, selections: [selection], observations }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      model: { ...model, supportedMarketIds: [selection.marketId], predict },
+    });
+    expect(predict).not.toHaveBeenCalled();
+    expect(result).toMatchObject({ status: "skipped", reason: "no_complete_official_observations", forecasts: [] });
+  });
+
+  it("rejects incomplete card team pairs and wrong card periods", () => {
+    const selection = {
+      marketId: "first-half-total-cards-over-under", selectionId: "over:1.5",
+      marketLabelTr: "İlk yarı toplam kart", selectionLabelTr: "Üst 1.5",
+      semanticVersion: "1", period: "first_half" as const,
+    };
+    issueTestSelections([selection]);
+    const onlyHome = {
+      ...base.observations[0]!, observationId: "only-home-card",
+      matchId: "past-incomplete", subjectId: "h", teamSide: "home" as const,
+      metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+      unit: "iddaa_card_points", period: "first_half" as const,
+    };
+    const wrongPeriodAway = {
+      ...onlyHome, observationId: "wrong-period-away", subjectId: "a",
+      teamSide: "away" as const, period: "full_time" as const,
+      evidenceId: "wrong-period-away-evidence",
+    };
+    const predict = vi.fn();
+    const result = runMatchStatisticsBot({ ...base, selections: [selection], observations: [onlyHome, wrongPeriodAway] }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      model: { ...model, supportedMarketIds: [selection.marketId], predict },
+    });
+    expect(predict).not.toHaveBeenCalled();
+    expect(result).toMatchObject({ status: "skipped", reason: "no_complete_official_observations", forecasts: [] });
+  });
 });
