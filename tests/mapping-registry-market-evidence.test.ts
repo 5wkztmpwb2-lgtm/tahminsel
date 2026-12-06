@@ -34,8 +34,8 @@ function market(overrides: Partial<CanonicalMarket> = {}): CanonicalMarket {
   };
 }
 
-describe("BettingMappingRegistry whole-market evidence gate", () => {
-  it("blocks a verified selection when another selection in the same market is unverified", () => {
+describe("BettingMappingRegistry market and selection evidence gates", () => {
+  it("allows a verified selection when a different selection in the same market is unverified", () => {
     const incomplete = market({
       selections: [
         { id: "1", labelTr: "Ev Sahibi", verification: "verified", evidence: [evidence] },
@@ -48,9 +48,9 @@ describe("BettingMappingRegistry whole-market evidence gate", () => {
       .resolve("iddaa", "Maç Sonucu", "1");
 
     expect(result).toMatchObject({
-      status: "unknown",
+      status: "matched",
       marketId: "match-result",
-      reason: "The entire canonical market and every selection require verified bookmaker-specific evidence",
+      selectionId: "1",
     });
   });
 
@@ -63,11 +63,29 @@ describe("BettingMappingRegistry whole-market evidence gate", () => {
     expect(result).toMatchObject({
       status: "unknown",
       marketId: "match-result",
-      reason: "The entire canonical market and every selection require verified bookmaker-specific evidence",
+      reason: "The entire canonical market requires verified bookmaker-specific evidence",
     });
   });
 
-  it("allows an exact mapping only when the whole market has verified bookmaker evidence", () => {
+  it("rejects the specific selection when that selection is unverified", () => {
+    const incomplete = market({
+      selections: [
+        { id: "1", labelTr: "Ev Sahibi", verification: "unverified", evidence: [] },
+        { id: "X", labelTr: "Beraberlik", verification: "verified", evidence: [evidence] },
+        { id: "2", labelTr: "Deplasman", verification: "verified", evidence: [evidence] },
+      ],
+    });
+    const result = new BettingMappingRegistry([mapping], [incomplete])
+      .resolve("iddaa", "Maç Sonucu", "1");
+    expect(result).toMatchObject({
+      status: "unknown",
+      marketId: "match-result",
+      selectionId: "1",
+      reason: "Mapping, market, and selection must all be verified",
+    });
+  });
+
+  it("allows an exact mapping when the market and selected outcome have verified bookmaker evidence", () => {
     const result = new BettingMappingRegistry([mapping], [market()])
       .resolve("iddaa", "Maç Sonucu", "1");
 
