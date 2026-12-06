@@ -1,0 +1,69 @@
+name: Tahminsel security and Supabase smoke
+on:
+  push:
+    branches: ["adapt-external-betting-examples"]
+    paths:
+      - ".github/workflows/bsd-supabase-security-smoke.yml"
+      - "package.json"
+      - "src/**"
+      - "docs/storage/002_bsd_archive_smoke_test.sql"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dependency-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies without hiding audit results
+        run: npm install --no-audit --no-fund
+      - name: Capture dependency audit details
+        run: |
+          npm audit --json > npm-audit.json || true
+          node --input-type=module <<'NODE'
+          import fs from "node:fs";
+          const report = JSON.parse(fs.readFileSync("npm-audit.json", "utf8"));
+          const vulnerabilities = Object.entries(report.vulnerabilities ?? {}).map(([name, item]) => ({
+            name,
+            severity: item.severity,
+            direct: item.isDirect,
+            range: item.range,
+            fixAvailable: item.fixAvailable,
+            via: (item.via ?? []).map(entry => typeof entry === "string" ? entry : ({
+              title: entry.title,
+              url: entry.url,
+              range: entry.range
+            }))
+          }));
+          console.log(JSON.stringify({
+            totals: report.metadata?.vulnerabilities ?? null,
+            vulnerabilities
+          }, null, 2));
+          NODE
+  live-supabase-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+    steps:
+      - name: Require the Supabase Session Pooler connection
+        run: test -n "$DATABASE_URL" || { echo "::error::DATABASE_URL secret is missing"; exit 1; }
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+      - name: Verify runtime database role without exposing credentials
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -X -c "select current_user as runtime_role, session_user as session_role;"
+      - name: Run rollback-safe archive and quota schema smoke test
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -X -f docs/storage/002_bsd_archive_smoke_test.sql
+      - name: Verify protected archive tables remain readable
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -X -c "
+          select 'bsd_archive_events' as table_name, count(*)::bigint as row_count from public.bsd_archive_events
+          union all select 'bsd_archive_checkpoints', count(*)::bigint from public.bsd_archive_checkpoints
+          union all select 'bsd_archive_checkpoint_events', count(*)::bigint from public.bsd_archive_checkpoint_events
+          union all select 'bsd_api_quota_windows', count(*)::bigint from public.bsd_api_quota_windows
+          order by table_name;"
