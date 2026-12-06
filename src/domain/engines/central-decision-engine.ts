@@ -201,10 +201,26 @@ export function runExpertPredictionPipeline(
   input: SharedExpertBotInput,
   options: ExpertPredictionPipelineOptions,
 ): CentralDecisionResult {
+  // Each specialist receives only its own verified selections and evidence
+  // domain. Source-health metadata is shared, but observations are isolated.
+  const teamSubjects = new Set([input.match.homeTeamId, input.match.awayTeamId]);
+  const goalMetrics = new Set(["goals", "team_goals_scored", "team_goals_conceded"]);
+  const statisticMetrics = new Set(["corners", "shots", "shots_on_target", "offsides", "fouls"]);
+  const playerMetrics = new Set(Object.values(PLAYER_MARKET_METRICS));
+  const scoped = (botId: ExpertBotId, metrics: ReadonlySet<string>, playerOnly = false): SharedExpertBotInput => ({
+    ...input,
+    selections: input.selections.filter(selection => OWNED_MARKETS[botId].has(selection.marketId)),
+    observations: input.observations.filter(observation => playerOnly
+      ? metrics.has(observation.metric) && !teamSubjects.has(observation.subjectId)
+      : metrics.has(observation.metric) && teamSubjects.has(observation.subjectId)),
+  });
+  const goalInput = scoped("goals-and-result", goalMetrics);
+  const statisticsInput = scoped("match-statistics", statisticMetrics);
+  const playerInput = scoped("player-performance", playerMetrics, true);
   const outputs: ExpertBotOutput[] = [
-    runGoalsAndResultBot(input, options.goalsAndResult),
-    runMatchStatisticsBot(input, options.matchStatistics),
-    runPlayerPerformanceBot(input, options.playerPerformance ?? { generatedAt: options.goalsAndResult.generatedAt }),
+    runGoalsAndResultBot(goalInput, options.goalsAndResult),
+    runMatchStatisticsBot(statisticsInput, options.matchStatistics),
+    runPlayerPerformanceBot(playerInput, options.playerPerformance ?? { generatedAt: options.goalsAndResult.generatedAt }),
   ];
   return runCentralDecisionEngine(input, outputs);
 }
