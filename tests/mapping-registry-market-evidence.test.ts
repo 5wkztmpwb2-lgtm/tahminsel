@@ -54,16 +54,29 @@ describe("BettingMappingRegistry market and selection evidence gates", () => {
     });
   });
 
-  it("blocks a market explicitly marked conflicted", () => {
+  it("allows a verified outcome inside a conflicted market", () => {
     const conflicted = market({ verification: "conflicted" });
-
     const result = new BettingMappingRegistry([mapping], [conflicted])
       .resolve("iddaa", "Maç Sonucu", "1");
+    expect(result).toMatchObject({ status: "matched", marketId: "match-result", selectionId: "1" });
+  });
 
+  it("rejects the conflicted outcome while keeping verified outcomes usable", () => {
+    const conflictedOutcome = market({
+      verification: "conflicted",
+      selections: [
+        { id: "1", labelTr: "Ev Sahibi", verification: "conflicted", evidence: [evidence] },
+        { id: "X", labelTr: "Beraberlik", verification: "verified", evidence: [evidence] },
+        { id: "2", labelTr: "Deplasman", verification: "verified", evidence: [evidence] },
+      ],
+    });
+    const result = new BettingMappingRegistry([mapping], [conflictedOutcome])
+      .resolve("iddaa", "Maç Sonucu", "1");
     expect(result).toMatchObject({
       status: "unknown",
       marketId: "match-result",
-      reason: "The entire canonical market requires verified bookmaker-specific evidence",
+      selectionId: "1",
+      reason: "Mapping and selected outcome must be verified; market must not be unverified",
     });
   });
 
