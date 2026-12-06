@@ -30,10 +30,10 @@ try {
       LIMIT 1`
   );
   const row = target.rows[0] as { league_id?: number | string; season_id?: number | string | null } | undefined;
-  if (!row || row.league_id == null) {
+  if (!row || row.league_id == null || row.season_id == null) {
     console.log(JSON.stringify({
       status: "blocked",
-      reason: "No finished BSD archive record with stats was found.",
+      reason: "No finished BSD archive record with stats and a season ID was found.",
       rowsSelected: 0,
       writesPerformed: 0
     }, null, 2));
@@ -43,7 +43,7 @@ try {
       { query: (sql, values) => pool.query(sql, values ? [...values] : undefined) },
       {
         leagueId: String(row.league_id),
-        ...(row.season_id == null ? {} : { seasonId: String(row.season_id) }),
+        seasonId: String(row.season_id),
         limit: 1,
         offset: 0
       }
