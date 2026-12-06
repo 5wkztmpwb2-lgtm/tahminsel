@@ -76,7 +76,7 @@ describe("mapImportedArchiveToObservations", () => {
     const result = mapImportedArchiveToObservations([{ ...baseRecord, stats: undefined }].map(({ stats: _stats, ...record }) => record));
 
     expect(result.observations.some((item) => item.metric === "corners")).toBe(false);
-    expect(result.observations.some((item) => item.metric === "team_goals_scored" && item.value === 0)).toBe(false);
+    // A zero derived from a verified score is real evidence, not a fabricated missing statistic.\n    expect(result.observations.some((item) => item.metric === "team_goals_scored" && item.value === 0 && item.period === "first_half")).toBe(true);
   });
 
   it("rejects duplicate source event identities", () => {
