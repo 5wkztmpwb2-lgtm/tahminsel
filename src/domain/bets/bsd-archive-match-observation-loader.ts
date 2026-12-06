@@ -32,7 +32,8 @@ export async function attachBsdArchiveObservations(
   let scannedRecords = 0, mappedRecords = 0, rejectedRecords = 0, nextOffset: number | null = 0;
   for (let page = 0; page < maxPages && nextOffset !== null; page++) {
     const result = await readBsdArchiveObservationPage(executor, {
-      leagueId, seasonId: input.match.seasonId, limit: pageSize, offset: nextOffset,
+      leagueId, ...(input.match.seasonId === undefined ? {} : { seasonId: input.match.seasonId }),
+      limit: pageSize, offset: nextOffset,
     });
     scannedRecords += result.scannedRecords; mappedRecords += result.mappedRecords;
     rejectedRecords += result.rejectedRecords; nextOffset = result.nextOffset;
