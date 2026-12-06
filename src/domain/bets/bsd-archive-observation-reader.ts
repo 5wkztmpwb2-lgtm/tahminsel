@@ -1,6 +1,6 @@
 import type { ExpertDataObservation } from "../engines/bot-contracts.js";
 import type { BsdPostgresExecutor } from "./bsd-postgres-archive-persistence.js";
-import type { BsdArchivedEventRecord, BsdArchiveSection } from "./bsd-archive-record.js";
+import type { BsdArchivedEventRecord } from "./bsd-archive-record.js";
 import { mapBsdArchiveRecordToObservations } from "./bsd-archive-observation-adapter.js";
 
 function rowsFrom<T>(result: unknown): T[] {
@@ -49,7 +49,7 @@ export async function readBsdArchiveObservationPage(
     throw new Error("BSD archive observation page requires limit 1..5000 and non-negative offset");
 
   const result = await executor.query(
-    `SELECT record_key, source_event_id, league_id, season_id, match_status,
+    `SELECT record_key, source_id, source_event_id, league_id, season_id, match_status,
             present_sections, raw_record
      FROM bsd_archive_events
      WHERE source_id = 'bsd' AND match_status = 'finished'
@@ -61,7 +61,7 @@ export async function readBsdArchiveObservationPage(
     [Number(leagueId), seasonId === null ? null : Number(seasonId), limit, offset],
   );
   const rows = rowsFrom<{
-    record_key: string; source_event_id: number | string; league_id: number | string;
+    record_key: string; source_id: string; source_event_id: number | string; league_id: number | string;
     season_id: number | string | null; match_status: string; present_sections: string[];
     raw_record: BsdArchivedEventRecord | string;
   }>(result);
@@ -75,7 +75,12 @@ export async function readBsdArchiveObservationPage(
     const envelopeSeasonId = record?.seasonId == null ? null : positiveId(record.seasonId);
     const envelopeLeagueId = record ? positiveId(record.leagueId) : null;
     const envelopeEventId = record ? positiveId(record.sourceEventId) : null;
-    const valid = !!record && !!sourceEventId && !!rowLeagueId &&
+    const rowSections = Array.isArray(row.present_sections) ? row.present_sections : [];
+    const recordSections = record && Array.isArray(record.presentSections) ? record.presentSections : [];
+    const sectionsMatch = rowSections.length === recordSections.length &&
+      new Set(rowSections).size === rowSections.length && new Set(recordSections).size === recordSections.length &&
+      [...rowSections].sort().every((section, index) => section === [...recordSections].sort()[index]);
+    const valid = !!record && !!sourceEventId && !!rowLeagueId && row.source_id === "bsd" &&
       row.record_key === `bsd:event:${sourceEventId}` &&
       record.recordKey === row.record_key && record.sourceId === "bsd" &&
       record.sourceEventId === Number(sourceEventId) &&
@@ -84,10 +89,7 @@ export async function readBsdArchiveObservationPage(
       (row.season_id === null ? record.seasonId === null : envelopeSeasonId === rowSeasonId) &&
       (seasonId === null || rowSeasonId === seasonId) &&
       row.match_status === "finished" && record.matchStatus === "finished" &&
-      Array.isArray(row.present_sections) && row.present_sections.includes("stats") &&
-      Array.isArray(record.presentSections) && record.presentSections.includes("stats") &&
-      row.present_sections.length === record.presentSections.length &&
-      row.present_sections.every(section => record.presentSections.includes(section as BsdArchiveSection));
+      rowSections.includes("stats") && recordSections.includes("stats") && sectionsMatch;
     if (!valid || !record || !sourceEventId || seen.has(sourceEventId)) {
       rejectedRecords++;
       continue;
