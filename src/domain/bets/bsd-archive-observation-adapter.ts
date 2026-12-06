@@ -35,12 +35,14 @@ export function mapBsdArchiveRecordToObservations(record: BsdArchivedEventRecord
   if (!record || typeof record !== "object" || Array.isArray(record) ||
       record.sourceId !== "bsd" || record.matchStatus !== "finished" ||
       record.coverage?.sourceId !== "bsd" || record.coverage?.eventId !== record.sourceEventId ||
+      record.coverage?.matchStatus !== "finished" ||
       !Array.isArray(record.presentSections) || !record.presentSections.every(item => typeof item === "string") ||
       !record.presentSections.includes("stats") || record.sectionFetchStatus?.stats?.state !== "fetched") return [];
   const sections = object(record.sections);
   if (!sections) return [];
   const event = object(sections.event), stats = object(sections.stats);
-  if (!event || !stats || positiveId(event.id) !== positiveId(record.sourceEventId)) return [];
+  if (!event || !stats || positiveId(event.id) !== positiveId(record.sourceEventId) ||
+      event.status !== "finished" || positiveId(stats.event_id) !== positiveId(record.sourceEventId)) return [];
   const statsRoot = object(stats.stats) ?? stats;
   const homeId = teamId(event, "home"), awayId = teamId(event, "away"), observedAt = matchDate(event);
   if (!homeId || !awayId || homeId === awayId || !observedAt || !hasVerifiedFinalScore(event)) return [];
