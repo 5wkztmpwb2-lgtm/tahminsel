@@ -88,6 +88,24 @@ describe("mapBsdArchiveRecordToObservations", () => {
     expect(mapBsdArchiveRecordToObservations(malformedPresence as never)).toEqual([]);
   });
 
+  it("rejects missing final status, score, or mismatched stats identity", () => {
+    const missingStatus = {
+      ...record,
+      sections: { ...record.sections, event: { ...record.sections.event, status: undefined } },
+    };
+    const missingScore = {
+      ...record,
+      sections: { ...record.sections, event: { ...record.sections.event, home_score: undefined } },
+    };
+    const mismatchedStats = {
+      ...record,
+      sections: { ...record.sections, stats: { ...record.sections.stats, event_id: 9002 } },
+    };
+    expect(mapBsdArchiveRecordToObservations(missingStatus as never)).toEqual([]);
+    expect(mapBsdArchiveRecordToObservations(missingScore as never)).toEqual([]);
+    expect(mapBsdArchiveRecordToObservations(mismatchedStats as never)).toEqual([]);
+  });
+
   it("rejects records without stable team IDs", () => {
     const invalid: BsdArchivedEventRecord = {
       ...record,
