@@ -39,7 +39,7 @@ describe("readBsdArchiveObservationPage", () => {
     const calls: Array<{ sql: string; values?: readonly unknown[] }> = [];
     const executor: Pick<BsdPostgresExecutor, "query"> = {
       async query(sql, values) {
-        calls.push({ sql, values });
+        calls.push(values === undefined ? { sql } : { sql, values });
         return { rows: [{ raw_record: archived }] };
       },
     };
