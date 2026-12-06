@@ -3,9 +3,18 @@ import {
   isRuntimeIssuedMeaningSelection,
   issueMeaningSelectionFromBsdOddsKey,
   issueMeaningSelectionsFromBsdOddsPayload,
+  issueMeaningSelectionFromProductionSource,
 } from "../src/domain/engines/meaning-verified-selection.js";
 
 describe("runtime meaning-selection provenance", () => {
+  it("keeps operator-native labels blocked until exact production mappings are verified", () => {
+    expect(issueMeaningSelectionFromProductionSource({
+      bookmaker: "iddaa",
+      rawMarketName: "Maç Sonucu",
+      rawSelectionName: "1"
+    })).toMatchObject({ status: "unknown" });
+  });
+
   it("issues only exact BSD aggregate keys whose canonical market and outcome are verified", () => {
     const cases = [
       ["home_win", "match-result", "1", "full_time"],
