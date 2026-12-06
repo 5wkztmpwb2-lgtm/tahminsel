@@ -21,8 +21,13 @@ export async function attachBsdArchiveObservations(
   const leagueId = input.match.competitionId;
   if (!Number.isFinite(kickoffMs)) throw new Error("Target match kickoffAt must be a valid date");
   if (!Number.isFinite(checkedAtMs)) throw new Error("BSD archive checkedAt must be a valid date");
-  if (!/^\d+$/.test(leagueId) || Number(leagueId) <= 0)
-    throw new Error("Target match competitionId must contain the BSD numeric league_id");
+  if (!/^\d+$/.test(leagueId) || !Number.isSafeInteger(Number(leagueId)) || Number(leagueId) <= 0)
+    throw new Error("Target match competitionId must contain a safe positive BSD numeric league_id");
+  const homeTeamId = input.match.homeTeamId, awayTeamId = input.match.awayTeamId;
+  if (!/^\d+$/.test(homeTeamId) || !Number.isSafeInteger(Number(homeTeamId)) || Number(homeTeamId) <= 0 ||
+      !/^\d+$/.test(awayTeamId) || !Number.isSafeInteger(Number(awayTeamId)) || Number(awayTeamId) <= 0 ||
+      homeTeamId === awayTeamId)
+    throw new Error("Target match homeTeamId and awayTeamId must be distinct positive BSD numeric team IDs");
   if (input.match.seasonId !== undefined && (!/^\d+$/.test(input.match.seasonId) || Number(input.match.seasonId) <= 0))
     throw new Error("Target match seasonId must be a positive numeric BSD season ID");
   if (!Number.isSafeInteger(maxPages) || maxPages < 1 || maxPages > 25) throw new Error("BSD archive maxPages must be between 1 and 25");
@@ -53,11 +58,13 @@ export async function attachBsdArchiveObservations(
     seenObservationIds.add(observation.observationId);
     attached.push(observation);
   }
-  const existingSourceIds = new Set(input.sources.map(source => source.sourceId));
-  const sources = existingSourceIds.has("bsd-archive") ? input.sources : [...input.sources, {
-    sourceId: "bsd-archive" as const, status: "available" as const,
+  const hasBsdArchiveObservations = attached.length > 0 || input.observations.some(item => item.sourceId === "bsd-archive");
+  const archiveSource = {
+    sourceId: "bsd-archive" as const,
+    status: hasBsdArchiveObservations ? "available" as const : "unavailable" as const,
     checkedAt: new Date(checkedAt).toISOString(),
-  }];
+  };
+  const sources = [...input.sources.filter(source => source.sourceId !== "bsd-archive"), archiveSource];
   return {
     input: { ...input, observations: [...input.observations, ...attached], sources },
     scannedRecords, mappedRecords, rejectedRecords, attachedObservations: attached.length, nextOffset,
