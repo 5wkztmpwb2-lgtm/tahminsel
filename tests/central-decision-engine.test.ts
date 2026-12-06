@@ -275,4 +275,68 @@ describe("central decision engine", () => {
     expect(result.warnings).toContain("goals-and-result:missing_bot_output");
     expect(result.warnings).toContain("match-statistics:missing_bot_output");
   });
+
+  it("routes all five card markets through the match-statistics owner with separated card evidence", () => {
+    const selections = [
+      { marketId: "total-cards-over-under", selectionId: "over:3.5",
+        marketLabelTr: "Toplam kart", selectionLabelTr: "Üst 3.5", semanticVersion: "1", period: "match" as const },
+      { marketId: "first-half-total-cards-over-under", selectionId: "over:1.5",
+        marketLabelTr: "İlk yarı toplam kart", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "first_half" as const },
+      { marketId: "home-team-cards-over-under", selectionId: "over:1.5",
+        marketLabelTr: "Ev sahibi kart", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "match" as const },
+      { marketId: "away-team-cards-over-under", selectionId: "over:1.5",
+        marketLabelTr: "Deplasman kart", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "match" as const },
+      { marketId: "red-card-occurs", selectionId: "yes",
+        marketLabelTr: "Kırmızı kart", selectionLabelTr: "Evet", semanticVersion: "1", period: "match" as const },
+    ];
+    issueTestSelections(selections);
+    const cardRows = [
+      { observationId: "card-ft-h", matchId: "past-ft", subjectId: "h", teamSide: "home" as const,
+        metricDefinitionId: "iddaa_card_count_v1", metric: "iddaa_card_count", value: 2, unit: "iddaa_card_points",
+        period: "full_time" as const, authority: "official" as const, completeness: "complete" as const,
+        sourceId: "source-match-statistics", evidenceId: "card-ft-h-evidence", observedAt: "2026-12-04T10:00:00Z" },
+      { observationId: "card-ft-a", matchId: "past-ft", subjectId: "a", teamSide: "away" as const,
+        metricDefinitionId: "iddaa_card_count_v1", metric: "iddaa_card_count", value: 1, unit: "iddaa_card_points",
+        period: "full_time" as const, authority: "official" as const, completeness: "complete" as const,
+        sourceId: "source-match-statistics", evidenceId: "card-ft-a-evidence", observedAt: "2026-12-04T10:00:00Z" },
+      { observationId: "card-h1-h", matchId: "past-h1", subjectId: "h", teamSide: "home" as const,
+        metricDefinitionId: "iddaa_card_count_v1", metric: "iddaa_card_count", value: 1, unit: "iddaa_card_points",
+        period: "first_half" as const, authority: "official" as const, completeness: "complete" as const,
+        sourceId: "source-match-statistics", evidenceId: "card-h1-h-evidence", observedAt: "2026-12-04T10:00:00Z" },
+      { observationId: "card-h1-a", matchId: "past-h1", subjectId: "a", teamSide: "away" as const,
+        metricDefinitionId: "iddaa_card_count_v1", metric: "iddaa_card_count", value: 0, unit: "iddaa_card_points",
+        period: "first_half" as const, authority: "official" as const, completeness: "complete" as const,
+        sourceId: "source-match-statistics", evidenceId: "card-h1-a-evidence", observedAt: "2026-12-04T10:00:00Z" },
+      { observationId: "red-h", matchId: "past-red", subjectId: "h", teamSide: "home" as const,
+        metricDefinitionId: "red_card_events_v1", metric: "red_card_events", value: 1, unit: "events",
+        period: "full_time" as const, authority: "official" as const, completeness: "complete" as const,
+        sourceId: "source-match-statistics", evidenceId: "red-h-evidence", observedAt: "2026-12-04T10:00:00Z" },
+      { observationId: "red-a", matchId: "past-red", subjectId: "a", teamSide: "away" as const,
+        metricDefinitionId: "red_card_events_v1", metric: "red_card_events", value: 0, unit: "events",
+        period: "full_time" as const, authority: "official" as const, completeness: "complete" as const,
+        sourceId: "source-match-statistics", evidenceId: "red-a-evidence", observedAt: "2026-12-04T10:00:00Z" },
+    ];
+    const cardInput: SharedExpertBotInput = {
+      ...input, selections, observations: cardRows,
+      sources: [{ sourceId: "source-match-statistics", status: "available", checkedAt: "2026-12-04T11:00:00Z" }],
+    };
+    const model = {
+      modelId: "validated-card-model", modelVersion: "1",
+      calibrationStatus: "validated" as const, supportedMarketIds: selections.map(item => item.marketId),
+      predict: ({ observations }: { observations: readonly { evidenceId: string }[] }) => ({
+        probability: 0.6, confidence: "medium" as const,
+        rationaleCodes: ["verified_card_market"],
+        evidenceIds: observations.map(item => item.evidenceId),
+      }),
+    };
+    const result = runExpertPredictionPipeline(cardInput, {
+      goalsAndResult: { generatedAt: "2026-12-04T12:00:00Z" },
+      matchStatistics: { generatedAt: "2026-12-04T12:00:00Z", model },
+    });
+    expect(result.status).toBe("ready");
+    expect(result.candidates.map(item => item.marketId).sort()).toEqual(selections.map(item => item.marketId).sort());
+    expect(result.candidates.every(item => item.contributingBots[0] === "match-statistics")).toBe(true);
+    expect(result.rejected).toEqual([]);
+    expect(result.warnings).toEqual([]);
+  });
 });
