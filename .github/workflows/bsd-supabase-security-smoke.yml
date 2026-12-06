@@ -62,15 +62,15 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y postgresql-client
-      - name: Verify runtime database role without exposing credentials
-        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -X -c "select current_user as runtime_role, session_user as session_role;"
-      - name: Run rollback-safe archive and quota schema smoke test
-        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -X -f docs/storage/002_bsd_archive_smoke_test.sql
-      - name: Verify protected archive tables remain readable
+      - name: Report the credential owner role
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -X -c "select current_user as credential_role, session_user as session_role;"
+      - name: Run archive and quota smoke test under restricted worker role
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -X -c "SET ROLE bsd_archive_worker" -f docs/storage/002_bsd_archive_smoke_test.sql
+      - name: Verify protected archive tables under restricted worker role
         run: |
-          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -X -c "
-          select 'bsd_archive_events' as table_name, count(*)::bigint as row_count from public.bsd_archive_events
-          union all select 'bsd_archive_checkpoints', count(*)::bigint from public.bsd_archive_checkpoints
-          union all select 'bsd_archive_checkpoint_events', count(*)::bigint from public.bsd_archive_checkpoint_events
-          union all select 'bsd_api_quota_windows', count(*)::bigint from public.bsd_api_quota_windows
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -X -c "SET ROLE bsd_archive_worker" -c "
+          select current_user as tested_role, 'bsd_archive_events' as table_name, count(*)::bigint as row_count from public.bsd_archive_events
+          union all select current_user, 'bsd_archive_checkpoints', count(*)::bigint from public.bsd_archive_checkpoints
+          union all select current_user, 'bsd_archive_checkpoint_events', count(*)::bigint from public.bsd_archive_checkpoint_events
+          union all select current_user, 'bsd_api_quota_windows', count(*)::bigint from public.bsd_api_quota_windows
           order by table_name;"
