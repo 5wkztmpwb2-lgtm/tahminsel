@@ -2,6 +2,7 @@ import { INITIAL_MARKET_CATALOG } from "../bets/catalog.js";
 import { getCanonicalMarketSelections } from "../bets/validation.js";
 import { createProductionBettingMappingRegistry } from "../bets/production-mappings.js";
 import type { Bookmaker } from "../bets/types.js";
+import { resolveBsdOddsKey, isBsdOddsKeyCatalogCompatible } from "../bets/bsd-odds-key-adapter.js";
 import type { MeaningVerifiedSelection, ObservationPeriod } from "./bot-contracts.js";
 
 const issuedSelections = new WeakSet<object>();
@@ -80,6 +81,39 @@ export function issueMeaningSelectionFromProductionSource(input: {
     marketLabelTr: market.labelTr,
     selectionLabelTr: canonicalSelection.labelTr + suffix,
     semanticVersion: "canonical-catalog-v1",
+    period: mapTimeScopeToObservationPeriod(market.timeScope),
+  };
+  issuedSelections.add(selection);
+  return { status: "matched", selection };
+}
+
+
+/**
+ * BSD aggregate odds use stable documented keys rather than bookmaker-native
+ * labels. This issuer accepts only exact allow-listed keys whose canonical
+ * market and selected outcome are independently verified in the catalog.
+ */
+export function issueMeaningSelectionFromBsdOddsKey(rawKey: string): MeaningSelectionIssueResult {
+  const resolved = resolveBsdOddsKey(rawKey);
+  if (resolved.status !== "matched") {
+    return { status: "unknown", reason: resolved.reason };
+  }
+  if (!isBsdOddsKeyCatalogCompatible(resolved, INITIAL_MARKET_CATALOG)) {
+    return { status: "unknown", reason: "BSD odds key does not resolve to a verified canonical market, selection, and line" };
+  }
+  const market = INITIAL_MARKET_CATALOG.find((item) => item.id === resolved.marketId);
+  if (!market) return { status: "unknown", reason: "Canonical market is missing" };
+  const canonicalSelection = getCanonicalMarketSelections(market)
+    .find((item) => item.id === resolved.selectionId);
+  if (!canonicalSelection) return { status: "unknown", reason: "Canonical selection is missing" };
+
+  const suffix = resolved.line !== undefined ? ` (${resolved.line})` : "";
+  const selection: MeaningVerifiedSelection = {
+    marketId: market.id,
+    selectionId: canonicalSelection.id,
+    marketLabelTr: market.labelTr,
+    selectionLabelTr: canonicalSelection.labelTr + suffix,
+    semanticVersion: "bsd-aggregate-keys-v1",
     period: mapTimeScopeToObservationPeriod(market.timeScope),
   };
   issuedSelections.add(selection);
