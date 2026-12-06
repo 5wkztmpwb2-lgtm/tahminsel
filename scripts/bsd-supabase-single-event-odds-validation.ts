@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { Pool } from "pg";
 import { resolveBsdCoverageMarketKey, resolveBsdOddsKey } from "../src/domain/bets/bsd-odds-key-adapter.ts";
+import { issueMeaningSelectionFromBsdOddsKey } from "../src/domain/engines/meaning-verified-selection.ts";
+import { classifyMeaningVerifiedMarkets } from "../src/domain/bets/expert-market-routing.ts";
 
 const databaseUrl = process.env.DATABASE_URL?.trim();
 if (!databaseUrl) throw new Error("DATABASE_URL secret is required for the read-only odds check.");
@@ -93,6 +95,9 @@ try {
     coverageResolutions:coverageKeys.map(key=>resolveBsdCoverageMarketKey(key)),
     oddsPayloadMarketKeys:marketKeys,
     oddsKeyResolutions:marketKeys.map(key=>resolveBsdOddsKey(key)),
+    runtimeMeanings:marketKeys.map(key=>({rawKey:key,result:issueMeaningSelectionFromBsdOddsKey(key)})),
+    expertRouting:classifyMeaningVerifiedMarkets(marketKeys.map(key=>issueMeaningSelectionFromBsdOddsKey(key))
+      .flatMap(result=>result.status==="matched"?[result.selection]:[])),
     oddsPayloadShape:describeShape(oddsRoot),
     marketLabels:collectLabels(oddsRoot),
     writesPerformed:0,
