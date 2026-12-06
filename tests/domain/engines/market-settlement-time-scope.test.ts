@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mapTimeScopeToObservationPeriod } from "../../src/domain/engines/meaning-verified-selection.js";
+import { mapTimeScopeToObservationPeriod } from "../../../src/domain/engines/meaning-verified-selection.js";
 
 describe("market settlement time-scope mapping", () => {
   it("maps only scopes represented exactly by the observation-period contract", () => {
