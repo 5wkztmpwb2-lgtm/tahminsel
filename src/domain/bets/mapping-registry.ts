@@ -34,7 +34,7 @@ export class BettingMappingRegistry {
   const mapping=matching[0]!;
   const market=this.catalog.find(item=>item.id===mapping.marketId);
   if(!market)return {status:"unknown",reason:"Canonical market does not exist"};
-  if(!hasVerifiedCatalogEvidence(market,bookmaker))return {status:"unknown",marketId:mapping.marketId,reason:"The entire canonical market and every selection require verified bookmaker-specific evidence"};
+  if(!hasVerifiedCatalogEvidence(market,bookmaker,mapping.selectionId))return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:"The market and selected outcome require verified bookmaker-specific evidence"};
   if(market.linePolicy==="european_half" && line===undefined)return {status:"unknown",reason:"Dynamic European half-line value is required"};
   if(market.linePolicy==="european_handicap" && line===undefined)return {status:"unknown",reason:"Dynamic integer/half handicap value is required"};
   if(line!==undefined && market.linePolicy==="european_half" && !isEuropeanHalfLine(line))return {status:"unknown",reason:"Only European half-point lines are supported"};

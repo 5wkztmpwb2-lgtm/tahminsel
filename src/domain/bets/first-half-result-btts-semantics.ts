@@ -18,6 +18,9 @@ export interface FirstHalfResultBttsMeaning {
 export function describeFirstHalfResultAndBttsSelection(
   selectionId: string
 ): FirstHalfResultBttsMeaning | null {
+  // Provider feeds may encode the draw as either 0 or X. Normalize both to
+  // the same canonical internal selection; the Turkish display remains 0.
+  const canonicalId = selectionId.replace(/^0(?=-)/, "X");
   const meanings: Record<FirstHalfResultBttsSelectionId, FirstHalfResultBttsMeaning> = {
     "1-yes": {
       selectionId: "1-yes",
@@ -68,8 +71,8 @@ export function describeFirstHalfResultAndBttsSelection(
       exampleHalfTimeScores: ["0-1", "0-2"]
     }
   };
-  return Object.prototype.hasOwnProperty.call(meanings, selectionId)
-    ? meanings[selectionId as FirstHalfResultBttsSelectionId]
+  return Object.prototype.hasOwnProperty.call(meanings, canonicalId)
+    ? meanings[canonicalId as FirstHalfResultBttsSelectionId]
     : null;
 }
 

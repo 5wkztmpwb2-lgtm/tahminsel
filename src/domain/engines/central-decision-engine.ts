@@ -10,10 +10,13 @@ import {
   type ExpertBotId,
   type SharedExpertBotInput,
 } from "./bot-contracts.js";
+import { meaningSelectionIdentityKey } from "./bot-contracts.js";
 
 export interface CentralDecisionCandidate {
   marketId: string;
   selectionId: string;
+  line?: number;
+  threshold?: number;
   probability: number;
   confidence: "low" | "medium" | "high";
   contributingBots: readonly ExpertBotId[];
@@ -97,11 +100,11 @@ export function runCentralDecisionEngine(
       continue;
     }
     const forecastKeys = new Set(
-      output.forecasts.map((forecast) => `${forecast.marketId}::${forecast.selectionId}`),
+      output.forecasts.map(meaningSelectionIdentityKey),
     );
     const missingOwnedSelection = input.selections.some((selection) =>
       OWNED_MARKETS[output.botId].has(selection.marketId) &&
-      !forecastKeys.has(`${selection.marketId}::${selection.selectionId}`),
+      !forecastKeys.has(meaningSelectionIdentityKey(selection)),
     );
     if (missingOwnedSelection) {
       rejected.push({ botId: output.botId, reason: "missing_owned_selection_forecasts" });
@@ -125,7 +128,7 @@ export function runCentralDecisionEngine(
         rejected.push({ botId: output.botId, reason: "market_outside_bot_ownership" });
         continue;
       }
-      const key = `${forecast.marketId}::${forecast.selectionId}`;
+      const key = meaningSelectionIdentityKey(forecast);
       const existing = candidates.get(key);
       if (existing) {
         conflicts.add(key);
@@ -136,6 +139,8 @@ export function runCentralDecisionEngine(
       candidates.set(key, {
         marketId: forecast.marketId,
         selectionId: forecast.selectionId,
+        ...(forecast.line !== undefined ? { line: forecast.line } : {}),
+        ...(forecast.threshold !== undefined ? { threshold: forecast.threshold } : {}),
         probability: forecast.probability!,
         confidence: forecast.confidence!,
         contributingBots: [output.botId],

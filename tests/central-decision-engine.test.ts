@@ -69,6 +69,29 @@ describe("central decision engine", () => {
     expect(result.rejected).toEqual([]);
   });
 
+  it("keeps separate European goal lines as separate central decision candidates", () => {
+    const selections = [
+      { marketId: "total-goals-over-under", selectionId: "over", line: 1.5,
+        marketLabelTr: "Toplam Gol Alt/Üst", selectionLabelTr: "Üst (1.5)",
+        semanticVersion: "bsd-aggregate-keys-v1", period: "full_time" as const },
+      { marketId: "total-goals-over-under", selectionId: "over", line: 2.5,
+        marketLabelTr: "Toplam Gol Alt/Üst", selectionLabelTr: "Üst (2.5)",
+        semanticVersion: "bsd-aggregate-keys-v1", period: "full_time" as const },
+    ];
+    issueTestSelections(selections);
+    const dynamicInput = { ...input, selections };
+    const base = output("goals-and-result", "total-goals-over-under", "over");
+    const result = runCentralDecisionEngine(dynamicInput, [{
+      ...base,
+      forecasts: selections.map(selection => ({
+        ...base.forecasts[0]!, line: selection.line,
+      })),
+    }]);
+    expect(result.candidates).toHaveLength(2);
+    expect(result.candidates.map(candidate => candidate.line)).toEqual([1.5, 2.5]);
+    expect(result.rejected).toHaveLength(0);
+  });
+
   it("accepts only valid forecasts from their owning specialist bot", () => {
     const result = runCentralDecisionEngine(input, [
       output("goals-and-result", "match-result", "1"),

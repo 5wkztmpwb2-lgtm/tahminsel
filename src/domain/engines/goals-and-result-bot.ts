@@ -108,6 +108,12 @@ export function runGoalsAndResultBot(
 
   for (const selection of input.selections) {
     if (!SUPPORTED_MARKETS.has(selection.marketId)) continue;
+    if (selection.period === "unknown") {
+      forecasts.push(blockedForecast(
+        selection.marketId, selection.selectionId, "unsupported_settlement_time_scope",
+      ));
+      continue;
+    }
 
     if (!model || model.calibrationStatus === "unavailable") {
       forecasts.push(insufficientForecast(

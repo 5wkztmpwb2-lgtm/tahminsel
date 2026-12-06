@@ -12,7 +12,7 @@ function archivedRecord(eventId: number) {
     fetchedAt: "2026-12-05T01:00:00Z",
     event: {
       id: eventId, status: "finished", kickoff_at: "2026-11-30T18:00:00Z",
-      home_team_id: eventId * 10 + 1, away_team_id: eventId * 10 + 2
+      home_team_id: eventId * 10 + 1, away_team_id: eventId * 10 + 2, home_score: 1, away_score: 0
     },
     coverage,
     sections: {
@@ -37,12 +37,14 @@ describe("read-only BSD archive observation reader", () => {
     const result = await readBsdArchiveObservationPage({
       async query(sql) {
         query = sql;
-        return { rows: [{ raw_record: record }] };
+        return { rows: [{ record_key: record.recordKey, source_id: "bsd", source_event_id: record.sourceEventId, league_id: 4, season_id: 2026, match_status: "finished", present_sections: record.presentSections, raw_record: record }] };
       }
-    }, { limit: 20, offset: 0 });
+    }, { leagueId: "4", seasonId: "2026", limit: 20, offset: 0 });
 
     expect(query).toContain("FROM bsd_archive_events");
     expect(query).toContain("raw_record");
+    expect(query).toContain("league_id = $1");
+    expect(result.rejectedRecords).toBe(0);
     expect(result).toMatchObject({
       scannedRecords: 1, mappedRecords: 1, nextOffset: null
     });
@@ -54,13 +56,14 @@ describe("read-only BSD archive observation reader", () => {
     const offsets: unknown[] = [];
     const executor = {
       async query(_sql: string, values?: readonly unknown[]) {
-        offsets.push(values?.[1]);
-        return { rows: [{ raw_record: archivedRecord(78) }] };
+        offsets.push(values?.[3]);
+        const record = archivedRecord(78); return { rows: [{ record_key: record.recordKey, source_id: "bsd", source_event_id: record.sourceEventId, league_id: 4, season_id: 2026, match_status: "finished", present_sections: record.presentSections, raw_record: record }] };
       }
     };
-    const page = await readBsdArchiveObservationPage(executor, { limit: 1, offset: 8 });
+    const page = await readBsdArchiveObservationPage(executor, { leagueId: "4", seasonId: "2026", limit: 1, offset: 8 });
     expect(offsets).toEqual([8]);
     expect(page.nextOffset).toBe(9);
-    await expect(readBsdArchiveObservationPage(executor, { limit: 5001 })).rejects.toThrow();
+    await expect(readBsdArchiveObservationPage(executor, { leagueId: "4", seasonId: "2026", limit: 5001 })).rejects.toThrow();
+    await expect(readBsdArchiveObservationPage(executor, { leagueId: "4", seasonId: "" })).rejects.toThrow(/cross-season reads are disabled/);
   });
 });

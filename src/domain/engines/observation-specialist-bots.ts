@@ -92,6 +92,10 @@ function runObservationBot(
   }
   for (const selection of input.selections) {
     if (!supportedMarkets.has(selection.marketId)) continue;
+    if (selection.period === "unknown") {
+      forecasts.push(blocked(selection.marketId, selection.selectionId, "unsupported_settlement_time_scope"));
+      continue;
+    }
     if (model && !model.supportedMarketIds.includes(selection.marketId)) {
       forecasts.push(blocked(selection.marketId, selection.selectionId, "market_not_supported_by_model"));
       continue;

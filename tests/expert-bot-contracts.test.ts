@@ -4,6 +4,7 @@ import {
   type ExpertBotOutput,
   type SharedExpertBotInput,
 } from "../src/domain/engines/bot-contracts.js";
+import { issueMeaningSelectionForTests } from "../src/domain/engines/meaning-verified-selection.js";
 
 const input: SharedExpertBotInput = {
   contractVersion: "1",
@@ -64,6 +65,42 @@ const output: ExpertBotOutput = {
 };
 
 describe("expert bot contracts", () => {
+  it("keeps different European goal lines distinct through bot input and forecast validation", () => {
+    const over15 = issueMeaningSelectionForTests({
+      marketId: "total-goals-over-under", selectionId: "over", line: 1.5,
+      marketLabelTr: "Toplam Gol Alt/Üst", selectionLabelTr: "Üst (1.5)",
+      semanticVersion: "test", period: "full_time"
+    });
+    const over25 = issueMeaningSelectionForTests({
+      marketId: "total-goals-over-under", selectionId: "over", line: 2.5,
+      marketLabelTr: "Toplam Gol Alt/Üst", selectionLabelTr: "Üst (2.5)",
+      semanticVersion: "test", period: "full_time"
+    });
+    const dynamicInput = { ...input, selections: [over15, over25] };
+    const unpriced = {
+      ...output, status: "partial" as const,
+      forecasts: [
+        { marketId: over15.marketId, selectionId: over15.selectionId, line: 1.5, status: "insufficient_data" as const, rationaleCodes: [], sourceIds: [], evidenceIds: [] },
+        { marketId: over25.marketId, selectionId: over25.selectionId, line: 2.5, status: "insufficient_data" as const, rationaleCodes: [], sourceIds: [], evidenceIds: [] },
+      ]
+    };
+    expect(validateExpertBotOutput(dynamicInput, unpriced).valid).toBe(true);
+    const { line: omittedLine, ...forecastWithoutLine } = unpriced.forecasts[0]!;
+    expect(omittedLine).toBe(1.5);
+    expect(validateExpertBotOutput(dynamicInput, {
+      ...unpriced,
+      forecasts: [forecastWithoutLine, unpriced.forecasts[1]!]
+    })).toMatchObject({ valid: false, errors: expect.arrayContaining(["selection_not_meaning_verified"]) });
+    expect(validateExpertBotOutput(dynamicInput, {
+      ...unpriced,
+      forecasts: [{ ...unpriced.forecasts[0]!, line: 3.5 }, unpriced.forecasts[1]!]
+    })).toMatchObject({ valid: false, errors: expect.arrayContaining(["selection_not_meaning_verified"]) });
+    expect(validateExpertBotOutput(dynamicInput, {
+      ...unpriced,
+      forecasts: [unpriced.forecasts[0]!, { ...unpriced.forecasts[1]!, line: 1.5 }]
+    })).toMatchObject({ valid: false, errors: expect.arrayContaining(["duplicate_forecast"]) });
+  });
+
   it("rejects a hand-built selection that was not issued by the meaning engine", () => {
     const result = validateExpertBotOutput(input, output);
     expect(result.valid).toBe(false);

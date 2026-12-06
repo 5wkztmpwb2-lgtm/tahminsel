@@ -131,8 +131,8 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
   }
   const selection = matchingSelections[0]!;
   if (!isEvidenceList(selection.evidence)) return { ready: false, reason: "Canonical selection does not exist or is malformed" };
-  if (mapping.verification !== "verified" || market.verification !== "verified" || selection.verification !== "verified") {
-    return { ready: false, reason: "Mapping, market, and selection must all be verified" };
+  if (mapping.verification !== "verified" || market.verification === "unverified" || selection.verification !== "verified") {
+    return { ready: false, reason: "Mapping and selected outcome must be verified; market must not be unverified" };
   }
   if (market.evidence !== undefined && !isEvidenceList(market.evidence)) {
     return { ready: false, reason: "Canonical market evidence is malformed" };
@@ -184,13 +184,16 @@ export function getCanonicalMarketSelections(market: CanonicalMarket): readonly 
   return market.selectionModel !== undefined ? (market.selectionTemplates ?? []) : market.selections;
 }
 
-/** Checks that market and every selection carry valid bookmaker-specific official evidence. */
+/** Checks market-level official evidence. The selected outcome is validated separately,
+ * so one conflicted option does not disable other independently verified outcomes.
+ */
 export function hasVerifiedCatalogEvidence(
   market: CanonicalMarket,
   bookmaker: SourceMarketLabel["bookmaker"],
+  selectionId?: string,
 ): boolean {
   if (typeof market !== "object" || market === null ||
-      market.verification !== "verified" ||
+      (market.verification !== "verified" && market.verification !== "conflicted") ||
       (market.selectionModel === undefined && !Array.isArray(market.selections)) ||
       (market.selectionModel !== undefined && (!Array.isArray(market.selectionTemplates) || market.selectionTemplates.length === 0 || !Array.isArray(market.selections) || market.selections.length !== 0)) ||
       (market.evidence !== undefined && !isEvidenceList(market.evidence))) return false;
@@ -199,17 +202,28 @@ export function hasVerifiedCatalogEvidence(
       canonicalSelections.some((selection) => typeof selection.id !== "string" || !selection.id.trim()) ||
       new Set(canonicalSelections.map((selection) => selection.id)).size !== canonicalSelections.length) return false;
   const marketEvidence = (market.evidence ?? []).filter((item: EvidenceRecord) => item.bookmaker === bookmaker);
-  if (marketEvidence.length === 0) return false;
-  return marketEvidence.every((item: EvidenceRecord) =>
+  if (marketEvidence.length === 0 || !marketEvidence.every((item: EvidenceRecord) =>
     isOfficialBookmakerUrl(bookmaker, item.sourceUrl) && isIsoTimestamp(item.checkedAt)
-  ) && canonicalSelections.every((selection) => {
-    if (typeof selection !== "object" || selection === null ||
-        selection.verification !== "verified" || !isEvidenceList(selection.evidence)) return false;
-    const selectionEvidence = selection.evidence.filter((item: EvidenceRecord) => item.bookmaker === bookmaker);
-    return selectionEvidence.length > 0 && selectionEvidence.every((item: EvidenceRecord) =>
-      isOfficialBookmakerUrl(bookmaker, item.sourceUrl) && isIsoTimestamp(item.checkedAt)
-    );
-  });
+  )) return false;
+
+  // Legacy whole-market checks remain strict when no outcome is specified.
+  if (selectionId === undefined) {
+    return market.verification === "verified" && canonicalSelections.every((selection) => {
+      if (selection.verification !== "verified" || !isEvidenceList(selection.evidence)) return false;
+      const evidence = selection.evidence.filter((item: EvidenceRecord) => item.bookmaker === bookmaker);
+      return evidence.length > 0 && evidence.every((item: EvidenceRecord) =>
+        isOfficialBookmakerUrl(bookmaker, item.sourceUrl) && isIsoTimestamp(item.checkedAt)
+      );
+    });
+  }
+
+  const selected = canonicalSelections.filter((selection) => selection.id === selectionId);
+  if (selected.length !== 1 || selected[0]!.verification !== "verified" ||
+      !isEvidenceList(selected[0]!.evidence)) return false;
+  const selectionEvidence = selected[0]!.evidence.filter((item: EvidenceRecord) => item.bookmaker === bookmaker);
+  return selectionEvidence.length > 0 && selectionEvidence.every((item: EvidenceRecord) =>
+    isOfficialBookmakerUrl(bookmaker, item.sourceUrl) && isIsoTimestamp(item.checkedAt)
+  );
 }
 
 
@@ -255,7 +269,7 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
     if (!["unverified", "verified", "conflicted"].includes(market.verification)) {
       issues.push({ code: "invalid_market_verification", marketId, message: "Market verification status is invalid" });
     }
-    const dynamicSelectionModels = ["team_or_total_threshold", "team_threshold", "match_threshold", "percentage_threshold", "player_threshold", "player_selection", "over_under_line"];
+    const dynamicSelectionModels = ["team_or_total_threshold", "team_threshold", "match_threshold", "percentage_threshold", "player_threshold", "player_selection", "over_under_line", "handicap_result"];
     if (market.selectionModel !== undefined && !dynamicSelectionModels.includes(market.selectionModel)) {
       issues.push({ code: "invalid_selection_model", marketId, message: "Dynamic selection model is unsupported" });
     }
@@ -266,7 +280,7 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
       if (Array.isArray(market.selections) && market.selections.length > 0) {
         issues.push({ code: "dynamic_market_has_static_selections", marketId, message: "Dynamic threshold market cannot invent a static selection list" });
       }
-      if (market.selectionModel !== "player_selection" && market.selectionModel !== "over_under_line" && market.thresholdPolicy === undefined) {
+      if (market.selectionModel !== "player_selection" && market.selectionModel !== "over_under_line" && market.selectionModel !== "handicap_result" && market.thresholdPolicy === undefined) {
         issues.push({ code: "dynamic_market_missing_threshold_policy", marketId, message: "Dynamic threshold market requires an explicit threshold policy" });
       }
       if ((market.selectionModel === "player_selection" || market.selectionModel === "over_under_line") && market.thresholdPolicy !== undefined) {
@@ -287,7 +301,7 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
     if (market.settlementPolicy !== undefined && market.settlementPolicy !== "iddaa_card_count") {
       issues.push({ code: "invalid_settlement_policy", marketId, message: "Market settlement policy is unsupported" });
     }
-    if (market.linePolicy !== undefined && market.linePolicy !== "european_half") {
+    if (market.linePolicy !== undefined && market.linePolicy !== "european_half" && market.linePolicy !== "european_handicap") {
       issues.push({ code: "invalid_line_policy", marketId, message: "Market line policy is unsupported" });
     }
     if (market.verification === "verified") {
