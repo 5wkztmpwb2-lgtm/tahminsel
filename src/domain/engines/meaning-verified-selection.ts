@@ -7,7 +7,7 @@ import type { MeaningVerifiedSelection, ObservationPeriod } from "./bot-contract
 const issuedSelections = new WeakSet<object>();
 
 /** Runtime provenance check; plain objects and copied/spread objects are rejected. */
-export function isRuntimeIssuedMeaningSelection(value: unknown): value is MeaningVerifiedSelection {
+export function isRuntimeIssuedMeaningSelection(value: unknown): boolean {
   return typeof value === "object" && value !== null && issuedSelections.has(value);
 }
 
