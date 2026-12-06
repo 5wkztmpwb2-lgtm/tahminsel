@@ -96,8 +96,12 @@ export async function readBsdArchiveObservationPage(
     }
     seen.add(sourceEventId);
     const mapped = mapBsdArchiveRecordToObservations(record);
-    if (mapped.length > 0) mappedRecords++;
-    observations.push(...mapped);
+    if (mapped.length > 0) {
+      mappedRecords++;
+      observations.push(...mapped);
+    } else {
+      rejectedRecords++;
+    }
   }
   return {
     observations, scannedRecords: rows.length, mappedRecords, rejectedRecords,
