@@ -337,10 +337,7 @@ describe("goals and result bot", () => {
     });
 
     expect(predict).not.toHaveBeenCalled();
-    expect(result.forecasts[0]).toMatchObject({
-      status: "insufficient_data",
-      rationaleCodes: ["both_halves_evidence_required"],
-    });
+    expect(result).toMatchObject({ status: "skipped", reason: "both_halves_evidence_required", forecasts: [] });
   });
 
   it("requires the model to cite evidence from both halves", () => {
