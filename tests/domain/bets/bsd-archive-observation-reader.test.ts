@@ -40,15 +40,15 @@ describe("readBsdArchiveObservationPage", () => {
     const executor: Pick<BsdPostgresExecutor, "query"> = {
       async query(sql, values) {
         calls.push(values === undefined ? { sql } : { sql, values });
-        return { rows: [{ raw_record: archived }] };
+        return { rows: [{ record_key: archived.recordKey, source_event_id: archived.sourceEventId, league_id: 39, season_id: 2026, match_status: "finished", present_sections: archived.presentSections, raw_record: archived }] };
       },
     };
 
-    const page = await readBsdArchiveObservationPage(executor, { limit: 50, offset: 0 });
+    const page = await readBsdArchiveObservationPage(executor, { leagueId: "39", seasonId: "2026", limit: 50, offset: 0 });
 
     expect(calls).toHaveLength(1);
     expect(calls[0]?.sql).toContain("match_status = 'finished'");
-    expect(calls[0]?.values).toEqual([50, 0]);
+    expect(calls[0]?.values).toEqual([39, 2026, 50, 0]);
     expect(page.scannedRecords).toBe(1);
     expect(page.mappedRecords).toBe(1);
     expect(page.nextOffset).toBeNull();
@@ -66,7 +66,7 @@ describe("readBsdArchiveObservationPage", () => {
     const executor: Pick<BsdPostgresExecutor, "query"> = {
       async query() { return { rows: [{ raw_record: archived }] }; },
     };
-    const page = await readBsdArchiveObservationPage(executor, { limit: 10 });
+    const page = await readBsdArchiveObservationPage(executor, { leagueId: "39", seasonId: "2026", limit: 10 });
     expect(page.observations.length).toBeGreaterThan(0);
     expect(page.observations.every((item) => item.authority === "secondary")).toBe(true);
   });
@@ -76,7 +76,7 @@ describe("readBsdArchiveObservationPage", () => {
     const executor: Pick<BsdPostgresExecutor, "query"> = {
       async query() { queried = true; return { rows: [] }; },
     };
-    await expect(readBsdArchiveObservationPage(executor, { limit: 5001 })).rejects.toThrow();
+    await expect(readBsdArchiveObservationPage(executor, { leagueId: "39", limit: 5001 })).rejects.toThrow();
     expect(queried).toBe(false);
   });
 });
