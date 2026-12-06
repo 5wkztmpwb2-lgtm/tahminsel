@@ -180,7 +180,7 @@ describe("match statistics bot", () => {
       model: { ...model, supportedMarketIds: [selection.marketId], predict },
     });
     expect(predict).not.toHaveBeenCalled();
-    expect(result.forecasts[0]?.status).toBe("blocked");
+    expect(result).toMatchObject({ status: "skipped", reason: "no_complete_official_observations", forecasts: [] });
 
     const unhealthy = runMatchStatisticsBot({
       ...base, selections: [selection],
