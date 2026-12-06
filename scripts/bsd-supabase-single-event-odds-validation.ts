@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { Pool } from "pg";
 import { resolveBsdCoverageMarketKey, resolveBsdOddsKey } from "../src/domain/bets/bsd-odds-key-adapter.ts";
-import { issueMeaningSelectionFromBsdOddsPayload } from "../src/domain/engines/meaning-verified-selection.ts";
+import { issueMeaningSelectionsFromBsdOddsPayload } from "../src/domain/engines/meaning-verified-selection.ts";
 import { classifyMeaningVerifiedMarkets } from "../src/domain/bets/expert-market-routing.ts";
 
 const databaseUrl = process.env.DATABASE_URL?.trim();
