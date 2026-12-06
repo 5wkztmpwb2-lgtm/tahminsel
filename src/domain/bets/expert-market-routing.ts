@@ -49,7 +49,7 @@ export function classifyMeaningVerifiedMarkets(
   const rejected: Array<{ marketId: string; reason: string }> = [];
   for (const selection of selections) {
     if (!isRuntimeIssuedMeaningSelection(selection)) {
-      rejected.push({ marketId: selection?.marketId ?? "", reason: "selection_not_runtime_verified" });
+      rejected.push({ marketId: selection.marketId ?? "", reason: "selection_not_runtime_verified" });
       continue;
     }
     const market = INITIAL_MARKET_CATALOG.find(item => item.id === selection.marketId);
