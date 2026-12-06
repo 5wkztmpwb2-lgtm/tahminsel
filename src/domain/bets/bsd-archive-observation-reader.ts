@@ -86,7 +86,7 @@ export async function readBsdArchiveObservationPage(
       record.sourceEventId === Number(sourceEventId) &&
       Number(rowLeagueId) === Number(leagueId) &&
       envelopeLeagueId === rowLeagueId &&
-      (row.season_id === null ? record.seasonId === null : envelopeSeasonId === rowSeasonId) &&
+      (row.season_id === null ? record.seasonId === null : !!rowSeasonId && !!envelopeSeasonId && envelopeSeasonId === rowSeasonId) &&
       (seasonId === null || rowSeasonId === seasonId) &&
       row.match_status === "finished" && record.matchStatus === "finished" &&
       rowSections.includes("stats") && recordSections.includes("stats") && sectionsMatch;
