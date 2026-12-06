@@ -90,6 +90,10 @@ function runObservationBot(
       warnings: ["meaning_selection_provenance_failed"],
     };
   }
+  if (!input.selections.some(selection => supportedMarkets.has(selection.marketId))) {
+    return { contractVersion: "1", botId, matchId: input.match.matchId,
+      generatedAt: options.generatedAt, status: "skipped", reason: "no_supported_statistics_markets", forecasts: [], warnings: [] };
+  }
   for (const selection of input.selections) {
     if (!supportedMarkets.has(selection.marketId)) continue;
     if (selection.period === "unknown") {
