@@ -2,15 +2,17 @@ import { isRuntimeIssuedMeaningSelection } from "./meaning-verified-selection.js
 
 /**
  * Stable boundary between the shared, meaning-verified match input and the
- * two specialist prediction engines. This module contains contracts only;
+ * three isolated specialist prediction engines. This module contains contracts only;
  * it does not infer market meaning, source authority or probabilities.
  */
 
+/** Each bot owns a disjoint market domain; IDs are stable routing identities. */
 export type ExpertBotId =
   | "goals-and-result"
-  | "match-statistics";
+  | "match-statistics"
+  | "player-performance";
 
-export type ExpertBotStatus = "complete" | "partial" | "blocked";
+export type ExpertBotStatus = "complete" | "partial" | "blocked" | "skipped";
 export type ForecastStatus = "priced" | "insufficient_data" | "blocked";
 export type ForecastConfidence = "low" | "medium" | "high";
 export type ObservationAuthority = "official" | "secondary";
@@ -99,7 +101,13 @@ export interface ExpertForecast {
   /** Must exactly match the threshold carried by the meaning-verified input selection. */
   threshold?: number;
   status: ForecastStatus;
-  /** Probability is present only when status is priced; range is 0..1. */
+  /**
+   * "priced" means a probability forecast has been produced with verified
+   * evidence; it does NOT mean bookmaker odds are present or verified.
+   * Odds validation and coupon/value-bet eligibility belong to a separate,
+   * currently closed downstream gate.
+   * Probability is present only when status is priced; range is 0..1.
+   */
   probability?: number;
   confidence?: ForecastConfidence;
   rationaleCodes: readonly string[];
@@ -115,6 +123,11 @@ export interface ExpertBotOutput {
   generatedAt: string;
   status: ExpertBotStatus;
   forecasts: readonly ExpertForecast[];
+  /**
+   * Required and non-blank only for status="skipped". A skipped bot has no
+   * forecasts. "blocked" remains reserved for safety/eligibility denials.
+   */
+  reason?: string;
   /** Stable machine-readable notes; no free-form claim is required for consumers. */
   warnings: readonly string[];
 }
@@ -163,8 +176,18 @@ export function validateExpertBotOutput(
   if (output.matchId !== input.match.matchId) {
     errors.push("match_identity_mismatch");
   }
-  if (!["complete", "partial", "blocked"].includes(output.status)) {
+  if (!["complete", "partial", "blocked", "skipped"].includes(output.status)) {
     errors.push("invalid_bot_status");
+  }
+  if (output.status === "skipped") {
+    if (typeof output.reason !== "string" || output.reason.trim().length === 0) {
+      errors.push("skipped_output_missing_reason");
+    }
+    if (!Array.isArray(output.forecasts) || output.forecasts.length !== 0) {
+      errors.push("skipped_output_has_forecasts");
+    }
+  } else if (output.reason !== undefined) {
+    errors.push("non_skipped_output_has_skip_reason");
   }
   if (!Number.isFinite(Date.parse(output.generatedAt))) {
     errors.push("invalid_generated_at");
@@ -316,6 +339,9 @@ export function validateExpertBotOutput(
   if (output.status === "blocked" &&
       output.forecasts.some((forecast) => forecast.status === "priced")) {
     errors.push("blocked_output_contains_priced_forecast");
+  }
+  if (output.status === "skipped" && output.forecasts.length !== 0) {
+    errors.push("skipped_output_has_forecasts");
   }
 
   return errors.length === 0 ? { valid: true } : { valid: false, errors };
