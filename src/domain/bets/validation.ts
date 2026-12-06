@@ -266,7 +266,7 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
       if (Array.isArray(market.selections) && market.selections.length > 0) {
         issues.push({ code: "dynamic_market_has_static_selections", marketId, message: "Dynamic threshold market cannot invent a static selection list" });
       }
-      if (market.selectionModel !== "player_selection" && market.selectionModel !== "over_under_line" && market.thresholdPolicy === undefined) {
+      if (market.selectionModel !== "player_selection" && market.selectionModel !== "over_under_line" && market.selectionModel !== "handicap_result" && market.thresholdPolicy === undefined) {
         issues.push({ code: "dynamic_market_missing_threshold_policy", marketId, message: "Dynamic threshold market requires an explicit threshold policy" });
       }
       if ((market.selectionModel === "player_selection" || market.selectionModel === "over_under_line") && market.thresholdPolicy !== undefined) {
