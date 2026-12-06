@@ -45,8 +45,13 @@ export async function attachBsdArchiveObservations(
       observations.push(observation);
     }
   }
-  const existingIds = new Set(input.observations.map(item => item.observationId));
-  const attached = observations.filter(item => !existingIds.has(item.observationId));
+  const seenObservationIds = new Set(input.observations.map(item => item.observationId));
+  const attached: ExpertDataObservation[] = [];
+  for (const observation of observations) {
+    if (seenObservationIds.has(observation.observationId)) continue;
+    seenObservationIds.add(observation.observationId);
+    attached.push(observation);
+  }
   const existingSourceIds = new Set(input.sources.map(source => source.sourceId));
   const sources = existingSourceIds.has("bsd-archive") ? input.sources : [...input.sources, {
     sourceId: "bsd-archive" as const, status: "available" as const,
