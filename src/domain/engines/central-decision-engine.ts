@@ -212,15 +212,24 @@ export function runExpertPredictionPipeline(
     "iddaa_card_count", "red_card_events",
   ]);
   const playerMetrics = new Set(Object.values(PLAYER_MARKET_METRICS));
-  const scoped = (botId: ExpertBotId, metrics: ReadonlySet<string>, playerOnly = false): SharedExpertBotInput => ({
+  const cardMetrics = new Set(["iddaa_card_count", "red_card_events"]);
+  const scoped = (
+    botId: ExpertBotId,
+    metrics: ReadonlySet<string>,
+    playerOnly = false,
+    includePairedCardSubjects = false,
+  ): SharedExpertBotInput => ({
     ...input,
     selections: input.selections.filter(selection => OWNED_MARKETS[botId].has(selection.marketId)),
     observations: input.observations.filter(observation => playerOnly
       ? metrics.has(observation.metric) && !teamSubjects.has(observation.subjectId)
-      : metrics.has(observation.metric) && teamSubjects.has(observation.subjectId)),
+      : metrics.has(observation.metric) && (
+        teamSubjects.has(observation.subjectId) ||
+        (includePairedCardSubjects && cardMetrics.has(observation.metric))
+      )),
   });
   const goalInput = scoped("goals-and-result", goalMetrics);
-  const statisticsInput = scoped("match-statistics", statisticMetrics);
+  const statisticsInput = scoped("match-statistics", statisticMetrics, false, true);
   const playerInput = scoped("player-performance", playerMetrics, true);
   const outputs: ExpertBotOutput[] = [
     runGoalsAndResultBot(goalInput, options.goalsAndResult),
