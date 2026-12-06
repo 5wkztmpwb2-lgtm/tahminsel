@@ -99,6 +99,19 @@ describe("attachBsdArchiveObservations", () => {
         kickoffAt: "2026-12-04T12:00:00Z" },
     }, { checkedAt: "2026-12-06T10:00:00Z" });
     expect(result.attachedObservations).toBe(0);
+    expect(result.input.sources).toContainEqual(expect.objectContaining({ sourceId: "bsd-archive", status: "unavailable" }));
+  });
+
+  it("rejects non-BSD or ambiguous target team identities before querying", async () => {
+    let queried = false;
+    const executor = { async query() { queried = true; return { rows: [] }; } };
+    await expect(attachBsdArchiveObservations(executor, {
+      ...input, match: { ...input.match, homeTeamId: "Home FC" },
+    })).rejects.toThrow(/BSD numeric team IDs/);
+    await expect(attachBsdArchiveObservations(executor, {
+      ...input, match: { ...input.match, homeTeamId: "101", awayTeamId: "101" },
+    })).rejects.toThrow(/distinct positive BSD numeric team IDs/);
+    expect(queried).toBe(false);
   });
 
   it("rejects an excessive page count before querying", async () => {
