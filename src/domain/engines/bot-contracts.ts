@@ -116,21 +116,31 @@ export interface ExpertForecast {
   blockedReason?: string;
 }
 
-export interface ExpertBotOutput {
+interface ExpertBotOutputBase {
   contractVersion: "1";
   botId: ExpertBotId;
   matchId: string;
   generatedAt: string;
-  status: ExpertBotStatus;
-  forecasts: readonly ExpertForecast[];
-  /**
-   * Required and non-blank only for status="skipped". A skipped bot has no
-   * forecasts. "blocked" remains reserved for safety/eligibility denials.
-   */
-  reason?: string;
   /** Stable machine-readable notes; no free-form claim is required for consumers. */
   warnings: readonly string[];
 }
+
+/**
+ * A skipped bot is an explicit no-prediction outcome: it must carry a reason
+ * and an empty forecast tuple. Blocked remains a separate safety/eligibility
+ * outcome and cannot carry a skip reason.
+ */
+export type ExpertBotOutput =
+  | (ExpertBotOutputBase & {
+      status: "skipped";
+      reason: string;
+      forecasts: readonly [];
+    })
+  | (ExpertBotOutputBase & {
+      status: "complete" | "partial" | "blocked";
+      reason?: never;
+      forecasts: readonly ExpertForecast[];
+    });
 
 export type ExpertBotOutputValidation =
   | { valid: true }
