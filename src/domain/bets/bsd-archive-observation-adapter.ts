@@ -59,6 +59,9 @@ export function mapBsdArchiveRecordToObservations(
   const event = object(record.sections.event);
   const stats = object(record.sections.stats);
   if (!event || !stats) return [];
+  // BSD responses may wrap the counters in a second `stats` property.
+  // Normalize both archived envelope shapes without guessing missing values.
+  const statsRoot = object(stats.stats) ?? stats;
   const homeId = teamId(event, "home");
   const awayId = teamId(event, "away");
   const observedAt = matchDate(event);
@@ -78,8 +81,8 @@ export function mapBsdArchiveRecordToObservations(
     for (const period of periodPaths) {
       const [homePath, awayPath] = period.fields;
       if (!homePath || !awayPath) continue;
-      const homeValue = readCount({ stats }, homePath);
-      const awayValue = readCount({ stats }, awayPath);
+      const homeValue = readCount({ stats: statsRoot }, homePath);
+      const awayValue = readCount({ stats: statsRoot }, awayPath);
       if (homeValue === null || awayValue === null) continue;
       for (const [side, subjectId, value] of [
         ["home", homeId, homeValue], ["away", awayId, awayValue],
