@@ -49,6 +49,8 @@ const OWNED_MARKETS: Record<ExpertBotId, ReadonlySet<string>> = {
     "team-shots", "team-shots-on-target",
     "total-offsides-over-under", "first-half-offsides-over-under",
     "total-fouls", "first-half-fouls-committed", "second-half-fouls-committed",
+    "total-cards-over-under", "first-half-total-cards-over-under",
+    "home-team-cards-over-under", "away-team-cards-over-under", "red-card-occurs",
   ]),
   "player-performance": new Set([
     ...Object.keys(PLAYER_MARKET_METRICS),
@@ -205,7 +207,10 @@ export function runExpertPredictionPipeline(
   // domain. Source-health metadata is shared, but observations are isolated.
   const teamSubjects = new Set([input.match.homeTeamId, input.match.awayTeamId]);
   const goalMetrics = new Set(["goals", "team_goals_scored", "team_goals_conceded"]);
-  const statisticMetrics = new Set(["corners", "shots", "shots_on_target", "offsides", "fouls"]);
+  const statisticMetrics = new Set([
+    "corners", "shots", "shots_on_target", "offsides", "fouls",
+    "iddaa_card_count", "red_card_events",
+  ]);
   const playerMetrics = new Set(Object.values(PLAYER_MARKET_METRICS));
   const scoped = (botId: ExpertBotId, metrics: ReadonlySet<string>, playerOnly = false): SharedExpertBotInput => ({
     ...input,
