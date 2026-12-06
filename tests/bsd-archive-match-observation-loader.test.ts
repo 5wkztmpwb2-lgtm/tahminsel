@@ -127,11 +127,12 @@ describe("attachBsdArchiveObservations", () => {
 
   it("blocks archive reads when the target season is missing", async () => {
     let queried = false;
+    const { seasonId: _omittedSeasonId, ...matchWithoutSeason } = input.match;
     await expect(attachBsdArchiveObservations({
       async query() { queried = true; return { rows: [] }; },
     }, {
       ...input,
-      match: { ...input.match, seasonId: undefined },
+      match: matchWithoutSeason,
     })).rejects.toThrow(/cross-season archive reads are disabled/);
     expect(queried).toBe(false);
   });
