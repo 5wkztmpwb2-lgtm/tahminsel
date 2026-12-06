@@ -63,6 +63,7 @@ describe("read-only BSD archive observation reader", () => {
     const page = await readBsdArchiveObservationPage(executor, { leagueId: "4", seasonId: "2026", limit: 1, offset: 8 });
     expect(offsets).toEqual([8]);
     expect(page.nextOffset).toBe(9);
-    await expect(readBsdArchiveObservationPage(executor, { leagueId: "4", limit: 5001 })).rejects.toThrow();
+    await expect(readBsdArchiveObservationPage(executor, { leagueId: "4", seasonId: "2026", limit: 5001 })).rejects.toThrow();
+    await expect(readBsdArchiveObservationPage(executor, { leagueId: "4", seasonId: "" })).rejects.toThrow(/cross-season reads are disabled/);
   });
 });
