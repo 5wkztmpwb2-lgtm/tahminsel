@@ -57,7 +57,7 @@ describe("attachBsdArchiveObservations", () => {
     const calls: Array<{ sql: string; values?: readonly unknown[] }> = [];
     const executor = {
       async query(sql: string, values?: readonly unknown[]) {
-        calls.push({ sql, values });
+        calls.push(values === undefined ? { sql } : { sql, values });
         return { rows: [{ record_key: archived.recordKey, source_event_id: archived.sourceEventId, league_id: 39, season_id: 2026, match_status: "finished", present_sections: archived.presentSections, raw_record: archived }] };
       },
     };
