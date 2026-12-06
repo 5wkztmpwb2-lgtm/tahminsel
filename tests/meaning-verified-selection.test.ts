@@ -27,6 +27,14 @@ describe("runtime meaning-selection provenance", () => {
         expect(isRuntimeIssuedMeaningSelection(result.selection)).toBe(true);
       }
     }
+    expect(issueMeaningSelectionFromBsdOddsKey("over_15_goals")).toMatchObject({
+      status: "matched",
+      selection: { marketId: "total-goals-over-under", selectionId: "over", line: 1.5, selectionLabelTr: "Üst (1.5)" }
+    });
+    expect(issueMeaningSelectionFromBsdOddsKey("over_25_goals")).toMatchObject({
+      status: "matched",
+      selection: { marketId: "total-goals-over-under", selectionId: "over", line: 2.5, selectionLabelTr: "Üst (2.5)" }
+    });
     expect(issueMeaningSelectionFromBsdOddsKey("asian_handicap").status).toBe("unknown");
     expect(issueMeaningSelectionFromBsdOddsKey("over_175_goals").status).toBe("unknown");
     expect(issueMeaningSelectionFromBsdOddsKey("unseen_market").status).toBe("unknown");
