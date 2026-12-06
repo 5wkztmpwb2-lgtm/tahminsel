@@ -5,7 +5,7 @@
  */
 export const BET_MARKET_RULES = Object.freeze({
   goals_and_result: [
-    "match_result", "double_chance", "half_time_full_time", "half_result_and_btts",
+    "match_result", "double_chance", "half_time_full_time", "half_result_and_btts", "team_goals", "odd_even",
     "both_teams_to_score", "goals", "half_goals", "other_score",
     "goal_method", "goal_time", "first_last_goal",
   ],
