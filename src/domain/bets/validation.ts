@@ -131,8 +131,8 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
   }
   const selection = matchingSelections[0]!;
   if (!isEvidenceList(selection.evidence)) return { ready: false, reason: "Canonical selection does not exist or is malformed" };
-  if (mapping.verification !== "verified" || market.verification !== "verified" || selection.verification !== "verified") {
-    return { ready: false, reason: "Mapping, market, and selection must all be verified" };
+  if (mapping.verification !== "verified" || market.verification === "unverified" || selection.verification !== "verified") {
+    return { ready: false, reason: "Mapping and selected outcome must be verified; market must not be unverified" };
   }
   if (market.evidence !== undefined && !isEvidenceList(market.evidence)) {
     return { ready: false, reason: "Canonical market evidence is malformed" };
@@ -192,7 +192,7 @@ export function hasVerifiedCatalogEvidence(
   bookmaker: SourceMarketLabel["bookmaker"],
 ): boolean {
   if (typeof market !== "object" || market === null ||
-      market.verification !== "verified" ||
+      market.verification === "unverified" ||
       (market.selectionModel === undefined && !Array.isArray(market.selections)) ||
       (market.selectionModel !== undefined && (!Array.isArray(market.selectionTemplates) || market.selectionTemplates.length === 0 || !Array.isArray(market.selections) || market.selections.length !== 0)) ||
       (market.evidence !== undefined && !isEvidenceList(market.evidence))) return false;
