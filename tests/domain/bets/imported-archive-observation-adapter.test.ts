@@ -73,7 +73,7 @@ describe("mapImportedArchiveToObservations", () => {
   });
 
   it("omits absent statistics instead of converting them to zero", () => {
-    const result = mapImportedArchiveToObservations([{ ...baseRecord, stats: undefined }]);
+    const result = mapImportedArchiveToObservations([{ ...baseRecord, stats: undefined }].map(({ stats: _stats, ...record }) => record));
 
     expect(result.observations.some((item) => item.metric === "corners")).toBe(false);
     expect(result.observations.some((item) => item.metric === "team_goals_scored" && item.value === 0)).toBe(false);
