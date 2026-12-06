@@ -19,14 +19,14 @@ const input: SharedExpertBotInput = {
     kickoffAt: "2026-12-05T18:00:00+03:00",
     timezone: "Europe/Istanbul",
   },
-  selections: [{
+  selections: [issueMeaningSelectionForTests({
     marketId: "match-result",
     selectionId: "home",
     marketLabelTr: "Maç Sonucu",
     selectionLabelTr: "Ev sahibi",
     semanticVersion: "1",
     period: "match",
-  }],
+  })],
   observations: [{
     observationId: "observation-1",
     matchId: "past-match",
@@ -199,7 +199,11 @@ describe("expert bot contracts", () => {
   });
 
   it("rejects a hand-built selection that was not issued by the meaning engine", () => {
-    const result = validateExpertBotOutput(input, output);
+    const handBuiltInput: SharedExpertBotInput = {
+      ...input,
+      selections: [{ ...input.selections[0]! }],
+    };
+    const result = validateExpertBotOutput(handBuiltInput, output);
     expect(result.valid).toBe(false);
     if (!result.valid) expect(result.errors).toContain("selection_not_runtime_issued");
   });
