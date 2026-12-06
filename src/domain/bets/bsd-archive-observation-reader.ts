@@ -1,6 +1,6 @@
 import type { ExpertDataObservation } from "../engines/bot-contracts.js";
 import type { BsdPostgresExecutor } from "./bsd-postgres-archive-persistence.js";
-import type { BsdArchivedEventRecord } from "./bsd-archive-record.js";
+import type { BsdArchivedEventRecord, BsdArchiveSection } from "./bsd-archive-record.js";
 import { mapBsdArchiveRecordToObservations } from "./bsd-archive-observation-adapter.js";
 
 function rowsFrom<T>(result: unknown): T[] {
@@ -87,7 +87,7 @@ export async function readBsdArchiveObservationPage(
       Array.isArray(row.present_sections) && row.present_sections.includes("stats") &&
       Array.isArray(record.presentSections) && record.presentSections.includes("stats") &&
       row.present_sections.length === record.presentSections.length &&
-      row.present_sections.every(section => record.presentSections.includes(section));
+      row.present_sections.every(section => record.presentSections.includes(section as BsdArchiveSection));
     if (!valid || !record || !sourceEventId || seen.has(sourceEventId)) {
       rejectedRecords++;
       continue;
