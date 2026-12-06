@@ -49,7 +49,7 @@ function output(botId: ExpertBotOutput["botId"], marketId: string, selectionId: 
 }
 
 describe("central decision engine", () => {
-  it("runs exactly the two in-scope specialist bots through the central gate", () => {
+  it("runs the two specialist bots with eligible selections through the central gate", () => {
     const makeModel = (marketId: string) => ({
       modelId: `validated-${marketId}`, modelVersion: "1.0.0",
       calibrationStatus: "validated" as const, supportedMarketIds: [marketId],
