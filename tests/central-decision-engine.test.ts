@@ -176,6 +176,26 @@ describe("central decision engine", () => {
     expect(result).not.toHaveProperty("expectedValue");
   });
 
+  it("accepts a player bot skipped outcome without treating its empty forecasts as missing selections", () => {
+    const playerSelection = {
+      marketId: "player-to-score", selectionId: "player-17",
+      marketLabelTr: "Oyuncu gol atar", selectionLabelTr: "Oyuncu 17 gol atar",
+      semanticVersion: "1", period: "match" as const,
+    };
+    issueTestSelections([playerSelection]);
+    const playerInput: SharedExpertBotInput = { ...input, selections: [playerSelection], observations: [] };
+    const skipped: ExpertBotOutput = {
+      contractVersion: "1", botId: "player-performance", matchId: "m1",
+      generatedAt: "2026-12-04T12:00:00Z", status: "skipped",
+      reason: "verified_player_observations_unavailable", forecasts: [], warnings: [],
+    };
+    const result = runCentralDecisionEngine(playerInput, [skipped]);
+    expect(result.rejected).not.toContainEqual({
+      botId: "player-performance", reason: "missing_owned_selection_forecasts",
+    });
+    expect(result.warnings).toContain("player-performance:skipped:verified_player_observations_unavailable");
+  });
+
   it("marks the two omitted specialist outputs explicitly", () => {
     const result = runCentralDecisionEngine(input, []);
     expect(result.warnings).toContain("goals-and-result:missing_bot_output");
