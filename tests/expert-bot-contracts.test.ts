@@ -71,6 +71,11 @@ describe("expert bot contracts", () => {
       expect(validateExpertBotOutput(input, { ...output, botId }).valid).toBe(true);
     }
     expect(new Set(botIds).size).toBe(3);
+    const unknownBot = validateExpertBotOutput(input, {
+      ...output, botId: "unknown-bot" as unknown as ExpertBotOutput["botId"],
+    });
+    expect(unknownBot.valid).toBe(false);
+    if (!unknownBot.valid) expect(unknownBot.errors).toContain("invalid_bot_id");
   });
 
   it("accepts skipped only with a non-blank reason and an empty forecast list", () => {
