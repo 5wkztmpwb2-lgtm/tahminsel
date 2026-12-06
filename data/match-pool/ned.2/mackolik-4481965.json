@@ -20,12 +20,12 @@
   "archivedAt": "2026-12-05T05:15:07.530Z",
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-12-05T05:15:10.314Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-12-06T00:10:41.120Z",
     "available": true,
     "teamStatistics": [
       {
-        "teamId": "154",
+        "teamId": 1322,
         "team": "Vitesse",
         "statistics": [
           {
@@ -280,11 +280,67 @@
               "displayValue": "14",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 12,
+            "displayValue": "12",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 14,
+            "displayValue": "14",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 59,
+            "displayValue": "59",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 1.01,
+            "displayValue": "1.01",
+            "sourceProvider": "BSD"
           }
         ]
       },
       {
-        "teamId": "3731",
+        "teamId": 1318,
         "team": "VVV-Venlo",
         "statistics": [
           {
@@ -539,6 +595,62 @@
               "displayValue": "45",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 6,
+            "displayValue": "6",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 19,
+            "displayValue": "19",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 41,
+            "displayValue": "41",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 1.5,
+            "displayValue": "1.5",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -3970,7 +4082,10 @@
       }
     ],
     "playerDataStatus": "available",
-    "statisticsStatus": "available"
+    "statisticsStatus": "available",
+    "sourceProviders": [
+      "BSD"
+    ]
   },
   "firstSeenAt": "2026-12-05T05:15:07.530Z",
   "lastUpdatedAt": "2026-12-05T05:15:10.527Z",
@@ -3987,5 +4102,10 @@
     "home": 0,
     "away": 0,
     "source": "Maçkolik"
-  }
+  },
+  "bsdEventId": "649545",
+  "lastBsdStatisticsAttemptAt": "2026-12-06T00:10:41.120Z",
+  "ht_home": 0,
+  "ht_away": 1,
+  "halfTimeScoreSource": "BSD"
 }

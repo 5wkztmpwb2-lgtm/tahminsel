@@ -20,12 +20,12 @@
   "archivedAt": "2026-12-05T05:15:07.530Z",
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-12-05T05:15:10.224Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-12-06T00:10:41.120Z",
     "available": true,
     "teamStatistics": [
       {
-        "teamId": "3730",
+        "teamId": 4074,
         "team": "MVV Maastricht",
         "statistics": [
           {
@@ -280,11 +280,67 @@
               "displayValue": "19",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 17,
+            "displayValue": "17",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 10,
+            "displayValue": "10",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 12,
+            "displayValue": "12",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 68,
+            "displayValue": "68",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 0.85,
+            "displayValue": "0.85",
+            "sourceProvider": "BSD"
           }
         ]
       },
       {
-        "teamId": "4426",
+        "teamId": 2730,
         "team": "FC Dordrecht",
         "statistics": [
           {
@@ -539,6 +595,62 @@
               "displayValue": "18",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 9,
+            "displayValue": "9",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 17,
+            "displayValue": "17",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 2,
+            "displayValue": "2",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 32,
+            "displayValue": "32",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 1.41,
+            "displayValue": "1.41",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -3792,10 +3904,18 @@
       }
     ],
     "playerDataStatus": "available",
-    "statisticsStatus": "available"
+    "statisticsStatus": "available",
+    "sourceProviders": [
+      "BSD"
+    ]
   },
   "firstSeenAt": "2026-12-05T05:15:07.530Z",
   "lastUpdatedAt": "2026-12-05T05:15:10.527Z",
   "lastStatisticsAttemptAt": "2026-12-05T05:15:10.224Z",
-  "lastPlayerStatisticsAttemptAt": "2026-12-05T05:15:10.224Z"
+  "lastPlayerStatisticsAttemptAt": "2026-12-05T05:15:10.224Z",
+  "bsdEventId": "649542",
+  "lastBsdStatisticsAttemptAt": "2026-12-06T00:10:41.120Z",
+  "ht_home": 0,
+  "ht_away": 2,
+  "halfTimeScoreSource": "BSD"
 }

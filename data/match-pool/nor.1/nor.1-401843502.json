@@ -20,8 +20,8 @@
   "archivedAt": "2026-12-05T05:15:07.530Z",
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-12-05T05:15:10.075Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-12-06T00:10:19.932Z",
     "available": true,
     "teamStatistics": [
       {
@@ -284,7 +284,7 @@
         ]
       },
       {
-        "teamId": "510",
+        "teamId": 2076,
         "team": "Viking FK",
         "statistics": [
           {
@@ -539,6 +539,124 @@
               "displayValue": "28",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 18,
+            "displayValue": "18",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 7,
+            "displayValue": "7",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 19,
+            "displayValue": "19",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 6,
+            "displayValue": "6",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 37,
+            "displayValue": "37",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 1.83,
+            "displayValue": "1.83",
+            "sourceProvider": "BSD"
+          }
+        ]
+      },
+      {
+        "teamId": 2077,
+        "team": "Molde FK",
+        "statistics": [
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 21,
+            "displayValue": "21",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 6,
+            "displayValue": "6",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 15,
+            "displayValue": "15",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 7,
+            "displayValue": "7",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 63,
+            "displayValue": "63",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 1.75,
+            "displayValue": "1.75",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -3674,10 +3792,18 @@
       }
     ],
     "playerDataStatus": "available",
-    "statisticsStatus": "available"
+    "statisticsStatus": "available",
+    "sourceProviders": [
+      "BSD"
+    ]
   },
   "firstSeenAt": "2026-12-05T05:15:07.530Z",
   "lastUpdatedAt": "2026-12-05T05:15:10.527Z",
   "lastStatisticsAttemptAt": "2026-12-05T05:15:10.075Z",
-  "lastPlayerStatisticsAttemptAt": "2026-12-05T05:15:10.075Z"
+  "lastPlayerStatisticsAttemptAt": "2026-12-05T05:15:10.075Z",
+  "bsdEventId": "207136",
+  "lastBsdStatisticsAttemptAt": "2026-12-06T00:10:19.932Z",
+  "ht_home": 2,
+  "ht_away": 2,
+  "halfTimeScoreSource": "BSD"
 }
