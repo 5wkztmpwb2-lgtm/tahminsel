@@ -1,4 +1,5 @@
 import { isRuntimeIssuedMeaningSelection } from "./meaning-verified-selection.js";
+import { INITIAL_MARKET_CATALOG } from "../bets/catalog.js";
 import { validateExpertBotOutput, type ExpertBotOutput, type ExpertForecast, type SharedExpertBotInput, type ExpertDataObservation } from "./bot-contracts.js";
 
 /** Canonical player-market to player-observation metric contract. */
@@ -79,7 +80,8 @@ function verifiedPlayerRows(input: SharedExpertBotInput, generatedAt: string): E
 
 /** Player-only evidence boundary; team observations are never borrowed. */
 export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: PlayerPerformanceBotOptions): ExpertBotOutput {
-  const selections = input.selections.filter(selection => selection.marketId.startsWith("player-"));
+  const playerMarketIds = new Set(INITIAL_MARKET_CATALOG.filter(market => market.family === "player_stats").map(market => market.id));
+  const selections = input.selections.filter(selection => playerMarketIds.has(selection.marketId));
   if (selections.some(selection => !isRuntimeIssuedMeaningSelection(selection))) {
     return { contractVersion: "1", botId: "player-performance", matchId: input.match.matchId,
       generatedAt: options.generatedAt, status: "blocked",
