@@ -30,9 +30,9 @@ export type MeaningSelectionIssueResult =
   | { status: "unknown" | "conflicted"; reason: string };
 
 /**
- * The only production issuer. It resolves exact operator-native labels against
- * the production mapping registry, then mints the canonical catalog meaning.
- * Until verified production mappings exist, every request safely remains blocked.
+ * Operator-native issuer. It resolves exact bookmaker labels against the
+ * production mapping registry. BSD aggregate keys use the separate, exact
+ * allow-listed issuer below; the two provenance paths are never conflated.
  */
 export function issueMeaningSelectionFromProductionSource(input: {
   bookmaker: Bookmaker;
