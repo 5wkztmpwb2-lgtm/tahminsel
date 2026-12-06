@@ -45,7 +45,6 @@ describe("read-only BSD archive observation reader", () => {
     expect(query).toContain("raw_record");
     expect(query).toContain("league_id = $1");
     expect(result.rejectedRecords).toBe(0);
-    expect(result.rejectedRecords).toBe(0);
     expect(result).toMatchObject({
       scannedRecords: 1, mappedRecords: 1, nextOffset: null
     });
@@ -62,7 +61,7 @@ describe("read-only BSD archive observation reader", () => {
       }
     };
     const page = await readBsdArchiveObservationPage(executor, { leagueId: "4", seasonId: "2026", limit: 1, offset: 8 });
-    expect(offsets).toEqual([2026]);
+    expect(offsets).toEqual([8]);
     expect(page.nextOffset).toBe(9);
     await expect(readBsdArchiveObservationPage(executor, { leagueId: "4", limit: 5001 })).rejects.toThrow();
   });
