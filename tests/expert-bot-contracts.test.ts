@@ -85,9 +85,11 @@ describe("expert bot contracts", () => {
       ]
     };
     expect(validateExpertBotOutput(dynamicInput, unpriced).valid).toBe(true);
+    const { line: omittedLine, ...forecastWithoutLine } = unpriced.forecasts[0]!;
+    expect(omittedLine).toBe(1.5);
     expect(validateExpertBotOutput(dynamicInput, {
       ...unpriced,
-      forecasts: [{ ...unpriced.forecasts[0]!, line: undefined }, unpriced.forecasts[1]!]
+      forecasts: [forecastWithoutLine, unpriced.forecasts[1]!]
     })).toMatchObject({ valid: false, errors: expect.arrayContaining(["selection_not_meaning_verified"]) });
     expect(validateExpertBotOutput(dynamicInput, {
       ...unpriced,
