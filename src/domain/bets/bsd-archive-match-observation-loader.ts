@@ -3,94 +3,57 @@ import { readBsdArchiveObservationPage } from "./bsd-archive-observation-reader.
 import type { BsdPostgresExecutor } from "./bsd-postgres-archive-persistence.js";
 
 export interface BsdArchiveMatchLoadOptions {
-  /** Keep each read bounded; this path is read-only and never starts ingestion. */
-  pageSize?: number;
-  maxPages?: number;
-  checkedAt?: string;
+  pageSize?: number; maxPages?: number; checkedAt?: string;
 }
-
 export interface BsdArchiveMatchLoadResult {
-  input: SharedExpertBotInput;
-  scannedRecords: number;
-  mappedRecords: number;
-  attachedObservations: number;
-  nextOffset: number | null;
+  input: SharedExpertBotInput; scannedRecords: number; mappedRecords: number;
+  rejectedRecords: number; attachedObservations: number; nextOffset: number | null;
 }
-
-/**
- * Attaches historical BSD observations to the existing, meaning-verified bot
- * input. It reads only the existing archive; it does not call the BSD API,
- * write to Supabase, or promote BSD's secondary authority to official.
- *
- * The current BSD projection contains team match-stat observations. Goal and
- * player evidence are intentionally not fabricated from absent archive fields.
- */
+/** Read-only history attachment. Never calls BSD API, writes archive rows or elevates source authority. */
 export async function attachBsdArchiveObservations(
   executor: Pick<BsdPostgresExecutor, "query">,
   input: SharedExpertBotInput,
   options: BsdArchiveMatchLoadOptions = {},
 ): Promise<BsdArchiveMatchLoadResult> {
-  const pageSize = options.pageSize ?? 200;
-  const maxPages = options.maxPages ?? 5;
+  const pageSize = options.pageSize ?? 200, maxPages = options.maxPages ?? 5;
   const checkedAt = options.checkedAt ?? new Date().toISOString();
-  const kickoffMs = Date.parse(input.match.kickoffAt);
-  const checkedAtMs = Date.parse(checkedAt);
-
+  const kickoffMs = Date.parse(input.match.kickoffAt), checkedAtMs = Date.parse(checkedAt);
+  const leagueId = input.match.competitionId;
   if (!Number.isFinite(kickoffMs)) throw new Error("Target match kickoffAt must be a valid date");
   if (!Number.isFinite(checkedAtMs)) throw new Error("BSD archive checkedAt must be a valid date");
-  if (!Number.isSafeInteger(maxPages) || maxPages < 1 || maxPages > 25) {
-    throw new Error("BSD archive maxPages must be between 1 and 25");
-  }
-  if (!Number.isSafeInteger(pageSize) || pageSize < 1 || pageSize > 5000) {
-    throw new Error("BSD archive pageSize must be between 1 and 5000");
-  }
+  if (!/^\\d+$/.test(leagueId) || Number(leagueId) <= 0)
+    throw new Error("Target match competitionId must contain the BSD numeric league_id");
+  if (input.match.seasonId !== undefined && (!/^\\d+$/.test(input.match.seasonId) || Number(input.match.seasonId) <= 0))
+    throw new Error("Target match seasonId must be a positive numeric BSD season ID");
+  if (!Number.isSafeInteger(maxPages) || maxPages < 1 || maxPages > 25) throw new Error("BSD archive maxPages must be between 1 and 25");
+  if (!Number.isSafeInteger(pageSize) || pageSize < 1 || pageSize > 5000) throw new Error("BSD archive pageSize must be between 1 and 5000");
 
   const observations: ExpertDataObservation[] = [];
-  let scannedRecords = 0;
-  let mappedRecords = 0;
-  let nextOffset: number | null = 0;
-
-  for (let page = 0; page < maxPages && nextOffset !== null; page += 1) {
+  let scannedRecords = 0, mappedRecords = 0, rejectedRecords = 0, nextOffset: number | null = 0;
+  for (let page = 0; page < maxPages && nextOffset !== null; page++) {
     const result = await readBsdArchiveObservationPage(executor, {
-      limit: pageSize,
-      offset: nextOffset,
+      leagueId, seasonId: input.match.seasonId, limit: pageSize, offset: nextOffset,
     });
-    scannedRecords += result.scannedRecords;
-    mappedRecords += result.mappedRecords;
-    nextOffset = result.nextOffset;
-
+    scannedRecords += result.scannedRecords; mappedRecords += result.mappedRecords;
+    rejectedRecords += result.rejectedRecords; nextOffset = result.nextOffset;
     for (const observation of result.observations) {
-      const observedAtMs = Date.parse(observation.observedAt);
-      const belongsToTargetTeams =
-        observation.subjectId === input.match.homeTeamId ||
+      const at = Date.parse(observation.observedAt);
+      const belongsToTargetTeams = observation.subjectId === input.match.homeTeamId ||
         observation.subjectId === input.match.awayTeamId;
       if (!belongsToTargetTeams || observation.matchId === input.match.matchId ||
-          !Number.isFinite(observedAtMs) || observedAtMs >= kickoffMs ||
-          observedAtMs > checkedAtMs) continue;
+          !Number.isFinite(at) || at >= kickoffMs || at > checkedAtMs) continue;
       observations.push(observation);
     }
   }
-
   const existingIds = new Set(input.observations.map(item => item.observationId));
   const attached = observations.filter(item => !existingIds.has(item.observationId));
   const existingSourceIds = new Set(input.sources.map(source => source.sourceId));
-  const sources = existingSourceIds.has("bsd-archive")
-    ? input.sources
-    : [...input.sources, {
-        sourceId: "bsd-archive" as const,
-        status: "available" as const,
-        checkedAt: new Date(checkedAt).toISOString(),
-      }];
-
+  const sources = existingSourceIds.has("bsd-archive") ? input.sources : [...input.sources, {
+    sourceId: "bsd-archive" as const, status: "available" as const,
+    checkedAt: new Date(checkedAt).toISOString(),
+  }];
   return {
-    input: {
-      ...input,
-      observations: [...input.observations, ...attached],
-      sources,
-    },
-    scannedRecords,
-    mappedRecords,
-    attachedObservations: attached.length,
-    nextOffset,
+    input: { ...input, observations: [...input.observations, ...attached], sources },
+    scannedRecords, mappedRecords, rejectedRecords, attachedObservations: attached.length, nextOffset,
   };
 }
