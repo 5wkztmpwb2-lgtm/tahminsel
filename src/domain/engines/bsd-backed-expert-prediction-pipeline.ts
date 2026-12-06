@@ -31,6 +31,7 @@ export async function runBsdBackedExpertPredictionPipeline(params: {
   const botSelections = [
     ...classification.accepted.goals_and_result,
     ...classification.accepted.match_statistics,
+    ...classification.accepted.player_performance,
   ];
   const routedInput = { ...archive.input, selections: botSelections };
   const decision = runExpertPredictionPipeline(
