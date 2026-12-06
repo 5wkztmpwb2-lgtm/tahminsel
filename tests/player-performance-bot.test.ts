@@ -37,7 +37,7 @@ describe("player performance bot", () => {
     expect(result).toMatchObject({
       botId: "player-performance",
       status: "skipped",
-      reason: "verified_player_observations_unavailable",
+      reason: "verified_selected_player_metric_unavailable",
       forecasts: [],
     });
   });
