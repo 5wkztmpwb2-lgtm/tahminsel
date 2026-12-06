@@ -85,25 +85,38 @@ try {
     ? (Array.isArray(oddsRoot) ? [] : Object.keys(oddsRoot as Record<string,unknown>)) : [];
   if (marketKeys.length===0) throw new Error("The archived odds payload has no keyed odds entries.");
   const coverageKeys=row.odds_markets.filter((x):x is string=>typeof x==="string");
+  const coverageResolutions=coverageKeys.map(key=>resolveBsdCoverageMarketKey(key));
+  const oddsKeyResolutions=marketKeys.map(key=>resolveBsdOddsKey(key));
+  const runtimeMeaningResults=marketKeys.map(key=>issueMeaningSelectionFromBsdOddsKey(key));
+  const runtimeSelections=runtimeMeaningResults.flatMap(result=>result.status==="matched"?[result.selection]:[]);
+  const expertRouting=classifyMeaningVerifiedMarkets(runtimeSelections);
+  const routedCount=expertRouting.accepted.goals_and_result.length+
+    expertRouting.accepted.match_statistics.length+expertRouting.accepted.player_performance.length;
+  const strictPass=coverageResolutions.every(item=>item.status!=="unknown") &&
+    oddsKeyResolutions.every(item=>item.status==="matched") &&
+    runtimeMeaningResults.every(item=>item.status==="matched") &&
+    routedCount===marketKeys.length && expertRouting.rejected.length===0;
   console.log(JSON.stringify({
-    status:"success",
+    status:strictPass?"success":"blocked",
     mode:"read-only-single-event-odds-validation",
     recordsRead:1,
     matchStatus:row.match_status,
     oddsFetchState:row.odds_fetch_status.state,
     coverageMarketKeys:coverageKeys,
-    coverageResolutions:coverageKeys.map(key=>resolveBsdCoverageMarketKey(key)),
+    coverageResolutions,
     oddsPayloadMarketKeys:marketKeys,
-    oddsKeyResolutions:marketKeys.map(key=>resolveBsdOddsKey(key)),
-    runtimeMeanings:marketKeys.map(key=>({rawKey:key,result:issueMeaningSelectionFromBsdOddsKey(key)})),
-    expertRouting:classifyMeaningVerifiedMarkets(marketKeys.map(key=>issueMeaningSelectionFromBsdOddsKey(key))
-      .flatMap(result=>result.status==="matched"?[result.selection]:[])),
+    oddsKeyResolutions,
+    runtimeMeaningCount:runtimeSelections.length,
+    expertRouting,
+    routedCount,
+    rejectedCount:expertRouting.rejected.length,
     oddsPayloadShape:describeShape(oddsRoot),
     marketLabels:collectLabels(oddsRoot),
     writesPerformed:0,
     bsdApiCalls:0,
     oddsPricesPrinted:0
   },null,2));
+  if(!strictPass) process.exitCode=2;
 } finally {
   await pool.end();
 }
