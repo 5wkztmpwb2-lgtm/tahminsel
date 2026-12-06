@@ -116,6 +116,7 @@ export function normalizeLegacyArchiveMatches(
     if ((row.ht_home_goals !== undefined && row.ht_home_goals !== null ||
         row.ht_away_goals !== undefined && row.ht_away_goals !== null) && !hasHalfTime) {
       rejected.push({ row: index + 1, reason: "invalid_or_incomplete_half_time_score" });
+      return;
     }
 
     records.push({
