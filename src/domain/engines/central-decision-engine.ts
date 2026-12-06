@@ -50,7 +50,10 @@ const OWNED_MARKETS: Record<ExpertBotId, ReadonlySet<string>> = {
     "total-offsides-over-under", "first-half-offsides-over-under",
     "total-fouls", "first-half-fouls-committed", "second-half-fouls-committed",
   ]),
-  "player-performance": new Set(Object.keys(PLAYER_MARKET_METRICS)),
+  "player-performance": new Set([
+    ...Object.keys(PLAYER_MARKET_METRICS),
+    ...INITIAL_MARKET_CATALOG.filter(market => market.family === "player_stats").map(market => market.id),
+  ]),
 };
 
 /**
