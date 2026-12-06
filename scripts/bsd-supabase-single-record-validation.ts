@@ -18,7 +18,8 @@ const pool = new Pool({
 });
 
 try {
-  // Locate only one eligible archive identity; no bulk scan, API call, or write.
+  // Locate exactly one eligible archive identity; no bulk scan, BSD API call, or database write.
+  // This workflow is intentionally the only live-database validation entry point.
   const target = await pool.query(
     `SELECT league_id, season_id
        FROM bsd_archive_events
