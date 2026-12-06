@@ -19,6 +19,11 @@ function readCount(root: unknown, path: string): number | null {
   for (const part of path.split(".")) { const row = object(current); if (!row || !Object.prototype.hasOwnProperty.call(row, part)) return null; current = row[part]; }
   return typeof current === "number" && Number.isSafeInteger(current) && current >= 0 ? current : null;
 }
+function hasVerifiedFinalScore(event: JsonObject): boolean {
+  const home = event.home_score, away = event.away_score;
+  return typeof home === "number" && Number.isSafeInteger(home) && home >= 0 &&
+    typeof away === "number" && Number.isSafeInteger(away) && away >= 0;
+}
 function matchDate(event: JsonObject): string | null {
   for (const key of ["event_date", "kickoff_at", "start_at", "start_time", "start_datetime", "date_time", "date", "scheduled_at"]) {
     const value = event[key]; if (typeof value === "string" && Number.isFinite(Date.parse(value))) return new Date(value).toISOString();
@@ -34,7 +39,7 @@ export function mapBsdArchiveRecordToObservations(record: BsdArchivedEventRecord
   if (!event || !stats || positiveId(event.id) !== positiveId(record.sourceEventId)) return [];
   const statsRoot = object(stats.stats) ?? stats;
   const homeId = teamId(event, "home"), awayId = teamId(event, "away"), observedAt = matchDate(event);
-  if (!homeId || !awayId || homeId === awayId || !observedAt) return [];
+  if (!homeId || !awayId || homeId === awayId || !observedAt || !hasVerifiedFinalScore(event)) return [];
   const output: ExpertDataObservation[] = [];
   const metrics = BSD_STAT_MAPPINGS.filter(mapping =>
     ["corners", "shots", "shots_on_target", "fouls", "offsides", "yellow_cards", "red_cards"].includes(mapping.metric));
