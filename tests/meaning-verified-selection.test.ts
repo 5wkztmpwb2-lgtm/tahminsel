@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   isRuntimeIssuedMeaningSelection,
   issueMeaningSelectionFromBsdOddsKey,
+  issueMeaningSelectionsFromBsdOddsPayload,
 } from "../src/domain/engines/meaning-verified-selection.js";
 
 describe("runtime meaning-selection provenance", () => {
@@ -38,6 +39,32 @@ describe("runtime meaning-selection provenance", () => {
     expect(issueMeaningSelectionFromBsdOddsKey("asian_handicap").status).toBe("unknown");
     expect(issueMeaningSelectionFromBsdOddsKey("over_175_goals").status).toBe("unknown");
     expect(issueMeaningSelectionFromBsdOddsKey("unseen_market").status).toBe("unknown");
+  });
+
+  it("converts a BSD odds section into verified meanings and quarantines unknown or invalid quotes", () => {
+    const result = issueMeaningSelectionsFromBsdOddsPayload({
+      odds: {
+        home_win: 2.1,
+        draw: 3.2,
+        btts_yes: 1.9,
+        over_25_goals: 1.8,
+        asian_handicap: 1.95,
+        over_175_goals: 1.9,
+        btts_no: 1,
+      }
+    });
+    expect(result.accepted).toHaveLength(4);
+    expect(result.accepted.every(isRuntimeIssuedMeaningSelection)).toBe(true);
+    expect(result.accepted.find(selection => selection.marketId === "total-goals-over-under"))
+      .toMatchObject({ selectionId: "over", line: 2.5 });
+    expect(result.quarantined.map(item => item.rawKey)).toEqual([
+      "asian_handicap", "over_175_goals", "btts_no"
+    ]);
+  });
+
+  it("rejects malformed BSD odds payloads instead of inventing selections", () => {
+    expect(issueMeaningSelectionsFromBsdOddsPayload({ odds: [] }).accepted).toEqual([]);
+    expect(issueMeaningSelectionsFromBsdOddsPayload({}).quarantined[0]?.rawKey).toBe("<odds-payload>");
   });
 
   it("rejects hand-built and copied selection objects", () => {
