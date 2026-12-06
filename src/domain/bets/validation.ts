@@ -190,9 +190,10 @@ export function getCanonicalMarketSelections(market: CanonicalMarket): readonly 
 export function hasVerifiedCatalogEvidence(
   market: CanonicalMarket,
   bookmaker: SourceMarketLabel["bookmaker"],
+  selectionId?: string,
 ): boolean {
   if (typeof market !== "object" || market === null ||
-      market.verification === "unverified" ||
+      (market.verification !== "verified" && market.verification !== "conflicted") ||
       (market.selectionModel === undefined && !Array.isArray(market.selections)) ||
       (market.selectionModel !== undefined && (!Array.isArray(market.selectionTemplates) || market.selectionTemplates.length === 0 || !Array.isArray(market.selections) || market.selections.length !== 0)) ||
       (market.evidence !== undefined && !isEvidenceList(market.evidence))) return false;
@@ -201,7 +202,26 @@ export function hasVerifiedCatalogEvidence(
       canonicalSelections.some((selection) => typeof selection.id !== "string" || !selection.id.trim()) ||
       new Set(canonicalSelections.map((selection) => selection.id)).size !== canonicalSelections.length) return false;
   const marketEvidence = (market.evidence ?? []).filter((item: EvidenceRecord) => item.bookmaker === bookmaker);
-  return marketEvidence.length > 0 && marketEvidence.every((item: EvidenceRecord) =>
+  if (marketEvidence.length === 0 || !marketEvidence.every((item: EvidenceRecord) =>
+    isOfficialBookmakerUrl(bookmaker, item.sourceUrl) && isIsoTimestamp(item.checkedAt)
+  )) return false;
+
+  // Legacy whole-market checks remain strict when no outcome is specified.
+  if (selectionId === undefined) {
+    return market.verification === "verified" && canonicalSelections.every((selection) => {
+      if (selection.verification !== "verified" || !isEvidenceList(selection.evidence)) return false;
+      const evidence = selection.evidence.filter((item: EvidenceRecord) => item.bookmaker === bookmaker);
+      return evidence.length > 0 && evidence.every((item: EvidenceRecord) =>
+        isOfficialBookmakerUrl(bookmaker, item.sourceUrl) && isIsoTimestamp(item.checkedAt)
+      );
+    });
+  }
+
+  const selected = canonicalSelections.filter((selection) => selection.id === selectionId);
+  if (selected.length !== 1 || selected[0]!.verification !== "verified" ||
+      !isEvidenceList(selected[0]!.evidence)) return false;
+  const selectionEvidence = selected[0]!.evidence.filter((item: EvidenceRecord) => item.bookmaker === bookmaker);
+  return selectionEvidence.length > 0 && selectionEvidence.every((item: EvidenceRecord) =>
     isOfficialBookmakerUrl(bookmaker, item.sourceUrl) && isIsoTimestamp(item.checkedAt)
   );
 }
