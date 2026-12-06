@@ -71,6 +71,33 @@ describe("player performance bot", () => {
     });
   });
 
+  it("skips when only another player's matching metric is available", () => {
+    const otherPlayerObservation = {
+      observationId: "other-player-goal-history", matchId: "past-match-other-player",
+      subjectId: "player-99", metricDefinitionId: "player-goals-v1",
+      metric: "player_goals", value: 2, unit: "goals", period: "full_time" as const,
+      authority: "official" as const, completeness: "complete" as const,
+      sourceId: "official-source", evidenceId: "other-player-goal-evidence",
+      observedAt: "2026-12-04T10:00:00Z",
+    };
+    const result = runPlayerPerformanceBot({
+      ...input,
+      observations: [...input.observations, otherPlayerObservation],
+    }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      model: {
+        modelId: "player-test", modelVersion: "1", calibrationStatus: "validated",
+        supportedMarketIds: ["player-to-score"],
+        predict: () => { throw new Error("must not execute for another player's evidence"); },
+      },
+    });
+    expect(result).toMatchObject({
+      status: "skipped",
+      reason: "verified_selected_player_metric_unavailable",
+      forecasts: [],
+    });
+  });
+
   it("does not substitute team observations for player observations", () => {
     const result = runPlayerPerformanceBot(input, {
       generatedAt: "2026-12-04T12:00:00Z",
