@@ -78,6 +78,8 @@ export function issueMeaningSelectionFromProductionSource(input: {
   const selection: MeaningVerifiedSelection = {
     marketId: market.id,
     selectionId: canonicalSelection.id,
+    ...(resolved.line !== undefined ? { line: resolved.line } : {}),
+    ...(resolved.threshold !== undefined ? { threshold: resolved.threshold } : {}),
     marketLabelTr: market.labelTr,
     selectionLabelTr: canonicalSelection.labelTr + suffix,
     semanticVersion: "canonical-catalog-v1",
@@ -111,6 +113,7 @@ export function issueMeaningSelectionFromBsdOddsKey(rawKey: string): MeaningSele
   const selection: MeaningVerifiedSelection = {
     marketId: market.id,
     selectionId: canonicalSelection.id,
+    ...(resolved.line !== undefined ? { line: resolved.line } : {}),
     marketLabelTr: market.labelTr,
     selectionLabelTr: canonicalSelection.labelTr + suffix,
     semanticVersion: "bsd-aggregate-keys-v1",
