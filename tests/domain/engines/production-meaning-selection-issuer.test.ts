@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   isRuntimeIssuedMeaningSelection,
   issueMeaningSelectionFromProductionSource,
-} from "../../src/domain/engines/meaning-verified-selection.js";
+} from "../../../src/domain/engines/meaning-verified-selection.js";
 
 describe("production meaning-selection issuer", () => {
   it("fails closed while the production operator mapping registry is empty", () => {
