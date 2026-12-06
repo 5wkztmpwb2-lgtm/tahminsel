@@ -183,6 +183,9 @@ export function validateExpertBotOutput(
   if (input.contractVersion !== "1" || output.contractVersion !== "1") {
     errors.push("unsupported_contract_version");
   }
+  if (!["goals-and-result", "match-statistics", "player-performance"].includes(output.botId)) {
+    errors.push("invalid_bot_id");
+  }
   if (output.matchId !== input.match.matchId) {
     errors.push("match_identity_mismatch");
   }
