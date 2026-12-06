@@ -41,8 +41,10 @@ export function mapBsdArchiveRecordToObservations(record: BsdArchivedEventRecord
   const sections = object(record.sections);
   if (!sections) return [];
   const event = object(sections.event), stats = object(sections.stats);
-  if (!event || !stats || positiveId(event.id) !== positiveId(record.sourceEventId) ||
-      event.status !== "finished" || positiveId(stats.event_id) !== positiveId(record.sourceEventId)) return [];
+  if (!event || !stats || positiveId(event.id) !== positiveId(record.sourceEventId)) return [];
+  const statsEventId = positiveId(stats.event_id);
+  if (stats.event_id !== undefined && stats.event_id !== null &&
+      statsEventId !== positiveId(record.sourceEventId)) return [];
   const statsRoot = object(stats.stats) ?? stats;
   const homeId = teamId(event, "home"), awayId = teamId(event, "away"), observedAt = matchDate(event);
   if (!homeId || !awayId || homeId === awayId || !observedAt || !hasVerifiedFinalScore(event)) return [];
