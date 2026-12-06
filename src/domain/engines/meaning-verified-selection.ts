@@ -11,19 +11,13 @@ export function isRuntimeIssuedMeaningSelection(value: unknown): value is Meanin
   return typeof value === "object" && value !== null && issuedSelections.has(value);
 }
 
-function periodForTimeScope(scope: string | undefined): ObservationPeriod {
+export function mapTimeScopeToObservationPeriod(scope: string | undefined): ObservationPeriod {
   switch (scope) {
     case "first_half_plus_stoppage":
-    case "first_half_added_time_only":
-    case "half_time_interval_only":
       return "first_half";
     case "second_half_plus_stoppage":
-    case "second_half_added_time_only":
       return "second_half";
     case "regulation_90_plus_stoppage":
-    case "regulation_plus_extra_time":
-    case "extra_time_only":
-    case "regulation_plus_extra_time_and_shootout":
       return "full_time";
     default:
       return "unknown";
@@ -86,7 +80,7 @@ export function issueMeaningSelectionFromProductionSource(input: {
     marketLabelTr: market.labelTr,
     selectionLabelTr: canonicalSelection.labelTr + suffix,
     semanticVersion: "canonical-catalog-v1",
-    period: periodForTimeScope(market.timeScope),
+    period: mapTimeScopeToObservationPeriod(market.timeScope),
   };
   issuedSelections.add(selection);
   return { status: "matched", selection };
