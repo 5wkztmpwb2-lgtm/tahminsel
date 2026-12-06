@@ -89,10 +89,7 @@ describe("mapBsdArchiveRecordToObservations", () => {
   });
 
   it("rejects missing final status, score, or mismatched stats identity", () => {
-    const missingStatus = {
-      ...record,
-      sections: { ...record.sections, event: { ...(record.sections.event as Record<string, unknown>), status: undefined } },
-    };
+    const missingStatus = { ...record, matchStatus: null };
     const missingScore = {
       ...record,
       sections: { ...record.sections, event: { ...(record.sections.event as Record<string, unknown>), home_score: undefined } },
