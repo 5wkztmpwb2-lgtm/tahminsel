@@ -7,7 +7,7 @@ function object(value: unknown): JsonObject | null {
   return value !== null && typeof value === "object" && !Array.isArray(value) ? value as JsonObject : null;
 }
 function positiveId(value: unknown): string | null {
-  const id = typeof value === "number" ? value : typeof value === "string" && /^\\d+$/.test(value) ? Number(value) : NaN;
+  const id = typeof value === "number" ? value : typeof value === "string" && /^\d+$/.test(value) ? Number(value) : NaN;
   return Number.isSafeInteger(id) && id > 0 ? String(id) : null;
 }
 function teamId(event: JsonObject, side: TeamSide): string | null {
