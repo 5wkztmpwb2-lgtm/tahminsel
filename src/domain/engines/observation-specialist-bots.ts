@@ -32,6 +32,30 @@ export interface ObservationBotOptions {
   model?: ObservationBotModel;
 }
 
+const CARD_MARKET_RULES = {
+  "total-cards-over-under": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
+  "first-half-total-cards-over-under": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
+  "home-team-cards-over-under": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "team", teamId: "home",
+  },
+  "away-team-cards-over-under": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "team", teamId: "away",
+  },
+  "red-card-occurs": {
+    metric: "red_card_events", metricDefinitionId: "red_card_events_v1",
+    unit: "events", scope: "paired",
+  },
+} as const;
+
+const CARD_MARKET_IDS = Object.keys(CARD_MARKET_RULES);
 const MATCH_STAT_MARKETS = new Set([
   "total-corners-over-under", "first-half-corners-over-under",
   "first-half-shots-over-under", "total-shots-over-under",
@@ -39,6 +63,7 @@ const MATCH_STAT_MARKETS = new Set([
   "team-shots", "team-shots-on-target",
   "total-offsides-over-under", "first-half-offsides-over-under",
   "total-fouls", "first-half-fouls-committed", "second-half-fouls-committed",
+  ...CARD_MARKET_IDS,
 ]);
 
 function blocked(marketId: string, selectionId: string, reason: string): ExpertForecast {
@@ -123,15 +148,23 @@ function runObservationBot(
       return source.status === "available" && sourceCounts.get(source.sourceId) === 1 &&
         Number.isFinite(checkedAt) && checkedAt <= generatedAtMs;
     }).map((source) => source.sourceId));
-    const expectedMetric = STAT_METRIC_BY_MARKET[selection.marketId];
+    const cardRule = CARD_MARKET_RULES[selection.marketId as keyof typeof CARD_MARKET_RULES];
+    const expectedMetric = cardRule?.metric ?? STAT_METRIC_BY_MARKET[selection.marketId];
     if (!expectedMetric) {
       forecasts.push(blocked(selection.marketId, selection.selectionId, "market_metric_mapping_missing"));
       continue;
     }
     const observations = input.observations.filter((item) => {
       const observedAt = Date.parse(item.observedAt);
+      const cardScopeMatches = !cardRule
+        ? item.subjectId === input.match.homeTeamId || item.subjectId === input.match.awayTeamId
+        : cardRule.scope === "paired"
+          ? (item.teamSide === "home" || item.teamSide === "away") && item.subjectId.trim().length > 0
+          : item.subjectId === (cardRule.teamId === "home" ? input.match.homeTeamId : input.match.awayTeamId) &&
+            (item.teamSide === "home" || item.teamSide === "away");
       return item.matchId !== input.match.matchId && item.matchId.trim().length > 0 &&
-        (item.subjectId === input.match.homeTeamId || item.subjectId === input.match.awayTeamId) && item.metric === expectedMetric && periodMatches(selection.period, item.period) &&
+        cardScopeMatches && item.metric === expectedMetric && periodMatches(selection.period, item.period) &&
+        (!cardRule || (item.metricDefinitionId === cardRule.metricDefinitionId && item.unit === cardRule.unit)) &&
         item.authority === "official" && item.completeness === "complete" &&
         Number.isFinite(item.value) && item.value >= 0 &&
         Number.isFinite(observedAt) && Number.isFinite(kickoffMs) &&
@@ -146,9 +179,24 @@ function runObservationBot(
       evidenceCounts.set(item.evidenceId, (evidenceCounts.get(item.evidenceId) ?? 0) + 1);
       observationCounts.set(item.observationId, (observationCounts.get(item.observationId) ?? 0) + 1);
     }
-    const acceptedObservations = observations.filter((item) =>
+    let acceptedObservations = observations.filter((item) =>
       evidenceCounts.get(item.evidenceId) === 1 && observationCounts.get(item.observationId) === 1,
     );
+    if (cardRule?.scope === "paired") {
+      const byHistoricalMatch = new Map<string, ExpertDataObservation[]>();
+      for (const item of acceptedObservations) {
+        const rows = byHistoricalMatch.get(item.matchId) ?? [];
+        rows.push(item);
+        byHistoricalMatch.set(item.matchId, rows);
+      }
+      acceptedObservations = [...byHistoricalMatch.values()].flatMap((rows) => {
+        const homeRows = rows.filter((item) => item.teamSide === "home");
+        const awayRows = rows.filter((item) => item.teamSide === "away");
+        if (rows.length !== 2 || homeRows.length !== 1 || awayRows.length !== 1 ||
+            homeRows[0]!.subjectId === awayRows[0]!.subjectId) return [];
+        return rows;
+      });
+    }
     if (acceptedObservations.length === 0) {
       forecasts.push(insufficient(selection.marketId, selection.selectionId, "no_complete_official_observations"));
       continue;
