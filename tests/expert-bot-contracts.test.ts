@@ -65,6 +65,102 @@ const output: ExpertBotOutput = {
 };
 
 describe("expert bot contracts", () => {
+  it("recognizes the three isolated specialist bot identities", () => {
+    const botIds = ["goals-and-result", "match-statistics", "player-performance"] as const;
+    for (const botId of botIds) {
+      expect(validateExpertBotOutput(input, { ...output, botId }).valid).toBe(true);
+    }
+    expect(new Set(botIds).size).toBe(3);
+  });
+
+  it("accepts skipped only with a non-blank reason and an empty forecast list", () => {
+    const skipped: ExpertBotOutput = {
+      ...output, status: "skipped", reason: " No eligible verified markets remain ", forecasts: [],
+    };
+    expect(validateExpertBotOutput(input, skipped)).toEqual({ valid: true });
+  });
+
+  it("rejects skipped outputs with a missing or blank reason", () => {
+    const missingReason = {
+      ...output, status: "skipped", forecasts: [],
+    } as unknown as ExpertBotOutput;
+    const blankReason: ExpertBotOutput = {
+      ...output, status: "skipped", reason: "   ", forecasts: [],
+    };
+    for (const candidate of [missingReason, blankReason]) {
+      const result = validateExpertBotOutput(input, candidate);
+      expect(result.valid).toBe(false);
+      if (!result.valid) expect(result.errors).toContain("skipped_output_missing_reason");
+    }
+  });
+
+  it("rejects skipped outputs containing forecasts so they cannot cross the contract boundary", () => {
+    const result = validateExpertBotOutput(input, {
+      ...output, status: "skipped", reason: "Required input unavailable",
+      forecasts: output.forecasts,
+    });
+    expect(result.valid).toBe(false);
+    if (!result.valid) expect(result.errors).toContain("skipped_output_has_forecasts");
+  });
+
+  it("keeps blocked safety/eligibility outcomes distinct from skipped data outcomes", () => {
+    const blocked: ExpertBotOutput = {
+      ...output, status: "blocked", forecasts: [{
+        marketId: "match-result", selectionId: "home", status: "blocked",
+        rationaleCodes: [], sourceIds: [], evidenceIds: [], blockedReason: "eligibility_denied",
+      }],
+    };
+    const skipped: ExpertBotOutput = {
+      ...output, status: "skipped", reason: "required_source_unavailable", forecasts: [],
+    };
+    expect(validateExpertBotOutput(input, blocked).valid).toBe(true);
+    expect(validateExpertBotOutput(input, skipped).valid).toBe(true);
+  });
+
+  it("allows valid markets to continue when another market has insufficient data", () => {
+    const secondSelection = issueMeaningSelectionForTests({
+      marketId: "total-goals-over-under", selectionId: "over", line: 2.5,
+      marketLabelTr: "Toplam Gol Alt/Üst", selectionLabelTr: "Üst (2.5)",
+      semanticVersion: "test", period: "full_time",
+    });
+    const mixedInput = { ...input, selections: [...input.selections, secondSelection] };
+    const partial: ExpertBotOutput = {
+      ...output, status: "partial", forecasts: [
+        output.forecasts[0]!,
+        {
+          marketId: secondSelection.marketId, selectionId: secondSelection.selectionId, line: 2.5,
+          status: "insufficient_data", rationaleCodes: ["market_data_insufficient"],
+          sourceIds: [], evidenceIds: [],
+        },
+      ],
+    };
+    expect(validateExpertBotOutput(mixedInput, partial).valid).toBe(true);
+  });
+
+  it("allows a whole bot to be skipped when no eligible verified market remains", () => {
+    const skipped: ExpertBotOutput = {
+      ...output, status: "skipped", reason: "no_eligible_verified_markets", forecasts: [],
+    };
+    expect(validateExpertBotOutput(input, skipped).valid).toBe(true);
+  });
+
+  it("keeps missing odds separate from insufficient analysis data", () => {
+    const analysisReady: ExpertBotOutput = {
+      ...output, status: "complete",
+      forecasts: [{ ...output.forecasts[0]!, rationaleCodes: ["analysis_evidence_verified"] }],
+    };
+    expect(validateExpertBotOutput(input, analysisReady).valid).toBe(true);
+    expect("odds" in analysisReady.forecasts[0]!).toBe(false);
+    const insufficient: ExpertBotOutput = {
+      ...output, status: "partial",
+      forecasts: [{
+        marketId: "match-result", selectionId: "home", status: "insufficient_data",
+        rationaleCodes: ["analysis_data_insufficient"], sourceIds: [], evidenceIds: [],
+      }],
+    };
+    expect(validateExpertBotOutput(input, insufficient).valid).toBe(true);
+  });
+
   it("keeps different European goal lines distinct through bot input and forecast validation", () => {
     const over15 = issueMeaningSelectionForTests({
       marketId: "total-goals-over-under", selectionId: "over", line: 1.5,
