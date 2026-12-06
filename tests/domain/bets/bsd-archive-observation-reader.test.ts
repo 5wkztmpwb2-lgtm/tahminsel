@@ -51,6 +51,7 @@ describe("readBsdArchiveObservationPage", () => {
     const page = await readBsdArchiveObservationPage(executor, { leagueId: "39", seasonId: "2026", limit: 50, offset: 0 });
 
     expect(calls).toHaveLength(1);
+    expect(calls[0]?.sql).toContain("source_id = 'bsd'");
     expect(calls[0]?.sql).toContain("match_status = 'finished'");
     expect(calls[0]?.values).toEqual([39, 2026, 50, 0]);
     expect(page.scannedRecords).toBe(1);
@@ -73,6 +74,36 @@ describe("readBsdArchiveObservationPage", () => {
     const page = await readBsdArchiveObservationPage(executor, { leagueId: "39", seasonId: "2026", limit: 10 });
     expect(page.observations.length).toBeGreaterThan(0);
     expect(page.observations.every((item) => item.authority === "secondary")).toBe(true);
+  });
+
+  it("rejects rows whose source column contradicts the archive envelope", async () => {
+    const executor: Pick<BsdPostgresExecutor, "query"> = {
+      async query() {
+        return { rows: [{
+          record_key: archived.recordKey, source_id: "other",
+          source_event_id: archived.sourceEventId, league_id: 39, season_id: 2026,
+          match_status: "finished", present_sections: archived.presentSections, raw_record: archived,
+        }] };
+      },
+    };
+    const page = await readBsdArchiveObservationPage(executor, { leagueId: "39", seasonId: "2026" });
+    expect(page.rejectedRecords).toBe(1);
+    expect(page.observations).toEqual([]);
+  });
+
+  it("rejects row/envelope section metadata mismatches", async () => {
+    const executor: Pick<BsdPostgresExecutor, "query"> = {
+      async query() {
+        return { rows: [{
+          record_key: archived.recordKey, source_id: "bsd",
+          source_event_id: archived.sourceEventId, league_id: 39, season_id: 2026,
+          match_status: "finished", present_sections: [...archived.presentSections, "odds"], raw_record: archived,
+        }] };
+      },
+    };
+    const page = await readBsdArchiveObservationPage(executor, { leagueId: "39", seasonId: "2026" });
+    expect(page.rejectedRecords).toBe(1);
+    expect(page.observations).toEqual([]);
   });
 
   it("rejects unsafe paging limits before querying the database", async () => {
