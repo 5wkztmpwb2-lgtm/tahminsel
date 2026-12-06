@@ -91,15 +91,15 @@ describe("mapBsdArchiveRecordToObservations", () => {
   it("rejects missing final status, score, or mismatched stats identity", () => {
     const missingStatus = {
       ...record,
-      sections: { ...record.sections, event: { ...record.sections.event, status: undefined } },
+      sections: { ...record.sections, event: { ...(record.sections.event as Record<string, unknown>), status: undefined } },
     };
     const missingScore = {
       ...record,
-      sections: { ...record.sections, event: { ...record.sections.event, home_score: undefined } },
+      sections: { ...record.sections, event: { ...(record.sections.event as Record<string, unknown>), home_score: undefined } },
     };
     const mismatchedStats = {
       ...record,
-      sections: { ...record.sections, stats: { ...record.sections.stats, event_id: 9002 } },
+      sections: { ...record.sections, stats: { ...(record.sections.stats as Record<string, unknown>), event_id: 9002 } },
     };
     expect(mapBsdArchiveRecordToObservations(missingStatus as never)).toEqual([]);
     expect(mapBsdArchiveRecordToObservations(missingScore as never)).toEqual([]);
