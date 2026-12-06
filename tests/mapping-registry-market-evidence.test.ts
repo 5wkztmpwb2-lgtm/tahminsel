@@ -76,7 +76,7 @@ describe("BettingMappingRegistry market and selection evidence gates", () => {
       status: "unknown",
       marketId: "match-result",
       selectionId: "1",
-      reason: "Mapping and selected outcome must be verified; market must not be unverified",
+      reason: "The market and selected outcome require verified bookmaker-specific evidence",
     });
   });
 
@@ -94,7 +94,7 @@ describe("BettingMappingRegistry market and selection evidence gates", () => {
       status: "unknown",
       marketId: "match-result",
       selectionId: "1",
-      reason: "Mapping, market, and selection must all be verified",
+      reason: "The market and selected outcome require verified bookmaker-specific evidence",
     });
   });
 
