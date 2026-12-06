@@ -95,10 +95,11 @@ describe("expert bot contracts", () => {
   });
 
   it("rejects skipped outputs containing forecasts so they cannot cross the contract boundary", () => {
-    const result = validateExpertBotOutput(input, {
+    const invalidSkipped = {
       ...output, status: "skipped", reason: "Required input unavailable",
       forecasts: output.forecasts,
-    });
+    } as unknown as ExpertBotOutput;
+    const result = validateExpertBotOutput(input, invalidSkipped);
     expect(result.valid).toBe(false);
     if (!result.valid) expect(result.errors).toContain("skipped_output_has_forecasts");
   });
