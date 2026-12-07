@@ -46,7 +46,8 @@ type PricedTestForecast = {
   evidenceIds: readonly string[];
 };
 
-type CompleteTestBotOutput = Extract<ExpertBotOutput, { status: "complete" }> & {
+type CompleteTestBotOutput = Omit<ExpertBotOutput, "status" | "reason" | "forecasts"> & {
+  status: "complete";
   forecasts: PricedTestForecast[];
 };
 
