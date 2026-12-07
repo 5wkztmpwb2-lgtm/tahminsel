@@ -210,7 +210,10 @@ export function runGoalsAndResultBot(
         observation.subjectId === input.match.awayTeamId;
       const requiresBothHalves = requiresBothHalvesEvidence(selection.marketId);
       const periodMatches = selection.marketId === "goal-time"
-        ? goalTimeRange !== null && goalMinutePeriodMatches(observation.period,goalTimeRange)
+        ? goalTimeRange !== null &&
+          observation.value >= goalTimeRange.startMinute &&
+          observation.value <= goalTimeRange.endMinute &&
+          goalMinutePeriodMatches(observation.period,goalTimeRange)
         : requiresBothHalves
           ? observation.period === "first_half" || observation.period === "second_half"
           : selection.period === "first_half"
