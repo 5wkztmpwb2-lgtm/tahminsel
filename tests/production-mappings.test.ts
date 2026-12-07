@@ -7,7 +7,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(41);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(79);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -57,6 +57,44 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine", "2,5 Gol Alt/Üst", "2,5 Üst", 2.25).status).toBe("unknown");
   });
 
+  it("maps live European goal, corner and card lines without guessing", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "1. Yarı 1,5 Gol Alt/Üst", "1.Y 1,5 Üst", 1.5)).toMatchObject({
+      status: "matched",
+      marketId: "first-half-goals-over-under",
+      selectionId: "over",
+      line: 1.5,
+    });
+    expect(registry.resolve("nesine", "Korner Alt/Üst", "Üst", 9.5)).toMatchObject({
+      status: "matched",
+      marketId: "total-corners-over-under",
+      selectionId: "over",
+      line: 9.5,
+    });
+    expect(registry.resolve("nesine", "1. Yarı Korner Alt/Üst", "Alt", 4.5)).toMatchObject({
+      status: "matched",
+      marketId: "first-half-corners-over-under",
+      selectionId: "under",
+      line: 4.5,
+    });
+    expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Üst", 3.5)).toMatchObject({
+      status: "matched",
+      marketId: "total-cards-over-under",
+      selectionId: "over",
+      line: 3.5,
+    });
+    expect(registry.resolve("nesine", "En Çok Korner", "X")).toMatchObject({
+      status: "matched",
+      marketId: "most-corners-team",
+      selectionId: "X",
+    });
+    expect(registry.resolve("nesine", "1. Yarı En Çok Korner", "Dep.")).toMatchObject({
+      status: "matched",
+      marketId: "first-half-most-corners-team",
+      selectionId: "2",
+    });
+  });
+
   it("reports only independently verified exact outcomes as ready", () => {
     const readiness = getProductionMarketMappingReadiness(["nesine", "iddaa"]);
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "match-result"))
@@ -65,6 +103,17 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "goal-method"))
       .toMatchObject({ catalogVerified: true, status: "missing" });
+    for (const marketId of [
+      "first-half-goals-over-under",
+      "total-corners-over-under",
+      "first-half-corners-over-under",
+      "most-corners-team",
+      "first-half-most-corners-team",
+      "total-cards-over-under",
+    ]) {
+      expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
+        .toMatchObject({ catalogVerified: true, status: "ready" });
+    }
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "first-half-result-and-btts"))
       .toMatchObject({ catalogVerified: false, status: "catalog_unverified", mappedSelectionIds: [] });
   });
