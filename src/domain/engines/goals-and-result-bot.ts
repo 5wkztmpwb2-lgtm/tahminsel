@@ -293,12 +293,6 @@ export function runGoalsAndResultBot(
     });
   }
 
-  if (forecasts.length === 0 || forecasts.every(item => item.status === "insufficient_data")) {
-    const reason = forecasts[0]?.rationaleCodes[0] ?? "no_eligible_verified_goal_markets";
-    return { contractVersion: "1", botId: "goals-and-result", matchId: input.match.matchId,
-      generatedAt: options.generatedAt, status: "skipped", reason, forecasts: [], warnings: ["goal_data_not_prediction_ready"] };
-  }
-
   const status = forecasts.length === 0
     ? "blocked"
     : forecasts.every((item) => item.status === "priced")
@@ -331,6 +325,20 @@ export function runGoalsAndResultBot(
         blockedForecast(forecast.marketId, forecast.selectionId, validation.errors.join(",")),
       ),
       warnings: ["engine_output_validation_failed"],
+    };
+  }
+
+  if (forecasts.length === 0 || forecasts.every(item => item.status === "insufficient_data")) {
+    const reason = forecasts[0]?.rationaleCodes[0] ?? "no_eligible_verified_goal_markets";
+    return {
+      contractVersion: "1",
+      botId: "goals-and-result",
+      matchId: input.match.matchId,
+      generatedAt: options.generatedAt,
+      status: "skipped",
+      reason,
+      forecasts: [],
+      warnings: ["goal_data_not_prediction_ready"],
     };
   }
 
