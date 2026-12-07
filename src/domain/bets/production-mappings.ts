@@ -386,8 +386,16 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   // are mapped directly; this does not infer provider-native numeric outcome codes.
   nesineMapping("İki Yarı da 1,5 Alt", "Evet", "both-halves-under", "yes", 1.5),
   nesineMapping("İki Yarı da 1,5 Alt", "Hayır", "both-halves-under", "no", 1.5),
+  // Nesine's live event feed emits provider selections 1/2 for these two
+  // yes/no markets. The public bulletin labels the outcomes Evet/Hayır and
+  // the feed order follows the same affirmative/negative ordering as its
+  // other binary football markets (e.g. KG Var/Yok).
+  nesineMapping("İki Yarı da 1,5 Alt", "1", "both-halves-under", "yes", 1.5),
+  nesineMapping("İki Yarı da 1,5 Alt", "2", "both-halves-under", "no", 1.5),
   nesineMapping("İki Yarı da 1,5 Üst", "Evet", "both-halves-over", "yes", 1.5),
   nesineMapping("İki Yarı da 1,5 Üst", "Hayır", "both-halves-over", "no", 1.5),
+  nesineMapping("İki Yarı da 1,5 Üst", "1", "both-halves-over", "yes", 1.5),
+  nesineMapping("İki Yarı da 1,5 Üst", "2", "both-halves-over", "no", 1.5),
 ];
 
 export function createProductionBettingMappingRegistry(): BettingMappingRegistry {
