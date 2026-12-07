@@ -109,7 +109,7 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","Beraberlikte İade","Ev Sahibi")).toMatchObject({status:"matched",marketId:"draw-no-bet",selectionId:"1"});
   expect(production.resolve("nesine","Maç Sonucu ve Karşılıklı Gol","0 & Yok")).toMatchObject({status:"matched",marketId:"match-result-and-btts",selectionId:"X-no"});
   expect(production.resolve("nesine","2.5 Gol Alt / Üst","Alt",2.5)).toMatchObject({status:"matched",marketId:"total-goals-over-under",selectionId:"under",line:2.5});
-  expect(production.resolve("nesine","3.5 Gol Alt / Üst","Üst",3.5)).toMatchObject({status:"matched",marketId:"total-goals-over-under",selectionId:"over",line:1.5});
+  expect(production.resolve("nesine","3.5 Gol Alt / Üst","Üst",3.5)).toMatchObject({status:"matched",marketId:"total-goals-over-under",selectionId:"over",line:3.5});
   expect(production.resolve("nesine","2.5 Gol Alt / Üst","Alt").status).toBe("unknown");
   expect(production.resolve("nesine","2.5 Gol Alt / Üst","Alt",1.75).status).toBe("unknown");
   expect(production.resolve("nesine","2.5 Gol Alt / Üst","Üst",2.25).status).toBe("unknown");
