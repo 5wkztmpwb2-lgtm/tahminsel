@@ -37,8 +37,17 @@ export interface PlayerPerformanceModel {
     observations: readonly ExpertDataObservation[];
   }): PlayerPerformancePrediction | null;
 }
+export interface VerifiedMatchSquad {
+  teamId: string;
+  playerIds: readonly string[];
+  sourceId: string;
+  checkedAt: string;
+  status: "confirmed";
+}
 export interface PlayerPerformanceBotOptions {
   generatedAt: string;
+  /** Official, match-specific squads; player IDs are never inferred from team IDs. */
+  squads?: readonly VerifiedMatchSquad[];
   model?: PlayerPerformanceModel;
 }
 function skipped(input: SharedExpertBotInput, generatedAt: string, reason: string): ExpertBotOutput {
@@ -91,6 +100,25 @@ export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: Pl
   if (selections.length === 0) return skipped(input, options.generatedAt, "no_supported_player_markets");
   const mappedSelections = selections.filter(selection => Object.prototype.hasOwnProperty.call(PLAYER_MARKET_METRICS, selection.marketId));
   if (mappedSelections.length === 0) return skipped(input, options.generatedAt, "player_market_metric_mapping_missing");
+  const generatedMs = Date.parse(options.generatedAt);
+  const sourceCounts = new Map<string, number>();
+  for (const source of input.sources) sourceCounts.set(source.sourceId, (sourceCounts.get(source.sourceId) ?? 0) + 1);
+  const validSquads = (options.squads ?? []).filter(squad => {
+    const checked = Date.parse(squad.checkedAt);
+    const source = input.sources.find(item => item.sourceId === squad.sourceId);
+    return squad.status === "confirmed" &&
+      [input.match.homeTeamId, input.match.awayTeamId].includes(squad.teamId) &&
+      squad.playerIds.length > 0 && new Set(squad.playerIds).size === squad.playerIds.length &&
+      squad.playerIds.every(id => typeof id === "string" && id.trim().length > 0) &&
+      Number.isFinite(checked) && checked <= generatedMs &&
+      sourceCounts.get(squad.sourceId) === 1 && source?.status === "available" &&
+      Date.parse(source.checkedAt) <= generatedMs;
+  });
+  const squadPlayerIds = new Set(validSquads.flatMap(squad => squad.playerIds));
+  const selectedPlayerIds = [...new Set(selections.map(selection => selection.selectionId))];
+  if (validSquads.length === 0 || selectedPlayerIds.some(id => !squadPlayerIds.has(id))) {
+    return skipped(input, options.generatedAt, "selected_player_not_in_verified_match_squad");
+  }
   const rows = verifiedPlayerRows(input, options.generatedAt);
   const hasSelectedPlayerMetricEvidence = mappedSelections.some(selection => {
     const metric = PLAYER_MARKET_METRICS[selection.marketId];
