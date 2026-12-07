@@ -41,6 +41,10 @@ describe("verified goal settlement gate", () => {
     expect(settleVerifiedTeamCleanSheet(accepted,"away","full_time","no").outcome).toBe("win");
     expect(settleVerifiedTeamCleanSheet(accepted,"home","full_time","yes").outcome).toBe("loss");
     expect(settleVerifiedTeamCleanSheet(accepted,"away","full_time","yes").outcome).toBe("loss");
+    expect(settleVerifiedTeamCleanSheet(accepted,"home","first_half","yes")).toMatchObject({status:"settled",outcome:"win"});
+    expect(settleVerifiedTeamCleanSheet(accepted,"away","first_half","yes")).toMatchObject({status:"settled",outcome:"loss"});
+    expect(settleVerifiedTeamCleanSheet(accepted,"home","second_half","no")).toMatchObject({status:"settled",outcome:"win"});
+    expect(settleVerifiedTeamCleanSheet(accepted,"away","second_half","yes")).toMatchObject({status:"settled",outcome:"win"});
   });
 
 
