@@ -194,7 +194,7 @@ const expectedMarketIds = [
   "handicap-match-result", "home-team-total-goals-over-under",
   "away-team-total-goals-over-under", "home-full_time-clean-sheet",
   "away-full_time-clean-sheet", "red-card-occurs",
-  "both-halves-under", "both-halves-over",
+  // Both-halves Alt/Üst provider codes 1/2 remain intentionally unmapped until outcome meaning is verified.
 ];
 const matchedMarketIds = [...new Set([...matched.values()].map(row => row.marketId))].sort();
 const missingExpectedMarketIds = expectedMarketIds.filter(id => !matchedMarketIds.includes(id));
