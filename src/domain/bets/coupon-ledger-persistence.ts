@@ -134,7 +134,8 @@ export function createPostgresCouponLedger(executor: CouponLedgerExecutor): Coup
 
     async saveSettlement(input) {
       assertUuid(input.couponId);
-      if (!input.settlementRevision.trim() || !input.evidenceIds.length ||
+      if (!input.settlementRevision.trim() ||
+          (input.result.status === "settled" && !input.evidenceIds.length) ||
           input.evidenceIds.some(id => !id.trim()) ||
           new Set(input.evidenceIds).size !== input.evidenceIds.length ||
           !Number.isFinite(Date.parse(input.settledAt))) {
