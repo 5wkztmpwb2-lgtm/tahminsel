@@ -276,6 +276,37 @@ describe("goals and result bot", () => {
     expect(predict).toHaveBeenCalledTimes(1);
   });
 
+  it("passes both independent goal lines to the validated model and forecast", () => {
+    const selection = {
+      marketId: "both-halves-over", selectionId: "yes",
+      firstHalfLine: 0.5, secondHalfLine: 1.5,
+      marketLabelTr: "İki Yarı da Üst", selectionLabelTr: "İki yarı kendi çizgisinin üstünde",
+      semanticVersion: "test-v1", period: "match" as const,
+    };
+    issueTestSelections([selection]);
+    const observations = [
+      { ...baseInput.observations[0]!, observationId: "obs-first-half", period: "first_half" as const, evidenceId: "first-half-goals" },
+      { ...baseInput.observations[0]!, observationId: "obs-second-half", period: "second_half" as const, evidenceId: "second-half-goals" },
+    ];
+    const predict = vi.fn((context: GoalResultModelContext) => ({
+      probability: 0.58, confidence: "medium" as const,
+      rationaleCodes: ["independent_half_lines"],
+      evidenceIds: context.observations.map(item => item.evidenceId),
+    }));
+    const result = runGoalsAndResultBot({
+      ...baseInput, selections: [selection], observations,
+    }, {
+      generatedAt: "2026-12-04T12:00:00.000Z",
+      model: { ...model, supportedMarketIds: [selection.marketId], predict },
+    });
+    expect(predict).toHaveBeenCalledTimes(1);
+    expect(predict.mock.calls[0]?.[0]).toMatchObject({firstHalfLine:0.5,secondHalfLine:1.5});
+    expect(result.forecasts[0]).toMatchObject({
+      status: "priced", marketId: "both-halves-over", selectionId: "yes",
+      firstHalfLine: 0.5, secondHalfLine: 1.5,
+    });
+  });
+
   it("requires evidence from both halves for both-halves markets", () => {
     const selection = {
       marketId: "both-halves-btts", selectionId: "yes",
