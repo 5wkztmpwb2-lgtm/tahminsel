@@ -31,7 +31,7 @@ describe("Nesine official UI reference mappings",()=>{
   for(const [raw,canonical] of outcomes) expect(registry.resolve("nesine","İlk Yarı/Maç Sonucu",raw)).toMatchObject({status:"matched",marketId:"half-time-full-time",selectionId:canonical});
  });
  it("maps additional official Nesine result, BTTS and team markets exactly",()=>{
-  const cases:readonly [string,string,string,string,number|undefined][]=[
+  const cases:readonly [string,string,string,string][]=[
    ["Maç Sonucu ve Karşılıklı Gol","MS1 & Var","match-result-and-btts","1-yes"],
    ["Maç Sonucu ve Karşılıklı Gol","MSX & Yok","match-result-and-btts","X-no"],
    ["1. Yarı / 2. Yarı Karşılıklı Gol","Evet/Hayır","first-second-half-btts-combination","yes-no"],
