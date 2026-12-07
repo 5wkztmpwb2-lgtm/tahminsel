@@ -27,14 +27,14 @@ describe("production bookmaker mapping registry", () => {
       result[row.status] = (result[row.status] ?? 0) + 1;
       return result;
     }, {} as Record<string, number>);
+    type ReadinessStatus = (typeof readiness)[number]["status"];
+    type CategorySummary = Record<string, Partial<Record<ReadinessStatus, number>> & { markets: string[] }>;
     const categorySummary = nonReady.reduce((result, row) => {
-      const group = result[row.category] ??= {
-        ready: 0, catalog_unverified: 0, missing: 0, partial: 0, unverified: 0, conflicted: 0, markets: [] as string[],
-      };
-      group[row.status] += 1;
+      const group = result[row.category] ??= { markets: [] };
+      group[row.status] = (group[row.status] ?? 0) + 1;
       group.markets.push(row.marketId);
       return result;
-    }, {} as Record<string, { ready: number; catalog_unverified: number; missing: number; partial: number; unverified: number; conflicted: number; markets: string[] }>);
+    }, {} as CategorySummary);
     console.log("NESINE_MAPPING_READINESS_SUMMARY=" + JSON.stringify(summary));
     console.log("NESINE_MAPPING_READINESS_BY_CATEGORY=" + JSON.stringify(categorySummary));
     console.log("NESINE_MAPPING_READINESS_NON_READY=" + JSON.stringify(nonReady));
