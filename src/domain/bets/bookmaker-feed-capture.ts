@@ -50,6 +50,8 @@ export interface CapturedBookmakerSelection {
   rawMarketName: string;
   rawSelectionName: string;
   rawOdds: string | number;
+  /** "-" in the operator bulletin means the selection exists but no price is opened. */
+  oddsAvailability: "not_opened" | "invalid";
   sourceBookmakerKey?: string;
   sourceMarketId?: string;
   sourceSelectionId?: string;
@@ -57,6 +59,7 @@ export interface CapturedBookmakerSelection {
   shape?: string;
   line?: string | number;
   oddsDecimal: number;
+  oddsAvailability: "open";
   marketId: string;
   selectionId: string;
 }
@@ -136,6 +139,11 @@ function parseDecimalOdds(value: string | number): number | undefined {
   return Number.isFinite(parsed) && parsed > 1 ? parsed : undefined;
 }
 
+function classifyOddsAvailability(value: string | number): "open" | "not_opened" | "invalid" {
+  if (typeof value === "string" && value.trim() === "-") return "not_opened";
+  return parseDecimalOdds(value) === undefined ? "invalid" : "open";
+}
+
 /**
  * Captures raw bookmaker labels without guessing their meaning.
  * Only exact, verified registry matches are emitted as accepted selections;
@@ -181,8 +189,9 @@ export function captureBookmakerSnapshot(
         : snapshot.labelProvenance === "aggregator_normalized"
           ? { status: "unknown" as const, reason: "Aggregator-normalized labels are not operator-native evidence" }
           : { status: "unknown" as const, reason: "Operator-native provenance cannot be asserted at the generic capture boundary" };
+      const oddsAvailability = classifyOddsAvailability(selection.odds);
       const oddsDecimal = parseDecimalOdds(selection.odds);
-      if (mapping.status !== "matched" || !mapping.marketId || !mapping.selectionId || oddsDecimal === undefined) {
+      if (mapping.status !== "matched" || !mapping.marketId || !mapping.selectionId || oddsAvailability !== "open" || oddsDecimal === undefined) {
         quarantined.push({
           bookmaker: snapshot.bookmaker,
           sourceEventId: snapshot.sourceEventId,
@@ -194,13 +203,14 @@ export function captureBookmakerSnapshot(
           rawMarketName: market.name,
           rawSelectionName: selection.name,
           rawOdds: selection.odds,
+          oddsAvailability: oddsAvailability === "not_opened" ? "not_opened" : "invalid",
           ...(market.sourceBookmakerKey !== undefined ? { sourceBookmakerKey: market.sourceBookmakerKey } : {}),
           ...(market.sourceMarketId !== undefined ? { sourceMarketId: market.sourceMarketId } : {}),
           ...(selection.sourceSelectionId !== undefined ? { sourceSelectionId: selection.sourceSelectionId } : {}),
           ...(market.period !== undefined ? { period: market.period } : {}),
           ...(market.shape !== undefined ? { shape: market.shape } : {}),
           ...(market.line !== undefined ? { line: market.line } : {}),
-          reason: !sourceIdentityValid ? "Provider bookmaker key does not match the declared bookmaker" : snapshot.labelProvenance === "aggregator_normalized" ? "Aggregator-normalized labels are not operator-native evidence" : oddsDecimal === undefined ? "Odds must be a finite decimal price greater than 1" : mapping.reason ?? "No verified canonical mapping",
+          reason: !sourceIdentityValid ? "Provider bookmaker key does not match the declared bookmaker" : snapshot.labelProvenance === "aggregator_normalized" ? "Aggregator-normalized labels are not operator-native evidence" : oddsAvailability === "invalid" && mapping.status === "matched" ? "Odds must be a finite decimal price greater than 1" : mapping.reason ?? "No verified canonical mapping",
           mappingStatus: mapping.status
         });
         continue;
@@ -224,6 +234,7 @@ export function captureBookmakerSnapshot(
         ...(market.shape !== undefined ? { shape: market.shape } : {}),
         ...(market.line !== undefined ? { line: market.line } : {}),
         oddsDecimal,
+        oddsAvailability: "open",
         marketId: mapping.marketId,
         selectionId: mapping.selectionId
       });
