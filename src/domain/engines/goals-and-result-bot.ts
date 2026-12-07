@@ -1,3 +1,4 @@
+import { INITIAL_MARKET_CATALOG } from "../bets/catalog.js";
 import { isRuntimeIssuedMeaningSelection } from "./meaning-verified-selection.js";
 import {
   validateExpertBotOutput,
@@ -13,6 +14,8 @@ export interface GoalResultModelContext {
   observations: readonly ExpertDataObservation[];
   marketId: string;
   selectionId: string;
+  line?: number;
+  threshold?: number;
   firstHalfLine?: number;
   secondHalfLine?: number;
 }
@@ -38,32 +41,40 @@ export interface GoalsAndResultBotOptions {
   model?: GoalResultModel;
 }
 
-const SUPPORTED_MARKETS = new Set([
-  "match-result",
-  "double-chance",
-  "half-time-full-time",
-  "first-half-result-and-btts",
-  "both-teams-to-score",
-  "first-half-btts",
-  "second-half-btts",
-  "first-second-half-btts-combination",
-  "both-halves-btts",
-  "first-half-score",
-  "total-goals-over-under",
-  "total-goals-range",
-  "first-half-goals-over-under",
-  "second-half-goals-over-under",
-  "both-halves-over",
-  "both-halves-under",
+const SUPPORTED_GOAL_RESULT_FAMILIES: ReadonlySet<string> = new Set([
+  "match_result", "double_chance", "half_time_full_time", "half_result_and_btts",
+  "both_teams_to_score", "goals", "half_goals", "other_score", "team_goals",
 ]);
+const SUPPORTED_GOAL_RESULT_PERIODS: ReadonlySet<string> = new Set([
+  "regulation_90_plus_stoppage", "first_half_plus_stoppage", "second_half_plus_stoppage",
+]);
+const SUPPORTED_MARKETS = new Set(
+  INITIAL_MARKET_CATALOG
+    .filter((market) => market.verification === "verified" &&
+      SUPPORTED_GOAL_RESULT_FAMILIES.has(market.family) &&
+      SUPPORTED_GOAL_RESULT_PERIODS.has(market.timeScope ?? ""))
+    .map((market) => market.id),
+);
+const BOTH_HALVES_MARKETS: ReadonlySet<string> = new Set([
+  "first-second-half-btts-combination", "both-halves-btts", "both-halves-over", "both-halves-under",
+  "most-goals-half", "home-team-most-goals-half", "away-team-most-goals-half",
+  "home-team-scores-both-halves", "away-team-scores-both-halves",
+  "home-team-wins-both-halves", "away-team-wins-both-halves",
+  "home-team-wins-a-half", "away-team-wins-a-half",
+]);
+function requiresBothHalvesEvidence(marketId: string): boolean {
+  return BOTH_HALVES_MARKETS.has(marketId);
+}
 
 function blockedForecast(
-  selection: Pick<MeaningVerifiedSelection, "marketId" | "selectionId" | "firstHalfLine" | "secondHalfLine">,
+  selection: Pick<MeaningVerifiedSelection, "marketId" | "selectionId" | "line" | "threshold" | "firstHalfLine" | "secondHalfLine">,
   reason: string,
 ): ExpertForecast {
   return {
     marketId: selection.marketId,
     selectionId: selection.selectionId,
+    ...(selection.line !== undefined ? { line: selection.line } : {}),
+    ...(selection.threshold !== undefined ? { threshold: selection.threshold } : {}),
     ...(selection.firstHalfLine !== undefined ? { firstHalfLine: selection.firstHalfLine } : {}),
     ...(selection.secondHalfLine !== undefined ? { secondHalfLine: selection.secondHalfLine } : {}),
     status: "blocked",
@@ -75,12 +86,14 @@ function blockedForecast(
 }
 
 function insufficientForecast(
-  selection: Pick<MeaningVerifiedSelection, "marketId" | "selectionId" | "firstHalfLine" | "secondHalfLine">,
+  selection: Pick<MeaningVerifiedSelection, "marketId" | "selectionId" | "line" | "threshold" | "firstHalfLine" | "secondHalfLine">,
   reason: string,
 ): ExpertForecast {
   return {
     marketId: selection.marketId,
     selectionId: selection.selectionId,
+    ...(selection.line !== undefined ? { line: selection.line } : {}),
+    ...(selection.threshold !== undefined ? { threshold: selection.threshold } : {}),
     ...(selection.firstHalfLine !== undefined ? { firstHalfLine: selection.firstHalfLine } : {}),
     ...(selection.secondHalfLine !== undefined ? { secondHalfLine: selection.secondHalfLine } : {}),
     status: "insufficient_data",
@@ -169,10 +182,7 @@ export function runGoalsAndResultBot(
         observation.metric === "team_goals_conceded";
       const teamSubject = observation.subjectId === input.match.homeTeamId ||
         observation.subjectId === input.match.awayTeamId;
-      const requiresBothHalves = selection.marketId === "first-second-half-btts-combination" ||
-        selection.marketId === "both-halves-btts" ||
-        selection.marketId === "both-halves-over" ||
-        selection.marketId === "both-halves-under";
+      const requiresBothHalves = requiresBothHalvesEvidence(selection.marketId);
       const periodMatches = requiresBothHalves
         ? observation.period === "first_half" || observation.period === "second_half"
         : selection.period === "first_half"
@@ -217,10 +227,7 @@ export function runGoalsAndResultBot(
       continue;
     }
 
-    const requiresBothHalves = selection.marketId === "first-second-half-btts-combination" ||
-      selection.marketId === "both-halves-btts" ||
-      selection.marketId === "both-halves-over" ||
-      selection.marketId === "both-halves-under";
+    const requiresBothHalves = requiresBothHalvesEvidence(selection.marketId);
     if (requiresBothHalves) {
       const hasFirstHalf = acceptedObservations.some((item) => item.period === "first_half");
       const hasSecondHalf = acceptedObservations.some((item) => item.period === "second_half");
@@ -240,6 +247,8 @@ export function runGoalsAndResultBot(
         observations: acceptedObservations,
         marketId: selection.marketId,
         selectionId: selection.selectionId,
+        ...(selection.line !== undefined ? { line: selection.line } : {}),
+        ...(selection.threshold !== undefined ? { threshold: selection.threshold } : {}),
         ...(selection.firstHalfLine !== undefined ? { firstHalfLine: selection.firstHalfLine } : {}),
         ...(selection.secondHalfLine !== undefined ? { secondHalfLine: selection.secondHalfLine } : {}),
       });
@@ -288,6 +297,8 @@ export function runGoalsAndResultBot(
     forecasts.push({
       marketId: selection.marketId,
       selectionId: selection.selectionId,
+      ...(selection.line !== undefined ? { line: selection.line } : {}),
+      ...(selection.threshold !== undefined ? { threshold: selection.threshold } : {}),
       ...(selection.firstHalfLine !== undefined ? { firstHalfLine: selection.firstHalfLine } : {}),
       ...(selection.secondHalfLine !== undefined ? { secondHalfLine: selection.secondHalfLine } : {}),
       status: "priced",
