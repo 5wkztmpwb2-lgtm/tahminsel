@@ -207,4 +207,74 @@ describe("canonical market settlement dispatcher", () => {
     expect(missing).toMatchObject({ status: "pending", reason: "official_corner_event_reconciliation_missing" });
   });
 
+
+  const officialKnockout = {
+    status: "accepted" as const,
+    confidence: "single_official_source" as const,
+    sourceIds: ["official-knockout-feed"],
+    result: {
+      extraTimePlayed: true,
+      extraTimeHomeGoals: 1,
+      extraTimeAwayGoals: 0,
+      penaltyShootoutPlayed: false,
+      advancingTeam: "home" as const,
+    },
+  };
+
+  it("settles extra-time result and team advancement from official knockout facts", () => {
+    const extraTime = settleCanonicalMarketSelection({
+      marketId: "extra-time-result", selectionId: "1", knockout: officialKnockout,
+    });
+    const advances = settleCanonicalMarketSelection({
+      marketId: "which-team-advances", selectionId: "home", knockout: officialKnockout,
+    });
+    expect(extraTime).toMatchObject({ status: "won", sourceIds: ["official-knockout-feed"] });
+    expect(advances.status).toBe("won");
+  });
+
+  it("settles match-result method as regular-time or extra-time winner", () => {
+    const regular = settleCanonicalMarketSelection({
+      marketId: "match-result-method", selectionId: "home-regular",
+      matchId: "match-1", score, scoreEvidence,
+    });
+    const drawnScore = { halfTimeHome: 0, halfTimeAway: 0, fullTimeHome: 1, fullTimeAway: 1 };
+    const extraTimeMethod = settleCanonicalMarketSelection({
+      marketId: "match-result-method", selectionId: "home-extra-time",
+      matchId: "match-1", score: drawnScore, scoreEvidence,
+      knockout: officialKnockout,
+    });
+    expect(regular.status).toBe("won");
+    expect(extraTimeMethod.status).toBe("won");
+  });
+
+  it("settles penalty-shootout winner and match-result method from official shootout score", () => {
+    const shootout = {
+      ...officialKnockout,
+      result: {
+        extraTimePlayed: true, extraTimeHomeGoals: 0, extraTimeAwayGoals: 0,
+        penaltyShootoutPlayed: true, penaltyShootoutHomeGoals: 5, penaltyShootoutAwayGoals: 4,
+        advancingTeam: "home" as const,
+      },
+    };
+    const winner = settleCanonicalMarketSelection({
+      marketId: "penalty-shootout-winner", selectionId: "home", knockout: shootout,
+    });
+    const method = settleCanonicalMarketSelection({
+      marketId: "match-result-method", selectionId: "home-penalties",
+      matchId: "match-1",
+      score: { halfTimeHome: 0, halfTimeAway: 0, fullTimeHome: 1, fullTimeAway: 1 },
+      scoreEvidence, knockout: shootout,
+    });
+    expect(winner.status).toBe("won");
+    expect(method.status).toBe("won");
+  });
+
+  it("does not settle extra-time markets without an official progression result", () => {
+    const result = settleCanonicalMarketSelection({
+      marketId: "penalty-shootout-winner", selectionId: "home",
+      knockout: { status: "unknown" as const, reason: "no official shootout feed" },
+    });
+    expect(result).toMatchObject({ status: "pending", reason: "no official shootout feed" });
+  });
+
 });
