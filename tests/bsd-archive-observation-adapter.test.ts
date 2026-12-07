@@ -95,6 +95,15 @@ describe("BSD archive observation adapter", () => {
     expect(observations.some(item => item.metric === "shots" && item.period === "full_time")).toBe(true);
   });
 
+  it("keeps extra-time and penalty-shootout goals out of regulation-time score observations", () => {
+    const record = makeRecord();
+    const event = record.sections.event as Record<string, unknown>;
+    event.extra_time_score = { home: 1, away: 0 };
+    event.penalty_shootout = { home: 5, away: 4 };
+    const observations = mapBsdArchiveRecordToObservations(record);
+    expect(observations.filter(item => item.metric === "team_goals_scored" && item.period === "full_time").map(item => item.value)).toEqual([2, 1]);
+  });
+
   it("projects final and half-time scores even when the archive has no stats section", () => {
     const record = makeRecord();
     delete record.sections.stats;
