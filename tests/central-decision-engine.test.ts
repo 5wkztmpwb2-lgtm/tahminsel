@@ -135,6 +135,10 @@ describe("central decision engine", () => {
       },
       playerPerformance: {
         generatedAt: "2026-12-04T12:00:00Z",
+        squads: [{
+          teamId: "h", playerIds: ["player-17"], sourceId: "source-player-performance",
+          checkedAt: "2026-12-04T11:30:00Z", status: "confirmed", authority: "official",
+        }],
         model: {
           modelId: "validated-player-to-score", modelVersion: "1.0.0",
           calibrationStatus: "validated", supportedMarketIds: ["player-to-score"],
