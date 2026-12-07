@@ -170,6 +170,15 @@ describe("market mapping readiness audit", () => {
       missingSelectionIds:[],invalidMappingCount:0,
     });
   });
+  it("readies only the four officially listed 0.5 home/away team-goal markets",()=>{
+    const ids=["home-first_half-goals-over-under","away-first_half-goals-over-under","home-full_time-goals-over-under","away-full_time-goals-over-under"];
+    const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG,PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]).filter(item=>ids.includes(item.marketId));
+    expect(report).toHaveLength(4);
+    for(const row of report) expect(row).toMatchObject({
+      bookmaker:"nesine",status:"ready",catalogVerified:true,
+      requiredSelectionIds:["over","under"],mappedSelectionIds:["over","under"],missingSelectionIds:[]
+    });
+  });
   it("keeps per-half scoring and clean-sheet markets catalog-unverified without exact football evidence",()=>{
     for(const marketId of ["home-first_half-to-score","away-first_half-to-score","home-second_half-to-score","away-second_half-to-score","home-first_half-clean-sheet","away-first_half-clean-sheet","home-second_half-clean-sheet","away-second_half-clean-sheet"]){
       const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id===marketId),[],["nesine"]);
