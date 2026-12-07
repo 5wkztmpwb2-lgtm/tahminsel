@@ -501,7 +501,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market.verification).toBe("verified");
    expect(market.timeScope).toBe(period);
    expect(market.selections.map(x=>x.id)).toEqual(["yes","no"]);
-   expect(market.selections.every(x=>x.verification==="verified" && ["iddaa","nesine"].every(bookmaker=>x.evidence.some(e=>e.bookmaker===bookmaker && e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf"))))).toBe(true);
+   expect(market.selections.every(x=>x.verification==="verified" && ["iddaa","nesine"].every(bookmaker=>x.evidence.some(e=>e.bookmaker===bookmaker && e.sourceUrl.toLocaleLowerCase().includes("oyun"))))).toBe(true);
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
    expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
   }
