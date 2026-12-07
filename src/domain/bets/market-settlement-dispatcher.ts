@@ -75,6 +75,7 @@ function statMetricForMarket(marketId: string): ReconciledStatMetric | null {
   const supported: Readonly<Record<string, ReconciledStatMetric>> = {
     "total-corners-over-under": "corners",
     "first-half-corners-over-under": "corners",
+    "second-half-corners-over-under": "corners",
     "total-shots-over-under": "shots",
     "first-half-shots-over-under": "shots",
     "total-shots-on-target-over-under": "shots_on_target",
