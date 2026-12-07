@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 225 exact source mappings across 39 canonical markets (Goller feed mappings added; CI validation pending).
+ * Live reference set: 225 exact source mappings across 39 canonical markets (CI validation passed 2026-12-07).
  * The mapping gate still requires verified bookmaker-specific catalog and
  * outcome evidence; unsupported markets and unobserved labels remain closed.
  * Goller readiness tests require every source-backed canonical outcome to map.
