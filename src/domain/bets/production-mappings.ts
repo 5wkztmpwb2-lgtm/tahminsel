@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 252 exact source mappings across 50 canonical markets. Ambiguous provider outcome codes remain unmapped.
+ * Live reference set: 240 exact source mappings across 49 canonical markets. Ambiguous provider outcome codes remain unmapped.
  * The mapping gate still requires verified bookmaker-specific catalog and
  * outcome evidence; unsupported markets and unobserved labels remain closed.
  * Goller readiness tests require every source-backed canonical outcome to map.
@@ -214,18 +214,6 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("İlk Korner", "2", "first-corner-team", "2"),
 
   // Total card points: the rulebook counts yellow=1 and red=2.
-  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-cards-over-under", "under", 1.5),
-  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-cards-over-under", "over", 1.5),
-  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-cards-over-under", "under", 2.5),
-  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-cards-over-under", "over", 2.5),
-  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-cards-over-under", "under", 3.5),
-  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-cards-over-under", "over", 3.5),
-  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-cards-over-under", "under", 4.5),
-  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-cards-over-under", "over", 4.5),
-  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-cards-over-under", "under", 5.5),
-  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-cards-over-under", "over", 5.5),
-  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-cards-over-under", "under", 6.5),
-  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-cards-over-under", "over", 6.5),
 
   // Both halves at 1.5 goals: the official Nesine event page displays Evet/Hayır in feed selection-ID order.
 
