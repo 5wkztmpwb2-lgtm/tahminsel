@@ -265,4 +265,29 @@ describe("Nesine official UI reference mappings",()=>{
   for(const [selection,selectionId] of cases) expect(productionRegistry.resolve("nesine","Maç Sonucu ve Karşılıklı Gol",selection)).toMatchObject({status:"matched",marketId:"match-result-and-btts",selectionId});
  });
 
+ it("maps the remaining Taraf source labels for first-half chance, winning margin, extra time and shootout",()=>{
+  const cases:readonly [string,string,string,string][]=[
+   ["İlk Yarı Sonucu","0","first-half-result","X"],
+   ["1. Yarı Çifte Şans","1.Y 1-X","first-half-double-chance","1x"],
+   ["1. Yarı Çifte Şans","1.Y 1-2","first-half-double-chance","12"],
+   ["1. Yarı Çifte Şans","1.Y X-2","first-half-double-chance","x2"],
+   ["İlk Yarı Çifte Şans","1 veya 0","first-half-double-chance","1x"],
+   ["İlk Yarı Çifte Şans","0 veya 2","first-half-double-chance","x2"],
+   ["İlk Yarı Çifte Şans","1 veya 2","first-half-double-chance","12"],
+   ["Hangi Takım Kaç Farkla Kazanır?","Ev. 3+","winning-margin","home-3-plus"],
+   ["Hangi Takım Kaç Farkla Kazanır?","Ev. 2","winning-margin","home-2"],
+   ["Hangi Takım Kaç Farkla Kazanır?","Ev. 1","winning-margin","home-1"],
+   ["Hangi Takım Kaç Farkla Kazanır?","0","winning-margin","X"],
+   ["Hangi Takım Kaç Farkla Kazanır?","Dep. 1","winning-margin","away-1"],
+   ["Hangi Takım Kaç Farkla Kazanır?","Dep. 2","winning-margin","away-2"],
+   ["Hangi Takım Kaç Farkla Kazanır?","Dep. 3+","winning-margin","away-3-plus"],
+   ["Uzatma Devrelerinin Sonucu","0","extra-time-result","X"],
+   ["Seri Penaltı Atışlarını Hangi Takım Kazanır","Ev Sahibi","penalty-shootout-winner","home"],
+   ["Seri Penaltı Atışlarını Hangi Takım Kazanır","Deplasman","penalty-shootout-winner","away"],
+  ];
+  for(const [market,selection,marketId,selectionId] of cases){
+   expect(productionRegistry.resolve("nesine",market,selection)).toMatchObject({status:"matched",marketId,selectionId});
+  }
+ });
+
 });
