@@ -412,4 +412,57 @@ describe("match statistics bot", () => {
     expect(predict).not.toHaveBeenCalled();
     expect(result).toMatchObject({ status: "skipped", reason: "no_complete_official_observations", forecasts: [] });
   });
+
+  it("rejects card evidence when canonical subject identity conflicts with teamSide", () => {
+    const selection = {
+      marketId: "total-cards-over-under", selectionId: "over:3.5",
+      marketLabelTr: "Toplam kart", selectionLabelTr: "Üst 3.5",
+      semanticVersion: "1", period: "match" as const,
+    };
+    issueTestSelections([selection]);
+    const rows = [
+      { ...base.observations[0]!, observationId: "wrong-home-subject", matchId: "past-identity",
+        subjectId: "a", teamSide: "home" as const, metric: "iddaa_card_count",
+        metricDefinitionId: "iddaa_card_count_v1", unit: "iddaa_card_points",
+        evidenceId: "wrong-home-evidence", observedAt: "2026-12-04T10:00:00Z" },
+      { ...base.observations[0]!, observationId: "valid-away-subject", matchId: "past-identity",
+        subjectId: "a", teamSide: "away" as const, metric: "iddaa_card_count",
+        metricDefinitionId: "iddaa_card_count_v1", unit: "iddaa_card_points",
+        evidenceId: "valid-away-evidence", observedAt: "2026-12-04T10:00:00Z" },
+    ];
+    const predict = vi.fn();
+    const result = runMatchStatisticsBot({ ...base, selections: [selection], observations: rows }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      model: { ...model, supportedMarketIds: [selection.marketId], predict },
+    });
+    expect(predict).not.toHaveBeenCalled();
+    expect(result).toMatchObject({ status: "skipped", reason: "no_complete_official_observations", forecasts: [] });
+  });
+
+  it("requires paired card observations to share one source snapshot timestamp", () => {
+    const selection = {
+      marketId: "total-cards-over-under", selectionId: "over:3.5",
+      marketLabelTr: "Toplam kart", selectionLabelTr: "Üst 3.5",
+      semanticVersion: "1", period: "match" as const,
+    };
+    issueTestSelections([selection]);
+    const rows = [
+      { ...base.observations[0]!, observationId: "snapshot-home", matchId: "past-snapshot",
+        subjectId: "h", teamSide: "home" as const, metric: "iddaa_card_count",
+        metricDefinitionId: "iddaa_card_count_v1", unit: "iddaa_card_points",
+        evidenceId: "snapshot-home-evidence", observedAt: "2026-12-04T10:00:00Z" },
+      { ...base.observations[0]!, observationId: "snapshot-away", matchId: "past-snapshot",
+        subjectId: "a", teamSide: "away" as const, metric: "iddaa_card_count",
+        metricDefinitionId: "iddaa_card_count_v1", unit: "iddaa_card_points",
+        evidenceId: "snapshot-away-evidence", observedAt: "2026-12-04T10:01:00Z" },
+    ];
+    const predict = vi.fn();
+    const result = runMatchStatisticsBot({ ...base, selections: [selection], observations: rows }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      model: { ...model, supportedMarketIds: [selection.marketId], predict },
+    });
+    expect(predict).not.toHaveBeenCalled();
+    expect(result).toMatchObject({ status: "skipped", reason: "no_complete_official_observations", forecasts: [] });
+  });
+
 });
