@@ -24,7 +24,7 @@ const nesineGoalMethodEvidence = [{
  bookmaker:"nesine" as const,
  sourceUrl:"https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf",
  checkedAt:"2026-12-07T04:50:00Z",
- notes:"Resmî oyun planı Madde 24 (Golün Türü): belirtilen golün atılış şekli; Serbest Vuruş (korner dahil), Penaltı, Kendi Kalesine, Kafa, Şut veya Hiçbiri. Bu kaynak pazarın anlamını ve altı sonucunu doğrular; canlı bültendeki ham market etiketi ayrıca gözlenmeden üretim eşlemesi açılmaz."
+ notes:"Resmî oyun planı Madde 24 (Golün Türü): belirtilen golün atılış şekli; Serbest Vuruş (korner dahil), Penaltı, Kendi Kalesine, Kafa, Şut veya Hiçbiri. Bu kaynak pazarın anlamını ve altı sonucunu doğrular. Mevcut canlı bülten yakalamasında tam ham market etiketi bulunmadığından üretim eşlemesi kapalı tutulur."
 }];
 
 const iddaaMatchSpecialEvidence = [{
