@@ -169,6 +169,7 @@ export const MATCH_LEVEL_PLAYER_MARKETS: ReadonlySet<string> = new Set([
   "three-substitutions-same-time", "halftime-substitution", "any-player-two-plus-assists", "goalkeepers-face-penalty", "direct-red-card",
 ]);
 
+const FIRST_XI_ALWAYS_REQUIRED = new Set(["player-combo", "player-special-action"]);
 const FIRST_XI_REQUIRED = new Set([
   "player-scores-both-halves", "player-hat-trick", "player-to-score-and-team-win",
   "player-header-goal", "player-outside-box-goal", "player-free-kick-goal",
@@ -326,7 +327,7 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
       return output(input, "void", "selected_player_did_not_participate");
     }
   }
-  if (FIRST_XI_REQUIRED.has(input.marketId) && !input.participation?.started) {
+  if ((FIRST_XI_ALWAYS_REQUIRED.has(input.marketId) || (input.marketPhase !== "live" && FIRST_XI_REQUIRED.has(input.marketId))) && !input.participation?.started) {
     return output(input, "void", "market_requires_starting_xi_player");
   }
 
