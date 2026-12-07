@@ -59,7 +59,7 @@ type CanonicalResult =
 
 function finish(request: MarketSettlementRequest, value: CanonicalResult, sourceIds?: string[]): MarketSettlementResult {
   if (value.status === "void") return { status: "void", marketId: request.marketId, selectionId: request.selectionId, reason: value.reason, ...(sourceIds ? { sourceIds } : {}) };
-  if (value.status === "invalid") return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: value.reason, sourceIds };
+  if (value.status === "invalid") return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: value.reason, ...(sourceIds ? { sourceIds } : {}) };
   const won = "outcome" in value ? value.outcome === "win"
     : "winningSelectionIds" in value ? value.winningSelectionIds.includes(request.selectionId)
     : value.winningSelectionId === request.selectionId;
@@ -230,7 +230,7 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
     const team = request.marketId.startsWith("home-") ? "home" : "away";
     const period: TeamGoalCountPeriod = request.marketId.includes("first-half") ? "first_half" : "full_time";
     const result = settleVerifiedTeamGoalsOverUnder(request.goals, team, period, request.line, request.selectionId as OverUnderSide);
-    if (result.status === "blocked") return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: result.reason, sourceIds: result.sourceIds };
+    if (result.status === "blocked") return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: result.reason, ...(result.sourceIds ? { sourceIds: result.sourceIds } : {}) };
     return finish(request, { status: "settled", outcome: result.outcome }, result.sourceIds);
   }
   if (["home-full_time-clean-sheet", "away-full_time-clean-sheet"].includes(request.marketId)) {
