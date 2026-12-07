@@ -112,8 +112,10 @@ for (const eventValue of events) {
       rawMarketName.charCodeAt(0) >= 48 && rawMarketName.charCodeAt(0) <= 57;
     const hasExplicitCornerLine = rawMarketName.endsWith("Korner Alt/Üst");
     const hasExplicitCardLine = rawMarketName.endsWith("Kart Puanı Alt/Üst");
-    const line = (hasExplicitGoalLine || hasExplicitCornerLine || hasExplicitCardLine) &&
-      parsedLine !== null && Number.isFinite(parsedLine) && parsedLine > 0
+    const hasExplicitHandicapLine = rawMarketName === "Handikaplı Maç Sonucu";
+    const line = (hasExplicitGoalLine || hasExplicitCornerLine || hasExplicitCardLine || hasExplicitHandicapLine) &&
+      parsedLine !== null && Number.isFinite(parsedLine) &&
+      (hasExplicitHandicapLine || parsedLine > 0)
       ? parsedLine
       : undefined;
 
@@ -149,6 +151,8 @@ const expectedMarketIds = [
   "first-half-goals-over-under", "total-corners-over-under",
   "first-half-corners-over-under", "most-corners-team",
   "first-half-most-corners-team", "total-cards-over-under",
+  "handicap-match-result", "home-team-total-goals-over-under",
+  "away-team-total-goals-over-under",
 ];
 const matchedMarketIds = [...new Set([...matched.values()].map(row => row.marketId))].sort();
 const missingExpectedMarketIds = expectedMarketIds.filter(id => !matchedMarketIds.includes(id));
