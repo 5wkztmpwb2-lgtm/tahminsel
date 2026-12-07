@@ -1,0 +1,166 @@
+import { createProductionBettingMappingRegistry } from "../src/domain/bets/index.js";
+
+const HEADERS = {
+  Accept: "application/json, text/plain, */*",
+  Origin: "https://www.nesine.com",
+  Referer: "https://www.nesine.com/iddaa/futbol",
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+};
+const BULLETIN_URL = "https://bulten.nesine.com/api/bulten/getprebultenfull";
+const FILTERS_URL = "https://bulten.nesine.com/api/bulten/GetOutcomeGroupFilters?sportId=1";
+
+function buildMarketGroupIndex(value: unknown): Map<string, Record<string, unknown>> {
+  const index = new Map<string, Record<string, unknown>>();
+  const queue: unknown[] = [value];
+  const visited = new Set<object>();
+  while (queue.length) {
+    const current = queue.shift();
+    if (!current || typeof current !== "object" || visited.has(current)) continue;
+    visited.add(current);
+    if (Array.isArray(current)) {
+      queue.push(...current);
+      continue;
+    }
+    const record = current as Record<string, unknown>;
+    if (Array.isArray(record.outcomeGroups)) {
+      for (const item of record.outcomeGroups) {
+        if (!item || typeof item !== "object") continue;
+        const group = item as Record<string, unknown>;
+        const identifiers = [
+          group.key, group.id, group.ID, group.MST, group.marketId,
+          group.marketID, group.outcomeGroupId, group.outcomeGroupID,
+          group.code, group.value,
+        ];
+        for (const id of identifiers) {
+          if (id !== undefined && id !== null && String(id).trim()) index.set(String(id), group);
+        }
+      }
+    }
+    for (const child of Object.values(record)) if (child && typeof child === "object") queue.push(child);
+  }
+  return index;
+}
+
+function resolveMarketGroup(market: Record<string, unknown>, groups: Map<string, Record<string, unknown>>) {
+  const identifiers = [
+    market.MTID, market.MSTID, market.GROUPID, market.GROUP_ID,
+    market.MKTID, market.OUTCOME_GROUP_ID, market.MST, market.MT,
+    market.NO, market.ID, market.MARKETID, market.MARKET_ID,
+    market.OGID, market.OUTCOMEGROUPID,
+  ];
+  for (const id of identifiers) {
+    if (id !== undefined && id !== null && groups.has(String(id))) return groups.get(String(id))!;
+  }
+  return undefined;
+}
+
+function clean(value: unknown): string {
+  return String(value ?? "")
+    .replace(/\s*\(\{\{\s*SOV\s*\}\}\)\s*/gi, "")
+    .replace(/\{\{\s*SOV\s*\}\}/gi, "")
+    .trim();
+}
+
+function groupTitle(group: Record<string, unknown> | undefined): string {
+  for (const value of [group?.title, group?.name, group?.marketName, group?.label, group?.ctitle]) {
+    if (typeof value === "string" && value.trim()) return value.trim();
+  }
+  return "";
+}
+
+async function getJson(url: string): Promise<unknown> {
+  const response = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(45_000) });
+  if (!response.ok) throw new Error("Nesine endpoint HTTP " + response.status + " for " + url);
+  return response.json();
+}
+
+const [feedValue, filters] = await Promise.all([getJson(BULLETIN_URL), getJson(FILTERS_URL)]);
+if (!feedValue || typeof feedValue !== "object") throw new Error("Malformed Nesine bulletin envelope");
+const feed = feedValue as { sg?: { EA?: unknown[] } };
+const events = Array.isArray(feed.sg?.EA) ? feed.sg.EA : [];
+if (events.length === 0) throw new Error("Nesine football bulletin returned no events");
+
+const groups = buildMarketGroupIndex(filters);
+const registry = createProductionBettingMappingRegistry();
+const matched = new Map<string, { marketId: string; selectionId: string; rawMarketName: string; rawSelectionName: string; line?: number }>();
+const unknown = new Map<string, { rawMarketName: string; rawSelectionName: string; line?: number; reason?: string }>();
+const conflicted = new Map<string, { rawMarketName: string; rawSelectionName: string; line?: number; reason?: string }>();
+let fixtureCount = 0;
+let sourceSelectionRows = 0;
+
+for (const eventValue of events) {
+  if (!eventValue || typeof eventValue !== "object") continue;
+  const event = eventValue as Record<string, unknown>;
+  if (Number(event.TYPE) !== 1) continue;
+  fixtureCount++;
+  const marketRows = Array.isArray(event.MA) && event.MA.length
+    ? event.MA
+    : Array.isArray(event.MSA) ? event.MSA : [];
+
+  for (const marketValue of marketRows) {
+    if (!marketValue || typeof marketValue !== "object") continue;
+    const market = marketValue as Record<string, unknown>;
+    const group = resolveMarketGroup(market, groups);
+    const rawMarketName = clean(market.MN) || groupTitle(group);
+    if (!rawMarketName) continue;
+
+    const lineValue = market.SOV;
+    const parsedLine = lineValue === undefined || lineValue === null || lineValue === ""
+      ? null
+      : Number(String(lineValue).replace(",", "."));
+    const line = /^\\d+(?:[,.]\\d+)?\\s+Gol Alt\\/Üst$/i.test(rawMarketName) &&
+      parsedLine !== null && Number.isFinite(parsedLine) && parsedLine > 0
+      ? parsedLine
+      : undefined;
+
+    const selections = Array.isArray(market.OCA) ? market.OCA : [];
+    const masks = Array.isArray(group?.outcomeMasks) ? group!.outcomeMasks as Array<Record<string, unknown>> : [];
+    const maskMap = new Map(masks
+      .filter(mask => mask.outcomeID !== undefined && mask.outcomeID !== null)
+      .map(mask => [String(mask.outcomeID), mask]));
+    for (const selectionValue of selections) {
+      if (!selectionValue || typeof selectionValue !== "object") continue;
+      const selection = selectionValue as Record<string, unknown>;
+      const rawSelectionName = clean(selection.ON ?? maskMap.get(String(selection.N))?.title ?? selection.N);
+      if (!rawSelectionName) continue;
+      sourceSelectionRows++;
+      const result = registry.resolve("nesine", rawMarketName, rawSelectionName, line);
+      const key = [rawMarketName, rawSelectionName, line ?? ""].join("::");
+      const item = { rawMarketName, rawSelectionName, ...(line !== undefined ? { line } : {}) };
+      if (result.status === "matched" && result.marketId && result.selectionId) {
+        matched.set(key, { ...item, marketId: result.marketId, selectionId: result.selectionId });
+      } else if (result.status === "conflicted") {
+        conflicted.set(key, { ...item, reason: result.reason });
+      } else {
+        unknown.set(key, { ...item, reason: result.reason });
+      }
+    }
+  }
+}
+
+const expectedMarketIds = [
+  "match-result", "double-chance", "both-teams-to-score", "first-half-result",
+  "second-half-result", "half-time-full-time", "total-goals-over-under",
+  "total-goals-range", "total-goals-odd-even", "first-goal-team", "most-goals-half",
+];
+const matchedMarketIds = [...new Set([...matched.values()].map(row => row.marketId))].sort();
+const missingExpectedMarketIds = expectedMarketIds.filter(id => !matchedMarketIds.includes(id));
+const report = {
+  status: missingExpectedMarketIds.length === 0 && conflicted.size === 0 ? "success" : "review_required",
+  source: "Nesine public football bulletin and official outcome-group filters",
+  capturedAt: new Date().toISOString(),
+  bsdApiCalls: 0,
+  supabaseCalls: 0,
+  fixtureCount,
+  sourceSelectionRows,
+  uniqueMappedSourceSelections: matched.size,
+  uniqueUnmappedSourceSelections: unknown.size,
+  uniqueConflictedSourceSelections: conflicted.size,
+  matchedCanonicalMarketIds: matchedMarketIds,
+  missingExpectedMarketIds,
+  mappedSamples: [...matched.values()].slice(0, 50),
+  unknownSamples: [...unknown.values()].slice(0, 30),
+  conflictedSamples: [...conflicted.values()].slice(0, 20),
+};
+console.log("NESINE_PRODUCTION_MAPPING_AUDIT=" + JSON.stringify(report));
+if (report.status !== "success") process.exitCode = 1;
