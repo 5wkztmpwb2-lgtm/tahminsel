@@ -22,7 +22,8 @@ import type {
   TeamHalfGoalMetric,
   TeamHalfGoalPattern,
   TeamGoalBand,
-  GoalAddedTimePeriod
+  GoalAddedTimePeriod,
+  GoalTimeSelection
 } from "./numeric-settlement.js";
 
 export type VerifiedGoalSettlement =
@@ -173,9 +174,10 @@ export function settleVerifiedGoalInAddedTime(
 
 /** Settles a bulletin-provided inclusive minute interval against accepted official goal events. */
 export function settleVerifiedGoalInMinuteRange(
-  reconciliation: GoalEventReconciliation, startMinute: number, endMinute: number
+  reconciliation: GoalEventReconciliation, startMinute: number, endMinute: number,
+  selection: GoalTimeSelection
 ): VerifiedGoalSettlement {
   const checked = verifiedEvents(reconciliation);
   if (!checked.ok) return checked.result;
-  return finish(settleGoalInMinuteRange(checked.events.events, startMinute, endMinute, "yes"), checked.events);
+  return finish(settleGoalInMinuteRange(checked.events.events, startMinute, endMinute, selection), checked.events);
 }
