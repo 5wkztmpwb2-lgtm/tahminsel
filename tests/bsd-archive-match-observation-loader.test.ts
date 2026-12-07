@@ -3,6 +3,7 @@ import { attachBsdArchiveObservations } from "../src/domain/bets/bsd-archive-mat
 import { createBsdArchivedEventRecord } from "../src/domain/bets/bsd-archive-record.js";
 import { createBsdEventCoverageSnapshot } from "../src/domain/bets/bsd-data-coverage.js";
 import type { SharedExpertBotInput } from "../src/domain/engines/bot-contracts.js";
+import { issueTestSelections } from "./helpers/meaning-selection-fixtures.js";
 
 const archived = createBsdArchivedEventRecord({
   eventId: 7001,
@@ -114,6 +115,7 @@ describe("attachBsdArchiveObservations", () => {
         marketLabelTr: "Oyuncu gol atar", selectionLabelTr: "Oyuncu 777",
         semanticVersion: "1", period: "match" as const }],
     };
+    issueTestSelections(playerInput.selections);
     const result = await attachBsdArchiveObservations({
       async query(_sql, values) {
         expect(values).toEqual([39, null, 50, 0]);
