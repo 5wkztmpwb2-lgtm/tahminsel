@@ -81,6 +81,10 @@ const CARD_EVIDENCE_RULES: Readonly<Record<string, CardEvidenceRule>> = {
     metric: "red_card_events", metricDefinitionId: "red_card_events_v1",
     unit: "events", scope: "paired",
   },
+  "direct-red-card": {
+    metric: "direct_red_card_events", metricDefinitionId: "direct_red_card_events_v1",
+    unit: "events", scope: "paired",
+  },
 };
 
 function cardSubjectMatches(
@@ -184,6 +188,7 @@ const OWNED_MARKETS: Record<ExpertBotId, ReadonlySet<string>> = {
     "total-fouls", "first-half-fouls-committed", "second-half-fouls-committed",
     "total-cards-over-under", "first-half-total-cards-over-under",
     "home-team-cards-over-under", "away-team-cards-over-under", "red-card-occurs",
+    "direct-red-card",
     "second-half-total-cards-over-under", "most-cards-team",
     "first-half-most-cards-team", "second-half-most-cards-team",
   ]),
