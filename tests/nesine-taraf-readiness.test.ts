@@ -38,9 +38,16 @@ describe("Nesine Taraf market readiness", () => {
       ["1. Yarı Sonucu", "1.Y 0"], ["1. Yarı Sonucu", "1.Y X"],
       ["2. Yarı Sonucu", "2.Y 0"], ["2. Yarı Sonucu", "2.Y X"],
       ["Uzatma Devrelerinin Sonucu", "0"], ["Uzatma Devrelerinin Sonucu", "X"],
+      ["İlk Yarı/Maç Sonucu", "1/0"], ["İlk Yarı/Maç Sonucu", "0/1"],
+      ["İlk Yarı/Maç Sonucu", "0/0"], ["İlk Yarı/Maç Sonucu", "0/2"],
+      ["İlk Yarı/Maç Sonucu", "2/0"],
     ];
     for (const [market, selection] of aliases) {
       expect(registry.resolve("nesine", market, selection)).toMatchObject({ status: "matched", selectionId: "X" });
+    }
+    for (const line of [-3, -2, -1, 1, 2]) {
+      expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", "HMS 0", line))
+        .toMatchObject({ status: "matched", marketId: "handicap-match-result", selectionId: "X", line });
     }
   });
 
