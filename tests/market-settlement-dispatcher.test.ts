@@ -65,7 +65,7 @@ describe("canonical market settlement dispatcher", () => {
       matchId: "match-player-1",
       marketId: "player-to-score", playerId: "player-7", homeTeamId: "home", awayTeamId: "away",
       playerTeamId: "home", matchStatus: "finished",
-      participation: { playerId: "player-7", appeared: true, minutesPlayed: 90 },
+      participation: { playerId: "player-7", appeared: true, started: true, minutesPlayed: 90 },
       goals: [{ id: "goal-1", playerId: "player-7", ownGoal: false, minute: 50, period: "second_half", sequence: 1 }],
       goalsComplete: true,
       evidence: { matchId: "match-player-1", authority: "official", sourceId: "official-player-feed", evidenceId: "player-proof-1", checkedAt: "2026-12-08T18:00:00Z" },
@@ -80,7 +80,7 @@ describe("canonical market settlement dispatcher", () => {
     const player: PlayerMarketSettlementInput = {
       marketId: "player-to-score", playerId: "player-7", homeTeamId: "home", awayTeamId: "away",
       playerTeamId: "home", matchStatus: "finished",
-      participation: { playerId: "player-7", appeared: true, minutesPlayed: 90 },
+      participation: { playerId: "player-7", appeared: true, started: true, minutesPlayed: 90 },
       goals: [], goalsComplete: true,
       evidence: { matchId: "match-player-1", authority: "official", sourceId: "official-player-feed", evidenceId: "player-proof-2", checkedAt: "2026-12-08T18:00:00Z" },
     };
