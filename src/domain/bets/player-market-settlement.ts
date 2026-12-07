@@ -462,4 +462,13 @@ export const PLAYER_MARKETS_WITH_SETTLEMENT = [
   "player-goalkeeper-saves", "player-passes", "player-passes-completed",
   "player-tackles", "player-fouls-committed", "player-fouls-won", "player-offside",
   "player-two-plus-goals", "player-right-foot-goal", "player-left-foot-goal",
+  "player-right-foot-shot-on-target", "player-left-foot-shot-on-target",
+  "player-header-shot-on-target", "player-outside-box-shot-on-target",
+  "player-shot-on-target-both-halves", "player-perfect-hat-trick-shots",
+  "player-perfect-hat-trick-shots-on-target", "player-assist-to-player-goal",
+  "either-player-assists", "player-commits-and-wins-foul", "player-man-of-the-match",
+  "player-wins-penalty", "player-substituted-off", "player-score-and-correct-match-score",
+  "player-shots-and-goals-combo", "player-shots-shots-on-target-goals-combo",
+  "player-shots-on-target-and-goals-combo", "player-shots-on-target-and-team-win-combo",
+  "player-goals-and-team-win-combo", "player-goals-team-win-and-match-over-combo",
 ] as const;
