@@ -241,12 +241,18 @@ describe("production bookmaker mapping registry", () => {
         mappedSelectionIds: ["1-no", "1-yes", "2-no", "2-yes", "X-no", "X-yes"],
       });
     for (const marketId of [
+      "both-teams-to-score",
       "first-half-btts",
       "second-half-btts",
       "first-second-half-btts-combination",
       "home-team-scores-both-halves",
       "away-team-scores-both-halves",
+      "first-half-result-and-btts",
       "match-result-and-btts",
+      "match-result-and-total-goals",
+      "first-goal-team",
+      "total-goals-range",
+      "most-goals-half",
     ]) {
       expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
         .toMatchObject({ catalogVerified: true, status: "ready" });
