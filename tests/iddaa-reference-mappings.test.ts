@@ -27,7 +27,7 @@ describe("iddaa official bulletin reference mappings",()=>{
    });
   }
   expect(registry.resolve("iddaa","İlk Yarı Sonucu ve Karşılıklı Gol","2 ve Yok")).toMatchObject({
-   status:"unknown",marketId:"first-half-result-and-btts",selectionId:"2-no"
+   status:"matched",marketId:"first-half-result-and-btts",selectionId:"2-no"
   });
  });
  it("maps total-goal and first-half Alt/Üst lines exactly",()=>{
