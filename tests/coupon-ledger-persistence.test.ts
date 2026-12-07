@@ -11,7 +11,7 @@ function fakeExecutor() {
   let savedPayload: unknown;
   const executor: CouponLedgerExecutor = {
     async query(sql, values) {
-      statements.push({ sql, values });
+      statements.push(values === undefined ? { sql } : { sql, values });
       if (sql.includes("INSERT INTO tahminsel_coupon_settlements")) {
         savedPayload = values;
         return { rows: [{ settlement_id: 1 }] };
