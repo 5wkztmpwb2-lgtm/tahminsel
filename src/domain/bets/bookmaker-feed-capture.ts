@@ -50,8 +50,6 @@ export interface CapturedBookmakerSelection {
   rawMarketName: string;
   rawSelectionName: string;
   rawOdds: string | number;
-  /** "-" in the operator bulletin means the selection exists but no price is opened. */
-  oddsAvailability: "not_opened" | "invalid";
   sourceBookmakerKey?: string;
   sourceMarketId?: string;
   sourceSelectionId?: string;
@@ -75,6 +73,8 @@ export interface QuarantinedBookmakerSelection {
   rawMarketName: string;
   rawSelectionName: string;
   rawOdds: string | number;
+  /** "-" in the operator bulletin means the selection exists but no price is opened. */
+  oddsAvailability: "not_opened" | "invalid";
   sourceBookmakerKey?: string;
   sourceMarketId?: string;
   sourceSelectionId?: string;
