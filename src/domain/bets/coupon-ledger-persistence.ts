@@ -181,23 +181,21 @@ export function createPostgresCouponLedger(executor: CouponLedgerExecutor): Coup
           );
           return "inserted";
         }
-        const existing = rowsFrom<{ payload: unknown }>(await tx.query(
+        const existing = rowsFrom<{ matches: boolean }>(await tx.query(
           `SELECT jsonb_build_object(
              'status', status, 'outcome', outcome, 'totalColumns', total_columns,
              'winningColumns', winning_columns, 'losingColumns', losing_columns,
              'totalStake', total_stake, 'totalReturn', total_return, 'netProfit', net_profit,
              'isProfitable', is_profitable, 'columns', columns, 'evidenceIds', evidence_ids,
-             'reason', reason, 'settledAt', settled_at
-           ) AS payload
+             'reason', reason,
+             'settledAt', to_char(settled_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')
+           ) = $3::jsonb AS matches
            FROM tahminsel_coupon_settlements
-           WHERE coupon_id = $1 AND settlement_revision = $2`,
-          [input.couponId, input.settlementRevision]
+           WHERE coupon_id = $1 AND settlement_revision = $2`
+          [input.couponId, input.settlementRevision, JSON.stringify(resultPayload)]
         ));
         if (existing.length !== 1) throw new Error("Coupon settlement revision conflict could not be read back");
-        const stored = typeof existing[0]!.payload === "string"
-          ? JSON.parse(existing[0]!.payload) as Record<string, unknown>
-          : existing[0]!.payload as Record<string, unknown>;
-        if (JSON.stringify(stored) !== JSON.stringify(resultPayload)) {
+        if (existing[0]!.matches !== true) {
           throw new Error("A settlement revision cannot be reused with different results or evidence");
         }
         return "already-recorded";
