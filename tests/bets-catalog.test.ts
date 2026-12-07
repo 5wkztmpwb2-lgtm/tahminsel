@@ -99,14 +99,14 @@ describe("canonical betting vocabulary",()=>{
    expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["under","over"]);
   }
  });
- it("verifies first- and second-half added-time goal scopes within regulation",()=>{
+ it("documents first- and second-half added-time goal scopes without inventing source options",()=>{
   for(const [id,timeScope] of [
    ["first-half-added-time-goal","first_half_added_time_only"],
    ["second-half-added-time-goal","second_half_added_time_only"],
   ] as const){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market).toMatchObject({verification:"verified",timeScope});
-   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
+   expect(market).toMatchObject({verification:"unverified",timeScope,selections:[]});
+   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(false);
    expect(market.evidence?.some(e=>e.bookmaker==="nesine" && (e.notes ?? "").includes("Madde 17"))).toBe(true);
   }
  });
