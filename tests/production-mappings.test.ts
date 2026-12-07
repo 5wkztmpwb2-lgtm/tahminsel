@@ -37,6 +37,7 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine","Gol Atan Oyuncu","Arda Güler")).toMatchObject({status:"matched",marketId:"player-to-score",selectionId:"player"});
     expect(registry.resolve("nesine","İlk Golü Atan Oyuncu","Kylian Mbappé")).toMatchObject({status:"matched",marketId:"player-first-goalscorer",selectionId:"player"});
     expect(registry.resolve("nesine","Son Golü Atan Oyuncu","Erling Haaland")).toMatchObject({status:"matched",marketId:"player-last-goalscorer",selectionId:"player"});
+    expect(registry.resolve("nesine","Sıradaki Golü Atan Oyuncu","Hakan Çalhanoğlu")).toMatchObject({status:"matched",marketId:"player-next-goalscorer",selectionId:"player"});
     expect(registry.resolve("nesine","Maç Sonucu","Arda Güler").status).toBe("unknown");
     expect(registry.resolve("iddaa","Gol Atan Oyuncu","Arda Güler").status).toBe("unknown");
   });
