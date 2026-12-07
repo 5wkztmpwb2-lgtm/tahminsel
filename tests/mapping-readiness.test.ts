@@ -198,6 +198,15 @@ describe("market mapping readiness audit", () => {
       });
     }
   });
+  it("keeps verified goal-time interval semantics blocked until exact source mapping shape is known",()=>{
+    const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id==="goal-time"),[],["iddaa","nesine"]);
+    expect(report).toHaveLength(2);
+    for(const row of report) expect(row).toMatchObject({
+      status:"missing",catalogVerified:true,
+      requiredSelectionIds:["minute_00_05","minute_00_10","minute_00_15","minute_00_20","minute_00_25","minute_00_30"],
+      mappedSelectionIds:[],missingSelectionIds:["minute_00_05","minute_00_10","minute_00_15","minute_00_20","minute_00_25","minute_00_30"]
+    });
+  });
   it("keeps added-time semantics verified while requiring exact operator mappings",()=>{
     for(const marketId of ["first-half-added-time-goal","second-half-added-time-goal"]){
       const iddaa=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id===marketId),[],["iddaa"]);
