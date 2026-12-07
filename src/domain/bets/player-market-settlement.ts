@@ -252,7 +252,7 @@ function eligibleSubstitutions(input: PlayerMarketSettlementInput): PlayerSubsti
       !["during_play", "half_time"].includes(event.phase) ||
       !Array.isArray(event.playerOffIds) || !Array.isArray(event.playerOnIds) ||
       event.playerOffIds.length < 1 || event.playerOffIds.length !== event.playerOnIds.length ||
-      event.playerOffIds.some(id => !id?.trim()) || event.playerOnIds.some(id => !id?.trim()) ||
+      event.playerOffIds.some((id: string) => !id?.trim()) || event.playerOnIds.some((id: string) => !id?.trim()) ||
       new Set(event.playerOffIds).size !== event.playerOffIds.length ||
       new Set(event.playerOnIds).size !== event.playerOnIds.length) return false;
     ids.add(event.id);
@@ -352,12 +352,12 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
         const ordered = [...goals].sort((a, b) => a.minute - b.minute || a.sequence - b.sequence);
         const selected = input.marketId === "player-first-goalscorer" ? ordered[0] : ordered[ordered.length - 1];
         if (!selected) return settle(false, "no_qualifying_goal_in_market_period");
-        if (selected && input.participation.substitutedOnMinute !== undefined) {
-          if (selected.minute < input.participation.substitutedOnMinute) {
+        if (selected && input.participation?.substitutedOnMinute !== undefined) {
+          if (selected.minute < input.participation!.substitutedOnMinute) {
             return output(input, "void", "selected_player_entered_after_scoring_event");
           }
           if (selected.minute === input.participation.substitutedOnMinute &&
-            input.participation.substitutedOnSequence === undefined) {
+            input.participation!.substitutedOnSequence === undefined) {
             return output(input, "pending", "same_minute_substitution_order_unverified");
           }
           if (selected.minute === input.participation.substitutedOnMinute &&
@@ -366,12 +366,12 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
           }
         }
         if (input.marketId === "player-last-goalscorer" && selected &&
-          input.participation.substitutedOffMinute !== undefined) {
+          input.participation?.substitutedOffMinute !== undefined) {
           if (selected.minute > input.participation.substitutedOffMinute) {
             return output(input, "void", "selected_player_substituted_before_last_goal");
           }
           if (selected.minute === input.participation.substitutedOffMinute &&
-            input.participation.substitutedOffSequence === undefined) {
+            input.participation!.substitutedOffSequence === undefined) {
             return output(input, "pending", "same_minute_substitution_order_unverified");
           }
           if (selected.minute === input.participation.substitutedOffMinute &&
