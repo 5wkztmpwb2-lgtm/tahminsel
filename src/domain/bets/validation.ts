@@ -296,7 +296,10 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
       if ((market.selectionModel === "player_selection" || market.selectionModel === "over_under_line" || market.selectionModel === "both_halves_over_under") && market.thresholdPolicy !== undefined) {
         issues.push({ code: "invalid_threshold_policy", marketId, message: "Player-name and over/under line markets must not declare a numeric threshold policy" });
       }
-      if (market.selectionModel === "both_halves_over_under" && market.linePolicy !== undefined) {\n        issues.push({ code: "invalid_line_policy", marketId, message: "Both-halves markets carry separate first- and second-half lines and must not declare a single line policy" });\n      }\n      if (market.selectionModel === "over_under_line" && market.linePolicy !== "european_half") {
+      if (market.selectionModel === "both_halves_over_under" && market.linePolicy !== undefined) {
+        issues.push({ code: "invalid_line_policy", marketId, message: "Both-halves markets carry separate first- and second-half lines and must not declare a single line policy" });
+      }
+      if (market.selectionModel === "over_under_line" && market.linePolicy !== "european_half") {
         issues.push({ code: "invalid_line_policy", marketId, message: "Over/under line markets require the European half-line policy" });
       }
       if (!Array.isArray(market.selectionTemplates) || market.selectionTemplates.length === 0) {
