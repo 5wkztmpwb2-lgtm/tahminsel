@@ -187,6 +187,29 @@ describe("central decision engine", () => {
     expect(result.rejected).toHaveLength(0);
   });
 
+  it("preserves separate half-goal lines in central decision candidates", () => {
+    const selection = {
+      marketId: "both-halves-over", selectionId: "yes",
+      firstHalfLine: 0.5, secondHalfLine: 1.5,
+      marketLabelTr: "İki Yarı da Üst", selectionLabelTr: "İki yarı kendi çizgisinin üstünde",
+      semanticVersion: "test-v1", period: "match" as const,
+    };
+    issueTestSelections([selection]);
+    const dynamicInput = { ...input, selections: [selection] };
+    const base = output("goals-and-result", "both-halves-over", "yes");
+    const result = runCentralDecisionEngine(dynamicInput, [{
+      ...base,
+      forecasts: [{
+        ...base.forecasts[0]!, firstHalfLine: 0.5, secondHalfLine: 1.5,
+      }],
+    }]);
+    expect(result.candidates).toMatchObject([{
+      marketId: "both-halves-over", selectionId: "yes",
+      firstHalfLine: 0.5, secondHalfLine: 1.5,
+    }]);
+    expect(result.rejected).toEqual([]);
+  });
+
   it("accepts only valid forecasts from their owning specialist bot", () => {
     const result = runCentralDecisionEngine(input, [
       output("goals-and-result", "match-result", "1"),
