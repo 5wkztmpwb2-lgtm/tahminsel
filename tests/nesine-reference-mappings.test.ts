@@ -209,4 +209,13 @@ describe("Nesine official UI reference mappings",()=>{
   expect(getProductionMarketMappingReadiness(["nesine"]).filter(row=>["total-cards-over-under","home-team-cards-over-under","away-team-cards-over-under","most-cards-team"].includes(row.marketId)).every(row=>row.status==="ready")).toBe(true);
  });
 
+ it("maps the official Nesine handicap-result market with its dynamic home-handicap line",()=>{
+  for(const [selection,selectionId] of [["1","1"],["X","X"],["2","2"]] as const){
+   expect(productionRegistry.resolve("nesine","Handikaplı Maç Sonucu",selection,1)).toMatchObject({status:"matched",marketId:"handicap-match-result",selectionId,line:1});
+  }
+  expect(productionRegistry.resolve("nesine","Handikaplı Maç Sonucu","X",0.5).status).toBe("unknown");
+  expect(productionRegistry.resolve("nesine","Handikaplı Maç Sonucu","1",0.25).status).toBe("unknown");
+  expect(getProductionMarketMappingReadiness(["nesine"]).find(row=>row.marketId==="handicap-match-result")?.status).toBe("ready");
+ });
+
 });
