@@ -39,6 +39,7 @@ describe("raw bookmaker snapshot capture",()=>{
    rawSelectionName:"Üst",
    rawOdds:"-",
    oddsAvailability:"not_opened",
+   oddsSignal:"operator_unpriced_high_likelihood",
    mappingStatus:"unknown",
    reason:"Aggregator-normalized labels are not operator-native evidence"
   });
