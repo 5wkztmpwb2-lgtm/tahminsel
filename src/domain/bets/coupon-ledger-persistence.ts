@@ -191,7 +191,7 @@ export function createPostgresCouponLedger(executor: CouponLedgerExecutor): Coup
              'settledAt', to_char(settled_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')
            ) = $3::jsonb AS matches
            FROM tahminsel_coupon_settlements
-           WHERE coupon_id = $1 AND settlement_revision = $2`
+           WHERE coupon_id = $1 AND settlement_revision = $2`,
           [input.couponId, input.settlementRevision, JSON.stringify(resultPayload)]
         ));
         if (existing.length !== 1) throw new Error("Coupon settlement revision conflict could not be read back");
