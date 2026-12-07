@@ -173,4 +173,11 @@ const report = {
   markets
 };
 
-console.log("NESINE_MARKET_REFERENCE_JSON=" + JSON.stringify(report));
+const { markets: marketRows, ...metadata } = report;
+console.log("NESINE_MARKET_REFERENCE_META=" + JSON.stringify(metadata));
+for (let index = 0; index < marketRows.length; index += 15) {
+  console.log("NESINE_MARKET_REFERENCE_CHUNK=" + JSON.stringify({
+    index: Math.floor(index / 15),
+    markets: marketRows.slice(index, index + 15)
+  }));
+}
