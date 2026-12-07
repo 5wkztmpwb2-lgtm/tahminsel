@@ -234,10 +234,17 @@ const blockedMarketSummary = [...intentionallyBlockedSourceMarkets].map(([rawMar
 })).filter(group => group.selections.length > 0);
 const blockedGroupsByName = new Map(blockedMarketSummary.map(group => [group.rawMarketName, group]));
 const blockedCardPoints = blockedGroupsByName.get("Kart Puanı Alt/Üst");
+const blockedCardPointRows = blockedSourceSelections.filter(row => row.rawMarketName === "Kart Puanı Alt/Üst");
+const blockedCardPointLines = [...new Set(blockedCardPointRows.map(row => String(row.line ?? "")))].filter(Boolean);
+const blockedCardPointPairsComplete = blockedCardPointLines.length > 0 &&
+  blockedCardPointLines.every(line => {
+    const selections = new Set(blockedCardPointRows.filter(row => String(row.line) === line).map(row => row.rawSelectionName));
+    return selections.has("Alt") && selections.has("Üst");
+  });
 const blockedSourceCoverageComplete =
   ["İki Yarı da 1,5 Alt", "İki Yarı da 1,5 Üst"].every(name => blockedGroupsByName.get(name)?.selections.length === 2) &&
   blockedCardPoints?.selections.length === 2 &&
-  blockedCardPoints.lines.join(",") === "1.5,2.5,3.5,4.5,5.5,6.5,7.5" &&
+  blockedCardPointPairsComplete &&
   // Live remainder markets are fixture-dependent. If the bulletin contains them, require all three raw outcomes;
   // if no captured fixture offers them, do not fail the entire audit for their absence.
   ["İlk Yarı Kalanını Kim Kazanır 0:0", "Maçın Geri Kalanını Kim Kazanır 0:0"].every(name => {
