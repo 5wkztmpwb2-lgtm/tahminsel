@@ -441,7 +441,7 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
     if (!penalties || !goals) return output(input, "pending", "complete_official_player_penalty_and_goal_events_missing");
     const missedBeforeGoal = penalties.some(penalty => penalty.takenByPlayerId === input.playerId && !penalty.converted &&
       goals.some(goal => goal.playerId === input.playerId &&
-        (goal.minute > penalty.minute || (goal.minute === penalty.minute && goal.sequence > penalty.sequence)));
+        (goal.minute > penalty.minute || (goal.minute === penalty.minute && goal.sequence > penalty.sequence))));
     return settle(missedBeforeGoal, "player_scored_after_missing_penalty_checked");
   }
 
