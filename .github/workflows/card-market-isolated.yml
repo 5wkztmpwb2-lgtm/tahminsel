@@ -1,0 +1,37 @@
+name: Card Market Isolated Verification
+
+on:
+  push:
+    branches:
+      - feature/three-bot-contracts-isolated
+    paths:
+      - ".github/workflows/card-market-isolated.yml"
+      - "src/domain/bets/**"
+      - "src/domain/engines/bot-contracts.ts"
+      - "src/domain/engines/observation-specialist-bots.ts"
+      - "src/domain/engines/central-decision-engine.ts"
+      - "tests/observation-specialist-bots.test.ts"
+      - "tests/central-decision-engine.test.ts"
+      - "tests/bets-catalog.test.ts"
+      - "package.json"
+      - "package-lock.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  card-market-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/three-bot-contracts-isolated
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx vitest run tests/observation-specialist-bots.test.ts tests/central-decision-engine.test.ts tests/bets-catalog.test.ts
