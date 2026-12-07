@@ -469,7 +469,7 @@ describe("match statistics bot", () => {
 
   it("routes full-time and half-specific most-corners plus second-half totals",()=>{
     const selections=[
-      {marketId:"most-corners-team",selectionId:"1",marketLabelTr:"En Fazla Korner Gören Takım",selectionLabelTr:"1 (Ev Sahibi)",semanticVersion:"1",period:"full_time" as const},
+      {marketId:"most-corners-team",selectionId:"1",marketLabelTr:"En Çok Korner Kullanan Takım",selectionLabelTr:"1 (Ev Sahibi)",semanticVersion:"1",period:"full_time" as const},
       {marketId:"first-half-most-corners-team",selectionId:"X",marketLabelTr:"İlk Yarıda Kim Daha Çok Korner Kullanır",selectionLabelTr:"0 (Beraberlik)",semanticVersion:"1",period:"first_half" as const},
       {marketId:"second-half-most-corners-team",selectionId:"2",marketLabelTr:"İkinci Yarıda Kim Daha Çok Korner Kullanır",selectionLabelTr:"2 (Deplasman)",semanticVersion:"1",period:"second_half" as const},
       {marketId:"second-half-corners-over-under",selectionId:"over",line:3.5,marketLabelTr:"İkinci Yarı Korner Alt/Üst",selectionLabelTr:"Üst (3.5)",semanticVersion:"1",period:"second_half" as const},
