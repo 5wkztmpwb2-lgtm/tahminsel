@@ -360,6 +360,32 @@ describe("goals and result bot", () => {
     expect(result.forecasts[0]?.status).toBe("priced");
   });
 
+  it("prices goal-time only from first-half goal-minute observations",()=>{
+    const selection={
+      marketId:"goal-time",selectionId:"minute_00_05",
+      marketLabelTr:"Gol Zamanı",selectionLabelTr:"00:00-05:00 Dakika Aralığında Gol Olur",
+      semanticVersion:"1",period:"match" as const,
+    };
+    issueTestSelections([selection]);
+    const minuteThree={...baseInput.observations[0]!,observationId:"goal-minute-3",metric:"goal_minute",value:3,period:"first_half" as const,subjectId:baseInput.match.homeTeamId,evidenceId:"goal-minute-3-evidence"};
+    const minuteTwelve={...baseInput.observations[0]!,observationId:"goal-minute-12",metric:"goal_minute",value:12,period:"first_half" as const,subjectId:baseInput.match.awayTeamId,evidenceId:"goal-minute-12-evidence"};
+    const secondHalfMinute={...baseInput.observations[0]!,observationId:"goal-minute-55",metric:"goal_minute",value:55,period:"second_half" as const,evidenceId:"goal-minute-55-evidence"};
+    const predict=vi.fn((context:GoalResultModelContext)=>({
+      probability:0.31,confidence:"medium" as const,rationaleCodes:["goal_minute_interval"],
+      evidenceIds:context.observations.map(item=>item.evidenceId),
+    }));
+    const result=runGoalsAndResultBot({...baseInput,selections:[selection],observations:[minuteThree,minuteTwelve,secondHalfMinute]},{
+      generatedAt:"2026-12-04T12:00:00.000Z",
+      model:{...model,supportedMarketIds:["goal-time"],predict},
+    });
+    expect(predict).toHaveBeenCalledTimes(1);
+    expect(predict.mock.calls[0]?.[0].observations.map(item=>item.value)).toEqual([3,12]);
+    expect(result.forecasts[0]).toMatchObject({
+      status:"priced",marketId:"goal-time",selectionId:"minute_00_05",
+      evidenceIds:["goal-minute-3-evidence","goal-minute-12-evidence"],
+    });
+  });
+
   it("requires both halves for verified team-scores-both-halves markets",()=>{
     const selection={
       marketId:"home-team-scores-both-halves",selectionId:"yes",
