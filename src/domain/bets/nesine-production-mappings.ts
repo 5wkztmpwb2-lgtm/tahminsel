@@ -1,0 +1,61 @@
+import type { SourceMarketLabel } from "./types.js";
+
+const nesineEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: "https://www.nesine.com/iddaa/futbol",
+  checkedAt: "2026-12-07T03:10:00Z",
+  notes: "Nesine resmî futbol programındaki tam market ve seçim etiketleri; beraberlik 0/X kaynak gösterimleri aynı kanonik X kimliğine bağlanır."
+}];
+
+const row = (rawMarketName: string, rawSelectionName: string, marketId: string, selectionId: string): SourceMarketLabel => ({
+  bookmaker: "nesine",
+  rawMarketName,
+  rawSelectionName,
+  marketId,
+  selectionId,
+  verification: "verified",
+  evidence: nesineEvidence
+});
+
+/**
+ * Production mappings are intentionally limited to markets whose Nesine-specific
+ * market and outcome semantics are verified in the canonical catalog.
+ * Additional markets must be added only with exact source labels and evidence.
+ */
+export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
+  row("Maç Sonucu", "1", "match-result", "1"),
+  row("Maç Sonucu", "X", "match-result", "X"),
+  row("Maç Sonucu", "0", "match-result", "X"),
+  row("Maç Sonucu", "2", "match-result", "2"),
+
+  row("Çifte Şans", "1-X", "double-chance", "1x"),
+  row("Çifte Şans", "1-0", "double-chance", "1x"),
+  row("Çifte Şans", "1-2", "double-chance", "12"),
+  row("Çifte Şans", "X-2", "double-chance", "x2"),
+  row("Çifte Şans", "0-2", "double-chance", "x2"),
+
+  row("1. Yarı Sonucu", "1.Y 1", "first-half-result", "1"),
+  row("1. Yarı Sonucu", "1.Y X", "first-half-result", "X"),
+  row("1. Yarı Sonucu", "1.Y 0", "first-half-result", "X"),
+  row("1. Yarı Sonucu", "1.Y 2", "first-half-result", "2"),
+
+  row("2. Yarı Sonucu", "2.Y 1", "second-half-result", "1"),
+  row("2. Yarı Sonucu", "2.Y X", "second-half-result", "X"),
+  row("2. Yarı Sonucu", "2.Y 0", "second-half-result", "X"),
+  row("2. Yarı Sonucu", "2.Y 2", "second-half-result", "2"),
+
+  row("İlk Yarı/Maç Sonucu", "1/1", "half-time-full-time", "1-1"),
+  row("İlk Yarı/Maç Sonucu", "1/X", "half-time-full-time", "1-X"),
+  row("İlk Yarı/Maç Sonucu", "1/0", "half-time-full-time", "1-X"),
+  row("İlk Yarı/Maç Sonucu", "1/2", "half-time-full-time", "1-2"),
+  row("İlk Yarı/Maç Sonucu", "X/1", "half-time-full-time", "X-1"),
+  row("İlk Yarı/Maç Sonucu", "0/1", "half-time-full-time", "X-1"),
+  row("İlk Yarı/Maç Sonucu", "X/X", "half-time-full-time", "X-X"),
+  row("İlk Yarı/Maç Sonucu", "0/0", "half-time-full-time", "X-X"),
+  row("İlk Yarı/Maç Sonucu", "X/2", "half-time-full-time", "X-2"),
+  row("İlk Yarı/Maç Sonucu", "0/2", "half-time-full-time", "X-2"),
+  row("İlk Yarı/Maç Sonucu", "2/1", "half-time-full-time", "2-1"),
+  row("İlk Yarı/Maç Sonucu", "2/X", "half-time-full-time", "2-X"),
+  row("İlk Yarı/Maç Sonucu", "2/0", "half-time-full-time", "2-X"),
+  row("İlk Yarı/Maç Sonucu", "2/2", "half-time-full-time", "2-2")
+];
