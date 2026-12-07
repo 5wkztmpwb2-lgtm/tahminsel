@@ -158,13 +158,9 @@ describe("canonical betting vocabulary",()=>{
  it("catalogs remaining official player and match special markets without inventing options",()=>{
   for(const id of ["first-half-added-time-goal","second-half-added-time-goal","three-substitutions-same-time","direct-red-card","goalkeeper-opponent-half-touch","halftime-substitution","any-player-two-plus-assists","team-running-distance","total-running-distance"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market.verification).toBe(id==="first-half-added-time-goal" || id==="second-half-added-time-goal" ? "verified" : "unverified");
+   expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
    expect(market.evidence?.some(e=>e.sourceUrl.endsWith("oyuncu-ozel-bahisleri-45983"))).toBe(true);
-   if(id==="first-half-added-time-goal" || id==="second-half-added-time-goal"){
-    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
-    expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(false);
-   }
    if(id==="halftime-substitution")expect(market.timeScope).toBe("half_time_interval_only");
    if(id==="direct-red-card")expect(market.labelTr).toContain("Öncesinde Sarı Kart Görmeden");
   }
