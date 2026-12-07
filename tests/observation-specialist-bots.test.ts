@@ -484,7 +484,7 @@ describe("match statistics bot", () => {
     const predict=vi.fn(({observations:rows})=>({probability:0.57,confidence:"medium" as const,rationaleCodes:["verified_corner_history"],evidenceIds:[rows[0]!.evidenceId]}));
     const result=runMatchStatisticsBot({...base,selections,observations},{generatedAt:"2026-12-04T12:00:00Z",model:{...model,supportedMarketIds:selections.map(x=>x.marketId),predict}});
     expect(result.forecasts.map(x=>x.marketId)).toEqual(selections.map(x=>x.marketId));
-    expect(result.forecasts.every(x=>x.status==="priced")).toBe(true);
+    expect(result.forecasts.every(x=>x.status==="priced"),JSON.stringify(result.forecasts)).toBe(true);
     expect(predict).toHaveBeenCalledTimes(4);
   });
 
