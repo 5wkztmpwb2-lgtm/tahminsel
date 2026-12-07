@@ -42,7 +42,7 @@ export function getMarketUiCategory(
  if(TEAM_FAMILIES.includes(market.family)) return "team";
  if(market.family==="half_goals") return "over_under";
  if(market.family==="goals") {
-  return /over-under|odd-even/.test(market.id) ? "over_under" : "goals";
+  return /over-under|odd-even|^both-halves-(over|under)$/.test(market.id) ? "over_under" : "goals";
  }
  if(market.family==="odd_even") {
   if(/corner|card/.test(market.id)) return "corners_cards";
