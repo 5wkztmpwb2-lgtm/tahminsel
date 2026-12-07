@@ -330,6 +330,20 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Hangi Takım Kaç Farkla Kazanır", "Dep. 1", "winning-margin", "away-1"),
   nesineMapping("Hangi Takım Kaç Farkla Kazanır", "Dep. 2", "winning-margin", "away-2"),
   nesineMapping("Hangi Takım Kaç Farkla Kazanır", "Dep. 3+", "winning-margin", "away-3-plus"),
+
+  // Team tab: exact labels present in the official live Nesine football bulletin.
+  nesineMapping("Ev Sahibi 1.Y 0,5 Gol Alt/Üst", "Alt", "home-team-first-half-goals-over-under", "under", 0.5),
+  nesineMapping("Ev Sahibi 1.Y 0,5 Gol Alt/Üst", "Üst", "home-team-first-half-goals-over-under", "over", 0.5),
+  nesineMapping("Deplasman 1.Y 0,5 Gol Alt/Üst", "Alt", "away-team-first-half-goals-over-under", "under", 0.5),
+  nesineMapping("Deplasman 1.Y 0,5 Gol Alt/Üst", "Üst", "away-team-first-half-goals-over-under", "over", 0.5),
+  nesineMapping("Ev Sahibi Her İki Yarıyı da Kazanır", "Evet", "home-team-wins-both-halves", "yes"),
+  nesineMapping("Ev Sahibi Her İki Yarıyı da Kazanır", "Hayır", "home-team-wins-both-halves", "no"),
+  nesineMapping("Deplasman Her İki Yarıyı da Kazanır", "Evet", "away-team-wins-both-halves", "yes"),
+  nesineMapping("Deplasman Her İki Yarıyı da Kazanır", "Hayır", "away-team-wins-both-halves", "no"),
+  nesineMapping("Ev Sahibi Herhangi Bir Yarıyı Kazanır", "Evet", "home-team-wins-a-half", "yes"),
+  nesineMapping("Ev Sahibi Herhangi Bir Yarıyı Kazanır", "Hayır", "home-team-wins-a-half", "no"),
+  nesineMapping("Deplasman Herhangi Bir Yarıyı Kazanır", "Evet", "away-team-wins-a-half", "yes"),
+  nesineMapping("Deplasman Herhangi Bir Yarıyı Kazanır", "Hayır", "away-team-wins-a-half", "no"),
 ];
 
 export function createProductionBettingMappingRegistry(): BettingMappingRegistry {
