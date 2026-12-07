@@ -591,7 +591,7 @@ describe("Nesine source-specific card settlement",()=>{
   expect(NESINE_CARD_COUNT_POLICY).toEqual({yellow:1,directRed:2,secondYellowRed:2});
   expect(settleVerifiedNesineCardCountOverUnder(reconciliation,"first_half",0.5,"over")).toMatchObject({status:"settled",outcome:"win",period:"first_half"});
   expect(settleVerifiedNesineCardCountOverUnder(reconciliation,"second_half",3.5,"over")).toMatchObject({status:"settled",outcome:"win",period:"second_half"});
-  expect(settleVerifiedNesineCardCountOverUnder(reconciliation,"full_time",4.5,"over")).toMatchObject({status:"settled",outcome:"loss",period:"full_time"});
+  expect(settleVerifiedNesineCardCountOverUnder(reconciliation,"full_time",4.5,"over")).toMatchObject({status:"settled",outcome:"win",period:"full_time"});
  });
  it("blocks unknown evidence and invalid European lines",()=>{
   expect(settleVerifiedNesineCardCountOverUnder({status:"unknown",reason:"no official feed"},"full_time",2.5,"over")).toMatchObject({status:"blocked",cause:"unknown"});
