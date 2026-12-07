@@ -3,6 +3,7 @@ import { attachBsdArchiveObservations } from "../src/domain/bets/bsd-archive-mat
 import { createBsdArchivedEventRecord } from "../src/domain/bets/bsd-archive-record.js";
 import { createBsdEventCoverageSnapshot } from "../src/domain/bets/bsd-data-coverage.js";
 import type { SharedExpertBotInput } from "../src/domain/engines/bot-contracts.js";
+import { issueTestSelections } from "./helpers/meaning-selection-fixtures.js";
 
 const archived = createBsdArchivedEventRecord({
   eventId: 7001,
@@ -89,6 +90,43 @@ describe("attachBsdArchiveObservations", () => {
       status: "available",
       checkedAt: "2026-12-06T10:00:00.000Z",
     }]);
+  });
+
+  it("attaches only the runtime-selected player history from prior league seasons", async () => {
+    const playerArchive = createBsdArchivedEventRecord({
+      eventId: 7002, leagueId: 39, seasonId: 2025,
+      fetchedAt: "2026-12-05T22:00:00Z",
+      event: {
+        id: 7002, status: "finished", event_date: "2025-05-04T18:00:00Z",
+        home_team_id: 303, away_team_id: 404, home_score: 1, away_score: 0,
+      },
+      coverage: createBsdEventCoverageSnapshot({ event_id: 7002, status: "finished", available: { playerStats: true } }),
+      sections: { playerStats: { event_id: 7002, player_stats: [{
+        event_id: 7002, player_id: 777, team_id: 303, minutes_played: 90,
+        goals: 1, goal_assist: 0, total_shots: 3, shots_on_target: 2, saves: 0,
+        total_pass: 35, accurate_pass: 31, total_tackle: 2, fouls: 1,
+        was_fouled: 2, total_offside: 0,
+      }] } },
+      sectionFetchStatus: { playerStats: { state: "fetched" } },
+    });
+    const playerInput = {
+      ...input,
+      selections: [{ marketId: "player-to-score", selectionId: "777",
+        marketLabelTr: "Oyuncu gol atar", selectionLabelTr: "Oyuncu 777",
+        semanticVersion: "1", period: "match" as const }],
+    };
+    issueTestSelections(playerInput.selections);
+    const result = await attachBsdArchiveObservations({
+      async query(_sql, values) {
+        expect(values).toEqual([39, null, 50, 0]);
+        return { rows: [{ record_key: playerArchive.recordKey, source_id: "bsd", source_event_id: playerArchive.sourceEventId,
+          league_id: 39, season_id: 2025, match_status: "finished",
+          present_sections: playerArchive.presentSections, raw_record: playerArchive }] };
+      },
+    }, playerInput, { pageSize: 50, maxPages: 2, includePriorSeasons: true, checkedAt: "2026-12-06T10:00:00Z" });
+    expect(result.attachedObservations).toBe(11);
+    expect(result.input.observations.every(row => row.subjectId === "777")).toBe(true);
+    expect(result.input.observations.some(row => row.metric === "player_goals" && row.value === 1)).toBe(true);
   });
 
   it("does not attach observations from after kickoff or unrelated teams", async () => {

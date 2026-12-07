@@ -64,7 +64,6 @@ try {
      FROM bsd_archive_events
      WHERE source_id = 'bsd' AND match_status = 'finished'
        AND season_id IS NOT NULL
-       AND present_sections @> ARRAY['stats']::text[]
      ORDER BY league_id, season_id`
   );
   let scannedRecords = 0;

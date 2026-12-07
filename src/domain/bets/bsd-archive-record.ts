@@ -3,6 +3,7 @@ import type { BsdEventCoverageSnapshot } from "./bsd-data-coverage.js";
 export type BsdArchiveSection =
   | "event"
   | "stats"
+  | "playerStats"
   | "lineups"
   | "incidents"
   | "commentary"

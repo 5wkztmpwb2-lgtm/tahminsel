@@ -85,6 +85,54 @@ export function mapBsdArchiveRecordToObservations(record: BsdArchivedEventRecord
     addGoalObservation(awayId, "away", "team_goals_scored", score.away, score.period);
     addGoalObservation(awayId, "away", "team_goals_conceded", score.home, score.period);
   }
+  const playerStats = object(sections.playerStats);
+  if (record.presentSections.includes("playerStats") &&
+      record.sectionFetchStatus?.playerStats?.state === "fetched" &&
+      playerStats && positiveId(playerStats.event_id) === positiveId(record.sourceEventId) &&
+      Array.isArray(playerStats.player_stats)) {
+    const playerRows = playerStats.player_stats.map(object).filter((row): row is JsonObject => row !== null);
+    const playerIdCounts = new Map<string, number>();
+    for (const row of playerRows) {
+      const id = positiveId(row.player_id);
+      if (id) playerIdCounts.set(id, (playerIdCounts.get(id) ?? 0) + 1);
+    }
+    const playerMetrics = [
+      { metric: "player_goals", field: "goals", unit: "goals" },
+      { metric: "player_assists", field: "goal_assist", unit: "assists" },
+      { metric: "player_shots", field: "total_shots", unit: "shots" },
+      { metric: "player_shots_on_target", field: "shots_on_target", unit: "shots" },
+      { metric: "goalkeeper_saves", field: "saves", unit: "saves" },
+      { metric: "player_passes", field: "total_pass", unit: "passes" },
+      { metric: "player_passes_completed", field: "accurate_pass", unit: "passes" },
+      { metric: "player_tackles", field: "total_tackle", unit: "tackles" },
+      { metric: "player_fouls_committed", field: "fouls", unit: "fouls" },
+      { metric: "player_fouls_won", field: "was_fouled", unit: "fouls" },
+      { metric: "player_offsides", field: "total_offside", unit: "offsides" },
+    ] as const;
+    for (const row of playerRows) {
+      const playerId = positiveId(row.player_id);
+      const playerTeamId = positiveId(row.team_id);
+      const minutesPlayed = row.minutes_played;
+      const side: TeamSide | null = playerTeamId === homeId ? "home"
+        : playerTeamId === awayId ? "away" : null;
+      if (!playerId || playerIdCounts.get(playerId) !== 1 || !side ||
+          row.event_id !== undefined && positiveId(row.event_id) !== positiveId(record.sourceEventId) ||
+          !Number.isSafeInteger(minutesPlayed) || Number(minutesPlayed) <= 0) continue;
+      for (const mapping of playerMetrics) {
+        const value = readCount(row, mapping.field);
+        if (value === null) continue;
+        const key = `bsd:event:${record.sourceEventId}:player:${playerId}:${mapping.metric}`;
+        output.push({
+          observationId: key, matchId: `bsd:event:${record.sourceEventId}`,
+          subjectId: playerId, teamSide: side,
+          metricDefinitionId: `bsd-${mapping.metric}-v1`, metric: mapping.metric,
+          value, unit: mapping.unit, period: "full_time",
+          authority: "secondary", completeness: "complete",
+          sourceId: "bsd-archive", evidenceId: key, observedAt,
+        });
+      }
+    }
+  }
   if (!statsRoot) return output;
   const metrics = BSD_STAT_MAPPINGS.filter(mapping =>
     ["corners", "shots", "shots_on_target", "fouls", "offsides", "yellow_cards", "red_cards"].includes(mapping.metric));
