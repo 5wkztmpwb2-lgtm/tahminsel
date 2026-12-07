@@ -43,6 +43,7 @@ export interface VerifiedMatchSquad {
   sourceId: string;
   checkedAt: string;
   status: "confirmed";
+  authority: "official";
 }
 export interface PlayerPerformanceBotOptions {
   generatedAt: string;
@@ -106,7 +107,7 @@ export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: Pl
   const validSquads = (options.squads ?? []).filter(squad => {
     const checked = Date.parse(squad.checkedAt);
     const source = input.sources.find(item => item.sourceId === squad.sourceId);
-    return squad.status === "confirmed" &&
+    return squad.status === "confirmed" && squad.authority === "official" &&
       [input.match.homeTeamId, input.match.awayTeamId].includes(squad.teamId) &&
       squad.playerIds.length > 0 && new Set(squad.playerIds).size === squad.playerIds.length &&
       squad.playerIds.every(id => typeof id === "string" && id.trim().length > 0) &&
