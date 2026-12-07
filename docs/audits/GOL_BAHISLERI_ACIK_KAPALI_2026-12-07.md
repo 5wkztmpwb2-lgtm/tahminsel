@@ -25,6 +25,7 @@ Dal: `v2-clean-start`
 - Kaynak seçim kodu ile görünen Evet/Hayır veya Alt/Üst anlamı doğrulanmıyorsa tahmin üretimi kapalı kalır.
 
 ## Actions kontrolü
-Commit `2184c009cda15f2b7f1ae20513fe19ba4b6bbef` için push ve workflow_dispatch olaylarında eşleşen Actions run bulunmadı. Dalın son run listesinde görünen son üç ilgili kayıt `cad44f7` SHA'sına ait: Verify Tahminsel `startup_failure`; V2 quality gate ve BSD Supabase archive audit `queued`. Üç run için de job listesi boştu. 2184 commit'i için test/typecheck/quality-gate sonucu mevcut değil.
+Commit `a8abf4d94045e1d42d4fdea0a9da4dac1a407e14` için Actions runs sorgusu `total_count: 0` döndürdü; bu SHA üzerinde Verify Tahminsel, Tahminsel V2 quality gate veya BSD Supabase archive audit run'ı ve bunlara ait job kaydı yok. Check-suites sorgusunda yalnızca Supabase Preview check'i var; `completed / skipped` (branch bir Supabase Preview dalıyla ilişkilendirilmemiş). İstenen üç workflow için yeni run başlatılmadı.
+- Önceki `2184c009...` commit'ine ilişkin sonuç da bulunmuyor; başka SHA'daki başarılı koşular bu commit'i doğrulamaz.
 - Bağlı GitHub arayüzü GET/okuma ve dosya yazma işlemlerini sağlıyor; yeni Actions run dispatch işlemi sunmuyor.
 - BSD API kotası kullanılmadı.
