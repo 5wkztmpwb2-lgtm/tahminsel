@@ -93,6 +93,14 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
   if (mapping.line !== undefined && !(market.linePolicy === "european_half" ? isEuropeanHalfLine(mapping.line) : market.linePolicy === "european_handicap" ? isEuropeanHandicapLine(mapping.line) : false)) {
     return { ready: false, reason: "Mapping line must follow the canonical European line policy" };
   }
+  // Goal markets are deliberately restricted to the four supported European
+  // half-goal lines. Other statistical families (for example corners/cards)
+  // retain their own bulletin-provided European half-lines.
+  if (mapping.line !== undefined &&
+      ["goals", "half_goals", "team_goals"].includes(market.family) &&
+      ![0.5, 1.5, 2.5, 3.5].includes(mapping.line)) {
+    return { ready: false, reason: "Goal markets support only 0.5, 1.5, 2.5 and 3.5 European lines" };
+  }
   const dynamic = market.selectionModel !== undefined;
   if (market.selectionModel === "player_selection") {
     if (mapping.line !== undefined || mapping.threshold !== undefined) {
