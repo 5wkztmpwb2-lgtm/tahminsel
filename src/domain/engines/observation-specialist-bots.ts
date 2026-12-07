@@ -156,20 +156,25 @@ function runObservationBot(
   }
   for (const selection of input.selections) {
     if (!supportedMarkets.has(selection.marketId)) continue;
+    const identity = { marketId: selection.marketId, selectionId: selection.selectionId,
+      ...(selection.line !== undefined ? { line: selection.line } : {}),
+      ...(selection.threshold !== undefined ? { threshold: selection.threshold } : {}) };
+    const blockedSelection = (reason: string): ExpertForecast => ({ ...identity, status: "blocked", rationaleCodes: [], sourceIds: [], evidenceIds: [], blockedReason: reason });
+    const insufficientSelection = (reason: string): ExpertForecast => ({ ...identity, status: "insufficient_data", rationaleCodes: [reason], sourceIds: [], evidenceIds: [] });
     if (selection.period === "unknown") {
-      forecasts.push(blocked(selection.marketId, selection.selectionId, "unsupported_settlement_time_scope"));
+      forecasts.push(blockedSelection("unsupported_settlement_time_scope"));
       continue;
     }
     if (model && !model.supportedMarketIds.includes(selection.marketId)) {
-      forecasts.push(blocked(selection.marketId, selection.selectionId, "market_not_supported_by_model"));
+      forecasts.push(blockedSelection("market_not_supported_by_model"));
       continue;
     }
     if (!model || model.calibrationStatus === "unavailable") {
-      forecasts.push(insufficient(selection.marketId, selection.selectionId, "validated_model_unavailable"));
+      forecasts.push(insufficientSelection("validated_model_unavailable"));
       continue;
     }
     if (model.calibrationStatus !== "validated") {
-      forecasts.push(blocked(selection.marketId, selection.selectionId, "model_not_calibrated"));
+      forecasts.push(blockedSelection("model_not_calibrated"));
       continue;
     }
     const kickoffMs = Date.parse(input.match.kickoffAt);
@@ -186,7 +191,7 @@ function runObservationBot(
     const cardRule = CARD_MARKET_RULES[selection.marketId as keyof typeof CARD_MARKET_RULES];
     const expectedMetric = cardRule?.metric ?? STAT_METRIC_BY_MARKET[selection.marketId];
     if (!expectedMetric) {
-      forecasts.push(blocked(selection.marketId, selection.selectionId, "market_metric_mapping_missing"));
+      forecasts.push(blockedSelection("market_metric_mapping_missing"));
       continue;
     }
     const observations = input.observations.filter((item) => {
@@ -244,29 +249,29 @@ function runObservationBot(
       });
     }
     if (acceptedObservations.length === 0) {
-      forecasts.push(insufficient(selection.marketId, selection.selectionId, "no_complete_official_observations"));
+      forecasts.push(insufficientSelection("no_complete_official_observations"));
       continue;
     }
     let prediction: ObservationBotPrediction | null;
     try {
       prediction = model.predict({ match: input.match, selection, observations: acceptedObservations });
     } catch {
-      forecasts.push(blocked(selection.marketId, selection.selectionId, "model_execution_failed"));
+      forecasts.push(blockedSelection("model_execution_failed"));
       continue;
     }
     if (prediction === null) {
-      forecasts.push(insufficient(selection.marketId, selection.selectionId, "model_declined_insufficient_features"));
+      forecasts.push(insufficientSelection("model_declined_insufficient_features"));
       continue;
     }
     const allowedEvidence = new Set(acceptedObservations.map((item) => item.evidenceId));
     const evidenceIds = [...new Set(prediction.evidenceIds)];
     if (evidenceIds.length === 0 || evidenceIds.some((id) => !allowedEvidence.has(id))) {
-      forecasts.push(blocked(selection.marketId, selection.selectionId, "model_evidence_not_in_input"));
+      forecasts.push(blockedSelection("model_evidence_not_in_input"));
       continue;
     }
     const cited = acceptedObservations.filter((item) => evidenceIds.includes(item.evidenceId));
     forecasts.push({
-      marketId: selection.marketId, selectionId: selection.selectionId, status: "priced",
+      ...identity, status: "priced",
       probability: prediction.probability, confidence: prediction.confidence,
       rationaleCodes: prediction.rationaleCodes,
       sourceIds: [...new Set(cited.map((item) => item.sourceId))], evidenceIds,
