@@ -72,6 +72,7 @@ assert.deepEqual(match.sources, ["Maçkolik"]);
 assert.equal(match.odds.providers[0], "Nesine");
 assert.equal(match.odds.markets[0].categoryLabel, "Taraf");
 assert.equal(match.odds.fresh, true);
+assert.equal(match.homeScore, null);
 const espn = feed.matches.find(item => item.id === "espn-3");
 assert.deepEqual(espn.sources, ["ESPN"]);
 assert.equal(espn.fixtureAuthority, "secondary");
