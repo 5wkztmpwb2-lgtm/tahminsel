@@ -167,7 +167,7 @@ export interface PlayerMarketSettlement {
 }
 
 export const MATCH_LEVEL_PLAYER_MARKETS: ReadonlySet<string> = new Set([
-  "three-substitutions-same-time", "halftime-substitution", "any-player-two-plus-assists", "goalkeepers-face-penalty", "direct-red-card",
+  "three-substitutions-same-time", "halftime-substitution", "any-player-two-plus-assists", "goalkeepers-face-penalty", "direct-red-card", "penalty-occurs",
 ]);
 
 const FIRST_XI_ALWAYS_REQUIRED = new Set(["player-combo", "player-special-action"]);
@@ -569,6 +569,13 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
     return settle(missedBeforeGoal, "player_scored_after_missing_penalty_checked");
   }
 
+  if (input.marketId === "penalty-occurs") {
+    const penalties = eligiblePenalties(input);
+    if (!penalties) return output(input, "pending", "complete_official_penalty_events_missing");
+    const regulationPenalties = penalties.filter(event => event.period === "first_half" || event.period === "second_half");
+    return settle(regulationPenalties.length > 0, "official_90_minute_penalty_events_checked", regulationPenalties.length);
+  }
+
   if (input.marketId === "goalkeepers-face-penalty") {
     if (!input.homeGoalkeeperId?.trim() || !input.awayGoalkeeperId?.trim() ||
       input.homeGoalkeeperId === input.awayGoalkeeperId) {
@@ -704,5 +711,5 @@ export const PLAYER_MARKETS_WITH_SETTLEMENT = [
   "player-shots-on-target-and-goals-combo", "player-shots-on-target-and-team-win-combo",
   "player-goals-and-team-win-combo", "player-goals-team-win-and-match-over-combo",
   "goalkeeper-opponent-half-touch", "three-substitutions-same-time", "halftime-substitution",
-  "any-player-two-plus-assists", "player-combo", "player-special-action", "goalkeepers-face-penalty", "direct-red-card",
+  "any-player-two-plus-assists", "player-combo", "player-special-action", "goalkeepers-face-penalty", "direct-red-card", "penalty-occurs",
 ] as const;
