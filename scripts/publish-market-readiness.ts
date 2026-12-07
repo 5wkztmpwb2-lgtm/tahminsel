@@ -32,6 +32,8 @@ const mappedMarketIds = new Set(
 // Include every Nesine-verified catalog market, even when no production label
 // mapping exists yet. This makes verified-but-unmatched markets visible as
 // "missing" instead of silently counting them among markets not offered.
+// Unverified catalog rows remain out of selectable market rows; only the explicit
+// quarantine list below is surfaced as a blocked, non-selectable status row.
 const catalogVerifiedMarketIds = new Set(
   rows.filter((row) => row.catalogVerified).map((row) => row.marketId),
 );
