@@ -10,6 +10,8 @@ on:
       - "src/domain/engines/bot-contracts.ts"
       - "src/domain/engines/observation-specialist-bots.ts"
       - "src/domain/engines/central-decision-engine.ts"
+      - "tests/card-event-observation-adapter.test.ts"
+      - "tests/card-event-reconciliation.test.ts"
       - "tests/observation-specialist-bots.test.ts"
       - "tests/central-decision-engine.test.ts"
       - "tests/bets-catalog.test.ts"
@@ -31,5 +33,5 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - run: npx vitest run tests/observation-specialist-bots.test.ts tests/central-decision-engine.test.ts tests/bets-catalog.test.ts
+      - run: npx vitest run tests/card-event-observation-adapter.test.ts tests/card-event-reconciliation.test.ts tests/observation-specialist-bots.test.ts tests/central-decision-engine.test.ts tests/bets-catalog.test.ts
       - run: npm run typecheck
