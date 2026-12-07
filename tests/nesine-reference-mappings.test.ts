@@ -220,4 +220,17 @@ describe("Nesine official UI reference mappings",()=>{
   expect(getProductionMarketMappingReadiness(["nesine"]).find(row=>row.marketId==="handicap-match-result")?.status).toBe("ready");
  });
 
+ it("maps Nesine full-time, first-half and corner odd/even markets exactly",()=>{
+  const cases:readonly [string,string,string,string][]=[
+   ["Tek / Çift","Tek","total-goals-odd-even","odd"],
+   ["Tek / Çift","Çift","total-goals-odd-even","even"],
+   ["İlk Yarı Tek / Çift","Tek","first-half-score-odd-even","odd"],
+   ["İlk Yarı Tek / Çift","Çift","first-half-score-odd-even","even"],
+   ["Korner Tek / Çift","Tek","corner-odd-even","odd"],
+   ["Korner Tek / Çift","Çift","corner-odd-even","even"]
+  ];
+  for(const [market,selection,marketId,selectionId] of cases) expect(productionRegistry.resolve("nesine",market,selection)).toMatchObject({status:"matched",marketId,selectionId});
+  expect(getProductionMarketMappingReadiness(["nesine"]).filter(row=>["total-goals-odd-even","first-half-score-odd-even","corner-odd-even"].includes(row.marketId)).every(row=>row.status==="ready")).toBe(true);
+ });
+
 });
