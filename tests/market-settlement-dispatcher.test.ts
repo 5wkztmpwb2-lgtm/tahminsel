@@ -1,0 +1,91 @@
+import { describe, expect, it } from "vitest";
+import { settleCanonicalMarketSelection } from "../src/domain/bets/market-settlement-dispatcher.js";
+import type { PlayerMarketSettlementInput } from "../src/domain/bets/player-market-settlement.js";
+
+const score = { halfTimeHome: 1, halfTimeAway: 0, fullTimeHome: 2, fullTimeAway: 1 };
+const scoreEvidence = {
+  matchId: "match-1",
+  sourceId: "official-score-feed",
+  evidenceId: "score-proof-1",
+  authority: "official" as const,
+  checkedAt: "2026-12-08T18:00:00Z",
+};
+
+describe("canonical market settlement dispatcher", () => {
+  it("settles 1X2 from the official full-time score", () => {
+    const result = settleCanonicalMarketSelection({
+      marketId: "match-result", selectionId: "1", matchId: "match-1", score, scoreEvidence,
+    });
+    expect(result).toMatchObject({ status: "won", reason: "official_settlement_rule_evaluated" });
+  });
+
+  it("keeps score markets pending when official score evidence is missing", () => {
+    const result = settleCanonicalMarketSelection({ marketId: "match-result", selectionId: "1", score });
+    expect(result).toMatchObject({ status: "pending", reason: "official_match_score_evidence_missing_or_wrong_match" });
+  });
+
+  it("returns a void result for a drawn draw-no-bet selection", () => {
+    const result = settleCanonicalMarketSelection({
+      marketId: "draw-no-bet", selectionId: "1", matchId: "match-1",
+      score: { halfTimeHome: 0, halfTimeAway: 0, fullTimeHome: 1, fullTimeAway: 1 }, scoreEvidence,
+    });
+    expect(result).toMatchObject({ status: "void", reason: "Draw: stake refunded" });
+  });
+
+  it("settles a verified corners total against the exact published line", () => {
+    const result = settleCanonicalMarketSelection({
+      marketId: "total-corners-over-under",
+      selectionId: "over",
+      line: 8.5,
+      statisticPeriod: "full_time",
+      statistics: {
+        status: "accepted", metric: "corners", definitionId: "official-corners-v1",
+        firstHalf: 4, fullTime: 10, sourceIds: ["official-corners"], confidence: "single_official_source",
+      },
+    });
+    expect(result).toMatchObject({ status: "won", sourceIds: ["official-corners"] });
+  });
+
+  it("does not let a first-half market consume a full-time statistic", () => {
+    const result = settleCanonicalMarketSelection({
+      marketId: "first-half-corners-over-under",
+      selectionId: "over",
+      line: 3.5,
+      statisticPeriod: "full_time",
+      statistics: {
+        status: "accepted", metric: "corners", definitionId: "official-corners-v1",
+        firstHalf: 4, fullTime: 10, sourceIds: ["official-corners"], confidence: "single_official_source",
+      },
+    });
+    expect(result).toMatchObject({ status: "pending", reason: "statistic_definition_period_or_line_mismatch" });
+  });
+
+  it("routes player selections to the match-specific player settlement contract", () => {
+    const player: PlayerMarketSettlementInput = {
+      marketId: "player-to-score", playerId: "player-7", homeTeamId: "home", awayTeamId: "away",
+      playerTeamId: "home", matchStatus: "finished",
+      participation: { playerId: "player-7", appeared: true, minutesPlayed: 90 },
+      goals: [{ id: "goal-1", playerId: "player-7", ownGoal: false, minute: 50, period: "second_half", sequence: 1 }],
+      goalsComplete: true,
+      evidence: { authority: "official", sourceId: "official-player-feed", evidenceId: "player-proof-1", checkedAt: "2026-12-08T18:00:00Z" },
+    };
+    const result = settleCanonicalMarketSelection({
+      marketId: "player-to-score", selectionId: "player-7", player,
+    });
+    expect(result).toMatchObject({ status: "won", reason: "player_goal_event_checked" });
+  });
+
+  it("rejects a player selection identity that does not match the requested selection", () => {
+    const player: PlayerMarketSettlementInput = {
+      marketId: "player-to-score", playerId: "player-7", homeTeamId: "home", awayTeamId: "away",
+      playerTeamId: "home", matchStatus: "finished",
+      participation: { playerId: "player-7", appeared: true, minutesPlayed: 90 },
+      goals: [], goalsComplete: true,
+      evidence: { authority: "official", sourceId: "official-player-feed", evidenceId: "player-proof-2", checkedAt: "2026-12-08T18:00:00Z" },
+    };
+    const result = settleCanonicalMarketSelection({
+      marketId: "player-to-score", selectionId: "player-8", player,
+    });
+    expect(result).toMatchObject({ status: "unsupported", reason: "player_selection_identity_mismatch" });
+  });
+});
