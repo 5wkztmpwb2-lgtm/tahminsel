@@ -51,6 +51,39 @@ describe("Nesine Taraf market readiness", () => {
     }
   });
 
+
+  it("maps every source selection for the five meaning-verified Taraf markets", () => {
+    const registry = createProductionBettingMappingRegistry();
+    const cases: readonly [string, string, string, string][] = [
+      ["Hangi Takım Tur Atlar", "Ev Sahibi Takım", "which-team-advances", "home"],
+      ["Hangi Takım Tur Atlar", "Deplasman Takım", "which-team-advances", "away"],
+      ["Hangi Takım Tur Atlar?", "Ev Sahibi Takım", "which-team-advances", "home"],
+      ["Hangi Takım Tur Atlar?", "Deplasman Takım", "which-team-advances", "away"],
+      ["Hangi Takım Kaç Farkla Kazanır?", "Ev. 3+", "winning-margin", "home-3-plus"],
+      ["Hangi Takım Kaç Farkla Kazanır?", "Ev. 2", "winning-margin", "home-2"],
+      ["Hangi Takım Kaç Farkla Kazanır?", "Ev. 1", "winning-margin", "home-1"],
+      ["Hangi Takım Kaç Farkla Kazanır?", "0", "winning-margin", "X"],
+      ["Hangi Takım Kaç Farkla Kazanır?", "Dep. 1", "winning-margin", "away-1"],
+      ["Hangi Takım Kaç Farkla Kazanır?", "Dep. 2", "winning-margin", "away-2"],
+      ["Hangi Takım Kaç Farkla Kazanır?", "Dep. 3+", "winning-margin", "away-3-plus"],
+      ["Maç Sonucuna Nasıl Ulaşılır", "Ev Sahibi Normal Sürede", "match-result-method", "home-regular"],
+      ["Maç Sonucuna Nasıl Ulaşılır", "Ev Sahibi Uzatmalarda", "match-result-method", "home-extra-time"],
+      ["Maç Sonucuna Nasıl Ulaşılır", "Ev Sahibi Penaltılarla", "match-result-method", "home-penalties"],
+      ["Maç Sonucuna Nasıl Ulaşılır", "Deplasman Normal Sürede", "match-result-method", "away-regular"],
+      ["Maç Sonucuna Nasıl Ulaşılır", "Deplasman Uzatmalarda", "match-result-method", "away-extra-time"],
+      ["Maç Sonucuna Nasıl Ulaşılır", "Deplasman Penaltılarla", "match-result-method", "away-penalties"],
+      ["Uzatma Devrelerinin Sonucu", "1", "extra-time-result", "1"],
+      ["Uzatma Devrelerinin Sonucu", "0", "extra-time-result", "X"],
+      ["Uzatma Devrelerinin Sonucu", "X", "extra-time-result", "X"],
+      ["Uzatma Devrelerinin Sonucu", "2", "extra-time-result", "2"],
+      ["Seri Penaltı Atışlarını Hangi Takım Kazanır", "Ev Sahibi", "penalty-shootout-winner", "home"],
+      ["Seri Penaltı Atışlarını Hangi Takım Kazanır", "Deplasman", "penalty-shootout-winner", "away"],
+    ];
+    for (const [market, selection, marketId, selectionId] of cases) {
+      expect(registry.resolve("nesine", market, selection)).toMatchObject({ status: "matched", marketId, selectionId });
+    }
+  });
+
   it("maps every selection in the three previously missing Taraf markets", () => {
     const registry = createProductionBettingMappingRegistry();
     const cases: readonly [string, string, string, string][] = [
