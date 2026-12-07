@@ -218,6 +218,7 @@ const unknownMarketGroups = [...unknown.values()].reduce((groups, row) => {
   if (row.line !== undefined) group.lines.add(String(row.line));
   return groups;
 }, new Map<string, { rawMarketName: string; selections: Set<string>; reasons: Set<string>; lines: Set<string> }>());
+// Preserve unique raw source labels so unresolved selections can be classified without guessing.
 const unknownMarketSummary = [...unknownMarketGroups.values()].map(group => ({
   rawMarketName: group.rawMarketName,
   selectionCount: group.selections.size,
