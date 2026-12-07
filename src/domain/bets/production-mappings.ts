@@ -32,12 +32,32 @@ const nesineRulesEvidence = [{
   notes: "Official Nesine football rules: first-half total goals; three-way handicap result supports whole-number and decimal handicap lines, with the adjusted score deciding 1/X/2; total cards with yellow=1 and red/double-yellow red=2; total corners by match/half with unused corners excluded and repeated corners counted once; most-corners team and tie settlement."
 }];
 
+const nesineOfficialBothHalvesBttsPageEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: "https://www.nesine.com/iddaa/futbol?code=3356109",
+  checkedAt: "2026-12-08T20:00:00Z",
+  notes: "Official Nesine football program displays the exact 1st-half/2nd-half BTTS market and the four Evet/Evet, Evet/Hayır, Hayır/Evet, Hayır/Hayır selections."
+}];
+const nesineOfficialPenaltyPageEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: "https://www.nesine.com/iddaa/futbol?code=3356813",
+  checkedAt: "2026-12-08T20:00:00Z",
+  notes: "Official Nesine football program displays Penaltı Olur Mu? with Evet and Hayır outcomes; official game plan Article 36 defines the settlement period and unused-penalty exclusion."
+}];
+const nesineOfficialTotalCardsPageEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: "https://www.nesine.com/iddaa/futbol?code=2180290",
+  checkedAt: "2026-12-08T20:00:00Z",
+  notes: "Official Nesine football program lists Toplam Kart Sayısı Alt / Üst. Official game plan Article 34 defines yellow=1 and red/double-yellow red=2 card counting, excluding non-playing personnel and post-match cards."
+}];
+
 function nesineMapping(
   rawMarketName: string,
   rawSelectionName: string,
   marketId: string,
   selectionId: string,
   line?: number,
+  extraEvidence: SourceMarketLabel["evidence"] = [],
 ): SourceMarketLabel {
   return {
     bookmaker: "nesine",
@@ -46,7 +66,7 @@ function nesineMapping(
     marketId,
     selectionId,
     verification: "verified",
-    evidence: [...nesineLiveFeedEvidence, ...nesineRulesEvidence],
+    evidence: [...nesineLiveFeedEvidence, ...nesineRulesEvidence, ...extraEvidence],
     ...(line !== undefined ? { line } : {}),
   };
 }
@@ -73,10 +93,14 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("2. Yarı Karşılıklı Gol", "Yok", "second-half-btts", "no"),
 
   // First-half / second-half BTTS combination.
-  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Evet", "first-second-half-btts-combination", "yes-yes"),
-  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Hayır", "first-second-half-btts-combination", "yes-no"),
-  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Evet", "first-second-half-btts-combination", "no-yes"),
-  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Hayır", "first-second-half-btts-combination", "no-no"),
+  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Evet", "both-halves-btts", "yes-yes", undefined, nesineOfficialBothHalvesBttsPageEvidence),
+  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Hayır", "both-halves-btts", "yes-no", undefined, nesineOfficialBothHalvesBttsPageEvidence),
+  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Evet", "both-halves-btts", "no-yes", undefined, nesineOfficialBothHalvesBttsPageEvidence),
+  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Hayır", "both-halves-btts", "no-no", undefined, nesineOfficialBothHalvesBttsPageEvidence),
+  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Evet", "both-halves-btts", "yes-yes"),
+  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Hayır", "both-halves-btts", "yes-no"),
+  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Evet", "both-halves-btts", "no-yes"),
+  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Hayır", "both-halves-btts", "no-no"),
 
   // Each team to score in both halves.
   nesineMapping("Ev Sahibi İki Yarıda da Gol", "Atar", "home-team-scores-both-halves", "yes"),
@@ -241,6 +265,10 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Deplasman Gol Yemez", "Hayır", "away-full_time-clean-sheet", "no"),
   nesineMapping("Kırmızı Kart", "Var", "red-card-occurs", "yes"),
   nesineMapping("Kırmızı Kart", "Yok", "red-card-occurs", "no"),
+  nesineMapping("Penaltı Olur Mu?", "Evet", "penalty-occurs", "yes", undefined, nesineOfficialPenaltyPageEvidence),
+  nesineMapping("Penaltı Olur Mu?", "Hayır", "penalty-occurs", "no", undefined, nesineOfficialPenaltyPageEvidence),
+  nesineMapping("Toplam Kart Sayısı Alt / Üst", "Alt", "total-cards-over-under", "under", undefined, nesineOfficialTotalCardsPageEvidence),
+  nesineMapping("Toplam Kart Sayısı Alt / Üst", "Üst", "total-cards-over-under", "over", undefined, nesineOfficialTotalCardsPageEvidence),
 
   // European three-way handicap result; all observed lines are whole numbers.
   nesineMapping("Handikaplı Maç Sonucu", "HMS 1", "handicap-match-result", "1", -1),
