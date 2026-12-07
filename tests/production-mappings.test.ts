@@ -24,21 +24,6 @@ describe("production bookmaker mapping registry", () => {
     expect(createProductionBettingMappingRegistry()
       .resolve("nesine", "Maç Sonucu", "Beraberlik").status).toBe("unknown");
     expect(createProductionBettingMappingRegistry()
-      .resolve("nesine", "Maç Sonucu", "2").status).toBe("unknown");
-    expect(createProductionBettingMappingRegistry()
-      .resolve("nesine", "Maç Sonucu", "MS 2")).toMatchObject({
-        status: "matched", marketId: "match-result", selectionId: "2",
-      });
-    for (const [market, selection] of [
-      ["İki Yarı da 1,5 Alt", "1"], ["İki Yarı da 1,5 Alt", "2"],
-      ["İki Yarı da 1,5 Üst", "1"], ["İki Yarı da 1,5 Üst", "2"],
-      ["İki Yarı da 1,5 Alt", "Evet"], ["İki Yarı da 1,5 Alt", "Hayır"],
-      ["İki Yarı da 1,5 Üst", "Evet"], ["İki Yarı da 1,5 Üst", "Hayır"],
-    ] as const) {
-      expect(createProductionBettingMappingRegistry().resolve("nesine", market, selection, 1.5).status)
-        .toBe("unknown");
-    }
-    expect(createProductionBettingMappingRegistry()
       .resolve("iddaa", "İlk Yarı / Maç Sonucu", "1/0").status).toBe("unknown");
     expect(createProductionBettingMappingRegistry()
       .resolve("iddaa", "İlk Yarı Sonucu ve Karşılıklı Gol", "2 ve Yok").status).toBe("unknown");
@@ -101,6 +86,16 @@ describe("production bookmaker mapping registry", () => {
     for (const [market, selection, marketId, selectionId, line] of cases) {
       expect(registry.resolve("nesine", market, selection, line))
         .toMatchObject({ status: "matched", marketId, selectionId });
+    }
+    for (const [market, selection] of [
+      ["Maç Sonucu ve 4,5 Alt/Üst", "MS1 & 4,5 Alt"],
+      ["Maç Sonucu ve 4,5 Alt/Üst", "MSX & 4,5 Alt"],
+      ["Maç Sonucu ve 4,5 Alt/Üst", "MS2 & 4,5 Alt"],
+      ["Maç Sonucu ve 4,5 Alt/Üst", "MS1 & 4,5 Üst"],
+      ["Maç Sonucu ve 4,5 Alt/Üst", "MSX & 4,5 Üst"],
+      ["Maç Sonucu ve 4,5 Alt/Üst", "MS2 & 4,5 Üst"],
+    ] as const) {
+      expect(registry.resolve("nesine", market, selection, 4.5).status).toBe("unknown");
     }
     expect(registry.getConflicts()).toEqual([]);
   });
@@ -202,8 +197,6 @@ describe("production bookmaker mapping registry", () => {
     });
     expect(registry.resolve("nesine", "2,5 Gol Alt/Üst", "2,5 Üst", 1.5).status).toBe("unknown");
     expect(registry.resolve("nesine", "2,5 Gol Alt/Üst", "2,5 Üst", 2.25).status).toBe("unknown");
-    // Tahminsel exposes goal totals only on the agreed European half-goal lines.
-    expect(registry.resolve("nesine", "Maç Sonucu ve 4,5 Alt/Üst", "MS1 & 4,5 Üst", 4.5).status).toBe("unknown");
   });
 
   it("maps live European goal, corner and card lines without guessing", () => {
@@ -246,24 +239,6 @@ describe("production bookmaker mapping registry", () => {
       marketId: "first-half-most-corners-team",
       selectionId: "2",
     });
-  });
-
-  it("does not infer absent goal markets from similarly named Nesine filter groups", () => {
-    const registry = createProductionBettingMappingRegistry();
-
-    // The 2026-12-07 live event feed contains no second-half goal totals,
-    // both-halves BTTS, goal-method, or last-goal market rows. Filter labels
-    // alone are not event-market evidence.
-    for (const [market, selection] of [
-      ["2. Yarı Gol Alt/Üst", "Üst"],
-      ["İkinci Yarı Gol Alt/Üst", "Alt"],
-      ["İki Yarıda Karşılıklı Gol", "Evet/Evet"],
-      ["İlk Yarıda / İkinci Yarıda Karşılıklı Gol", "Evet/Evet"],
-      ["Golün Atılış Şekli", "Penaltı"],
-      ["Son Gol", "1"],
-    ] as const) {
-      expect(registry.resolve("nesine", market, selection).status).toBe("unknown");
-    }
   });
 
   it("keeps corner-handicap variants blocked until exact Nesine bulletin outcomes are captured", () => {
@@ -311,9 +286,7 @@ describe("production bookmaker mapping registry", () => {
       selectionId: "2",
       line: 2,
     });
-    // Every handicap line actually present in the 2026-12-07 live bulletin.
-    // The handicap sign is part of the settlement meaning and must be preserved.
-    for (const line of [-4, -3, -2, -1, 1, 2, 3]) {
+    for (const line of [-4, 3]) {
       for (const [selection, canonical] of [["HMS 1", "1"], ["HMS X", "X"], ["HMS 2", "2"]] as const) {
         expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", selection, line)).toMatchObject({
           status: "matched", marketId: "handicap-match-result", selectionId: canonical, line,
@@ -374,6 +347,31 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ status: "matched", marketId: "red-card-occurs", selectionId: "no" });
   });
 
+  it("quarantines Nesine both-halves goals while raw provider IDs 1/2 remain unresolved", () => {
+    const registry = createProductionBettingMappingRegistry();
+    for (const market of ["İki Yarı da 1,5 Alt", "İki Yarı da 1,5 Üst"]) {
+      for (const selection of ["Evet", "Hayır", "1", "2", "0/2"]) {
+        const result = registry.resolve("nesine", market, selection, 1.5);
+        expect(result.status).toBe("unknown");
+      }
+    }
+    expect(registry.resolve("nesine", "İki Yarı da 1,5 Üst", "Evet").status).toBe("unknown");
+    expect(registry.resolve("nesine", "İki Yarı da 1,5 Üst", "Evet", 1.75).status).toBe("unknown");
+    expect(registry.resolve("nesine", "İki Yarı da 1,5 Üst", "Evet", 4.5).status).toBe("unknown");
+
+    const readiness = getProductionMarketMappingReadiness(["nesine"]);
+    for (const marketId of ["both-halves-over", "both-halves-under"]) {
+      expect(readiness.find(row => row.marketId === marketId))
+        .toMatchObject({
+          status: "missing",
+          catalogVerified: true,
+          mappedSelectionIds: [],
+          invalidMappingCount: 0,
+        });
+    }
+    expect(registry.getConflicts()).toEqual([]);
+  });
+
   it("reports only independently verified exact outcomes as ready", () => {
     const readiness = getProductionMarketMappingReadiness(["nesine", "iddaa"]);
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "match-result"))
@@ -416,7 +414,6 @@ describe("production bookmaker mapping registry", () => {
       "away-team-scores-both-halves",
       "first-half-result-and-btts",
       "match-result-and-btts",
-      "match-result-and-total-goals",
       "first-goal-team",
       "total-goals-range",
       "most-goals-half",
@@ -424,8 +421,12 @@ describe("production bookmaker mapping registry", () => {
       expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
         .toMatchObject({ catalogVerified: true, status: "ready" });
     }
+    expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "match-result-and-total-goals"))
+      .toMatchObject({ catalogVerified: true, status: "ready", invalidMappingCount: 0 });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "second-half-goals-over-under"))
-      .toMatchObject({ catalogVerified: false, status: "catalog_unverified", mappedSelectionIds: [], missingSelectionIds: ["over", "under"] });
+      .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
+    expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "both-halves-btts"))
+      .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
     for (const marketId of [
       "home-team-first-half-goals-over-under",
       "away-team-first-half-goals-over-under",

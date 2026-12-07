@@ -1,0 +1,26 @@
+name: Goal market quality gate
+
+on:
+  push:
+    branches: ["integration/goal-market-safety-v2-20261207"]
+  pull_request:
+    branches: ["v2-clean-start"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: goal-market-quality-v2-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typecheck-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run typecheck
+      - run: npm test
