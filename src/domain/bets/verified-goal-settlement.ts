@@ -4,7 +4,9 @@ import {
   settleFirstOrLastGoalTeamAndPeriod,
   settleTeamGoalsOverUnder,
   settleTeamToScore,
-  settleTeamCleanSheet
+  settleTeamCleanSheet,
+  settleTeamHalfGoalPattern,
+  settleTeamGoalBand
 } from "./numeric-settlement.js";
 import type {
   FirstLastGoalKind,
@@ -13,7 +15,10 @@ import type {
   GoalScoringSide,
   TeamGoalCountPeriod,
   OverUnderSide,
-  YesNoSelection
+  YesNoSelection,
+  TeamHalfGoalMetric,
+  TeamHalfGoalPattern,
+  TeamGoalBand
 } from "./numeric-settlement.js";
 
 export type VerifiedGoalSettlement =
@@ -86,4 +91,25 @@ export function settleVerifiedTeamCleanSheet(
   const checked = verifiedEvents(reconciliation);
   if (!checked.ok) return checked.result;
   return finish(settleTeamCleanSheet(checked.events.events, team, period, selection), checked.events);
+}
+
+
+/** First/second-half team goal patterns are settled in fixed chronological order. */
+export function settleVerifiedTeamHalfGoalPattern(
+  reconciliation: GoalEventReconciliation, team: GoalScoringSide, metric: TeamHalfGoalMetric,
+  selection: TeamHalfGoalPattern
+): VerifiedGoalSettlement {
+  const checked = verifiedEvents(reconciliation);
+  if (!checked.ok) return checked.result;
+  return finish(settleTeamHalfGoalPattern(checked.events.events, team, metric, selection), checked.events);
+}
+
+/** Team goal bands use exact buckets; 4_plus means four or more goals. */
+export function settleVerifiedTeamGoalBand(
+  reconciliation: GoalEventReconciliation, team: GoalScoringSide, period: TeamGoalCountPeriod,
+  selection: TeamGoalBand
+): VerifiedGoalSettlement {
+  const checked = verifiedEvents(reconciliation);
+  if (!checked.ok) return checked.result;
+  return finish(settleTeamGoalBand(checked.events.events, team, period, selection), checked.events);
 }
