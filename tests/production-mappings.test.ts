@@ -24,6 +24,10 @@ describe("production bookmaker mapping registry", () => {
       .resolve("nesine", "Maç Sonucu", "Beraberlik").status).toBe("unknown");
     expect(createProductionBettingMappingRegistry()
       .resolve("iddaa", "İlk Yarı / Maç Sonucu", "1/0").status).toBe("unknown");
+    expect(createProductionBettingMappingRegistry()
+      .resolve("iddaa", "İlk Yarı Sonucu ve Karşılıklı Gol", "2 ve Yok").status).toBe("unknown");
+    expect(createProductionBettingMappingRegistry()
+      .resolve("nesine", "1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y X & Var").status).toBe("unknown");
   });
 
   it("resolves exact first-half/full-time and combined market meanings", () => {
