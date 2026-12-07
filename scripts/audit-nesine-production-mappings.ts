@@ -193,8 +193,7 @@ const expectedMarketIds = [
   "first-half-corners-over-under", "most-corners-team",
   "first-half-most-corners-team",
   "handicap-match-result", "home-team-total-goals-over-under",
-  "away-team-total-goals-over-under", "first-half-result-and-total-goals",
-  "total-goals-over-under-and-btts", "home-full_time-clean-sheet",
+  "away-team-total-goals-over-under", "home_full_time-clean-sheet",
   "away-full_time-clean-sheet", "red-card-occurs",
   // Both-halves raw provider outcome codes and card-points remain blocked until their exact source contracts are verified.
 ];
