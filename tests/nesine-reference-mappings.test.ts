@@ -1,6 +1,7 @@
 import {describe,expect,it} from "vitest";
 import {BettingMappingRegistry,INITIAL_MARKET_CATALOG} from "../src/domain/bets/index.js";
 import {NESINE_REFERENCE_MAPPINGS} from "./fixtures/nesine-reference-mappings.js";
+import {createProductionBettingMappingRegistry,PRODUCTION_SOURCE_MARKET_MAPPINGS} from "../src/domain/bets/production-mappings.js";
 
 const registry=new BettingMappingRegistry(NESINE_REFERENCE_MAPPINGS,INITIAL_MARKET_CATALOG);
 
@@ -72,6 +73,15 @@ describe("Nesine official UI reference mappings",()=>{
   expect(registry.resolve("nesine","İlk Yarı / Maç Sonucu","1/X").status).toBe("unknown");
   expect(registry.resolve("nesine","Çifte Şans","1/0").status).toBe("unknown");
   expect(registry.resolve("nesine","Maç Sonucu","3").status).toBe("unknown");
+ });
+ it("enables only verified Nesine production markets and resolves 0/X aliases",()=>{
+  const production=createProductionBettingMappingRegistry();
+  expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.length).toBeGreaterThan(0);
+  expect(production.resolve("nesine","Maç Sonucu","0")).toMatchObject({status:"matched",marketId:"match-result",selectionId:"X"});
+  expect(production.resolve("nesine","İlk Yarı/Maç Sonucu","0/0")).toMatchObject({status:"matched",marketId:"half-time-full-time",selectionId:"X-X"});
+  expect(production.resolve("nesine","1. Yarı Sonucu","1.Y 0")).toMatchObject({status:"matched",marketId:"first-half-result",selectionId:"X"});
+  expect(production.resolve("nesine","Maç Sonucu","3").status).toBe("unknown");
+  expect(production.resolve("nesine","İlk Yarı Sonucu ve İlk Yarı Karşılıklı Gol","1 ve Var").status).toBe("unknown");
  });
  it("keeps reference mappings outside the production registry",()=>{
   expect(registry.resolve("iddaa","Maç Sonucu","1").status).toBe("unknown");
