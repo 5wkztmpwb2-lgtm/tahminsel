@@ -252,4 +252,12 @@ describe("Nesine official UI reference mappings",()=>{
   expect(getProductionMarketMappingReadiness(["nesine"]).filter(row=>["first-half-score","match-score"].includes(row.marketId)).every(row=>row.status==="ready")).toBe(true);
  });
 
+ it("maps Nesine result-and-goals combinations at each published European line",()=>{
+  for(const line of [2.5,3.5,4.5]){
+   const raw=`Maç Sonucu ve ${String(line).replace(".",",")} Alt/Üst`;
+   const cases:readonly [string,string][]=[["MS1 & Alt","1-under"],["MSX & Alt","X-under"],["MS2 & Alt","2-under"],["MS1 & Üst","1-over"],["MSX & Üst","X-over"],["MS2 & Üst","2-over"]];
+   for(const [selection,selectionId] of cases) expect(productionRegistry.resolve("nesine",raw,selection,line)).toMatchObject({status:"matched",marketId:"match-result-and-total-goals",selectionId,line});
+  }
+ });
+
 });
