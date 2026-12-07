@@ -103,9 +103,10 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
       return { ready: false, reason: "Over/under line mappings require a European half line and no separate threshold" };
     }
   } else if (market.selectionModel === "handicap_result") {
-    if (mapping.threshold !== undefined || mapping.line === undefined || market.linePolicy !== "european_handicap" ||
+    if (mapping.threshold !== undefined || market.linePolicy !== "european_handicap" ||
         !["1", "X", "2"].includes(mapping.selectionId) ||
-        (mapping.selectionId === "X" && !Number.isInteger(mapping.line))) {
+        (mapping.line !== undefined && !isEuropeanHandicapLine(mapping.line)) ||
+        (mapping.selectionId === "X" && mapping.line !== undefined && !Number.isInteger(mapping.line))) {
       return { ready: false, reason: "Handicap result mappings require an integer/half handicap; draw is unavailable on half lines" };
     }
   } else if (dynamic) {
