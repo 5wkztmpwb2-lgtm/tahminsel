@@ -3,7 +3,7 @@ import type { SourceMarketLabel } from "./types.js";
 const nesineEvidence = [{
   bookmaker: "nesine" as const,
   sourceUrl: "https://www.nesine.com/iddaa/futbol",
-  checkedAt: "2026-12-07T03:10:00Z",
+  checkedAt: "2026-12-05T00:00:00Z",
   notes: "Nesine resmî futbol programındaki tam market ve seçim etiketleri; beraberlik 0/X kaynak gösterimleri aynı kanonik X kimliğine bağlanır."
 }];
 
