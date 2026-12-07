@@ -97,6 +97,19 @@ export interface PlayerMatchStatistics {
   outside_box_shots_on_target?: number;
 }
 
+export interface PlayerComboCondition {
+  metric: keyof PlayerMatchStatistics;
+  minimum: number;
+}
+export interface PlayerSpecialActionObservation {
+  matchId: string;
+  playerId: string;
+  actionCode: string;
+  count: number;
+  sourceId: string;
+  evidenceId: string;
+}
+
 export interface PlayerMarketSettlementInput {
   matchId: string;
   marketId: string;
@@ -121,6 +134,9 @@ export interface PlayerMarketSettlementInput {
   touchesComplete?: boolean;
   substitutions?: readonly PlayerSubstitutionEvent[];
   substitutionsComplete?: boolean;
+  comboConditions?: readonly PlayerComboCondition[];
+  specialAction?: PlayerSpecialActionObservation;
+  expectedSpecialActionCode?: string;
   playerRole?: "goalkeeper" | "outfield";
   secondaryPlayerId?: string;
   playerOfMatchId?: string;
@@ -479,6 +495,40 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
     return settle(maximum >= 2, "official_any_player_two_assists_checked", maximum);
   }
 
+  if (input.marketId === "player-combo") {
+    const conditions = input.comboConditions;
+    if (!conditions || conditions.length < 2 || conditions.length > 5 ||
+      !input.statisticsComplete || !input.statistics) {
+      return output(input, "pending", "complete_published_player_combo_conditions_and_stats_missing");
+    }
+    const seen = new Set<keyof PlayerMatchStatistics>();
+    const valid = conditions.every(condition => {
+      if (!condition || !Object.prototype.hasOwnProperty.call(input.statistics!, condition.metric) ||
+        seen.has(condition.metric) || !Number.isInteger(condition.minimum) || condition.minimum < 0) return false;
+      seen.add(condition.metric);
+      const value = input.statistics![condition.metric];
+      return value !== undefined && Number.isFinite(value) && value >= 0;
+    });
+    if (!valid) return output(input, "pending", "invalid_or_incomplete_published_player_combo_conditions");
+    const passed = conditions.every(condition => input.statistics![condition.metric]! >= condition.minimum);
+    return settle(passed, "all_published_player_combo_conditions_checked",
+      conditions.filter(condition => input.statistics![condition.metric]! >= condition.minimum).length);
+  }
+
+  if (input.marketId === "player-special-action") {
+    const action = input.specialAction;
+    if (!input.expectedSpecialActionCode?.trim() || !action ||
+      action.matchId !== input.matchId || action.playerId !== input.playerId ||
+      action.actionCode !== input.expectedSpecialActionCode || !action.sourceId?.trim() ||
+      !action.evidenceId?.trim() || !Number.isInteger(action.count) || action.count < 0) {
+      return output(input, "pending", "official_player_special_action_code_or_observation_missing");
+    }
+    if (!Number.isInteger(input.threshold) || input.threshold! < 0) {
+      return output(input, "pending", "published_player_special_action_threshold_missing");
+    }
+    return settle(action.count >= input.threshold!, "official_player_special_action_threshold_checked", action.count);
+  }
+
   if (input.marketId === "goalkeeper-opponent-half-touch") {
     if (input.playerRole !== "goalkeeper") return output(input, "pending", "official_goalkeeper_role_missing_or_mismatched");
     if (!input.touches || input.touchesComplete !== true) return output(input, "pending", "complete_official_player_touch_events_missing");
@@ -623,5 +673,5 @@ export const PLAYER_MARKETS_WITH_SETTLEMENT = [
   "player-shots-on-target-and-goals-combo", "player-shots-on-target-and-team-win-combo",
   "player-goals-and-team-win-combo", "player-goals-team-win-and-match-over-combo",
   "goalkeeper-opponent-half-touch", "three-substitutions-same-time", "halftime-substitution",
-  "any-player-two-plus-assists",
+  "any-player-two-plus-assists", "player-combo", "player-special-action",
 ] as const;
