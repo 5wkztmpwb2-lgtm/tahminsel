@@ -5,8 +5,9 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
 
 /**
  * Production-only mappings promoted from the 2026-12-07 live Nesine football
- * bulletin capture. Only exact raw market/selection labels observed in the
- * official feed are included. Test fixtures are never imported here.
+ * bulletin capture and official football rulebook. Only exact raw labels
+ * observed in the official feed and backed by Nesine settlement evidence are
+ * included. Test fixtures are never imported here.
  *
  * The mapping gate still requires verified bookmaker-specific catalog and
  * outcome evidence; unsupported markets and unobserved labels remain closed.
@@ -16,6 +17,13 @@ const nesineLiveFeedEvidence = [{
   sourceUrl: "https://www.nesine.com/iddaa/futbol",
   checkedAt: "2026-12-07T01:39:07Z",
   notes: "Exact raw market and selection labels captured from the official live Nesine football bulletin and resolved with its official outcome-group filters; no BSD or Supabase data was used for this mapping capture."
+}];
+
+const nesineRulesEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: "https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf",
+  checkedAt: "2026-12-07T01:44:00Z",
+  notes: "Official Nesine football rules: first-half total goals; total cards with yellow=1 and red/double-yellow red=2; total corners by match/half with unused corners excluded and repeated corners counted once; most-corners team and tie settlement."
 }];
 
 function nesineMapping(
@@ -32,7 +40,7 @@ function nesineMapping(
     marketId,
     selectionId,
     verification: "verified",
-    evidence: nesineLiveFeedEvidence,
+    evidence: [...nesineLiveFeedEvidence, ...nesineRulesEvidence],
     ...(line !== undefined ? { line } : {}),
   };
 }
@@ -96,6 +104,54 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("En Çok Gol Olacak Yarı", "1.Y", "most-goals-half", "first_half"),
   nesineMapping("En Çok Gol Olacak Yarı", "Eşit", "most-goals-half", "equal"),
   nesineMapping("En Çok Gol Olacak Yarı", "2.Y", "most-goals-half", "second_half"),
+
+  // First-half total goals, verified against the official first-half rule.
+  nesineMapping("1. Yarı 1,5 Gol Alt/Üst", "1.Y 1,5 Alt", "first-half-goals-over-under", "under", 1.5),
+  nesineMapping("1. Yarı 1,5 Gol Alt/Üst", "1.Y 1,5 Üst", "first-half-goals-over-under", "over", 1.5),
+
+  // Total corners: only observed European half-lines are promoted.
+  nesineMapping("Korner Alt/Üst", "Alt", "total-corners-over-under", "under", 7.5),
+  nesineMapping("Korner Alt/Üst", "Üst", "total-corners-over-under", "over", 7.5),
+  nesineMapping("Korner Alt/Üst", "Alt", "total-corners-over-under", "under", 8.5),
+  nesineMapping("Korner Alt/Üst", "Üst", "total-corners-over-under", "over", 8.5),
+  nesineMapping("Korner Alt/Üst", "Alt", "total-corners-over-under", "under", 9.5),
+  nesineMapping("Korner Alt/Üst", "Üst", "total-corners-over-under", "over", 9.5),
+  nesineMapping("Korner Alt/Üst", "Alt", "total-corners-over-under", "under", 10.5),
+  nesineMapping("Korner Alt/Üst", "Üst", "total-corners-over-under", "over", 10.5),
+  nesineMapping("Korner Alt/Üst", "Alt", "total-corners-over-under", "under", 11.5),
+  nesineMapping("Korner Alt/Üst", "Üst", "total-corners-over-under", "over", 11.5),
+  nesineMapping("Korner Alt/Üst", "Alt", "total-corners-over-under", "under", 12.5),
+  nesineMapping("Korner Alt/Üst", "Üst", "total-corners-over-under", "over", 12.5),
+
+  // First-half total corners.
+  nesineMapping("1. Yarı Korner Alt/Üst", "Alt", "first-half-corners-over-under", "under", 3.5),
+  nesineMapping("1. Yarı Korner Alt/Üst", "Üst", "first-half-corners-over-under", "over", 3.5),
+  nesineMapping("1. Yarı Korner Alt/Üst", "Alt", "first-half-corners-over-under", "under", 4.5),
+  nesineMapping("1. Yarı Korner Alt/Üst", "Üst", "first-half-corners-over-under", "over", 4.5),
+  nesineMapping("1. Yarı Korner Alt/Üst", "Alt", "first-half-corners-over-under", "under", 5.5),
+  nesineMapping("1. Yarı Korner Alt/Üst", "Üst", "first-half-corners-over-under", "over", 5.5),
+
+  // Most corners: the official rules define ties as a draw.
+  nesineMapping("En Çok Korner", "Ev.", "most-corners-team", "1"),
+  nesineMapping("En Çok Korner", "X", "most-corners-team", "X"),
+  nesineMapping("En Çok Korner", "Dep.", "most-corners-team", "2"),
+  nesineMapping("1. Yarı En Çok Korner", "Ev.", "first-half-most-corners-team", "1"),
+  nesineMapping("1. Yarı En Çok Korner", "X", "first-half-most-corners-team", "X"),
+  nesineMapping("1. Yarı En Çok Korner", "Dep.", "first-half-most-corners-team", "2"),
+
+  // Total card points: the rulebook counts yellow=1 and red=2.
+  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-cards-over-under", "under", 1.5),
+  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-cards-over-under", "over", 1.5),
+  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-cards-over-under", "under", 2.5),
+  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-cards-over-under", "over", 2.5),
+  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-cards-over-under", "under", 3.5),
+  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-cards-over-under", "over", 3.5),
+  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-cards-over-under", "under", 4.5),
+  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-cards-over-under", "over", 4.5),
+  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-cards-over-under", "under", 5.5),
+  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-cards-over-under", "over", 5.5),
+  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-cards-over-under", "under", 6.5),
+  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-cards-over-under", "over", 6.5),
 ];
 
 export function createProductionBettingMappingRegistry(): BettingMappingRegistry {
