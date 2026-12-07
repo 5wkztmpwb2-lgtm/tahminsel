@@ -8,6 +8,29 @@ import {
 } from "../src/domain/bets/index.js";
 
 describe("production bookmaker mapping registry", () => {
+  it("reports every non-ready Nesine market with its exact missing outcomes", () => {
+    const readiness = getProductionMarketMappingReadiness(["nesine"]);
+    const byId = new Map(INITIAL_MARKET_CATALOG.map(market => [market.id, market]));
+    const nonReady = readiness.filter(row => row.status !== "ready").map(row => ({
+      marketId: row.marketId,
+      label: byId.get(row.marketId)?.labelTr ?? row.marketId,
+      status: row.status,
+      catalogVerified: row.catalogVerified,
+      required: row.requiredSelectionIds,
+      mapped: row.mappedSelectionIds,
+      missing: row.missingSelectionIds,
+      invalid: row.invalidMappingCount,
+      conflicts: row.conflictCount,
+    }));
+    const summary = readiness.reduce((result, row) => {
+      result[row.status] = (result[row.status] ?? 0) + 1;
+      return result;
+    }, {} as Record<string, number>);
+    console.log("NESINE_MAPPING_READINESS_SUMMARY=" + JSON.stringify(summary));
+    console.log("NESINE_MAPPING_READINESS_NON_READY=" + JSON.stringify(nonReady));
+    expect(readiness.length).toBe(INITIAL_MARKET_CATALOG.length);
+  });
+
   it("promotes only exact labels captured from the official live Nesine feed", () => {
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(237);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
@@ -292,13 +315,14 @@ describe("production bookmaker mapping registry", () => {
       expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
         .toMatchObject({ catalogVerified: true, status: "ready" });
     }
+    expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "second-half-goals-over-under"))
+      .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
     for (const marketId of [
-      "second-half-goals-over-under",
       "home-team-first-half-goals-over-under",
       "away-team-first-half-goals-over-under",
     ]) {
       expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
-        .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
+        .toMatchObject({ catalogVerified: true, status: "ready", missingSelectionIds: [] });
     }
   });
 
