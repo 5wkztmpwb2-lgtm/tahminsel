@@ -49,6 +49,8 @@ export function issueMeaningSelectionFromProductionSource(input: {
   rawSelectionName: string;
   line?: number;
   threshold?: number;
+  firstHalfLine?: number;
+  secondHalfLine?: number;
 }): MeaningSelectionIssueResult {
   if (!input || typeof input !== "object" ||
       typeof input.rawMarketName !== "string" || !input.rawMarketName.trim() ||
@@ -63,6 +65,9 @@ export function issueMeaningSelectionFromProductionSource(input: {
     input.rawSelectionName,
     input.line,
     input.threshold,
+    input.firstHalfLine !== undefined && input.secondHalfLine !== undefined
+      ? { firstHalf: input.firstHalfLine, secondHalf: input.secondHalfLine }
+      : undefined,
   );
   if (resolved.status !== "matched" || !resolved.marketId || !resolved.selectionId) {
     return {
@@ -79,16 +84,20 @@ export function issueMeaningSelectionFromProductionSource(input: {
     return { status: "unknown", reason: "Canonical selection is missing" };
   }
 
-  const suffix = resolved.line !== undefined
-    ? ` (${resolved.line})`
-    : resolved.threshold !== undefined
-      ? ` (en az ${resolved.threshold})`
-      : "";
+  const suffix = resolved.firstHalfLine !== undefined && resolved.secondHalfLine !== undefined
+    ? ` (İY ${resolved.firstHalfLine} / 2Y ${resolved.secondHalfLine})`
+    : resolved.line !== undefined
+      ? ` (${resolved.line})`
+      : resolved.threshold !== undefined
+        ? ` (en az ${resolved.threshold})`
+        : "";
   const selection: MeaningVerifiedSelection = {
     marketId: market.id,
     selectionId: canonicalSelection.id,
     ...(resolved.line !== undefined ? { line: resolved.line } : {}),
     ...(resolved.threshold !== undefined ? { threshold: resolved.threshold } : {}),
+    ...(resolved.firstHalfLine !== undefined ? { firstHalfLine: resolved.firstHalfLine } : {}),
+    ...(resolved.secondHalfLine !== undefined ? { secondHalfLine: resolved.secondHalfLine } : {}),
     marketLabelTr: market.labelTr,
     selectionLabelTr: canonicalSelection.labelTr + suffix,
     semanticVersion: "canonical-catalog-v1",
