@@ -93,29 +93,11 @@ const [feed, filterData] = await Promise.all([
   getJson(FILTERS_URL)
 ]);
 
-// Inspect the official event page's script manifest for provider-side outcome-label dictionaries.
-try {
-  const pageResponse = await fetch("https://www.nesine.com/iddaa/futbol?code=3356802", {
-    headers: HEADERS,
-    signal: AbortSignal.timeout(30000)
-  });
-  const pageHtml = await pageResponse.text();
-  const scriptUrls = [...pageHtml.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)]
-    .map(match => new URL(match[1], "https://www.nesine.com").toString());
-  console.log("NESINE_PAGE_SCRIPT_URLS=" + JSON.stringify({
-    status: pageResponse.status,
-    scripts: scriptUrls.filter(url => /nesine/i.test(url) || /bundle|main|app|chunk|runtime/i.test(url)).slice(0, 30)
-  }));
-} catch (error) {
-  console.log("NESINE_PAGE_SCRIPT_URLS_ERROR=" + String(error));
-}
-
 const events = Array.isArray(feed?.sg?.EA) ? feed.sg.EA : [];
 if (events.length === 0) throw new Error("Nesine football bulletin returned no events.");
 
 const groups = buildMarketGroupIndex(filterData);
 const collected = new Map();
-const diagnosedTwoHalvesMarkets = new Set();
 let eventMarketRows = 0;
 
 for (const event of events) {
@@ -142,38 +124,6 @@ for (const event of events) {
       providerSelectionId: positiveText(selection?.N ?? selection?.ID ?? selection?.OID),
       rawSelectionName: clean(selection?.ON ?? maskMap.get(String(selection?.N))?.title ?? selection?.N ?? "")
     })).filter(item => item.providerSelectionId || item.rawSelectionName);
-
-    if (/^İki Yarı da 1,5 (Alt|Üst)$/.test(rawMarketName) && !diagnosedTwoHalvesMarkets.has(rawMarketName)) {
-      diagnosedTwoHalvesMarkets.add(rawMarketName);
-      const safeSelectionFields = selections.map(selection => ({
-        keys: Object.keys(selection ?? {}),
-        identifiers: Object.fromEntries(["N", "ID", "OID", "ON", "NAME", "TITLE", "LABEL", "VALUE", "OUTCOMEID", "OUTCOMENAME", "DESCRIPTION", "O"]
-          .filter(key => selection?.[key] !== undefined && selection?.[key] !== null)
-          .map(key => [key, selection[key]]))
-      }));
-      console.log("NESINE_TWO_HALVES_RAW=" + JSON.stringify({
-        event: {
-          id: positiveText(event?.ID),
-          eventId: positiveText(event?.EID ?? event?.EVENTID ?? event?.NO),
-          home: positiveText(event?.HN),
-          away: positiveText(event?.AN)
-        },
-        providerMarketId,
-        providerMarketTypeId: positiveText(market?.MST),
-        providerMarketNo: positiveText(market?.NO),
-        providerMarketRecordId: positiveText(market?.ID),
-        rawMarketName,
-        line: lineText,
-        marketKeys: Object.keys(market ?? {}).filter(key => key !== "OCA"),
-        group: group ? {
-          keys: Object.keys(group),
-          title: marketGroupName(group),
-          category: positiveText(group.ctitle),
-          outcomeMasks: Array.isArray(group.outcomeMasks) ? group.outcomeMasks : []
-        } : null,
-        selections: safeSelectionFields
-      }));
-    }
 
     if (!rawMarketName || outcomes.length === 0) continue;
     eventMarketRows++;
