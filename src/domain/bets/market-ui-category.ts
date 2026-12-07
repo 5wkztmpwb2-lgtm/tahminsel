@@ -50,6 +50,7 @@ export function getMarketUiCategory(
   if(/^(home|away)-team/.test(market.id)) return "team";
   return "over_under";
  }
+ if(market.id==="corner-time"||market.id==="card-time") return "corners_cards";
  if(["half_result_and_btts","both_teams_to_score","goal_method","goal_time","first_last_goal"].includes(market.family)) return "goals";
  return "general";
 }
