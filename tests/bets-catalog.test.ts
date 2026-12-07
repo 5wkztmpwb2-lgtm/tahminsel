@@ -285,11 +285,13 @@ describe("canonical betting vocabulary",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="match-result-and-total-goals")?.selections.map(x=>x.id)).toEqual(["1-under","X-under","2-under","1-over","X-over","2-over"]);
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under-and-btts")).toMatchObject({verification:"verified",linePolicy:"european_half",selections:[{id:"under-yes"},{id:"over-yes"},{id:"under-no"},{id:"over-no"}]});
  });
- it("keeps both-halves goal markets bulletin-gated with direct official definitions",()=>{
+ it("keeps both-halves goal markets bulletin-gated with independent half-line templates",()=>{
   for(const id of ["both-halves-over","both-halves-under"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("verified");
-   expect(market.selections.map(selection=>selection.id)).toEqual(["yes","no"]);
+   expect(market.selectionModel).toBe("both_halves_over_under");
+   expect(market.selections).toEqual([]);
+   expect(market.selectionTemplates?.map(selection=>selection.id)).toEqual(["yes","no"]);
    expect(market.evidence?.some(e=>e.bookmaker==="nesine")).toBe(true);
    expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
   }
