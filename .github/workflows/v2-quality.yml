@@ -1,5 +1,4 @@
 name: Tahminsel V2 quality gate
-# Run the complete V2 quality gate on the supported Node 22 runtime.
 on:
   push:
     branches: ["v2-clean-start"]
@@ -33,25 +32,26 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Verify BSD-safe live feed publisher
+        run: node scripts/test-publish-live-feed.mjs
       - run: npm test
       - run: npm run typecheck
-
   supabase-smoke-test:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'push' }}
+    if: \${{ github.event_name == 'workflow_dispatch' || github.event_name == 'push' }}
     runs-on: ubuntu-latest
     env:
-      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DATABASE_URL: \${{ secrets.DATABASE_URL }}
       PGSSLMODE: require
     steps:
       - name: Require the Supabase connection secret
-        if: ${{ env.DATABASE_URL == '' }}
+        if: \${{ env.DATABASE_URL == '' }}
         run: |
           echo "::error::Add the Supabase Session Pooler URI as the repository Actions secret DATABASE_URL."
           exit 1
       - uses: actions/checkout@v4
-        if: ${{ env.DATABASE_URL != '' }}
+        if: \${{ env.DATABASE_URL != '' }}
       - name: Verify existing archive tables with read-only SQL
-        if: ${{ env.DATABASE_URL != '' }}
+        if: \${{ env.DATABASE_URL != '' }}
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
           DO $check$

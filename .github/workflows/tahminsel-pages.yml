@@ -1,62 +1,65 @@
 name: Tahminsel V2 Pages
-
 on:
   push:
     branches:
       - v2-clean-start
     paths:
-      - index.html
-      - scripts/publish-pool-stats.mjs
-      - scripts/publish-market-readiness.ts
-      - src/domain/bets/**
-      - .github/workflows/tahminsel-pages.yml\n      - .github/workflows/bsd-ten-league-backfill.yml
+      - "index.html"
+      - "scripts/publish-live-feed.mjs"
+      - "scripts/publish-pool-stats.mjs"
+      - "scripts/publish-market-readiness.ts"
+      - "src/domain/bets/**"
+      - ".github/workflows/tahminsel-pages.yml"
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: tahminsel-pages
   cancel-in-progress: true
-
 jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: \${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - name: Checkout V2 branch
+      - name: Checkout V2 application
         uses: actions/checkout@v4
         with:
           ref: v2-clean-start
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Checkout current non-BSD fixture and odds feed
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: source-data
+          sparse-checkout: |
+            data/latest.json
+            data/market-odds.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install PostgreSQL client
+      - name: Install report dependencies
         run: npm install --no-save pg
-      - name: Generate market mapping readiness report
+      - name: Build market meaning readiness report
         run: npm run report:market-readiness
-      - name: Read live Supabase archive counts
+      - name: Build read-only historical pool report
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL: \${{ secrets.DATABASE_URL }}
         run: node scripts/publish-pool-stats.mjs
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Prepare dashboard site
+      - name: Build live fixture and odds feed (BSD rows excluded)
+        run: node scripts/publish-live-feed.mjs source-data/data/latest.json source-data/data/market-odds.json market-readiness.json
+      - name: Prepare static application
         run: |
           mkdir -p _site
-          cp index.html pool-stats.json market-readiness.json _site/
-      - name: Upload dashboard
-        uses: actions/upload-pages-artifact@v3
+          cp index.html pool-stats.json market-readiness.json matches.json feed-health.json _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
         with:
-          name: tahminsel-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: _site
-      - name: Publish dashboard
+      - name: Deploy Tahminsel V2
         id: deployment
         uses: actions/deploy-pages@v4
-        with:
-          artifact_name: tahminsel-pages-${{ github.run_id }}-${{ github.run_attempt }}
