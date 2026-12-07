@@ -1,6 +1,6 @@
 import {describe,expect,it} from "vitest";
 import {describeFirstHalfResultAndBttsSelection} from "../src/domain/bets/first-half-result-btts-semantics.js";
-import {FIRST_HALF_RESULT_AND_BTTS,HALF_TIME_FULL_TIME_MARKET,INITIAL_MARKET_CATALOG,auditCanonicalMarketCatalog,hasVerifiedCatalogEvidence,normalizeMatchResultSelection,normalizeFirstHalfResultSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
+import {FIRST_HALF_RESULT_AND_BTTS,HALF_TIME_FULL_TIME_MARKET,INITIAL_MARKET_CATALOG,auditCanonicalMarketCatalog,createProductionBettingMappingRegistry,hasVerifiedCatalogEvidence,normalizeMatchResultSelection,normalizeFirstHalfResultSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
 describe("canonical betting vocabulary",()=>{
  it("defines exact-score meanings and settlement periods without inventing score options",()=>{
   const firstHalf=INITIAL_MARKET_CATALOG.find(x=>x.id==="first-half-score")!;
@@ -774,5 +774,10 @@ describe("canonical betting vocabulary",()=>{
   expect(playerFoulsCommitted.evidence?.some(e=>(e.notes ?? "").includes("serbest vuruş veya penaltıyla sonuçlanan") && (e.notes ?? "").includes("ofsayt faul değildir"))).toBe(true);
   expect(playerOffside.evidence?.some(e=>(e.notes ?? "").includes("en aktif pozisyona dahil olan oyuncu"))).toBe(true);
   expect(INITIAL_MARKET_CATALOG.filter(x=>x.family==="player_stats").length).toBeGreaterThanOrEqual(ids.length);
+ });
+ it("rejects goal lines above the supported 3.5 European ceiling while preserving 3.5",()=>{
+  const production=createProductionBettingMappingRegistry();
+  expect(production.resolve("nesine","Maç Sonucu ve 3,5 Alt/Üst","MS1 & 3,5 Alt",3.5)).toMatchObject({status:"matched",marketId:"match-result-and-total-goals",line:3.5});
+  expect(production.resolve("nesine","Maç Sonucu ve 4,5 Alt/Üst","MS1 & 4,5 Alt",4.5)).toMatchObject({status:"unknown",marketId:"match-result-and-total-goals",selectionId:"1-under"});
  });
 });
