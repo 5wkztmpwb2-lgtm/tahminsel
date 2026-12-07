@@ -211,6 +211,9 @@ const markets = [...collected.values()]
     String(a.line ?? "").localeCompare(String(b.line ?? ""))
   );
 
+const bothHalvesMarkets = markets.filter(row =>
+  row.rawMarketName === "İki Yarı da 1,5 Alt" || row.rawMarketName === "İki Yarı da 1,5 Üst"
+);
 const report = {
   status: "success",
   source: "Nesine public football bulletin and outcome-group filters",
@@ -223,6 +226,7 @@ const report = {
   uniqueProviderMarketIds: new Set(markets.map(row => row.providerMarketId)).size,
   uniqueProviderMarketTypeIds: new Set(markets.map(row => row.providerMarketTypeId).filter(Boolean)).size,
   filterGroupCount: new Set(groups.values()).size,
+  bothHalvesMarketVariants: bothHalvesMarkets,
   markets
 };
 
