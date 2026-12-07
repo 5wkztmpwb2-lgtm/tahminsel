@@ -25,9 +25,9 @@ export type ObservationPeriod =
   | "unknown";
 
 export function meaningSelectionIdentityKey(item: {
-  marketId: string; selectionId: string; line?: number; threshold?: number;
+  marketId: string; selectionId: string; line?: number; threshold?: number; firstHalfLine?: number; secondHalfLine?: number;
 }): string {
-  return `${item.marketId}::${item.selectionId}::${item.line ?? ""}::${item.threshold ?? ""}`;
+  return `${item.marketId}::${item.selectionId}::${item.line ?? ""}::${item.threshold ?? ""}::${item.firstHalfLine ?? ""}::${item.secondHalfLine ?? ""}`;
 }
 
 export interface ExpertMatchIdentity {
@@ -53,6 +53,9 @@ export interface MeaningVerifiedSelection {
   line?: number;
   /** Exact numeric threshold for threshold-based markets; not a goal line. */
   threshold?: number;
+  /** Independent bulletin lines for the first and second halves. */
+  firstHalfLine?: number;
+  secondHalfLine?: number;
   marketLabelTr: string;
   selectionLabelTr: string;
   semanticVersion: string;
@@ -100,6 +103,8 @@ export interface ExpertForecast {
   line?: number;
   /** Must exactly match the threshold carried by the meaning-verified input selection. */
   threshold?: number;
+  firstHalfLine?: number;
+  secondHalfLine?: number;
   status: ForecastStatus;
   /**
    * "priced" means a probability forecast has been produced with verified
@@ -151,6 +156,13 @@ export type ExpertBotOutputValidation =
  * decision engine. It deliberately rejects guessed probabilities and
  * forecasts for markets outside the meaning-verified input.
  */
+function isEuropeanHalfLine(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0.5 &&
+    Number.isInteger(value * 2) && Math.abs(value * 2 % 2) === 1;
+}
+
+const BOTH_HALVES_GOAL_MARKETS = new Set(["both-halves-over", "both-halves-under"]);
+
 export function validateExpertBotOutput(
   input: SharedExpertBotInput,
   output: ExpertBotOutput,
@@ -173,7 +185,11 @@ export function validateExpertBotOutput(
         !selection.semanticVersion.trim() || !validPeriods.has(selection.period) ||
         (selection.line !== undefined && (!Number.isFinite(selection.line) || selection.line <= 0)) ||
         (selection.threshold !== undefined && (!Number.isSafeInteger(selection.threshold) || selection.threshold < 0)) ||
-        (selection.line !== undefined && selection.threshold !== undefined)) {
+        (selection.line !== undefined && selection.threshold !== undefined) ||
+        (BOTH_HALVES_GOAL_MARKETS.has(selection.marketId)
+          ? !isEuropeanHalfLine(selection.firstHalfLine) || !isEuropeanHalfLine(selection.secondHalfLine) ||
+            selection.line !== undefined || selection.threshold !== undefined
+          : selection.firstHalfLine !== undefined || selection.secondHalfLine !== undefined)) {
       errors.push("invalid_meaning_verified_selection");
     }
     if (selectionKeys.has(key)) errors.push("duplicate_meaning_verified_selection");
@@ -296,6 +312,12 @@ export function validateExpertBotOutput(
         (forecast.threshold !== undefined && (!Number.isSafeInteger(forecast.threshold) || forecast.threshold < 0)) ||
         (forecast.line !== undefined && forecast.threshold !== undefined)) {
       errors.push("invalid_forecast_line_or_threshold");
+    }
+    if (BOTH_HALVES_GOAL_MARKETS.has(forecast.marketId)
+      ? !isEuropeanHalfLine(forecast.firstHalfLine) || !isEuropeanHalfLine(forecast.secondHalfLine) ||
+        forecast.line !== undefined || forecast.threshold !== undefined
+      : forecast.firstHalfLine !== undefined || forecast.secondHalfLine !== undefined) {
+      errors.push("invalid_forecast_half_lines");
     }
     if (!allowedSelections.has(key)) errors.push("selection_not_meaning_verified");
     if (seen.has(key)) errors.push("duplicate_forecast");
