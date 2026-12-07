@@ -89,4 +89,28 @@ describe("canonical market settlement dispatcher", () => {
     });
     expect(result).toMatchObject({ status: "unsupported", reason: "player_selection_identity_mismatch" });
   });
+
+  it("settles first-half result plus first-half goals using the published line", () => {
+    const result = settleCanonicalMarketSelection({
+      marketId: "first-half-result-and-total-goals",
+      selectionId: "1-under",
+      matchId: "match-1",
+      score,
+      scoreEvidence,
+      line: 1.5,
+    });
+    expect(result.status).toBe("won");
+  });
+
+  it("rejects a selection ID that is not part of the canonical market", () => {
+    const result = settleCanonicalMarketSelection({
+      marketId: "match-result",
+      selectionId: "home",
+      matchId: "match-1",
+      score,
+      scoreEvidence,
+    });
+    expect(result).toMatchObject({ status: "unsupported", reason: "selection_id_not_in_canonical_market_contract" });
+  });
+
 });
