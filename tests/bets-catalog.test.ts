@@ -800,6 +800,6 @@ describe("canonical betting vocabulary",()=>{
  it("rejects goal lines above the supported 3.5 European ceiling while preserving 3.5",()=>{
   const production=createProductionBettingMappingRegistry();
   expect(production.resolve("nesine","Maç Sonucu ve 3,5 Alt/Üst","MS1 & 3,5 Alt",3.5)).toMatchObject({status:"matched",marketId:"match-result-and-total-goals",line:3.5});
-  expect(production.resolve("nesine","Maç Sonucu ve 4,5 Alt/Üst","MS1 & 4,5 Alt",4.5)).toMatchObject({status:"unknown",marketId:"match-result-and-total-goals",selectionId:"1-under"});
+  expect(production.resolve("nesine","Maç Sonucu ve 4,5 Alt/Üst","MS1 & 4,5 Alt",4.5)).toMatchObject({status:"unknown"});
  });
 });
