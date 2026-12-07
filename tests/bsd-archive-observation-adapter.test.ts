@@ -115,6 +115,40 @@ describe("BSD archive observation adapter", () => {
     expect(observations.every(item => item.authority === "secondary")).toBe(true);
   });
 
+  it("projects fetched playerStats as secondary player-only observations", () => {
+    const record = makeRecord();
+    record.sections.playerStats = {
+      event_id: 9081,
+      player_stats: [
+        { event_id: 9081, player_id: 3001, team_id: 101, minutes_played: 90,
+          goals: 1, goal_assist: 0, total_shots: 4, shots_on_target: 2, saves: 0,
+          total_pass: 30, accurate_pass: 27, total_tackle: 2, fouls: 1,
+          was_fouled: 2, total_offside: 0 },
+        { event_id: 9081, player_id: 3002, team_id: 202, minutes_played: 0,
+          goals: 0, goal_assist: 0, total_shots: 0 },
+      ],
+    };
+    record.presentSections.push("playerStats");
+    record.sectionFetchStatus.playerStats = { state: "fetched" };
+    const observations = mapBsdArchiveRecordToObservations(record);
+    const playerRows = observations.filter(item => item.subjectId === "3001");
+    expect(playerRows).toHaveLength(11);
+    expect(playerRows.every(item => item.authority === "secondary" && item.teamSide === "home")).toBe(true);
+    expect(playerRows.find(item => item.metric === "player_goals")).toMatchObject({ value: 1, unit: "goals" });
+    expect(observations.some(item => item.subjectId === "3002")).toBe(false);
+  });
+
+  it("does not invent player zeros or accept duplicate player identities", () => {
+    const record = makeRecord();
+    const player = { event_id: 9081, player_id: 3001, team_id: 101, minutes_played: 90,
+      goals: null, total_shots: 2 };
+    record.sections.playerStats = { event_id: 9081, player_stats: [player, { ...player }] };
+    record.presentSections.push("playerStats");
+    record.sectionFetchStatus.playerStats = { state: "fetched" };
+    const observations = mapBsdArchiveRecordToObservations(record);
+    expect(observations.some(item => item.subjectId === "3001")).toBe(false);
+  });
+
   it("rejects records without stable team identities or finished-match provenance", () => {
     const record = makeRecord();
     (record.sections.event as Record<string, unknown>).home_team_id = null;
