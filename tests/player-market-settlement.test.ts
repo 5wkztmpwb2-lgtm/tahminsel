@@ -156,4 +156,39 @@ describe("official player market settlement", () => {
     expect(result).toMatchObject({ status: "pending", reason: "official_player_settlement_evidence_missing" });
   });
 
+
+  it("voids a first-goalscorer selection when the player entered after the first goal", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-first-goalscorer",
+      participation: { playerId: "player-7", appeared: true, started: false, minutesPlayed: 20, substitutedOnMinute: 30 },
+      goals: [
+        { id: "g1", playerId: "player-8", ownGoal: false, minute: 20, period: "first_half", sequence: 1 },
+        { id: "g2", playerId: "player-7", ownGoal: false, minute: 75, period: "second_half", sequence: 2 },
+      ],
+    });
+    expect(result).toMatchObject({ status: "void", reason: "selected_player_entered_after_scoring_event" });
+  });
+
+  it("allows a substitute to win the any-player-to-score market after entering", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      participation: { playerId: "player-7", appeared: true, started: false, minutesPlayed: 20, substitutedOnMinute: 70 },
+      goals: [{ id: "g1", playerId: "player-7", ownGoal: false, minute: 82, period: "second_half", sequence: 1 }],
+    });
+    expect(result.status).toBe("won");
+  });
+
+  it("voids starting-XI-only player stat markets for substitutes", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-shots-on-target",
+      participation: { playerId: "player-7", appeared: true, started: false, minutesPlayed: 20, substitutedOnMinute: 70 },
+      threshold: 1,
+      statisticsComplete: true,
+      statistics: { shots_on_target: 2 },
+    });
+    expect(result).toMatchObject({ status: "void", reason: "market_requires_starting_xi_player" });
+  });
+
 });
