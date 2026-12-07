@@ -244,6 +244,18 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("İlk Yarı / Maç Sonucu", "0/0", "half-time-full-time", "X-X"),
   nesineMapping("İlk Yarı / Maç Sonucu", "0/2", "half-time-full-time", "X-2"),
   nesineMapping("İlk Yarı / Maç Sonucu", "2/0", "half-time-full-time", "2-X"),
+
+  // Additional exact Nesine aliases for handicap and half-time/full-time draw labels.
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 0", "handicap-match-result", "X", -1),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 0", "handicap-match-result", "X", -2),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 0", "handicap-match-result", "X", -3),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 0", "handicap-match-result", "X", 1),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 0", "handicap-match-result", "X", 2),
+  nesineMapping("İlk Yarı/Maç Sonucu", "1/0", "half-time-full-time", "1-X"),
+  nesineMapping("İlk Yarı/Maç Sonucu", "0/1", "half-time-full-time", "X-1"),
+  nesineMapping("İlk Yarı/Maç Sonucu", "0/0", "half-time-full-time", "X-X"),
+  nesineMapping("İlk Yarı/Maç Sonucu", "0/2", "half-time-full-time", "X-2"),
+  nesineMapping("İlk Yarı/Maç Sonucu", "2/0", "half-time-full-time", "2-X"),
 ];
 
 export function createProductionBettingMappingRegistry(): BettingMappingRegistry {
