@@ -18,6 +18,7 @@ export interface GoalResultModelContext {
   threshold?: number;
   firstHalfLine?: number;
   secondHalfLine?: number;
+  goalMinuteRange?: { startMinute: number; endMinute: number };
 }
 
 export interface GoalResultModelPrediction {
@@ -282,6 +283,7 @@ export function runGoalsAndResultBot(
         ...(selection.threshold !== undefined ? { threshold: selection.threshold } : {}),
         ...(selection.firstHalfLine !== undefined ? { firstHalfLine: selection.firstHalfLine } : {}),
         ...(selection.secondHalfLine !== undefined ? { secondHalfLine: selection.secondHalfLine } : {}),
+        ...(goalTimeRange !== null ? { goalMinuteRange } : {}),
       });
     } catch {
       forecasts.push(blockedForecast(
