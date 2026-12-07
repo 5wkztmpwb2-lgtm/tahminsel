@@ -138,11 +138,8 @@ describe("canonical betting vocabulary",()=>{
  it("keeps newly documented period cards, penalties and corners hidden until bulletin options are verified",()=>{
   for(const id of ["second-half-total-cards-over-under","first-half-most-cards-team","second-half-most-cards-team","most-cards-team","first-half-penalties-over-under","second-half-penalties-over-under","total-penalties-over-under","second-half-corners-over-under","extra-time-corners-over-under","second-half-most-corners-team","extra-time-most-corners-team"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   const nesineGoalscorerMarkets=new Set(["player-to-score","player-first-goalscorer","player-last-goalscorer"]);
-   expect(market.verification).toBe(nesineGoalscorerMarkets.has(id)?"verified":"unverified");
+   expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
-   if(nesineGoalscorerMarkets.has(id)) expect(market.selectionTemplates?.[0]).toMatchObject({verification:"verified"});
-   else expect(market.selectionTemplates?.[0]).toMatchObject({verification:"unverified"});
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
   }
  });
@@ -742,8 +739,11 @@ describe("canonical betting vocabulary",()=>{
    expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["player"]);
    if(numericPlayerMarkets.has(id)) expect(market.thresholdPolicy).toBe("integer_at_least");
    else expect(market.thresholdPolicy).toBeUndefined();
-   expect(market.verification).toBe("unverified");
+   const nesineGoalscorerMarkets=new Set(["player-to-score","player-first-goalscorer","player-last-goalscorer"]);
+   expect(market.verification).toBe(nesineGoalscorerMarkets.has(id)?"verified":"unverified");
    expect(market.selections).toEqual([]);
+   if(nesineGoalscorerMarkets.has(id)) expect(market.selectionTemplates?.[0]).toMatchObject({verification:"verified"});
+   else expect(market.selectionTemplates?.[0]).toMatchObject({verification:"unverified"});
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
   }
   const playerPasses=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-passes-completed")!;
