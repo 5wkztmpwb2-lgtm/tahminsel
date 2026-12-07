@@ -196,8 +196,26 @@ const expectedMarketIds = [
   "away-full_time-clean-sheet", "red-card-occurs",
   // Both-halves Alt/Üst provider codes 1/2 remain intentionally unmapped until outcome meaning is verified.
 ];
+const intentionallyBlockedSourceMarkets = new Map<string, { marketId: string; reason: string }>([
+  ["İki Yarı da 1,5 Alt", {
+    marketId: "both-halves-under",
+    reason: "Provider selection IDs 1/2 have no verified Evet/Hayır meaning in the official outcome-group dictionary; keep both outcomes blocked.",
+  }],
+  ["İki Yarı da 1,5 Üst", {
+    marketId: "both-halves-over",
+    reason: "Provider selection IDs 1/2 have no verified Evet/Hayır meaning in the official outcome-group dictionary; keep both outcomes blocked.",
+  }],
+]);
 const matchedMarketIds = [...new Set([...matched.values()].map(row => row.marketId))].sort();
 const missingExpectedMarketIds = expectedMarketIds.filter(id => !matchedMarketIds.includes(id));
+const blockedSourceSelections = [...unknown.values()].filter(row => intentionallyBlockedSourceMarkets.has(row.rawMarketName));
+const unexpectedUnknownSelections = [...unknown.values()].filter(row => !intentionallyBlockedSourceMarkets.has(row.rawMarketName));
+const blockedMarketSummary = [...intentionallyBlockedSourceMarkets].map(([rawMarketName, detail]) => ({
+  marketId: detail.marketId,
+  rawMarketName,
+  reason: detail.reason,
+  selections: [...new Set(blockedSourceSelections.filter(row => row.rawMarketName === rawMarketName).map(row => row.rawSelectionName))].sort(),
+})).filter(group => group.selections.length > 0);
 const readiness = getProductionMarketMappingReadiness(["nesine"]);
 const readinessSummary = readiness.reduce((summary, row) => {
   summary[row.status] = (summary[row.status] ?? 0) + 1;
@@ -212,12 +230,12 @@ const nonReadyMarkets = readiness.filter(row => row.status !== "ready").map(row 
   mappedSelectionIds: row.mappedSelectionIds,
   conflictCount: row.conflictCount,
 }));
-const unknownReasonCounts = [...unknown.values()].reduce((counts, row) => {
+const unknownReasonCounts = unexpectedUnknownSelections.reduce((counts, row) => {
   const reason = row.reason ?? "unspecified";
   counts[reason] = (counts[reason] ?? 0) + 1;
   return counts;
 }, {} as Record<string, number>);
-const unknownMarketGroups = [...unknown.values()].reduce((groups, row) => {
+const unknownMarketGroups = unexpectedUnknownSelections.reduce((groups, row) => {
   const key = row.rawMarketName;
   let group = groups.get(key);
   if (!group) {
@@ -238,7 +256,7 @@ const unknownMarketSummary = [...unknownMarketGroups.values()].map(group => ({
   lines: [...group.lines].sort(),
 })).sort((a, b) => a.rawMarketName.localeCompare(b.rawMarketName, "tr"));
 const report = {
-  status: missingExpectedMarketIds.length === 0 && conflicted.size === 0 ? "success" : "review_required",
+  status: missingExpectedMarketIds.length === 0 && unexpectedUnknownSelections.length === 0 && conflicted.size === 0 ? "success" : "review_required",
   source: "Nesine public football bulletin and official outcome-group filters",
   mappingReadinessSummary: readinessSummary,
   catalogUnverifiedMarketCount: readinessSummary.catalog_unverified ?? 0,
@@ -247,6 +265,9 @@ const report = {
   unknownReasonCounts,
   unknownMarketCount: unknownMarketSummary.length,
   unknownMarketSummary,
+  blockedMarketCount: blockedMarketSummary.length,
+  blockedMarketSummary,
+  blockedSourceSelectionCount: blockedSourceSelections.length,
   capturedAt: new Date().toISOString(),
   bsdApiCalls: 0,
   supabaseCalls: 0,
@@ -254,12 +275,14 @@ const report = {
   sourceSelectionRows,
   sourceGroupSelectionRows,
   uniqueMappedSourceSelections: matched.size,
-  uniqueUnmappedSourceSelections: unknown.size,
+  uniqueUnmappedSourceSelections: unexpectedUnknownSelections.length,
+  uniqueBlockedSourceSelections: blockedSourceSelections.length,
   uniqueConflictedSourceSelections: conflicted.size,
   matchedCanonicalMarketIds: matchedMarketIds,
   missingExpectedMarketIds,
   mappedSamples: [...matched.values()].slice(0, 50),
-  unknownSamples: [...unknown.values()].slice(0, 30),
+  unknownSamples: unexpectedUnknownSelections.slice(0, 30),
+  blockedSamples: blockedSourceSelections.slice(0, 30),
   conflictedSamples: [...conflicted.values()].slice(0, 20),
 };
 console.log("NESINE_PRODUCTION_MAPPING_AUDIT=" + JSON.stringify(report));
