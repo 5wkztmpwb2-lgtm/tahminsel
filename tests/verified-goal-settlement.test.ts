@@ -50,6 +50,7 @@ describe("verified goal settlement gate", () => {
       expect(settleVerifiedFirstOrLastGoalTeam(blocked, "first", "home").status).toBe("blocked");
       expect(settleVerifiedTeamGoalsOverUnder(blocked, "home", "full_time", 0.5, "over").status).toBe("blocked");
       expect(settleVerifiedTeamToScore(blocked, "away", "full_time", "yes").status).toBe("blocked");
+      expect(settleVerifiedTeamCleanSheet(blocked, "home", "first_half", "yes").status).toBe("blocked");
     }
   });
 
