@@ -246,10 +246,10 @@ describe("market mapping readiness audit", () => {
     });
     const nesine=buildMarketMappingReadiness(catalog,PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
     expect(nesine[0]).toMatchObject({
-      bookmaker:"nesine",status:"missing",catalogVerified:true,
+      bookmaker:"nesine",status:"ready",catalogVerified:true,
       requiredSelectionIds:["minute_00_05","minute_00_10","minute_00_15","minute_00_20","minute_00_25","minute_00_30"],
-      mappedSelectionIds:[],
-      missingSelectionIds:["minute_00_05","minute_00_10","minute_00_15","minute_00_20","minute_00_25","minute_00_30"]
+      mappedSelectionIds:["minute_00_05","minute_00_10","minute_00_15","minute_00_20","minute_00_25","minute_00_30"],
+      missingSelectionIds:[]
     });
   });
   it("keeps added-time semantics verified while requiring exact operator mappings",()=>{
