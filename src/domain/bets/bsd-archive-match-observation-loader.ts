@@ -1,4 +1,5 @@
 import type { SharedExpertBotInput, ExpertDataObservation } from "../engines/bot-contracts.js";
+import { INITIAL_MARKET_CATALOG } from "./catalog.js";
 import { readBsdArchiveObservationPage } from "./bsd-archive-observation-reader.js";
 import type { BsdPostgresExecutor } from "./bsd-postgres-archive-persistence.js";
 
@@ -26,6 +27,10 @@ export async function attachBsdArchiveObservations(
   if (!/^\d+$/.test(leagueId) || !Number.isSafeInteger(Number(leagueId)) || Number(leagueId) <= 0)
     throw new Error("Target match competitionId must contain a safe positive BSD numeric league_id");
   const homeTeamId = input.match.homeTeamId, awayTeamId = input.match.awayTeamId;
+  const playerMarketIds = new Set(INITIAL_MARKET_CATALOG.filter(market => market.family === "player_stats").map(market => market.id));
+  const selectedPlayerIds = new Set(input.selections
+    .filter(selection => playerMarketIds.has(selection.marketId))
+    .map(selection => selection.selectionId));
   if (!/^\d+$/.test(homeTeamId) || !Number.isSafeInteger(Number(homeTeamId)) || Number(homeTeamId) <= 0 ||
       !/^\d+$/.test(awayTeamId) || !Number.isSafeInteger(Number(awayTeamId)) || Number(awayTeamId) <= 0 ||
       homeTeamId === awayTeamId)
@@ -48,8 +53,11 @@ export async function attachBsdArchiveObservations(
     rejectedRecords += result.rejectedRecords; nextOffset = result.nextOffset;
     for (const observation of result.observations) {
       const at = Date.parse(observation.observedAt);
+      const isSelectedPlayerObservation =
+        (observation.metric.startsWith("player_") || observation.metric === "goalkeeper_saves") &&
+        selectedPlayerIds.has(observation.subjectId);
       const belongsToTargetTeams = observation.subjectId === input.match.homeTeamId ||
-        observation.subjectId === input.match.awayTeamId;
+        observation.subjectId === input.match.awayTeamId || isSelectedPlayerObservation;
       if (!belongsToTargetTeams || observation.matchId === input.match.matchId ||
           !Number.isFinite(at) || at >= kickoffMs || at > checkedAtMs) continue;
       observations.push(observation);
