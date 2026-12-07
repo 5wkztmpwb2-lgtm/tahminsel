@@ -583,7 +583,8 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
     }
     const penalties = eligiblePenalties(input);
     if (!penalties) return output(input, "pending", "complete_official_penalty_and_shootout_events_missing");
-    const faced = new Set(penalties.map(event => event.goalkeeperId));
+    const shootoutPenalties = penalties.filter(event => event.period === "penalty_shootout");
+    const faced = new Set(shootoutPenalties.map(event => event.goalkeeperId));
     const bothFaced = faced.has(input.homeGoalkeeperId) && faced.has(input.awayGoalkeeperId);
     return settle(bothFaced, "both_opposing_goalkeepers_faced_a_penalty_checked",
       Number(faced.has(input.homeGoalkeeperId)) + Number(faced.has(input.awayGoalkeeperId)));
