@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(240);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(250);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -369,6 +369,30 @@ describe("production bookmaker mapping registry", () => {
     ]) {
       expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
         .toMatchObject({ catalogVerified: true, status: "ready", missingSelectionIds: [] });
+    }
+  });
+
+  it("maps official first-half result totals and total-goals BTTS combinations exactly", () => {
+    const registry = createProductionBettingMappingRegistry();
+    const cases: readonly [string, string, string, string, number][] = [
+      ["1.Y Sonucu ve 1.Y 1,5 Alt/Üst", "1.Y 1 & Alt", "first-half-result-and-total-goals", "1-under", 1.5],
+      ["1.Y Sonucu ve 1.Y 1,5 Alt/Üst", "1.Y X & Alt", "first-half-result-and-total-goals", "X-under", 1.5],
+      ["1.Y Sonucu ve 1.Y 1,5 Alt/Üst", "1.Y 2 & Alt", "first-half-result-and-total-goals", "2-under", 1.5],
+      ["1.Y Sonucu ve 1.Y 1,5 Alt/Üst", "1.Y 1 & Üst", "first-half-result-and-total-goals", "1-over", 1.5],
+      ["1.Y Sonucu ve 1.Y 1,5 Alt/Üst", "1.Y X & Üst", "first-half-result-and-total-goals", "X-over", 1.5],
+      ["1.Y Sonucu ve 1.Y 1,5 Alt/Üst", "1.Y 2 & Üst", "first-half-result-and-total-goals", "2-over", 1.5],
+      ["2,5 Alt/Üst ve Karşılıklı Gol", "Alt & Var", "total-goals-over-under-and-btts", "under-yes", 2.5],
+      ["2,5 Alt/Üst ve Karşılıklı Gol", "Üst & Var", "total-goals-over-under-and-btts", "over-yes", 2.5],
+      ["2,5 Alt/Üst ve Karşılıklı Gol", "Alt & Yok", "total-goals-over-under-and-btts", "under-no", 2.5],
+      ["2,5 Alt/Üst ve Karşılıklı Gol", "Üst & Yok", "total-goals-over-under-and-btts", "over-no", 2.5],
+    ];
+    for (const [market, selection, marketId, selectionId, line] of cases) {
+      expect(registry.resolve("nesine", market, selection, line))
+        .toMatchObject({ status: "matched", marketId, selectionId, line });
+    }
+    for (const marketId of ["first-half-result-and-total-goals", "total-goals-over-under-and-btts"]) {
+      expect(getProductionMarketMappingReadiness(["nesine"]).find(row => row.marketId === marketId))
+        .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
     }
   });
 
