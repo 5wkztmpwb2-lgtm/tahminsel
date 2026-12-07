@@ -38,6 +38,7 @@ export function getMarketUiCategory(
  if(market.family==="player_stats") return "player_special";
  if(["match_result","double_chance","half_time_full_time"].includes(market.family)) return "side";
  if(market.family==="other_score") return "score";
+ if(market.family==="team_goals" && /over-under/.test(market.id)) return "over_under";
  if(market.family==="corners" || market.family==="cards") return "corners_cards";
  if(TEAM_FAMILIES.includes(market.family)) return "team";
  if(market.family==="half_goals") return "over_under";
