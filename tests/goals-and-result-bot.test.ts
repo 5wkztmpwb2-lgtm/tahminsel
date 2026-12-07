@@ -381,7 +381,7 @@ describe("goals and result bot", () => {
       model:{...model,supportedMarketIds:["goal-time"],predict},
     });
     expect(predict).toHaveBeenCalledTimes(1);
-    expect(predict.mock.calls[0]?.[0].observations.map(item=>item.value)).toEqual([3,12]);
+    expect(predict.mock.calls[0]?.[0].observations.map(item=>item.value)).toEqual([3]);
     expect(predict.mock.calls[0]?.[0].goalMinuteRange).toEqual({startMinute:0,endMinute:5});
     expect(result.forecasts[0]).toMatchObject({
       status:"priced",marketId:"goal-time",selectionId:"minute_00_05",
