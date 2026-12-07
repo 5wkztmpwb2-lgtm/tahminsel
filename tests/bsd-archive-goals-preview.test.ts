@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { previewBsdArchiveGoals } from "../src/domain/engines/bsd-archive-goals-preview.js";
 import { createExperimentalPoissonGoalsModel } from "../src/domain/engines/experimental-poisson-goals-model.js";
+import { runBsdBackedExpertPredictionPipeline } from "../src/domain/engines/bsd-backed-expert-prediction-pipeline.js";
 import type { ExpertDataObservation, MeaningVerifiedSelection } from "../src/domain/engines/bot-contracts.js";
 import { issueTestSelections } from "./helpers/meaning-selection-fixtures.js";
 
@@ -52,6 +53,32 @@ describe("BSD archive goals preview", () => {
     expect(result[0]?.probability).toBeLessThan(1);
     expect(result[0]?.evidenceIds).toHaveLength(20);
     expect(result[0]).not.toHaveProperty("status", "priced");
+  });
+
+  it("loads prior seasons by default in the BSD-backed pipeline without any BSD API call", async () => {
+    let queryValues: readonly unknown[] | undefined;
+    const result = await runBsdBackedExpertPredictionPipeline({
+      executor: {
+        async query(_sql, values) { queryValues = values; return { rows: [] }; },
+      },
+      input: {
+        contractVersion: "1",
+        match: {
+          matchId: "upcoming", competitionId: "4", seasonId: "2026",
+          competitionName: "League", homeTeamId: "101", homeTeamName: "Home",
+          awayTeamId: "202", awayTeamName: "Away",
+          kickoffAt: "2026-12-10T18:00:00.000Z", timezone: "UTC",
+        },
+        selections: [], observations: [], sources: [],
+      },
+      predictionOptions: {
+        goalsAndResult: { generatedAt: "2026-12-07T00:00:00.000Z" },
+        matchStatistics: { generatedAt: "2026-12-07T00:00:00.000Z" },
+      },
+    });
+    expect(queryValues).toEqual([4, null, 1000, 0]);
+    expect(result.archive.attachedObservations).toBe(0);
+    expect(result.goalsPreview).toEqual([]);
   });
 
   it("keeps the default experimental model official-only", () => {
