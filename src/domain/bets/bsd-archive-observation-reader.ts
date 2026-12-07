@@ -34,6 +34,8 @@ export interface BsdArchiveObservationReadOptions {
   seasonId: string;
   limit?: number;
   offset?: number;
+  /** Explicitly include older seasons within the same league; team/date filters remain mandatory downstream. */
+  includePriorSeasons?: boolean;
 }
 /** Read-only, league/season-isolated projection. Never updates archive rows/checkpoints. */
 export async function readBsdArchiveObservationPage(
@@ -41,6 +43,7 @@ export async function readBsdArchiveObservationPage(
   options: BsdArchiveObservationReadOptions,
 ): Promise<BsdArchiveObservationPage> {
   const limit = options.limit ?? 500, offset = options.offset ?? 0;
+  const includePriorSeasons = options.includePriorSeasons === true;
   const leagueId = positiveId(options.leagueId), seasonId = positiveId(options.seasonId);
   if (!leagueId || !seasonId)
     throw new Error("BSD archive reader requires positive target leagueId and seasonId; cross-season reads are disabled");
@@ -54,11 +57,10 @@ export async function readBsdArchiveObservationPage(
      FROM bsd_archive_events
      WHERE source_id = 'bsd' AND match_status = 'finished'
        AND league_id = $1
-       AND season_id = $2
-       AND present_sections @> ARRAY['stats']::text[]
-     ORDER BY source_event_id
+       AND ($2::bigint IS NULL OR season_id = $2)
+     ORDER BY source_event_id DESC
      LIMIT $3 OFFSET $4`,
-    [Number(leagueId), Number(seasonId), limit, offset],
+    [Number(leagueId), includePriorSeasons ? null : Number(seasonId), limit, offset],
   );
   const rows = rowsFrom<{
     record_key: string; source_id: string; source_event_id: number | string; league_id: number | string;
@@ -73,6 +75,8 @@ export async function readBsdArchiveObservationPage(
     const sourceEventId = positiveId(row.source_event_id), rowLeagueId = positiveId(row.league_id);
     const rowSeasonId = row.season_id === null ? null : positiveId(row.season_id);
     const envelopeSeasonId = record?.seasonId == null ? null : positiveId(record.seasonId);
+    const seasonMatches = !!rowSeasonId && envelopeSeasonId === rowSeasonId &&
+      (includePriorSeasons || rowSeasonId === seasonId);
     const envelopeLeagueId = record ? positiveId(record.leagueId) : null;
     const envelopeEventId = record ? positiveId(record.sourceEventId) : null;
     const rowSections = Array.isArray(row.present_sections) ? row.present_sections : [];
@@ -86,10 +90,9 @@ export async function readBsdArchiveObservationPage(
       record.sourceEventId === Number(sourceEventId) &&
       Number(rowLeagueId) === Number(leagueId) &&
       envelopeLeagueId === rowLeagueId &&
-      (row.season_id === null ? record.seasonId === null : !!rowSeasonId && !!envelopeSeasonId && envelopeSeasonId === rowSeasonId) &&
-      rowSeasonId === seasonId &&
+      seasonMatches &&
       row.match_status === "finished" && record.matchStatus === "finished" &&
-      rowSections.includes("stats") && recordSections.includes("stats") && sectionsMatch;
+      rowSections.includes("event") && recordSections.includes("event") && sectionsMatch;
     if (!valid || !record || !sourceEventId || seen.has(sourceEventId)) {
       rejectedRecords++;
       continue;

@@ -37,18 +37,55 @@ export function mapBsdArchiveRecordToObservations(record: BsdArchivedEventRecord
       record.coverage?.sourceId !== "bsd" || record.coverage?.eventId !== record.sourceEventId ||
       record.coverage?.matchStatus !== "finished" ||
       !Array.isArray(record.presentSections) || !record.presentSections.every(item => typeof item === "string") ||
-      !record.presentSections.includes("stats") || record.sectionFetchStatus?.stats?.state !== "fetched") return [];
+      !record.presentSections.includes("event") ||
+      (record.presentSections.includes("stats") && record.sectionFetchStatus?.stats?.state !== "fetched")) return [];
   const sections = object(record.sections);
   if (!sections) return [];
   const event = object(sections.event), stats = object(sections.stats);
-  if (!event || !stats || positiveId(event.id) !== positiveId(record.sourceEventId)) return [];
-  const statsEventId = positiveId(stats.event_id);
-  if (stats.event_id !== undefined && stats.event_id !== null &&
-      statsEventId !== positiveId(record.sourceEventId)) return [];
-  const statsRoot = object(stats.stats) ?? stats;
+  if (!event || positiveId(event.id) !== positiveId(record.sourceEventId)) return [];
+  if (record.presentSections.includes("stats") && !stats) return [];
+  if (stats && stats.event_id !== undefined && stats.event_id !== null &&
+      positiveId(stats.event_id) !== positiveId(record.sourceEventId)) return [];
+  const statsRoot = stats ? object(stats.stats) ?? stats : null;
   const homeId = teamId(event, "home"), awayId = teamId(event, "away"), observedAt = matchDate(event);
   if (!homeId || !awayId || homeId === awayId || !observedAt || !hasVerifiedFinalScore(event)) return [];
   const output: ExpertDataObservation[] = [];
+  const addGoalObservation = (
+    subjectId: string,
+    side: TeamSide,
+    metric: "team_goals_scored" | "team_goals_conceded",
+    value: number,
+    period: ObservationPeriod,
+  ) => {
+    const definitionId = metric === "team_goals_scored" ? "team-goals-scored-v1" : "team-goals-conceded-v1";
+    const key = `bsd:event:${record.sourceEventId}:${metric}:${period}:${side}`;
+    output.push({
+      observationId: key, matchId: `bsd:event:${record.sourceEventId}`,
+      subjectId, teamSide: side, metricDefinitionId: definitionId, metric,
+      value, unit: "goals", period, authority: "secondary", completeness: "complete",
+      sourceId: "bsd-archive", evidenceId: key, observedAt,
+    });
+  };
+  const fullHome = event.home_score as number, fullAway = event.away_score as number;
+  const goalPeriods: Array<{ period: ObservationPeriod; home: number; away: number }> = [
+    { period: "full_time", home: fullHome, away: fullAway },
+  ];
+  const halfHome = event.home_score_ht, halfAway = event.away_score_ht;
+  if (Number.isSafeInteger(halfHome) && Number(halfHome) >= 0 &&
+      Number.isSafeInteger(halfAway) && Number(halfAway) >= 0 &&
+      Number(halfHome) <= fullHome && Number(halfAway) <= fullAway) {
+    goalPeriods.unshift({ period: "first_half", home: Number(halfHome), away: Number(halfAway) });
+    goalPeriods.splice(1, 0, {
+      period: "second_half", home: fullHome - Number(halfHome), away: fullAway - Number(halfAway),
+    });
+  }
+  for (const score of goalPeriods) {
+    addGoalObservation(homeId, "home", "team_goals_scored", score.home, score.period);
+    addGoalObservation(homeId, "home", "team_goals_conceded", score.away, score.period);
+    addGoalObservation(awayId, "away", "team_goals_scored", score.away, score.period);
+    addGoalObservation(awayId, "away", "team_goals_conceded", score.home, score.period);
+  }
+  if (!statsRoot) return output;
   const metrics = BSD_STAT_MAPPINGS.filter(mapping =>
     ["corners", "shots", "shots_on_target", "fouls", "offsides", "yellow_cards", "red_cards"].includes(mapping.metric));
   for (const mapping of metrics) {

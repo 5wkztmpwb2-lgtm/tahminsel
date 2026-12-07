@@ -4,6 +4,8 @@ import type { BsdPostgresExecutor } from "./bsd-postgres-archive-persistence.js"
 
 export interface BsdArchiveMatchLoadOptions {
   pageSize?: number; maxPages?: number; checkedAt?: string;
+  /** Read older seasons from the same league while preserving team and pre-kickoff filters. */
+  includePriorSeasons?: boolean;
 }
 export interface BsdArchiveMatchLoadResult {
   input: SharedExpertBotInput; scannedRecords: number; mappedRecords: number;
@@ -40,6 +42,7 @@ export async function attachBsdArchiveObservations(
     const result = await readBsdArchiveObservationPage(executor, {
       leagueId, seasonId: input.match.seasonId!,
       limit: pageSize, offset: nextOffset,
+      includePriorSeasons: options.includePriorSeasons === true,
     });
     scannedRecords += result.scannedRecords; mappedRecords += result.mappedRecords;
     rejectedRecords += result.rejectedRecords; nextOffset = result.nextOffset;
