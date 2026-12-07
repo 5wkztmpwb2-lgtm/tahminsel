@@ -20,6 +20,8 @@ export interface CentralDecisionCandidate {
   selectionId: string;
   line?: number;
   threshold?: number;
+  firstHalfLine?: number;
+  secondHalfLine?: number;
   probability: number;
   confidence: "low" | "medium" | "high";
   contributingBots: readonly ExpertBotId[];
@@ -180,6 +182,7 @@ const OWNED_MARKETS: Record<ExpertBotId, ReadonlySet<string>> = {
     "second-half-btts", "first-second-half-btts-combination", "both-halves-btts",
     "first-half-score", "total-goals-over-under", "total-goals-range",
     "first-half-goals-over-under", "second-half-goals-over-under",
+    "both-halves-over", "both-halves-under",
   ]),
   "match-statistics": new Set([
     "total-corners-over-under", "first-half-corners-over-under",
@@ -307,6 +310,8 @@ export function runCentralDecisionEngine(
         selectionId: forecast.selectionId,
         ...(forecast.line !== undefined ? { line: forecast.line } : {}),
         ...(forecast.threshold !== undefined ? { threshold: forecast.threshold } : {}),
+        ...(forecast.firstHalfLine !== undefined ? { firstHalfLine: forecast.firstHalfLine } : {}),
+        ...(forecast.secondHalfLine !== undefined ? { secondHalfLine: forecast.secondHalfLine } : {}),
         probability: forecast.probability!,
         confidence: forecast.confidence!,
         contributingBots: [output.botId],
