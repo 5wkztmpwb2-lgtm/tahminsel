@@ -220,6 +220,36 @@ describe("expert bot contracts", () => {
     })).toMatchObject({ valid: false, errors: expect.arrayContaining(["duplicate_forecast"]) });
   });
 
+  it("requires two valid independent half lines for both-halves goal contracts", () => {
+    const selection = issueMeaningSelectionForTests({
+      marketId: "both-halves-over", selectionId: "yes",
+      firstHalfLine: 0.5, secondHalfLine: 1.5,
+      marketLabelTr: "İki Yarı da Üst", selectionLabelTr: "İki yarı üst",
+      semanticVersion: "test", period: "match" as const,
+    });
+    const validInput = { ...input, selections: [selection] };
+    const validOutput = {
+      ...output, status: "partial" as const,
+      forecasts: [{
+        marketId: selection.marketId, selectionId: selection.selectionId,
+        firstHalfLine: 0.5, secondHalfLine: 1.5,
+        status: "insufficient_data" as const, rationaleCodes: [], sourceIds: [], evidenceIds: [],
+      }],
+    };
+    expect(validateExpertBotOutput(validInput, validOutput).valid).toBe(true);
+    expect(validateExpertBotOutput(validInput, {
+      ...validOutput,
+      forecasts: [{ ...validOutput.forecasts[0]!, secondHalfLine: undefined }],
+    })).toMatchObject({ valid: false, errors: expect.arrayContaining(["invalid_forecast_half_lines"]) });
+    const invalidSelection = issueMeaningSelectionForTests({
+      ...selection, firstHalfLine: 1.75, secondHalfLine: 1.5,
+    });
+    expect(validateExpertBotOutput({ ...input, selections: [invalidSelection] }, {
+      ...validOutput,
+      forecasts: [{ ...validOutput.forecasts[0]!, firstHalfLine: 1.75 }],
+    })).toMatchObject({ valid: false, errors: expect.arrayContaining(["invalid_meaning_verified_selection"]) });
+  });
+
   it("rejects a hand-built selection that was not issued by the meaning engine", () => {
     const handBuiltInput: SharedExpertBotInput = {
       ...input,
