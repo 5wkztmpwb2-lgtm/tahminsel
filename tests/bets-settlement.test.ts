@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {settleMatchResult,settleWinningMargin,settleMostGoalsHalf,settleTeamMostGoalsHalf,settleMatchResultAndBtts,settleFirstHalfDoubleChance,settleSecondHalfDoubleChance,settleFirstHalfResult,settleSecondHalfResult,settleDrawNoBet,settleHomeTeamWinsBothHalves,settleAwayTeamWinsBothHalves,settleHomeTeamWinsAtLeastOneHalf,settleAwayTeamWinsAtLeastOneHalf,settleDoubleChance,settleFullTimeBtts,settleFirstHalfBtts,settleSecondHalfBtts,settleHomeTeamScoresBothHalves,settleAwayTeamScoresBothHalves,settleBothTeamsScoreInBothHalves,settleFirstHalfExactOrOther,settleMatchResultAndTotalGoals,settleTotalGoalsOverUnderAndBtts,settleTotalGoalsRange,settleFullTimeGoalsOverUnder,settleFirstHalfGoalsOverUnder,settleSecondHalfGoalsOverUnder,settleFirstHalfResultAndBtts,settleFirstAndSecondHalfBtts,settleHalfTimeFullTime,settleTeamHalfGoalsAndMatchResult,settleTeamGoalsAndMatchResult,settleTeamWinMargin,settleTeamWinToNil} from "../src/domain/bets/index.js";
+import {settleMatchResult,settleWinningMargin,settleMostGoalsHalf,settleTeamMostGoalsHalf,settleMatchResultAndBtts,settleFirstHalfDoubleChance,settleSecondHalfDoubleChance,settleFirstHalfResult,settleSecondHalfResult,settleDrawNoBet,settleHomeTeamWinsBothHalves,settleAwayTeamWinsBothHalves,settleHomeTeamWinsAtLeastOneHalf,settleAwayTeamWinsAtLeastOneHalf,settleDoubleChance,settleFullTimeBtts,settleFirstHalfBtts,settleSecondHalfBtts,settleHomeTeamScoresBothHalves,settleAwayTeamScoresBothHalves,settleBothTeamsScoreInBothHalves,settleFirstHalfExactOrOther,settleMatchResultAndTotalGoals,settleTotalGoalsOverUnderAndBtts,settleTotalGoalsRange,settleFullTimeGoalsOverUnder,settleFirstHalfGoalsOverUnder,settleSecondHalfGoalsOverUnder,settleBothHalvesGoalsOverUnder,settleFirstHalfResultAndBtts,settleFirstAndSecondHalfBtts,settleHalfTimeFullTime,settleTeamHalfGoalsAndMatchResult,settleTeamGoalsAndMatchResult,settleTeamWinMargin,settleTeamWinToNil} from "../src/domain/bets/index.js";
 
 
 describe("period-specific double chance",()=>{
@@ -167,6 +167,19 @@ describe("score-based settlement outcomes",()=>{
   expect(settleSecondHalfGoalsOverUnder(s,0.5,"over")).toEqual({status:"settled",outcome:"win"});
   expect(settleSecondHalfGoalsOverUnder(s,1.5,"over")).toEqual({status:"settled",outcome:"loss"});
   expect(settleFirstHalfGoalsOverUnder(s,2.5,"under")).toEqual({status:"settled",outcome:"win"});
+ });
+ it("settles both-halves Alt/Üst against independent first- and second-half lines",()=>{
+  const score={halfTimeHome:1,halfTimeAway:1,fullTimeHome:2,fullTimeAway:1};
+  expect(settleBothHalvesGoalsOverUnder(score,1.5,0.5,"over")).toEqual({status:"settled",winningSelectionId:"yes"});
+  expect(settleBothHalvesGoalsOverUnder(score,2.5,0.5,"over")).toEqual({status:"settled",winningSelectionId:"no"});
+  expect(settleBothHalvesGoalsOverUnder(score,2.5,1.5,"under")).toEqual({status:"settled",winningSelectionId:"yes"});
+  expect(settleBothHalvesGoalsOverUnder(score,0.5,0.5,"under")).toEqual({status:"settled",winningSelectionId:"no"});
+ });
+ it("rejects invalid score snapshots and invalid independent half lines",()=>{
+  const score={halfTimeHome:1,halfTimeAway:0,fullTimeHome:2,fullTimeAway:1};
+  expect(settleBothHalvesGoalsOverUnder(null as never,0.5,0.5,"over").status).toBe("invalid");
+  expect(settleBothHalvesGoalsOverUnder(score,1.75,0.5,"over").status).toBe("invalid");
+  expect(settleBothHalvesGoalsOverUnder(score,0.5,2.25,"under").status).toBe("invalid");
  });
  it("rejects inconsistent score snapshots for half-goal totals",()=>{
   const invalid={halfTimeHome:2,halfTimeAway:0,fullTimeHome:1,fullTimeAway:0};
