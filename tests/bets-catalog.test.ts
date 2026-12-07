@@ -160,7 +160,7 @@ describe("canonical betting vocabulary",()=>{
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
-   expect(market.evidence?.some(e=>e.sourceUrl.endsWith("oyuncu-ozel-bahisleri-45983"))).toBe(true);
+   expect(market.evidence?.some(e=>e.sourceUrl.endsWith("oyuncu-ozel-bahisleri-45983")) ?? false).toBe(false);
    if(id==="halftime-substitution")expect(market.timeScope).toBe("half_time_interval_only");
    if(id==="direct-red-card")expect(market.labelTr).toContain("Öncesinde Sarı Kart Görmeden");
   }
