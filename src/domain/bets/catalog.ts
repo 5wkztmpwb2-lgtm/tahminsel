@@ -18,7 +18,7 @@ const nesineFootballRulesEvidence = [{
  sourceUrl:"https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf",
  checkedAt:"2026-12-05T00:00:00Z",
  sourceVersion:"İddaa Oyun Planı, Futbol",
- notes:"Nesine üzerinde yayımlanan resmî İddaa futbol oyun planı; gol türü, tek/çift ve korner tek/çift seçeneklerinin anlamını tanımlar."
+ notes:"Nesine üzerinde yayımlanan resmî İddaa futbol oyun planı; gol türü, tek/çift ve korner tek/çift anlamlarının yanı sıra ilk golü atan, son golü atan, sıradaki golü atan ve herhangi bir gol atan oyuncu pazarlarının oyuncu uygunluğu, kendi kalesine gol istisnası ve 90 dakika + ilave süre kapsamını tanımlar."
 }];
 
 const iddaaMatchSpecialEvidence = [{
@@ -363,6 +363,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"home-team-corners-odd-even",family:"odd_even",timeScope:"regulation_90_plus_stoppage",labelTr:"Ev Sahibi Korner Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["odd","Tek"],["even","Çift"]])},
  {id:"away-team-corners-odd-even",family:"odd_even",timeScope:"regulation_90_plus_stoppage",labelTr:"Deplasman Korner Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["odd","Tek"],["even","Çift"]])},
  {id:"player-to-score",family:"player_stats",labelTr:"Oyuncu Gol Atar (Kendi Kalesine Gol Hariç)",verification:"verified",timeScope:"regulation_90_plus_stoppage",evidence:[...nesineFootballProgramEvidence,...nesineFootballRulesEvidence,...iddaaPlayerMarketsEvidence],selections:[],selectionModel:"player_selection",selectionTemplates:nesinePlayerGoalscorerSelectionTemplates},
+ {id:"player-next-goalscorer",family:"player_stats",labelTr:"Oyuncu Sıradaki Golü Atar (Kendi Kalesine Gol Hariç)",verification:"verified",timeScope:"regulation_90_plus_stoppage",evidence:[...nesineFootballProgramEvidence,...nesineFootballRulesEvidence,...iddaaPlayerMarketsEvidence],selections:[],selectionModel:"player_selection",selectionTemplates:nesinePlayerGoalscorerSelectionTemplates},
  {id:"player-first-goalscorer",family:"player_stats",labelTr:"Oyuncu İlk Golü Atar (Kendi Kalesine Gol Hariç)",verification:"verified",timeScope:"regulation_90_plus_stoppage",evidence:[...nesineFootballProgramEvidence,...nesineFootballRulesEvidence,...iddaaPlayerMarketsEvidence],selections:[],selectionModel:"player_selection",selectionTemplates:nesinePlayerGoalscorerSelectionTemplates},
  {id:"player-last-goalscorer",family:"player_stats",labelTr:"Oyuncu Son Golü Atar (Kendi Kalesine Gol Hariç)",verification:"verified",timeScope:"regulation_90_plus_stoppage",evidence:[...nesineFootballProgramEvidence,...nesineFootballRulesEvidence,...iddaaPlayerMarketsEvidence],selections:[],selectionModel:"player_selection",selectionTemplates:nesinePlayerGoalscorerSelectionTemplates},
  {id:"player-scores-both-halves",family:"player_stats",labelTr:"Oyuncu Her İki Yarıda da Gol Atar",verification:"unverified",timeScope:"regulation_plus_extra_time",evidence:iddaaPlayerMarketsEvidence,selections:[],selectionModel:"player_selection",selectionTemplates:playerSelectionTemplates},
