@@ -78,6 +78,8 @@ describe("Nesine official UI reference mappings",()=>{
   }
   expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet").status).toBe("unknown");
   expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet",1.75).status).toBe("unknown");
+  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","1",undefined,undefined,{firstHalf:0.5,secondHalf:1.5}).status).toBe("unknown");
+  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","2",undefined,undefined,{firstHalf:0.5,secondHalf:1.5}).status).toBe("unknown");
  });
 
 });

@@ -117,6 +117,15 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
     if (mapping.threshold !== undefined || mapping.line === undefined || market.linePolicy !== "european_half") {
       return { ready: false, reason: "Over/under line mappings require a European half line and no separate threshold" };
     }
+  } else if (market.selectionModel === "both_halves_over_under") {
+    const first = mapping.firstHalfLine;
+    const second = mapping.secondHalfLine;
+    const allowedGoalLines = [0.5, 1.5, 2.5, 3.5];
+    if (mapping.line !== undefined || mapping.threshold !== undefined || first === undefined || second === undefined ||
+        !isEuropeanHalfLine(first) || !isEuropeanHalfLine(second) ||
+        !allowedGoalLines.includes(first) || !allowedGoalLines.includes(second)) {
+      return { ready: false, reason: "Both-halves goal markets require two independent supported European lines from the bulletin" };
+    }
   } else if (market.selectionModel === "handicap_result") {
     if (mapping.threshold !== undefined || mapping.line === undefined || market.linePolicy !== "european_handicap" ||
         !["1", "X", "2"].includes(mapping.selectionId) ||
@@ -284,7 +293,7 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
     if (!["unverified", "verified", "conflicted"].includes(market.verification)) {
       issues.push({ code: "invalid_market_verification", marketId, message: "Market verification status is invalid" });
     }
-    const dynamicSelectionModels = ["team_or_total_threshold", "team_threshold", "match_threshold", "percentage_threshold", "player_threshold", "player_selection", "over_under_line", "handicap_result"];
+    const dynamicSelectionModels = ["team_or_total_threshold", "team_threshold", "match_threshold", "percentage_threshold", "player_threshold", "player_selection", "over_under_line", "handicap_result", "both_halves_over_under"];
     if (market.selectionModel !== undefined && !dynamicSelectionModels.includes(market.selectionModel)) {
       issues.push({ code: "invalid_selection_model", marketId, message: "Dynamic selection model is unsupported" });
     }
@@ -295,11 +304,14 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
       if (Array.isArray(market.selections) && market.selections.length > 0) {
         issues.push({ code: "dynamic_market_has_static_selections", marketId, message: "Dynamic threshold market cannot invent a static selection list" });
       }
-      if (market.selectionModel !== "player_selection" && market.selectionModel !== "over_under_line" && market.selectionModel !== "handicap_result" && market.thresholdPolicy === undefined) {
+      if (market.selectionModel !== "player_selection" && market.selectionModel !== "over_under_line" && market.selectionModel !== "handicap_result" && market.selectionModel !== "both_halves_over_under" && market.thresholdPolicy === undefined) {
         issues.push({ code: "dynamic_market_missing_threshold_policy", marketId, message: "Dynamic threshold market requires an explicit threshold policy" });
       }
-      if ((market.selectionModel === "player_selection" || market.selectionModel === "over_under_line") && market.thresholdPolicy !== undefined) {
+      if ((market.selectionModel === "player_selection" || market.selectionModel === "over_under_line" || market.selectionModel === "both_halves_over_under") && market.thresholdPolicy !== undefined) {
         issues.push({ code: "invalid_threshold_policy", marketId, message: "Player-name and over/under line markets must not declare a numeric threshold policy" });
+      }
+      if (market.selectionModel === "both_halves_over_under" && market.linePolicy !== undefined) {
+        issues.push({ code: "invalid_line_policy", marketId, message: "Both-halves markets require separate first- and second-half lines, not one shared line policy" });
       }
       if (market.selectionModel === "over_under_line" && market.linePolicy !== "european_half") {
         issues.push({ code: "invalid_line_policy", marketId, message: "Over/under line markets require the European half-line policy" });

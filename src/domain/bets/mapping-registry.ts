@@ -11,7 +11,7 @@ function key(bookmaker:string,market:string,selection:string):string {
 /** Exact source-label resolver. No fuzzy matching or cross-bookmaker alias leakage. */
 export class BettingMappingRegistry {
  constructor(private readonly mappings:readonly SourceMarketLabel[],private readonly catalog:readonly CanonicalMarket[]) {}
- resolve(bookmaker:SourceMarketLabel["bookmaker"],rawMarketName:string,rawSelectionName:string,line?:number,threshold?:number):MarketMappingResult {
+ resolve(bookmaker:SourceMarketLabel["bookmaker"],rawMarketName:string,rawSelectionName:string,line?:number,threshold?:number,halfLines?:{firstHalf:number;secondHalf:number}):MarketMappingResult {
   if (!validText(bookmaker) || !validText(rawMarketName) || !validText(rawSelectionName) ||
       !Array.isArray(this.mappings) || !Array.isArray(this.catalog)) {
    return {status:"unknown",reason:"Source identity or registry data is malformed"};
@@ -35,6 +35,15 @@ export class BettingMappingRegistry {
   const market=this.catalog.find(item=>item.id===mapping.marketId);
   if(!market)return {status:"unknown",reason:"Canonical market does not exist"};
   if(!hasVerifiedCatalogEvidence(market,bookmaker,mapping.selectionId))return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:"The market and selected outcome require verified bookmaker-specific evidence"};
+  if(market.selectionModel==="both_halves_over_under") {
+   if(line!==undefined || threshold!==undefined || !halfLines ||
+      !isEuropeanHalfLine(halfLines.firstHalf) || !isEuropeanHalfLine(halfLines.secondHalf) ||
+      ![0.5,1.5,2.5,3.5].includes(halfLines.firstHalf) || ![0.5,1.5,2.5,3.5].includes(halfLines.secondHalf)) {
+    return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:"Both-halves markets require two separate supported European goal lines from the bulletin"};
+   }
+  } else if(halfLines!==undefined) {
+   return {status:"unknown",reason:"Independent half-goal lines are accepted only by both-halves markets"};
+  }
   if(market.linePolicy==="european_half" && line===undefined)return {status:"unknown",reason:"Dynamic European half-line value is required"};
   if(market.linePolicy==="european_handicap" && line===undefined)return {status:"unknown",reason:"Dynamic integer/half handicap value is required"};
   if(line!==undefined && market.linePolicy==="european_half" && !isEuropeanHalfLine(line))return {status:"unknown",reason:"Only European half-point lines are supported"};
@@ -44,7 +53,7 @@ export class BettingMappingRegistry {
   if(market.selectionModel==="over_under_line" && threshold!==undefined)return {status:"unknown",reason:"Over/under line markets do not accept a separate numeric threshold"};
   if(market.selectionModel==="handicap_result"){
    if(threshold!==undefined || line===undefined || (mapping.selectionId==="X" && !Number.isInteger(line)))return {status:"unknown",reason:"Handicap draw is available only on integer handicap lines"};
-  } else if(market.selectionModel!==undefined && market.selectionModel!=="player_selection" && market.selectionModel!=="over_under_line"){
+  } else if(market.selectionModel!==undefined && market.selectionModel!=="player_selection" && market.selectionModel!=="over_under_line" && market.selectionModel!=="both_halves_over_under"){
    const validThreshold=market.thresholdPolicy==="integer_at_least"
     ? Number.isInteger(threshold) && threshold! >= 0
     : market.thresholdPolicy==="percentage_point"
@@ -54,10 +63,10 @@ export class BettingMappingRegistry {
   }
   if(market.selectionModel===undefined && threshold!==undefined)return {status:"unknown",reason:"This market does not accept a dynamic numeric threshold"};
   if(mapping.line!==undefined && mapping.line!==line)return {status:"unknown",reason:"Source mapping line does not match the requested line"};
-  const resolvedMapping:SourceMarketLabel={...mapping,...(line!==undefined?{line}:{}),...(threshold!==undefined?{threshold}:{})};
+  const resolvedMapping:SourceMarketLabel={...mapping,...(line!==undefined?{line}:{}),...(threshold!==undefined?{threshold}:{}),...(halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{})};
   const gate=validateProductionMapping(resolvedMapping,this.catalog);
   if(!gate.ready)return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:gate.reason ?? "Mapping gate rejected row"};
-  return {status:"matched",marketId:mapping.marketId,selectionId:mapping.selectionId,...(line!==undefined?{line}:{}),...(threshold!==undefined?{threshold}:{})};
+  return {status:"matched",marketId:mapping.marketId,selectionId:mapping.selectionId,...(line!==undefined?{line}:{}),...(threshold!==undefined?{threshold}:{}),...(halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{})};
  }
  getConflicts():SourceMarketLabel[]{
   return Array.isArray(this.mappings) ? findConflictingRawLabels(this.mappings) : [];

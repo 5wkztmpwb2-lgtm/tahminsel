@@ -20,6 +20,23 @@ describe("raw bookmaker snapshot capture",()=>{
   expect(result.quarantined.every(x=>x.sourceUrl===snapshot.sourceUrl && x.payloadHash===snapshot.payloadHash)).toBe(true);
   expect(result.quarantined[0]).toMatchObject({rawMarketName:"Maç Sonucu",rawSelectionName:"1",sourceBookmakerKey:"Iddaa",sourceMarketId:"market-1x2",sourceSelectionId:"outcome-home",period:"full_time",shape:"moneyline"});
  });
+ it("preserves two independent bulletin lines in quarantined market observations",()=>{
+  const result=captureBookmakerSnapshot({...snapshot,markets:[{
+   name:"İki Yarı da 1,5 Üst",firstHalfLine:0.5,secondHalfLine:1.5,
+   selections:[{name:"1",sourceSelectionId:"1",odds:"2.10"}]
+  }]},registry);
+  expect(result.status).toBe("captured");
+  if(result.status!=="captured")return;
+  expect(result.quarantined[0]).toMatchObject({firstHalfLine:0.5,secondHalfLine:1.5,rawSelectionName:"1"});
+  expect(result.accepted).toHaveLength(0);
+ });
+ it("rejects a snapshot when only one independent half-goal line is present",()=>{
+  const result=captureBookmakerSnapshot({...snapshot,markets:[{
+   name:"İki Yarı da 1,5 Üst",firstHalfLine:0.5,
+   selections:[{name:"1",odds:"2.10"}]
+  }]},registry);
+  expect(result).toMatchObject({status:"invalid_snapshot",accepted:[],quarantined:[]});
+ });
  it("quarantines invalid prices without dropping the raw selection",()=>{
   const result=captureBookmakerSnapshot({...snapshot,labelProvenance:"aggregator_normalized",markets:[{name:"Maç Sonucu",selections:[{name:"1",odds:"suspended"}]}]},registry);
   expect(result.status).toBe("captured");

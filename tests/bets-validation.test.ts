@@ -23,13 +23,36 @@ describe("production mapping gate", () => {
     const market = INITIAL_MARKET_CATALOG.find(item => item.id === "both-halves-over")!;
     const candidate: SourceMarketLabel = {
       bookmaker: "nesine", rawMarketName: "İki Yarı da 1,5 Üst", rawSelectionName: "Evet",
-      marketId: "both-halves-over", selectionId: "yes", line: 1.5, verification: "verified",
+      marketId: "both-halves-over", selectionId: "yes", firstHalfLine: 1.5, secondHalfLine: 1.5, verification: "verified",
       evidence: [{ bookmaker: "nesine", sourceUrl: "https://www.nesine.com/iddaa/futbol", checkedAt: "2026-12-07T00:00:00Z" }],
     };
     expect(validateProductionMapping(candidate, [market])).toMatchObject({
       ready: false,
       reason: expect.stringContaining("outcomes remain quarantined"),
     });
+  });
+  it("requires two independent supported European goal lines for both-halves markets", () => {
+    const iddaa = { bookmaker: "iddaa" as const, sourceUrl: "https://www.iddaa.com/yardim/futbol", checkedAt: "2026-12-08T00:00:00Z" };
+    const market: CanonicalMarket = {
+      id: "both-halves-over", family: "goals", labelTr: "İki Yarı da Üst",
+      verification: "verified", evidence: [iddaa], selectionModel: "both_halves_over_under",
+      selectionTemplates: [
+        { id: "yes", labelTr: "Evet", verification: "verified", evidence: [iddaa] },
+        { id: "no", labelTr: "Hayır", verification: "verified", evidence: [iddaa] },
+      ],
+      selections: [],
+    };
+    const candidate: SourceMarketLabel = {
+      bookmaker: "iddaa", rawMarketName: "İki Yarı da Üst", rawSelectionName: "Evet",
+      marketId: "both-halves-over", selectionId: "yes", verification: "verified", evidence: [iddaa],
+      firstHalfLine: 0.5, secondHalfLine: 1.5,
+    };
+    expect(validateProductionMapping(candidate, [market])).toEqual({ ready: true });
+    const missingSecondLine = { ...candidate };
+    delete missingSecondLine.secondHalfLine;
+    expect(validateProductionMapping(missingSecondLine, [market]).ready).toBe(false);
+    expect(validateProductionMapping({ ...candidate, firstHalfLine: 1.75 }, [market]).ready).toBe(false);
+    expect(validateProductionMapping({ ...candidate, secondHalfLine: 4.5 }, [market]).ready).toBe(false);
   });
   it("blocks missing canonical markets and selections", () => {
     expect(validateProductionMapping({ ...mapping, marketId: "missing" }, catalog).ready).toBe(false);
