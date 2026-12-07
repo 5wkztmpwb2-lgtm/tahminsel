@@ -167,6 +167,22 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
       case "away-team-most-goals-half": value = settleTeamMostGoalsHalf(score, "away"); break;
       case "first-second-half-btts-combination":
       case "both-halves-btts": value = settleFirstAndSecondHalfBtts(score); break;
+      case "total-goals-odd-even":
+        value = { status: "settled", winningSelectionId: (score.fullTimeHome + score.fullTimeAway) % 2 === 0 ? "even" : "odd" };
+        break;
+      case "second-half-goals-odd-even":
+        value = { status: "settled", winningSelectionId: ((score.fullTimeHome - score.halfTimeHome) +
+          (score.fullTimeAway - score.halfTimeAway)) % 2 === 0 ? "even" : "odd" };
+        break;
+      case "home-team-goals-odd-even":
+        value = { status: "settled", winningSelectionId: score.fullTimeHome % 2 === 0 ? "even" : "odd" };
+        break;
+      case "away-team-goals-odd-even":
+        value = { status: "settled", winningSelectionId: score.fullTimeAway % 2 === 0 ? "even" : "odd" };
+        break;
+      case "first-half-score-odd-even":
+        value = { status: "settled", winningSelectionId: (score.halfTimeHome + score.halfTimeAway) % 2 === 0 ? "even" : "odd" };
+        break;
       case "handicap-match-result":
         if (request.handicap !== undefined) value = settleEuropeanHandicapResult(score.fullTimeHome, score.fullTimeAway, request.handicap);
         break;
@@ -180,6 +196,9 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
   }
   if (request.marketId === "first-goal-team" || request.marketId === "last-goal-team") {
     if (!request.goals) return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "official_goal_event_reconciliation_missing" };
+    if (!["1", "2", "none"].includes(request.selectionId)) {
+      return { status: "unsupported", marketId: request.marketId, selectionId: request.selectionId, reason: "unknown_first_or_last_goal_selection" };
+    }
     const result = settleVerifiedFirstOrLastGoalTeam(request.goals, request.marketId === "first-goal-team" ? "first" : "last",
       request.selectionId === "1" ? "home" : request.selectionId === "2" ? "away" : "no_goal");
     if (result.status === "blocked") return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: result.reason, sourceIds: result.sourceIds };
@@ -201,6 +220,26 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
     const result = settleVerifiedTeamToScore(request.goals, opponent, "full_time", request.selectionId === "yes" ? "no" : "yes");
     if (result.status === "blocked") return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: result.reason, sourceIds: result.sourceIds };
     return finish(request, { status: "settled", outcome: result.outcome }, result.sourceIds);
+  }
+
+  if (["total-corners-range", "first-half-corners-range", "corner-odd-even", "first-half-corners-odd-even"].includes(request.marketId) &&
+    request.statistics?.status === "accepted" && request.statistics.metric === "corners") {
+    const firstHalf = request.marketId.startsWith("first-half");
+    const value = firstHalf ? request.statistics.firstHalf : request.statistics.fullTime;
+    if (request.marketId.includes("range")) {
+      const winner = firstHalf ? value <= 4 ? "0-4" : value <= 6 ? "5-6" : "7-plus"
+        : value <= 8 ? "0-8" : value <= 11 ? "9-11" : "12-plus";
+      return { status: winner === request.selectionId ? "won" : "lost", marketId: request.marketId,
+        selectionId: request.selectionId, reason: "official_corner_range_evaluated", sourceIds: request.statistics.sourceIds,
+        observedValue: value };
+    }
+    if (request.selectionId !== "odd" && request.selectionId !== "even") {
+      return { status: "unsupported", marketId: request.marketId, selectionId: request.selectionId, reason: "unknown_odd_even_selection" };
+    }
+    const winner = value % 2 === 0 ? "even" : "odd";
+    return { status: winner === request.selectionId ? "won" : "lost", marketId: request.marketId,
+      selectionId: request.selectionId, reason: "official_corner_parity_evaluated", sourceIds: request.statistics.sourceIds,
+      observedValue: value };
   }
 
   const expectedMetric = statMetricForMarket(request.marketId);
