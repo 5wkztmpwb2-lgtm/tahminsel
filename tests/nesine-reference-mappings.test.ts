@@ -31,7 +31,7 @@ describe("Nesine official UI reference mappings",()=>{
   for(const [raw,canonical] of outcomes) expect(registry.resolve("nesine","İlk Yarı/Maç Sonucu",raw)).toMatchObject({status:"matched",marketId:"half-time-full-time",selectionId:canonical});
  });
  it("maps additional official Nesine result, BTTS and team markets exactly",()=>{
-  const cases:readonly [string,string,string,string,number][]=[
+  const cases:readonly [string,string,string,string,number|undefined][]=[
    ["Maç Sonucu ve Karşılıklı Gol","MS1 & Var","match-result-and-btts","1-yes"],
    ["Maç Sonucu ve Karşılıklı Gol","MSX & Yok","match-result-and-btts","X-no"],
    ["1. Yarı / 2. Yarı Karşılıklı Gol","Evet/Hayır","first-second-half-btts-combination","yes-no"],
@@ -199,9 +199,9 @@ describe("Nesine official UI reference mappings",()=>{
    ["Toplam Kart Sayısı Alt / Üst","Üst","total-cards-over-under","over",4.5],
    ["Ev Sahibi Takımı Toplam Kart Sayısı Alt / Üst","Üst","home-team-cards-over-under","over",2.5],
    ["Deplasman Takımı Toplam Kart Sayısı Alt / Üst","Alt","away-team-cards-over-under","under",2.5],
-   ["Hangi Takım Daha Fazla Kart Görür","1 (Ev Sahibi)","most-cards-team","1",0],
-   ["Hangi Takım Daha Fazla Kart Görür","0 (Beraberlik)","most-cards-team","X",0],
-   ["Hangi Takım Daha Fazla Kart Görür","2 (Deplasman)","most-cards-team","2",0]
+   ["Hangi Takım Daha Fazla Kart Görür","1 (Ev Sahibi)","most-cards-team","1",undefined],
+   ["Hangi Takım Daha Fazla Kart Görür","0 (Beraberlik)","most-cards-team","X",undefined],
+   ["Hangi Takım Daha Fazla Kart Görür","2 (Deplasman)","most-cards-team","2",undefined]
   ];
   for(const [market,selection,marketId,selectionId,line] of cases) expect(productionRegistry.resolve("nesine",market,selection,line)).toMatchObject({status:"matched",marketId,selectionId});
   expect(getProductionMarketMappingReadiness(["nesine"]).filter(row=>["total-cards-over-under","home-team-cards-over-under","away-team-cards-over-under","most-cards-team"].includes(row.marketId)).every(row=>row.status==="ready")).toBe(true);
