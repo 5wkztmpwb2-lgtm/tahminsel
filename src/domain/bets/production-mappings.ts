@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 258 exact source mappings across 50 canonical markets. Ambiguous provider outcome codes remain unmapped.
+ * Live reference set: 254 exact source mappings across 50 canonical markets. Ambiguous provider outcome codes remain unmapped.
  * The mapping gate still requires verified bookmaker-specific catalog and
  * outcome evidence; unsupported markets and unobserved labels remain closed.
  * Goller readiness tests require every source-backed canonical outcome to map.
@@ -228,10 +228,6 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-cards-over-under", "over", 6.5),
 
   // Both halves at 1.5 goals: the official Nesine event page displays Evet/Hayır in feed selection-ID order.
-  nesineMapping("İki Yarı da 1,5 Alt", "1", "both-halves-under", "yes"),
-  nesineMapping("İki Yarı da 1,5 Alt", "2", "both-halves-under", "no"),
-  nesineMapping("İki Yarı da 1,5 Üst", "1", "both-halves-over", "yes"),
-  nesineMapping("İki Yarı da 1,5 Üst", "2", "both-halves-over", "no"),
 
   // Home and away team total goals: the rulebook explicitly covers both sides.
   nesineMapping("Ev Sahibi 1,5 Gol Alt/Üst", "Alt", "home-team-total-goals-over-under", "under", 1.5),
