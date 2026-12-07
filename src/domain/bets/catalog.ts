@@ -9,9 +9,9 @@ const dynamicHandicapResultTemplates = () => [
  {id:"X",labelTr:"Beraberlik",verification:"unverified" as const,evidence:[]},
  {id:"2",labelTr:"Deplasman",verification:"unverified" as const,evidence:[]}
 ];
-const matchYesNoTemplates = () => [
- {id:"yes",labelTr:"Evet",verification:"unverified" as const,evidence:iddaaPlayerAndMatchSpecialEvidence},
- {id:"no",labelTr:"Hayır",verification:"unverified" as const,evidence:iddaaPlayerAndMatchSpecialEvidence}
+const matchYesNoTemplates = (evidence = iddaaPlayerAndMatchSpecialEvidence) => [
+ {id:"yes",labelTr:"Evet",verification:"unverified" as const,evidence},
+ {id:"no",labelTr:"Hayır",verification:"unverified" as const,evidence}
 ];
 const dynamicAtLeastTemplates = () => [
  {id:"at-least",labelTr:"En az belirtilen eşik",verification:"unverified" as const,evidence:[]}
@@ -460,7 +460,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"player-right-foot-goal",family:"player_stats",labelTr:"Oyuncu Sağ Ayakla Gol Atar",verification:"unverified",timeScope:"regulation_plus_extra_time",evidence:iddaaPlayerSpecialEvidence,selections:[],selectionModel:"player_selection",selectionTemplates:playerSelectionTemplates},
  {id:"player-left-foot-goal",family:"player_stats",labelTr:"Oyuncu Sol Ayakla Gol Atar",verification:"unverified",timeScope:"regulation_plus_extra_time",evidence:iddaaPlayerSpecialEvidence,selections:[],selectionModel:"player_selection",selectionTemplates:playerSelectionTemplates},
  {id:"player-scores-after-missing-penalty",family:"player_stats",labelTr:"Penaltı Kaçırdıktan Sonra Oyuncu Gol Atar",verification:"unverified",timeScope:"regulation_plus_extra_time",evidence:iddaaPlayerSpecialEvidence,selections:[],selectionModel:"player_selection",selectionTemplates:playerSelectionTemplates},
- {id:"goalkeepers-face-penalty",family:"player_stats",labelTr:"Penaltı Atışında İki Kaleci Karşılaşır",verification:"unverified",timeScope:"regulation_plus_extra_time",evidence:iddaaPlayerSpecialEvidence,selectionModel:"match_yes_no",selectionTemplates:matchYesNoTemplates(),selections:[],selectionModel:"player_selection",selectionTemplates:playerSelectionTemplates},
+ {id:"goalkeepers-face-penalty",family:"player_stats",labelTr:"Penaltı Atışında İki Kaleci Karşılaşır",verification:"unverified",timeScope:"regulation_plus_extra_time",evidence:iddaaPlayerSpecialEvidence,selectionModel:"match_yes_no",selectionTemplates:matchYesNoTemplates(iddaaPlayerSpecialEvidence),selections:[]},
  {id:"either-player-assists",family:"player_stats",labelTr:"Belirtilen İki Oyuncudan Biri Asist Yapar",verification:"unverified",timeScope:"regulation_plus_extra_time",evidence:iddaaPlayerSpecialEvidence,selections:[],selectionModel:"player_selection",selectionTemplates:playerSelectionTemplates},
  {id:"player-man-of-the-match",family:"player_stats",labelTr:"Maçın Adamı Seçilir",verification:"unverified",timeScope:"regulation_plus_extra_time",evidence:iddaaPlayerSpecialEvidence,selections:[],selectionModel:"player_selection",selectionTemplates:playerSelectionTemplates},
  {id:"player-wins-penalty",family:"player_stats",labelTr:"Oyuncu Penaltı Alır",verification:"unverified",timeScope:"regulation_plus_extra_time",evidence:iddaaPlayerSpecialEvidence,selections:[],selectionModel:"player_selection",selectionTemplates:playerSelectionTemplates},
