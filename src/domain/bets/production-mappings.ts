@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 172 exact source mappings across 23 canonical markets (CI re-run pending).
+ * Live reference set: 201 exact source mappings across 30 canonical markets (Goller feed mappings added; CI validation pending).
  * The mapping gate still requires verified bookmaker-specific catalog and
  * outcome evidence; unsupported markets and unobserved labels remain closed.
  */
@@ -57,9 +57,48 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Çifte Şans", "ÇŞ 1-2", "double-chance", "12"),
   nesineMapping("Çifte Şans", "ÇŞ X-2", "double-chance", "x2"),
 
-  // Both teams to score
+  // Both teams to score: both the compact feed labels and the visible Var/Yok labels.
   nesineMapping("Karşılıklı Gol", "KG Var", "both-teams-to-score", "yes"),
   nesineMapping("Karşılıklı Gol", "KG Yok", "both-teams-to-score", "no"),
+  nesineMapping("Karşılıklı Gol", "Var", "both-teams-to-score", "yes"),
+  nesineMapping("Karşılıklı Gol", "Yok", "both-teams-to-score", "no"),
+  nesineMapping("1. Yarı Karşılıklı Gol", "Var", "first-half-btts", "yes"),
+  nesineMapping("1. Yarı Karşılıklı Gol", "Yok", "first-half-btts", "no"),
+  nesineMapping("2. Yarı Karşılıklı Gol", "Var", "second-half-btts", "yes"),
+  nesineMapping("2. Yarı Karşılıklı Gol", "Yok", "second-half-btts", "no"),
+
+  // First-half / second-half BTTS combination.
+  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Evet", "first-second-half-btts-combination", "yes-yes"),
+  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Hayır", "first-second-half-btts-combination", "yes-no"),
+  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Evet", "first-second-half-btts-combination", "no-yes"),
+  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Hayır", "first-second-half-btts-combination", "no-no"),
+
+  // Each team to score in both halves.
+  nesineMapping("Ev Sahibi İki Yarıda da Gol", "Atar", "home-team-scores-both-halves", "yes"),
+  nesineMapping("Ev Sahibi İki Yarıda da Gol", "Atamaz", "home-team-scores-both-halves", "no"),
+  nesineMapping("Deplasman İki Yarıda da Gol", "Atar", "away-team-scores-both-halves", "yes"),
+  nesineMapping("Deplasman İki Yarıda da Gol", "Atamaz", "away-team-scores-both-halves", "no"),
+
+  // First-half result plus first-half BTTS.
+  nesineMapping("İlk Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y 1 & Var", "first-half-result-and-btts", "1-yes"),
+  nesineMapping("İlk Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y X & Var", "first-half-result-and-btts", "X-yes"),
+  nesineMapping("İlk Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y 2 & Var", "first-half-result-and-btts", "2-yes"),
+  nesineMapping("İlk Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y 1 & Yok", "first-half-result-and-btts", "1-no"),
+  nesineMapping("İlk Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y X & Yok", "first-half-result-and-btts", "X-no"),
+  nesineMapping("İlk Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y 2 & Yok", "first-half-result-and-btts", "2-no"),
+
+  // Full-time result plus BTTS.
+  nesineMapping("Maç Sonucu ve Karşılıklı Gol", "MS1 & Var", "match-result-and-btts", "1-yes"),
+  nesineMapping("Maç Sonucu ve Karşılıklı Gol", "MSX & Var", "match-result-and-btts", "X-yes"),
+  nesineMapping("Maç Sonucu ve Karşılıklı Gol", "MS2 & Var", "match-result-and-btts", "2-yes"),
+  nesineMapping("Maç Sonucu ve Karşılıklı Gol", "MS1 & Yok", "match-result-and-btts", "1-no"),
+  nesineMapping("Maç Sonucu ve Karşılıklı Gol", "MSX & Yok", "match-result-and-btts", "X-no"),
+  nesineMapping("Maç Sonucu ve Karşılıklı Gol", "MS2 & Yok", "match-result-and-btts", "2-no"),
+
+  // First-goal market's full visible Nesine label.
+  nesineMapping("İlk Golü Hangi Takım Atar?", "1", "first-goal-team", "1"),
+  nesineMapping("İlk Golü Hangi Takım Atar?", "Olmaz", "first-goal-team", "none"),
+  nesineMapping("İlk Golü Hangi Takım Atar?", "2", "first-goal-team", "2"),
 
   // First-half and second-half results
   nesineMapping("1. Yarı Sonucu", "1.Y 1", "first-half-result", "1"),
