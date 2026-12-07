@@ -14,7 +14,6 @@ on:
       - "tests/central-decision-engine.test.ts"
       - "tests/bets-catalog.test.ts"
       - "package.json"
-      - "package-lock.json"
   workflow_dispatch:
 
 permissions:
@@ -31,7 +30,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      - run: npm install
       - run: npm run typecheck
       - run: npx vitest run tests/observation-specialist-bots.test.ts tests/central-decision-engine.test.ts tests/bets-catalog.test.ts
