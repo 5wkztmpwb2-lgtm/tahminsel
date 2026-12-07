@@ -237,6 +237,33 @@ describe("production bookmaker mapping registry", () => {
     });
   });
 
+  it("keeps corner-handicap variants blocked until exact Nesine bulletin outcomes are captured", () => {
+    const registry = createProductionBettingMappingRegistry();
+
+    // Match-result handicap evidence must never be reused as corner-handicap evidence.
+    for (const market of [
+      "Korner Handikap",
+      "1. Yarı Korner Handikap",
+      "İkinci Yarı Korner Handikap",
+      "Uzatma Devreleri Korner Handikap",
+    ]) {
+      expect(registry.resolve("nesine", market, "HMS 1", -1).status).toBe("unknown");
+      expect(registry.resolve("nesine", market, "HMS X", 1).status).toBe("unknown");
+      expect(registry.resolve("nesine", market, "HMS 2", 1.5).status).toBe("unknown");
+    }
+
+    const readiness = getProductionMarketMappingReadiness(["nesine"]);
+    for (const marketId of [
+      "total-corner-handicap",
+      "first-half-corner-handicap",
+      "second-half-corner-handicap",
+      "extra-time-corner-handicap",
+    ]) {
+      expect(readiness.find(row => row.marketId === marketId))
+        .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
+    }
+  });
+
   it("maps home/away team goals and European handicap lines exactly", () => {
     const registry = createProductionBettingMappingRegistry();
     expect(registry.resolve("nesine", "Ev Sahibi 1,5 Gol Alt/Üst", "Üst", 1.5)).toMatchObject({
