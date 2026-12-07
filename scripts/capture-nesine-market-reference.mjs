@@ -100,7 +100,7 @@ try {
     signal: AbortSignal.timeout(30000)
   });
   const pageHtml = await pageResponse.text();
-  const scriptUrls = [...pageHtml.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["']/gi)]
+  const scriptUrls = [...pageHtml.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)]
     .map(match => new URL(match[1], "https://www.nesine.com").toString());
   console.log("NESINE_PAGE_SCRIPT_URLS=" + JSON.stringify({
     status: pageResponse.status,
