@@ -7,7 +7,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(201);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(225);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -59,6 +59,30 @@ describe("production bookmaker mapping registry", () => {
       ["Maç Sonucu ve Karşılıklı Gol", "MS1 & Yok", "match-result-and-btts", "1-no"],
       ["Maç Sonucu ve Karşılıklı Gol", "MSX & Yok", "match-result-and-btts", "X-no"],
       ["Maç Sonucu ve Karşılıklı Gol", "MS2 & Yok", "match-result-and-btts", "2-no"],
+      ["Maç Sonucu ve 1,5 Alt/Üst", "MS1 & Alt", "match-result-and-total-goals", "1-under"],
+      ["Maç Sonucu ve 1,5 Alt/Üst", "MSX & Alt", "match-result-and-total-goals", "X-under"],
+      ["Maç Sonucu ve 1,5 Alt/Üst", "MS2 & Alt", "match-result-and-total-goals", "2-under"],
+      ["Maç Sonucu ve 1,5 Alt/Üst", "MS1 & Üst", "match-result-and-total-goals", "1-over"],
+      ["Maç Sonucu ve 1,5 Alt/Üst", "MSX & Üst", "match-result-and-total-goals", "X-over"],
+      ["Maç Sonucu ve 1,5 Alt/Üst", "MS2 & Üst", "match-result-and-total-goals", "2-over"],
+      ["Maç Sonucu ve 2,5 Alt/Üst", "MS1 & Alt", "match-result-and-total-goals", "1-under"],
+      ["Maç Sonucu ve 2,5 Alt/Üst", "MSX & Alt", "match-result-and-total-goals", "X-under"],
+      ["Maç Sonucu ve 2,5 Alt/Üst", "MS2 & Alt", "match-result-and-total-goals", "2-under"],
+      ["Maç Sonucu ve 2,5 Alt/Üst", "MS1 & Üst", "match-result-and-total-goals", "1-over"],
+      ["Maç Sonucu ve 2,5 Alt/Üst", "MSX & Üst", "match-result-and-total-goals", "X-over"],
+      ["Maç Sonucu ve 2,5 Alt/Üst", "MS2 & Üst", "match-result-and-total-goals", "2-over"],
+      ["Maç Sonucu ve 3,5 Alt/Üst", "MS1 & Alt", "match-result-and-total-goals", "1-under"],
+      ["Maç Sonucu ve 3,5 Alt/Üst", "MSX & Alt", "match-result-and-total-goals", "X-under"],
+      ["Maç Sonucu ve 3,5 Alt/Üst", "MS2 & Alt", "match-result-and-total-goals", "2-under"],
+      ["Maç Sonucu ve 3,5 Alt/Üst", "MS1 & Üst", "match-result-and-total-goals", "1-over"],
+      ["Maç Sonucu ve 3,5 Alt/Üst", "MSX & Üst", "match-result-and-total-goals", "X-over"],
+      ["Maç Sonucu ve 3,5 Alt/Üst", "MS2 & Üst", "match-result-and-total-goals", "2-over"],
+      ["Maç Sonucu ve 4,5 Alt/Üst", "MS1 & Alt", "match-result-and-total-goals", "1-under"],
+      ["Maç Sonucu ve 4,5 Alt/Üst", "MSX & Alt", "match-result-and-total-goals", "X-under"],
+      ["Maç Sonucu ve 4,5 Alt/Üst", "MS2 & Alt", "match-result-and-total-goals", "2-under"],
+      ["Maç Sonucu ve 4,5 Alt/Üst", "MS1 & Üst", "match-result-and-total-goals", "1-over"],
+      ["Maç Sonucu ve 4,5 Alt/Üst", "MSX & Üst", "match-result-and-total-goals", "X-over"],
+      ["Maç Sonucu ve 4,5 Alt/Üst", "MS2 & Üst", "match-result-and-total-goals", "2-over"],
       ["İlk Golü Hangi Takım Atar?", "1", "first-goal-team", "1"],
       ["İlk Golü Hangi Takım Atar?", "Olmaz", "first-goal-team", "none"],
       ["İlk Golü Hangi Takım Atar?", "2", "first-goal-team", "2"],
