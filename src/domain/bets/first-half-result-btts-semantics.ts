@@ -18,6 +18,7 @@ export interface FirstHalfResultBttsMeaning {
 export function describeFirstHalfResultAndBttsSelection(
   selectionId: string
 ): FirstHalfResultBttsMeaning | null {
+  if (typeof selectionId !== "string") return null;
   // Provider feeds may encode the draw as either 0 or X. Normalize both to
   // the same canonical internal selection; the Turkish display remains 0.
   const canonicalId = selectionId.replace(/^0(?=-)/, "X");
