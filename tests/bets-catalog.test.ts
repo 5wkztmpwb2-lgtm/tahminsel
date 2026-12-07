@@ -138,8 +138,11 @@ describe("canonical betting vocabulary",()=>{
  it("keeps newly documented period cards, penalties and corners hidden until bulletin options are verified",()=>{
   for(const id of ["second-half-total-cards-over-under","first-half-most-cards-team","second-half-most-cards-team","most-cards-team","first-half-penalties-over-under","second-half-penalties-over-under","total-penalties-over-under","second-half-corners-over-under","extra-time-corners-over-under","second-half-most-corners-team","extra-time-most-corners-team"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market.verification).toBe("unverified");
+   const nesineGoalscorerMarkets=new Set(["player-to-score","player-first-goalscorer","player-last-goalscorer"]);
+   expect(market.verification).toBe(nesineGoalscorerMarkets.has(id)?"verified":"unverified");
    expect(market.selections).toEqual([]);
+   if(nesineGoalscorerMarkets.has(id)) expect(market.selectionTemplates?.[0]).toMatchObject({verification:"verified"});
+   else expect(market.selectionTemplates?.[0]).toMatchObject({verification:"unverified"});
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
   }
  });
@@ -226,8 +229,14 @@ describe("canonical betting vocabulary",()=>{
   for(const market of INITIAL_MARKET_CATALOG){
    if(market.verification==="verified"){
     expect(market.evidence?.length ?? 0).toBeGreaterThan(0);
-    expect(market.selections.length).toBeGreaterThan(0);
-    expect(market.selections.every(selection=>selection.verification==="verified" && selection.evidence.length>0)).toBe(true);
+    if(market.selectionModel!==undefined) {
+     expect(market.selections).toEqual([]);
+     expect(market.selectionTemplates?.length).toBeGreaterThan(0);
+     expect(market.selectionTemplates?.every(selection=>selection.verification==="verified" && selection.evidence.length>0)).toBe(true);
+    } else {
+     expect(market.selections.length).toBeGreaterThan(0);
+     expect(market.selections.every(selection=>selection.verification==="verified" && selection.evidence.length>0)).toBe(true);
+    }
    } else if(market.verification==="unverified") {
     expect(market.selections.every(selection=>selection.verification==="unverified")).toBe(true);
    } else {
