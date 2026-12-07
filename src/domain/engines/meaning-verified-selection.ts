@@ -5,7 +5,16 @@ import type { Bookmaker } from "../bets/types.js";
 import { resolveBsdOddsKey, isBsdOddsKeyCatalogCompatible } from "../bets/bsd-odds-key-adapter.js";
 import type { MeaningVerifiedSelection, ObservationPeriod } from "./bot-contracts.js";
 
-const issuedSelections = new WeakSet<object>();
+const ISSUED_SELECTION_REGISTRY_KEY = Symbol.for("tahminsel.meaning-verified-selection.registry.v1");
+const sharedRegistry = Reflect.get(globalThis, ISSUED_SELECTION_REGISTRY_KEY);
+const issuedSelections: WeakSet<object> = sharedRegistry instanceof WeakSet
+  ? sharedRegistry as WeakSet<object>
+  : new WeakSet<object>();
+if (!(sharedRegistry instanceof WeakSet)) {
+  Reflect.defineProperty(globalThis, ISSUED_SELECTION_REGISTRY_KEY, {
+    value: issuedSelections, enumerable: false, configurable: false, writable: false,
+  });
+}
 
 /** Runtime provenance check; plain objects and copied/spread objects are rejected. */
 export function isRuntimeIssuedMeaningSelection(value: unknown): boolean {
