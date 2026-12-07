@@ -323,8 +323,6 @@ export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
   row("Maç Sonucuna Nasıl Ulaşılır", "Deplasman Normal Sürede", "match-result-method", "away-regular"),
   row("Maç Sonucuna Nasıl Ulaşılır", "Deplasman Uzatmalarda", "match-result-method", "away-extra-time"),
   row("Maç Sonucuna Nasıl Ulaşılır", "Deplasman Penaltılarla", "match-result-method", "away-penalties"),
-  row("Hangi Takım Tur Atlar", "Ev Sahibi Takım", "which-team-advances", "home"),
-  row("Hangi Takım Tur Atlar", "Deplasman Takım", "which-team-advances", "away"),
   row("Ev Sahibi Takım Hangi Yarıda Daha Çok Gol Atar", "1. Yarı", "home-team-most-goals-half", "first_half"),
   row("Ev Sahibi Takım Hangi Yarıda Daha Çok Gol Atar", "Eşit", "home-team-most-goals-half", "equal"),
   row("Ev Sahibi Takım Hangi Yarıda Daha Çok Gol Atar", "2. Yarı", "home-team-most-goals-half", "second_half"),
