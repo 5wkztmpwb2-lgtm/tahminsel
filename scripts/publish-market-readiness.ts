@@ -19,6 +19,10 @@ const blockedMarkets = new Map([
     reason: "Nesine akışında 1/2 seçim kodlarının Evet/Hayır anlamı resmî sözlükte doğrulanmadı; iki seçenek de gizli tutuluyor.",
     selectionCount: 2,
   }],
+  ["total-cards-points", {
+    reason: "Nesine kaynağı kart sayısını değil kart puanını sunuyor. Resmî kart sayım kuralı puan hesabını doğrulamadığı için 1,5–6,5 çizgilerindeki Alt/Üst seçenekleri gizli tutuluyor.",
+    selectionCount: 12,
+  }],
 ]);
 const mappedMarketIds = new Set(
   PRODUCTION_SOURCE_MARKET_MAPPINGS
