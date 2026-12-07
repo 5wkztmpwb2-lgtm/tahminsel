@@ -3,6 +3,7 @@ import {BettingMappingRegistry,INITIAL_MARKET_CATALOG,createProductionBettingMap
 import {NESINE_REFERENCE_MAPPINGS} from "./fixtures/nesine-reference-mappings.js";
 
 const registry=new BettingMappingRegistry(NESINE_REFERENCE_MAPPINGS,INITIAL_MARKET_CATALOG);
+// CI verification branch: exercises exact production labels and fail-closed quarantines.
 
 describe("Nesine official UI reference mappings",()=>{
  it("maps the exact public match-result labels",()=>{
