@@ -12,6 +12,7 @@ function fakeExecutor() {
   const executor: CouponLedgerExecutor = {
     async query(sql, values) {
       statements.push(values === undefined ? { sql } : { sql, values });
+      if (sql.includes("SELECT coupon_id FROM tahminsel_coupons")) return { rows: [{ coupon_id: couponId }] };
       if (sql.includes("INSERT INTO tahminsel_coupon_settlements")) {
         savedPayload = values;
         return { rows: [{ settlement_id: 1 }] };
@@ -71,14 +72,15 @@ describe("PostgreSQL coupon ledger persistence", () => {
       },
     });
     expect(saved).toBe("inserted");
-    expect(fake.statements[0]!.sql).toContain("ON CONFLICT (coupon_id, settlement_revision) DO NOTHING");
-    expect(fake.statements[1]!.sql).toContain("UPDATE tahminsel_coupons SET status");
+    expect(fake.statements[1]!.sql).toContain("ON CONFLICT (coupon_id, settlement_revision) DO NOTHING");
+    expect(fake.statements[2]!.sql).toContain("UPDATE tahminsel_coupons SET status");
     expect(fake.getSavedPayload()).toBeDefined();
   });
 
   it("treats an identical settlement revision as idempotent", async () => {
     const executor: CouponLedgerExecutor = {
       async query(sql) {
+        if (sql.includes("SELECT coupon_id FROM tahminsel_coupons")) return { rows: [{ coupon_id: couponId }] };
         if (sql.includes("INSERT INTO tahminsel_coupon_settlements")) return { rows: [] };
         if (sql.includes("SELECT jsonb_build_object")) return { rows: [{ matches: true }] };
         return { rows: [] };
@@ -106,6 +108,6 @@ describe("PostgreSQL coupon ledger persistence", () => {
       settledAt: "2026-12-08T20:00:00.000Z", evidenceIds: [],
       result: { status: "pending", reason: "awaiting_official_data" },
     })).resolves.toBe("inserted");
-    expect(fake.statements[1]!.values).toEqual([couponId, "pending"]);
+    expect(fake.statements[2]!.values).toEqual([couponId, "pending"]);
   });
 });
