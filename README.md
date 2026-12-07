@@ -16,7 +16,7 @@ The Bahis Anlamlandırma Motoru verifies market meaning before routing. The cent
 
 - Never invent fixtures, markets, odds, statistics, player identities or settlement rules.
 - Player observations use a player subject ID and an explicit metric mapping; team-level statistics cannot substitute for player data.
-- A bot with no eligible verified input returns `status: "skipped"`, a non-empty `reason`, and `forecasts: []`. `blocked` remains a separate safety/eligibility outcome.
+- If no validated model is configured, the specialist returns `status: "partial"` with `insufficient_data` forecasts and no probabilities. If a configured model has no eligible verified input for any market, the bot may return `status: "skipped"`, a non-empty `reason`, and `forecasts: []`. `blocked` remains a separate safety/eligibility outcome.
 - One market with insufficient evidence is excluded without discarding other independently valid markets.
 - Preserve source identity, retrieval time and evidence provenance; reject missing, incomplete, future-dated, duplicate or conflicting evidence.
 - Missing bookmaker odds are distinct from missing analysis data. A probability forecast does not imply verified odds.
