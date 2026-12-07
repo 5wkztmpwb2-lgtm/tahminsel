@@ -14,6 +14,8 @@ export interface PlayerParticipation {
   playerId: string;
   appeared: boolean;
   minutesPlayed: number;
+  /** Match minute at which the player left the pitch, when substituted. */
+  substitutedOffMinute?: number;
 }
 
 export interface PlayerGoalEvent {
@@ -148,7 +150,7 @@ function eligibleGoals(input: PlayerMarketSettlementInput, includeExtraTime: boo
 
 function eligibleCards(input: PlayerMarketSettlementInput): PlayerCardEvent[] | null {
   if (!input.cards || input.cardsComplete !== true || !validCards(input.cards)) return null;
-  return input.cards.filter(card => !card.afterFinalWhistle && card.period !== "extra_time");
+  return input.cards.filter(card => !card.afterFinalWhistle);
 }
 
 /**
@@ -199,8 +201,10 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
         const ordered = [...goals].sort((a, b) => a.minute - b.minute || a.sequence - b.sequence);
         const selected = input.marketId === "player-first-goalscorer" ? ordered[0] : ordered[ordered.length - 1];
         if (!selected) return settle(false, "no_qualifying_goal_in_market_period");
-        if (input.marketId === "player-last-goalscorer" && input.participation.minutesPlayed === 0) {
-          return output(input, "void", "player_did_not_participate_before_last_goal");
+        if (input.marketId === "player-last-goalscorer" &&
+          input.participation.substitutedOffMinute !== undefined &&
+          selected && selected.minute > input.participation.substitutedOffMinute) {
+          return output(input, "void", "selected_player_substituted_before_last_goal");
         }
         return settle(selected.playerId === input.playerId, "first_or_last_player_goal_checked", selected.playerId);
       }
