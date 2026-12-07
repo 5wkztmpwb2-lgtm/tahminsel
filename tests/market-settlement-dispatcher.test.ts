@@ -162,4 +162,49 @@ describe("canonical market settlement dispatcher", () => {
     expect(settleCanonicalMarketSelection({ marketId: "penalty-occurs", selectionId: "no", player }).status).toBe("lost");
   });
 
+
+  const officialCornerEvents = {
+    status: "accepted" as const,
+    confidence: "single_official_source" as const,
+    sourceIds: ["official-corner-events"],
+    events: [
+      { id: "c1", team: "home" as const, period: "first_half" as const, matchMinute: 12, sequence: 1, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+      { id: "c2", team: "away" as const, period: "first_half" as const, matchMinute: 30, sequence: 2, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+      { id: "c3", team: "away" as const, period: "second_half" as const, matchMinute: 70, sequence: 3, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+    ],
+  };
+
+  it("settles full-time and first-half most-corners team from reconciled official corner events", () => {
+    const fullTime = settleCanonicalMarketSelection({
+      marketId: "most-corners-team", selectionId: "2", cornerEvents: officialCornerEvents,
+    });
+    const firstHalf = settleCanonicalMarketSelection({
+      marketId: "first-half-most-corners-team", selectionId: "X", cornerEvents: officialCornerEvents,
+    });
+    expect(fullTime).toMatchObject({ status: "won", sourceIds: ["official-corner-events"], observedValue: 2 });
+    expect(firstHalf).toMatchObject({ status: "won", observedValue: 1 });
+  });
+
+  it("settles first-corner team by official event chronology and supports no corner", () => {
+    const first = settleCanonicalMarketSelection({
+      marketId: "first-corner-team", selectionId: "1", cornerEvents: officialCornerEvents,
+    });
+    const noCorner = settleCanonicalMarketSelection({
+      marketId: "first-corner-team", selectionId: "none",
+      cornerEvents: { ...officialCornerEvents, events: [] },
+    });
+    expect(first.status).toBe("won");
+    expect(noCorner.status).toBe("won");
+  });
+
+  it("keeps corner team markets pending when official event feeds are conflicted or missing", () => {
+    const conflicted = settleCanonicalMarketSelection({
+      marketId: "most-corners-team", selectionId: "1",
+      cornerEvents: { status: "conflicted" as const, reason: "feeds disagree", sourceIds: ["feed-a", "feed-b"] },
+    });
+    const missing = settleCanonicalMarketSelection({ marketId: "first-corner-team", selectionId: "1" });
+    expect(conflicted).toMatchObject({ status: "pending", reason: "feeds disagree" });
+    expect(missing).toMatchObject({ status: "pending", reason: "official_corner_event_reconciliation_missing" });
+  });
+
 });
