@@ -49,10 +49,9 @@ describe("reconciled card event observation adapter", () => {
   });
 
   it("fails closed when team identities are missing or contradictory", () => {
+    const { homeTeamId: _homeTeamId, awayTeamId: _awayTeamId, ...legacyFeed } = feed;
     const noTeamIdentity: CardEventFeed = {
-      ...feed,
-      homeTeamId: undefined,
-      awayTeamId: undefined,
+      ...legacyFeed,
       events: feed.events.map(({ teamId: _teamId, teamSide: _teamSide, ...event }) => event),
     };
     const noIdentityResult = reconcileCardEventFeeds("historical-1", "card-events-v1", [noTeamIdentity]);
