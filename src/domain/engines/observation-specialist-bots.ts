@@ -87,12 +87,12 @@ const MATCH_STAT_MARKETS = new Set([
   ...CARD_MARKET_IDS,
 ]);
 
-function blocked(marketId: string, selectionId: string, reason: string): ExpertForecast {
-  return { marketId, selectionId, status: "blocked", rationaleCodes: [],
+function blocked(marketId: string, selectionId: string, reason: string, line?: number, threshold?: number): ExpertForecast {
+  return { marketId, selectionId, ...(line !== undefined ? { line } : {}), ...(threshold !== undefined ? { threshold } : {}), status: "blocked", rationaleCodes: [],
     sourceIds: [], evidenceIds: [], blockedReason: reason };
 }
-function insufficient(marketId: string, selectionId: string, reason: string): ExpertForecast {
-  return { marketId, selectionId, status: "insufficient_data",
+function insufficient(marketId: string, selectionId: string, reason: string, line?: number, threshold?: number): ExpertForecast {
+  return { marketId, selectionId, ...(line !== undefined ? { line } : {}), ...(threshold !== undefined ? { threshold } : {}), status: "insufficient_data",
     rationaleCodes: [reason], sourceIds: [], evidenceIds: [] };
 }
 
@@ -145,7 +145,7 @@ function runObservationBot(
       contractVersion: "1", botId, matchId: input.match.matchId,
       generatedAt: options.generatedAt, status: "blocked",
       forecasts: input.selections.map((selection) => blocked(
-        selection.marketId, selection.selectionId, "selection_not_runtime_issued",
+        selection.marketId, selection.selectionId, "selection_not_runtime_issued", selection.line, selection.threshold,
       )),
       warnings: ["meaning_selection_provenance_failed"],
     };
@@ -295,7 +295,7 @@ function runObservationBot(
   if (validation.valid) return output;
   return {
     ...output, status: "blocked",
-    forecasts: forecasts.map((item) => blocked(item.marketId, item.selectionId, validation.errors.join(","))),
+    forecasts: forecasts.map((item) => blocked(item.marketId, item.selectionId, validation.errors.join(","), item.line, item.threshold)),
     warnings: ["engine_output_validation_failed"],
   };
 }
