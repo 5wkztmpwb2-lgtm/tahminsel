@@ -16,11 +16,17 @@ export class BettingMappingRegistry {
       !Array.isArray(this.mappings) || !Array.isArray(this.catalog)) {
    return {status:"unknown",reason:"Source identity or registry data is malformed"};
   }
-  const candidates=this.mappings.filter((m) =>
-   typeof m === "object" && m !== null &&
-   validText(m.bookmaker) && validText(m.rawMarketName) && validText(m.rawSelectionName) &&
-   key(m.bookmaker,m.rawMarketName,m.rawSelectionName)===key(bookmaker,rawMarketName,rawSelectionName)
-  );
+  const candidates=this.mappings.filter((m) => {
+   if(typeof m !== "object" || m === null ||
+      !validText(m.bookmaker) || !validText(m.rawMarketName) || !validText(m.rawSelectionName) ||
+      key(m.bookmaker,m.rawMarketName,"")!==key(bookmaker,rawMarketName,"")) return false;
+   if(key(m.bookmaker,m.rawMarketName,m.rawSelectionName)===key(bookmaker,rawMarketName,rawSelectionName)) return true;
+   // Player markets carry a changing player-name selection. Permit a wildcard
+   // only for an exact bookmaker market label whose canonical market explicitly
+   // declares the player_selection model; never fuzzy-match other outcomes.
+   return m.rawSelectionName==="*" &&
+    this.catalog.some((market)=>market.id===m.marketId && market.selectionModel==="player_selection");
+  });
   if(candidates.length===0)return {status:"unknown",reason:"No exact source-specific mapping exists"};
   if(findConflictingRawLabels(candidates).length>0)return {status:"conflicted",reason:"The same raw operator label points to conflicting canonical destinations"};
   const exactLine=line===undefined?[]:candidates.filter(m=>m.line===line);
