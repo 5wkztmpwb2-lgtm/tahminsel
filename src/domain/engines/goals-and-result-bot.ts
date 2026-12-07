@@ -177,10 +177,13 @@ export function runGoalsAndResultBot(
     }).map((source) => source.sourceId));
     const eligibleObservations = input.observations.filter((observation) => {
       const observedAtMs = Date.parse(observation.observedAt);
-      const goalMetric = observation.metric === "goals" ||
-        observation.metric === "team_goals_scored" ||
-        observation.metric === "team_goals_conceded" ||
-        (selection.marketId === "goal-time" && observation.metric === "goal_minute");
+      const goalMetric = selection.marketId === "goal-time"
+        ? observation.metric === "goal_minute"
+        : observation.metric === "goals" ||
+          observation.metric === "team_goals_scored" ||
+          observation.metric === "team_goals_conceded";
+      const validGoalMinute = observation.metric !== "goal_minute" ||
+        (Number.isInteger(observation.value) && observation.value >= 1 && observation.value <= 90);
       const teamSubject = observation.subjectId === input.match.homeTeamId ||
         observation.subjectId === input.match.awayTeamId;
       const requiresBothHalves = requiresBothHalvesEvidence(selection.marketId);
@@ -195,7 +198,7 @@ export function runGoalsAndResultBot(
               : observation.period === "full_time" || observation.period === "match";
       return observation.matchId !== input.match.matchId &&
         observation.matchId.trim().length > 0 &&
-        teamSubject && goalMetric && periodMatches &&
+        teamSubject && goalMetric && validGoalMinute && periodMatches &&
         observation.authority === "official" &&
         observation.completeness === "complete" &&
         Number.isFinite(observation.value) &&
