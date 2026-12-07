@@ -185,6 +185,8 @@ for (const group of new Set(groups.values())) {
   }
 }
 
+// These two composite markets are backed by the official Nesine program page and exact mapping unit tests;
+// they are not guaranteed to appear in the current 81-fixture sample, so they are not sample-presence gates.
 const expectedMarketIds = [
   "match-result", "double-chance", "both-teams-to-score", "first-half-result",
   "second-half-result", "half-time-full-time", "total-goals-over-under",
