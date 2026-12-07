@@ -99,10 +99,12 @@ describe("canonical betting vocabulary",()=>{
    expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["under","over"]);
   }
  });
- it("limits extra-time goals market to extra time and excludes penalty shootouts",()=>{
+ it("verifies extra-time goals market only for extra time and excludes penalty shootouts",()=>{
   const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="extra-time-goals-over-under")!;
+  expect(market.verification).toBe("verified");
   expect(market.timeScope).toBe("extra_time_only");
   expect(market.labelTr).toContain("Yalnızca Uzatma Devreleri");
+  expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
   expect(market.evidence?.some(e=>(e.notes ?? "").includes("yalnızca uzatma devrelerinde") && (e.notes ?? "").includes("Seri penaltı"))).toBe(true);
   for(const id of ["extra-time-corners-over-under","extra-time-most-corners-team"]){
    const extra=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
@@ -314,6 +316,7 @@ describe("canonical betting vocabulary",()=>{
   expect(market.selections.map(x=>x.id)).toEqual(["home","no-goal","away"]);
   expect(market.evidence?.some(e=>e.sourceUrl.endsWith("siradaki-golu-kim-atar-278"))).toBe(true);
   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+  expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
  });
  it("verifies first-goal team options, timing and own-goal attribution",()=>{
   const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="first-goal-team")!;
@@ -415,6 +418,7 @@ describe("canonical betting vocabulary",()=>{
   expect(market.verification).toBe("verified");
   expect(market.selections.every(selection=>selection.verification==="verified" && selection.evidence.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.endsWith("ilk-yarida-ikinci-yarida-karsilikli-gol-olur-35346")))).toBe(true);
   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+  expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
  });
  it("uses the six defined first-half result + BTTS outcomes without an unresolved duplicate",()=>{
   expect(FIRST_HALF_RESULT_AND_BTTS.selections.map(x=>x.id)).toEqual(["1-yes","1-no","X-yes","X-no","2-yes","2-no"]);
@@ -432,12 +436,14 @@ describe("canonical betting vocabulary",()=>{
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.selections).toEqual([]);
   }
  });
- it("documents per-period first and last goal markets without fabricating period options",()=>{
+ it("verifies first/last goal period meanings without inventing period options",()=>{
   for(const id of ["first-goal-team-and-period","last-goal-team-and-period"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market.verification).toBe("unverified");
+   expect(market.verification).toBe("verified");
+   expect(market.timeScope).toBe("regulation_90_plus_stoppage");
    expect(market.selections).toEqual([]);
-   expect(market.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf") && (e.notes ?? "").includes("Her periyot kendi süresi"))).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
+   expect(market.evidence?.some(e=>e.sourceUrl.endsWith("Iddaa_Oyun_Kurallari.pdf") && (e.notes ?? "").includes("Madde 20"))).toBe(true);
   }
  });
  it("verifies last-goal team outcomes and excludes extra time",()=>{
@@ -447,6 +453,7 @@ describe("canonical betting vocabulary",()=>{
   expect(market.selections.map(x=>x.id)).toEqual(["1","2","none"]);
   expect(market.selections.every(x=>x.verification==="verified" && x.evidence.length>0)).toBe(true);
   expect(market.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf"))).toBe(true);
+  expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
  });
  it("attaches official iddaa rulebook sections 19-22 to goal and clean-sheet markets without promoting them",()=>{
   const ids=["home-first_half-goal-band","home-second_half-goal-band","home-full_time-goal-band","away-first_half-goal-band","away-second_half-goal-band","away-full_time-goal-band","home-first_half-to-score","home-first_half-clean-sheet","home-second_half-to-score","home-second_half-clean-sheet","home-full_time-to-score","away-first_half-to-score","away-first_half-clean-sheet","away-second_half-to-score","away-second_half-clean-sheet","away-full_time-to-score","home-team-concede-half-pattern","away-team-concede-half-pattern","home-half-goals-and-full-time-result","home-half-conceded-and-full-time-result","away-half-goals-and-full-time-result","away-half-conceded-and-full-time-result","home-team-goals-and-match-result","away-team-goals-and-match-result"];
@@ -482,7 +489,6 @@ describe("canonical betting vocabulary",()=>{
    "total-penalties-over-under":"iddaa-oyun-kurallari.pdf",
    
    "added-time-minutes":"iddaa-oyun-kurallari.pdf",
-   "extra-time-goals-over-under":"iddaa-oyun-kurallari.pdf",
    
    
 
@@ -544,7 +550,11 @@ describe("canonical betting vocabulary",()=>{
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes(urlPart))).toBe(true);
    expect(market.verification).toBe("unverified");
   }
+  const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
+  expect(goalTime.verification).toBe("verified");
+  expect(hasVerifiedCatalogEvidence(goalTime,"nesine")).toBe(true);
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="next-goal-team")?.evidence?.some(e=>e.sourceUrl.endsWith("siradaki-golu-kim-atar-278"))).toBe(true);
+  expect(hasVerifiedCatalogEvidence(INITIAL_MARKET_CATALOG.find(x=>x.id==="next-goal-team")!,"nesine")).toBe(true);
   const remaining=INITIAL_MARKET_CATALOG.find(x=>x.id==="remaining-match-result")!;
   const remainingHalf=INITIAL_MARKET_CATALOG.find(x=>x.id==="remaining-first-half-result")!;
   expect(remainingHalf).toMatchObject({verification:"verified",timeScope:"first_half_plus_stoppage"});
