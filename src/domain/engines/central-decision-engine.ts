@@ -110,14 +110,18 @@ function cardForecastEvidenceFailure(
   for (const item of selected) {
     const observedAtMs = Date.parse(item.observedAt);
     const source = input.sources.find(candidate => candidate.sourceId === item.sourceId);
+    const periodMatches = expectedPeriod === "full_time"
+      ? item.period === "full_time" || item.period === "match"
+      : item.period === expectedPeriod;
     if (item.metric !== rule.metric || item.metricDefinitionId !== rule.metricDefinitionId ||
-        item.unit !== rule.unit || item.period !== expectedPeriod ||
+        item.unit !== rule.unit || !periodMatches ||
         item.authority !== "official" || item.completeness !== "complete" ||
         !Number.isInteger(item.value) || item.value < 0 ||
-        !item.observationId.trim() || !item.evidenceId.trim() ||
+        !item.observationId.trim() || !item.evidenceId.trim() || !item.sourceId.trim() ||
         evidenceCounts.get(item.evidenceId) !== 1 || observationCounts.get(item.observationId) !== 1 ||
         !source || sourceCounts.get(item.sourceId) !== 1 || source.status !== "available" ||
-        !Number.isFinite(Date.parse(source.checkedAt)) || Date.parse(source.checkedAt) > generatedAtMs ||
+        !Number.isFinite(generatedAtMs) || !Number.isFinite(Date.parse(source.checkedAt)) ||
+        Date.parse(source.checkedAt) > generatedAtMs ||
         !Number.isFinite(observedAtMs) || observedAtMs >= kickoffMs || observedAtMs > generatedAtMs ||
         item.matchId === input.match.matchId || !item.matchId.trim()) {
       return "card_observation_contract_failed";
