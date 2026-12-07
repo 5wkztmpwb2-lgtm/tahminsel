@@ -1,0 +1,151 @@
+import { describe, expect, it } from "vitest";
+import { settlePlayerMarket, type PlayerMarketSettlementInput } from "../src/domain/bets/player-market-settlement.js";
+
+const base: PlayerMarketSettlementInput = {
+  matchId: "match-player-1",
+  marketId: "player-to-score",
+  playerId: "player-7",
+  homeTeamId: "home",
+  awayTeamId: "away",
+  playerTeamId: "home",
+  matchStatus: "finished",
+  participation: { playerId: "player-7", appeared: true, minutesPlayed: 90 },
+  goals: [],
+  goalsComplete: true,
+  evidence: {
+    matchId: "match-player-1",
+    authority: "official",
+    sourceId: "official-match-feed",
+    evidenceId: "match-player-settlement-1",
+    checkedAt: "2026-12-08T18:00:00Z",
+  },
+};
+
+describe("official player market settlement", () => {
+  it("voids a player selection when the selected player did not participate", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      participation: { playerId: "player-7", appeared: false, minutesPlayed: 0 },
+    });
+    expect(result).toMatchObject({ status: "void", reason: "selected_player_did_not_participate" });
+  });
+
+  it("settles a scorer market for the selected player only and ignores own goals", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      goals: [
+        { id: "og-1", playerId: "player-7", ownGoal: true, minute: 12, period: "first_half", sequence: 1 },
+        { id: "goal-2", playerId: "player-7", ownGoal: false, minute: 61, period: "second_half", sequence: 2 },
+      ],
+    });
+    expect(result).toMatchObject({ status: "won", observedValue: 1 });
+  });
+
+  it("settles first goalscorer after excluding own goals from the eligible event sequence", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-first-goalscorer",
+      goals: [
+        { id: "og-1", playerId: "player-9", ownGoal: true, minute: 5, period: "first_half", sequence: 1 },
+        { id: "goal-2", playerId: "player-7", ownGoal: false, minute: 18, period: "first_half", sequence: 2 },
+        { id: "goal-3", playerId: "player-8", ownGoal: false, minute: 70, period: "second_half", sequence: 3 },
+      ],
+    });
+    expect(result.status).toBe("won");
+  });
+
+  it("voids last-goalscorer selection if the selected player left before the final goal", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-last-goalscorer",
+      participation: { playerId: "player-7", appeared: true, minutesPlayed: 55, substitutedOffMinute: 55 },
+      goals: [
+        { id: "goal-1", playerId: "player-7", ownGoal: false, minute: 20, period: "first_half", sequence: 1 },
+        { id: "goal-2", playerId: "player-8", ownGoal: false, minute: 78, period: "second_half", sequence: 2 },
+      ],
+    });
+    expect(result).toMatchObject({ status: "void", reason: "selected_player_substituted_before_last_goal" });
+  });
+
+  it("uses the published integer threshold for player performance markets", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-shots-on-target",
+      threshold: 2,
+      statisticsComplete: true,
+      statistics: { shots_on_target: 2 },
+    });
+    expect(result).toMatchObject({ status: "won", observedValue: 2 });
+  });
+
+  it("does not infer zero when the official player statistic is missing", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-passes-completed",
+      threshold: 20,
+      statisticsComplete: false,
+      statistics: {},
+    });
+    expect(result).toMatchObject({ status: "pending", reason: "complete_official_selected_player_stat_missing" });
+  });
+
+  it("settles card markets from the selected player's own card events", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-to-be-carded",
+      cardsComplete: true,
+      cards: [
+        { id: "card-1", playerId: "player-8", kind: "yellow", minute: 20, period: "first_half", afterFinalWhistle: false },
+        { id: "card-2", playerId: "player-7", kind: "direct_red", minute: 84, period: "second_half", afterFinalWhistle: false },
+      ],
+    });
+    expect(result.status).toBe("won");
+  });
+
+  it("keeps missing official evidence pending instead of inventing a result", () => {
+    const { evidence: _evidence, ...withoutEvidence } = base;
+    const result = settlePlayerMarket(withoutEvidence);
+    expect(result).toMatchObject({ status: "pending", reason: "official_player_settlement_evidence_missing" });
+  });
+
+  it("settles a player two-plus-goals threshold from that player's goal events only", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-two-plus-goals",
+      threshold: 2,
+      goals: [
+        { id: "g1", playerId: "player-7", ownGoal: false, minute: 12, period: "first_half", sequence: 1 },
+        { id: "g2", playerId: "player-7", ownGoal: false, minute: 77, period: "second_half", sequence: 2 },
+        { id: "g3", playerId: "player-8", ownGoal: false, minute: 88, period: "second_half", sequence: 3 },
+      ],
+    });
+    expect(result).toMatchObject({ status: "won", observedValue: 2 });
+  });
+
+
+  it("settles foot-specific shots on target from official shot events", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-right-foot-shot-on-target",
+      shotsComplete: true,
+      shots: [
+        { id: "shot-1", playerId: "player-7", minute: 33, period: "first_half", onTarget: true, bodyPart: "right_foot", outsidePenaltyArea: false },
+        { id: "shot-2", playerId: "player-8", minute: 60, period: "second_half", onTarget: true, bodyPart: "left_foot", outsidePenaltyArea: false },
+      ],
+    });
+    expect(result.status).toBe("won");
+  });
+
+  it("settles player goals plus team win without requiring unrelated shot data", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-goals-and-team-win-combo",
+      threshold: 1,
+      homeGoals: 2,
+      awayGoals: 0,
+      goals: [{ id: "g1", playerId: "player-7", ownGoal: false, minute: 40, period: "first_half", sequence: 1 }],
+    });
+    expect(result.status).toBe("won");
+  });
+
+});
