@@ -7,7 +7,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(79);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(98);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -95,6 +95,35 @@ describe("production bookmaker mapping registry", () => {
     });
   });
 
+  it("maps home/away team goals and European handicap lines exactly", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "Ev Sahibi 1,5 Gol Alt/Üst", "Üst", 1.5)).toMatchObject({
+      status: "matched",
+      marketId: "home-team-total-goals-over-under",
+      selectionId: "over",
+      line: 1.5,
+    });
+    expect(registry.resolve("nesine", "Deplasman 1,5 Gol Alt/Üst", "Alt", 1.5)).toMatchObject({
+      status: "matched",
+      marketId: "away-team-total-goals-over-under",
+      selectionId: "under",
+      line: 1.5,
+    });
+    expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", "HMS X", -1)).toMatchObject({
+      status: "matched",
+      marketId: "handicap-match-result",
+      selectionId: "X",
+      line: -1,
+    });
+    expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", "HMS 2", 2)).toMatchObject({
+      status: "matched",
+      marketId: "handicap-match-result",
+      selectionId: "2",
+      line: 2,
+    });
+    expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", "HMS 1", -1.25).status).toBe("unknown");
+  });
+
   it("reports only independently verified exact outcomes as ready", () => {
     const readiness = getProductionMarketMappingReadiness(["nesine", "iddaa"]);
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "match-result"))
@@ -110,6 +139,9 @@ describe("production bookmaker mapping registry", () => {
       "most-corners-team",
       "first-half-most-corners-team",
       "total-cards-over-under",
+      "handicap-match-result",
+      "home-team-total-goals-over-under",
+      "away-team-total-goals-over-under",
     ]) {
       expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
         .toMatchObject({ catalogVerified: true, status: "ready" });
