@@ -467,4 +467,25 @@ describe("match statistics bot", () => {
     expect(result).toMatchObject({ status: "skipped", reason: "no_complete_official_observations", forecasts: [] });
   });
 
+  it("routes full-time and half-specific most-corners plus second-half totals",()=>{
+    const selections=[
+      {marketId:"most-corners-team",selectionId:"1",marketLabelTr:"En çok korner",selectionLabelTr:"Ev sahibi",semanticVersion:"1",period:"match" as const},
+      {marketId:"first-half-most-corners-team",selectionId:"X",marketLabelTr:"İlk yarı en çok korner",selectionLabelTr:"Beraberlik",semanticVersion:"1",period:"first_half" as const},
+      {marketId:"second-half-most-corners-team",selectionId:"2",marketLabelTr:"İkinci yarı en çok korner",selectionLabelTr:"Deplasman",semanticVersion:"1",period:"second_half" as const},
+      {marketId:"second-half-corners-over-under",selectionId:"over:3.5",line:3.5,marketLabelTr:"İkinci yarı korner",selectionLabelTr:"Üst 3.5",semanticVersion:"1",period:"second_half" as const},
+    ];
+    issueTestSelections(selections);
+    const observations=[
+      {...base.observations[0]!,observationId:"corner-full-home",metric:"corners",period:"full_time" as const,evidenceId:"corner-full-home-e"},
+      {...base.observations[0]!,observationId:"corner-first-home",metric:"corners",period:"first_half" as const,evidenceId:"corner-first-home-e"},
+      {...base.observations[0]!,observationId:"corner-second-home",metric:"corners",period:"second_half" as const,evidenceId:"corner-second-home-e"},
+      {...base.observations[0]!,observationId:"corner-second-away",subjectId:"away",teamSide:"away" as const,metric:"corners",period:"second_half" as const,evidenceId:"corner-second-away-e"},
+    ];
+    const predict=vi.fn(({observations:rows})=>({probability:0.57,confidence:"medium" as const,rationaleCodes:["verified_corner_history"],evidenceIds:[rows[0]!.evidenceId]}));
+    const result=runMatchStatisticsBot({...base,selections,observations},{generatedAt:"2026-12-04T12:00:00Z",model:{...model,supportedMarketIds:selections.map(x=>x.marketId),predict}});
+    expect(result.forecasts.map(x=>x.marketId)).toEqual(selections.map(x=>x.marketId));
+    expect(result.forecasts.every(x=>x.status==="priced")).toBe(true);
+    expect(predict).toHaveBeenCalledTimes(4);
+  });
+
 });
