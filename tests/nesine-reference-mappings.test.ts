@@ -81,7 +81,7 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","İlk Yarı/Maç Sonucu","0/0")).toMatchObject({status:"matched",marketId:"half-time-full-time",selectionId:"X-X"});
   expect(production.resolve("nesine","1. Yarı Sonucu","1.Y 0")).toMatchObject({status:"matched",marketId:"first-half-result",selectionId:"X"});
   expect(production.resolve("nesine","Maç Sonucu","3").status).toBe("unknown");
-  expect(production.resolve("nesine","1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol","1.Y 2 & Yok").status).toBe("unknown");
+  expect(production.resolve("nesine","1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol","1.Y 2 & Yok")).toMatchObject({status:"matched",marketId:"first-half-result-and-btts",selectionId:"2-no"});
  });
  it("keeps reference mappings outside the production registry",()=>{
   expect(registry.resolve("iddaa","Maç Sonucu","1").status).toBe("unknown");
