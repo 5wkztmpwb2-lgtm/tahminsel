@@ -319,13 +319,14 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "goal-method"))
       .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
+    expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "total-cards-over-under"))
+      .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
     for (const marketId of [
       "first-half-goals-over-under",
       "total-corners-over-under",
       "first-half-corners-over-under",
       "most-corners-team",
       "first-half-most-corners-team",
-      "total-cards-over-under",
       "handicap-match-result",
       "home-team-total-goals-over-under",
       "away-team-total-goals-over-under",
