@@ -266,7 +266,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market.verification).toBe("verified");
    expect(market.selections.map(x=>x.id)).toEqual(["yes","no"]);
    expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
-   expect(market.evidence?.some(e=>e.bookmaker==="nesine" && e.sourceUrl.includes("code=3356802"))).toBe(true);
+   expect(market.evidence?.some(e=>e.bookmaker==="nesine" && e.sourceUrl==="https://www.nesine.com/iddaa/futbol" && e.notes.includes("3356802"))).toBe(true);
   }
  });
  it("records iddaa directory-only markets without promoting their unknown selections",()=>{
