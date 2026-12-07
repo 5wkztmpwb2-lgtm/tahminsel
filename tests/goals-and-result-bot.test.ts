@@ -344,6 +344,29 @@ describe("goals and result bot", () => {
     expect(result.forecasts[0]?.status).toBe("priced");
   });
 
+  it("requires both halves for verified team-scores-both-halves markets",()=>{
+    const selection={
+      marketId:"home-team-scores-both-halves",selectionId:"yes",
+      marketLabelTr:"Ev Sahibi Her İki Yarıda Gol Atar",selectionLabelTr:"Evet",
+      semanticVersion:"1",period:"match" as const,
+    };
+    issueTestSelections([selection]);
+    const firstHalf={...baseInput.observations[0]!,observationId:"team-first",metric:"team_goals_scored",period:"first_half" as const,evidenceId:"team-first-evidence"};
+    const secondHalf={...baseInput.observations[0]!,observationId:"team-second",metric:"team_goals_scored",period:"second_half" as const,evidenceId:"team-second-evidence"};
+    const predict=vi.fn((context:GoalResultModelContext)=>({
+      probability:0.57,confidence:"medium" as const,rationaleCodes:["both_halves_team_goals"],
+      evidenceIds:context.observations.map(item=>item.evidenceId),
+    }));
+    const options={generatedAt:"2026-12-04T12:00:00.000Z",model:{...model,supportedMarketIds:[selection.marketId],predict}};
+    const incomplete=runGoalsAndResultBot({...baseInput,selections:[selection],observations:[firstHalf]},options);
+    expect(predict).not.toHaveBeenCalled();
+    expect(incomplete.forecasts[0]).toMatchObject({status:"insufficient_data",rationaleCodes:["both_halves_evidence_required"]});
+    const complete=runGoalsAndResultBot({...baseInput,selections:[selection],observations:[firstHalf,secondHalf]},options);
+    expect(predict).toHaveBeenCalledTimes(1);
+    expect(predict.mock.calls[0]?.[0].observations.map(item=>item.period).sort()).toEqual(["first_half","second_half"]);
+    expect(complete.forecasts[0]).toMatchObject({status:"priced",evidenceIds:["team-first-evidence","team-second-evidence"]});
+  });
+
   it("refuses both-halves BTTS pricing when either half has no evidence", () => {
     const selection = {
       marketId: "both-halves-btts", selectionId: "yes",
