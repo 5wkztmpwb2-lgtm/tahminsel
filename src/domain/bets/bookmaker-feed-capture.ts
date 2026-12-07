@@ -75,6 +75,8 @@ export interface QuarantinedBookmakerSelection {
   rawOdds: string | number;
   /** "-" in the operator bulletin means the selection exists but no price is opened. */
   oddsAvailability: "not_opened" | "invalid";
+  /** Operator-unpriced selection signal; not a numeric probability or an open price. */
+  oddsSignal?: "operator_unpriced_high_likelihood";
   sourceBookmakerKey?: string;
   sourceMarketId?: string;
   sourceSelectionId?: string;
@@ -204,6 +206,7 @@ export function captureBookmakerSnapshot(
           rawSelectionName: selection.name,
           rawOdds: selection.odds,
           oddsAvailability: oddsAvailability === "not_opened" ? "not_opened" : "invalid",
+          ...(oddsAvailability === "not_opened" ? { oddsSignal: "operator_unpriced_high_likelihood" as const } : {}),
           ...(market.sourceBookmakerKey !== undefined ? { sourceBookmakerKey: market.sourceBookmakerKey } : {}),
           ...(market.sourceMarketId !== undefined ? { sourceMarketId: market.sourceMarketId } : {}),
           ...(selection.sourceSelectionId !== undefined ? { sourceSelectionId: selection.sourceSelectionId } : {}),
