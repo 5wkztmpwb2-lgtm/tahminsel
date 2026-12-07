@@ -785,6 +785,11 @@ describe("canonical betting vocabulary",()=>{
   expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet",1.5)).toMatchObject({status:"matched",marketId:"both-halves-over",selectionId:"yes",line:1.5});
   expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet")).toMatchObject({status:"unknown"});
   expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet",1.75)).toMatchObject({status:"unknown"});
+  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","1",1.5)).toMatchObject({status:"unknown"});
+  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","2",1.5)).toMatchObject({status:"unknown"});
+  expect(production.resolve("nesine","İki Yarı da 1,5 Alt","Evet",1.5)).toMatchObject({status:"matched",marketId:"both-halves-under",selectionId:"yes",line:1.5});
+  expect(production.resolve("nesine","İki Yarı da 1,5 Alt","1",1.5)).toMatchObject({status:"unknown"});
+  expect(production.resolve("nesine","İki Yarı da 1,5 Alt","2",1.5)).toMatchObject({status:"unknown"});
   // No exact Nesine source label has been established for the second-half total-goals line.
   expect(production.resolve("nesine","2.Y 1,5 Gol Alt/Üst","2.Y 1,5 Üst",1.5)).toMatchObject({status:"unknown"});
  });
