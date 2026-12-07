@@ -1,4 +1,5 @@
 import type { CardEventReconciliation } from "./card-event-reconciliation.js";
+import type { SettlementResult } from "./settlement.js";
 import { IDDAA_CARD_COUNT_POLICY, NESINE_CARD_COUNT_POLICY, calculateCardCountForPeriod, calculateCardPointsForPeriod, isValidCardPointPolicy, settleEuropeanOverUnder } from "./numeric-settlement.js";
 import type { CardMarketPeriod, CardPointPolicy, OverUnderSide } from "./numeric-settlement.js";
 
