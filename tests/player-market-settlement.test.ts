@@ -492,4 +492,16 @@ describe("official player market settlement", () => {
     expect(result).toMatchObject({ status: "lost", observedValue: 1 });
   });
 
+
+  it("excludes extra-time direct reds from the 90-minute direct-red market", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "direct-red-card",
+      playerId: "__match__",
+      cardsComplete: true,
+      cards: [{ id: "extra-red", playerId: "player-9", kind: "direct_red", minute: 105, period: "extra_time", afterFinalWhistle: false }],
+    });
+    expect(result).toMatchObject({ status: "lost", observedValue: 0 });
+  });
+
 });
