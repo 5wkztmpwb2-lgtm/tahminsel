@@ -54,6 +54,18 @@ describe("Nesine official UI reference mappings",()=>{
   expect(registry.resolve("nesine","Çifte Şans","1/0").status).toBe("unknown");
   expect(registry.resolve("nesine","Maç Sonucu","3").status).toBe("unknown");
  });
+ it("maps the screenshot-confirmed home and away team-goal lines without crossing sides or thresholds",()=>{
+  const production=createProductionBettingMappingRegistry();
+  for(const [side,marketId] of [["Ev Sahibi","home-team-total-goals-over-under"],["Deplasman","away-team-total-goals-over-under"]] as const){
+   for(const line of [0.5,1.5,2.5]){
+    const label=`${side} ${String(line).replace(".",",")} Gol Alt/Üst`;
+    expect(production.resolve("nesine",label,"Alt",line)).toEqual({status:"matched",marketId,selectionId:"under",line});
+    expect(production.resolve("nesine",label,"Üst",line)).toEqual({status:"matched",marketId,selectionId:"over",line});
+   }
+  }
+  expect(production.resolve("nesine","Ev Sahibi 0,5 Gol Alt/Üst","Alt",1.5).status).toBe("unknown");
+  expect(production.resolve("nesine","Deplasman 2,5 Gol Alt/Üst","Üst",1.5).status).toBe("unknown");
+ });
  it("keeps reference mappings outside the production registry",()=>{
   expect(registry.resolve("iddaa","Maç Sonucu","1").status).toBe("unknown");
  });
