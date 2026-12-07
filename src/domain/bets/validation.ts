@@ -322,7 +322,7 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
     } else if (market.selectionTemplates !== undefined) {
       issues.push({ code: "dynamic_market_missing_selection_templates", marketId, message: "Static market cannot declare dynamic selection templates" });
     }
-    if (market.timeScope !== undefined && !["regulation_90_plus_stoppage", "first_half_plus_stoppage", "second_half_plus_stoppage", "first_half_added_time_only", "second_half_added_time_only", "half_time_interval_only", "remaining_match_only", "pre_match_only", "regulation_plus_extra_time", "extra_time_only", "regulation_plus_extra_time_and_shootout"].includes(market.timeScope)) {
+    if (market.timeScope !== undefined && !["regulation_90_plus_stoppage", "first_half_plus_stoppage", "second_half_plus_stoppage", "first_half_added_time_only", "second_half_added_time_only", "half_time_interval_only", "remaining_match_only", "pre_match_only", "regulation_plus_extra_time", "extra_time_only", "regulation_plus_extra_time_and_shootout", "penalty_shootout_only"].includes(market.timeScope)) {
       issues.push({ code: "invalid_time_scope", marketId, message: "Market time scope is unsupported" });
     }
     if (market.settlementPolicy !== undefined && market.settlementPolicy !== "iddaa_card_count") {
