@@ -55,7 +55,6 @@ export async function readBsdArchiveObservationPage(
      WHERE source_id = 'bsd' AND match_status = 'finished'
        AND league_id = $1
        AND season_id = $2
-       AND present_sections @> ARRAY['stats']::text[]
      ORDER BY source_event_id
      LIMIT $3 OFFSET $4`,
     [Number(leagueId), Number(seasonId), limit, offset],
@@ -89,7 +88,7 @@ export async function readBsdArchiveObservationPage(
       (row.season_id === null ? record.seasonId === null : !!rowSeasonId && !!envelopeSeasonId && envelopeSeasonId === rowSeasonId) &&
       rowSeasonId === seasonId &&
       row.match_status === "finished" && record.matchStatus === "finished" &&
-      rowSections.includes("stats") && recordSections.includes("stats") && sectionsMatch;
+      rowSections.includes("event") && recordSections.includes("event") && sectionsMatch;
     if (!valid || !record || !sourceEventId || seen.has(sourceEventId)) {
       rejectedRecords++;
       continue;
