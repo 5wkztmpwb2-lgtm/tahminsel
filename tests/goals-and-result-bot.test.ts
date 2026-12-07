@@ -139,6 +139,22 @@ describe("goals and result bot", () => {
     expect(result).toMatchObject({status:"skipped",reason:"no_supported_goal_markets",forecasts:[]});
   });
 
+  it("does not price first/last goal markets without ordered goal-event observations",()=>{
+    const selection={
+      marketId:"last-goal-team",selectionId:"home",
+      marketLabelTr:"Son Golü Atan Takım",selectionLabelTr:"Ev Sahibi",
+      semanticVersion:"1",period:"match" as const,
+    };
+    issueTestSelections([selection]);
+    const predict=vi.fn();
+    const result=runGoalsAndResultBot({...baseInput,selections:[selection]},{
+      generatedAt:"2026-12-04T12:00:00.000Z",
+      model:{...model,supportedMarketIds:["last-goal-team"],predict},
+    });
+    expect(predict).not.toHaveBeenCalled();
+    expect(result).toMatchObject({status:"skipped",reason:"no_supported_goal_markets",forecasts:[]});
+  });
+
   it("reports unsupported markets before model calibration status", () => {
     const unsupported = {
       ...model,
