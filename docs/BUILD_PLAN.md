@@ -25,7 +25,8 @@ The player bot may analyze only player-identified observations with explicit met
 - PostgreSQL persistence, idempotent event writes, checkpoint compare-and-swap and shared quota ledger.
 - Bounded archive repair for failed sections.
 - Three isolated specialist bot contracts (goals/result, match statistics, player performance) and central decision integration.
-- Four-tab dashboard with live archive counts, per-market readiness by Nesine-style category, and fail-closed prediction/coupon states.
+- Four-tab dashboard with live archive counts, per-market readiness by Nesine-style category, all three specialist bots represented, and separate coupon-settlement readiness vs coupon-generation gating.
+- Fixed-odds coupon settlement domain engine for singles, system combinations, banker selections, misli, void legs at 1.00, pending/unsupported legs, total return and net profit/loss; bridged directly from canonical market settlement results.
 
 ## Remaining work — priority order
 
@@ -35,8 +36,10 @@ The player bot may analyze only player-identified observations with explicit met
 4. Calibrate the goals/result model and validate probabilities out of sample.
 5. Validate the player-performance model only where player identities and metric-level historical evidence are complete.
 6. Finish operator-specific market labels, settlement evidence and void/interruption rules before enabling affected markets.
-7. Build coupon generation only from eligible, meaning-verified markets and validated forecasts.
-8. Bind live archive, all three bot statuses, and eligible coupon data to the existing approved dashboard without redesigning it.
+7. Add durable coupon, leg and column settlement persistence, with transaction-safe writes and idempotent re-settlement.
+8. Connect official result/lineup/stat provider adapters to settlement contracts; unsupported or incomplete evidence must remain pending.
+9. Build coupon generation only from eligible, meaning-verified markets, verified current odds and validated forecasts.
+10. Bind live archive, all three bot statuses, and eligible coupon data to the existing approved dashboard without redesigning it.
 
 ## Release gates
 
