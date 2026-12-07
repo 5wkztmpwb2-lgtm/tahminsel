@@ -12,6 +12,7 @@ export * from "./raw-bookmaker-response-adapter.js";
 export * from "./goal-event-reconciliation.js";
 export * from "./corner-event-reconciliation.js";
 export * from "./knockout-result-reconciliation.js";
+export * from "./coupon-settlement.js";
 export * from "./verified-goal-settlement.js";
 export * from "./stat-count-reconciliation.js";
 export * from "./stat-provider-adapter.js";
