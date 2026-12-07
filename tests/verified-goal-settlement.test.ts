@@ -4,7 +4,8 @@ import {
   settleVerifiedFirstOrLastGoalTeam,
   settleVerifiedFirstOrLastGoalTeamAndPeriod,
   settleVerifiedTeamGoalsOverUnder,
-  settleVerifiedTeamToScore
+  settleVerifiedTeamToScore,
+  settleVerifiedTeamCleanSheet
 } from "../src/domain/bets/index.js";
 import type { GoalEventFeed } from "../src/domain/bets/index.js";
 
@@ -27,6 +28,15 @@ describe("verified goal settlement gate", () => {
     expect(settleVerifiedFirstOrLastGoalTeamAndPeriod(accepted, "last", "away-second_half").outcome).toBe("win");
     expect(settleVerifiedTeamGoalsOverUnder(accepted, "home", "first_half", 0.5, "over").outcome).toBe("win");
     expect(settleVerifiedTeamToScore(accepted, "away", "second_half", "yes").outcome).toBe("win");
+  });
+
+  it("settles per-half clean sheets from the opponent's verified scoring events",()=>{
+    expect(settleVerifiedTeamCleanSheet(accepted,"home","first_half","yes")).toMatchObject({
+      status:"settled",outcome:"win",sourceIds:["official-feed"],
+    });
+    expect(settleVerifiedTeamCleanSheet(accepted,"away","first_half","no").outcome).toBe("loss");
+    expect(settleVerifiedTeamCleanSheet(accepted,"home","second_half","no").outcome).toBe("win");
+    expect(settleVerifiedTeamCleanSheet(accepted,"away","second_half","yes").outcome).toBe("win");
   });
 
   it("blocks unknown, conflicted and invalid source results before settlement", () => {
