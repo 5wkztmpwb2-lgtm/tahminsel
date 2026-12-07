@@ -71,13 +71,19 @@ export function buildMarketMappingReadiness(
         validateProductionMapping(row, safeCatalog).ready,
       );
       const mappedSelectionIds = [...new Set(validRows.map((row) => row.selectionId))].sort();
-      const requiredSelectionIds = getCanonicalMarketSelections(market).map((selection) => selection.id).sort();
+      // A market can contain a single conflicted outcome while other outcomes remain
+      // independently verified. Readiness must preserve those valid selections.
+      const requiredSelectionIds = getCanonicalMarketSelections(market)
+        .filter((selection) => selection.verification === "verified" &&
+          hasVerifiedCatalogEvidence(market, bookmaker, selection.id))
+        .map((selection) => selection.id)
+        .sort();
       const missingSelectionIds = requiredSelectionIds.filter((id) => !mappedSelectionIds.includes(id));
       const invalidMappingCount = sourceRows.length - validRows.length;
       let status: MappingReadiness;
       const catalogVerified = !ambiguousMarketIds.has(market.id) &&
         !invalidMarketIds.has(market.id) &&
-        hasVerifiedCatalogEvidence(market, bookmaker);
+        requiredSelectionIds.length > 0;
 
       // Surface source-label conflicts even while catalog semantics remain unverified.
       if (conflictRows.length > 0) {
