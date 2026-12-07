@@ -4,18 +4,6 @@ on:
   push:
     branches:
       - feature/three-bot-contracts-isolated
-    paths:
-      - ".github/workflows/card-market-isolated.yml"
-      - "src/domain/bets/**"
-      - "src/domain/engines/bot-contracts.ts"
-      - "src/domain/engines/observation-specialist-bots.ts"
-      - "src/domain/engines/central-decision-engine.ts"
-      - "tests/card-event-observation-adapter.test.ts"
-      - "tests/card-event-reconciliation.test.ts"
-      - "tests/observation-specialist-bots.test.ts"
-      - "tests/central-decision-engine.test.ts"
-      - "tests/bets-catalog.test.ts"
-      - "package.json"
   workflow_dispatch:
 
 permissions:
@@ -28,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: feature/three-bot-contracts-isolated
+          ref: ${{ github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
