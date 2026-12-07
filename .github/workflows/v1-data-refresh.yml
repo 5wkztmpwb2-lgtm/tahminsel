@@ -26,14 +26,13 @@ jobs:
         run: node scripts/mackolik-fixtures.js
       - name: İstemci maç verisini hazırla
         run: node scripts/build-client-data.js
-      - name: BSD kotası koruması — geçmiş özellik çağrısı devre dışı
-        if: ${{ false }}
+      - name: BSD kaynaklı geçmiş özelliklerini hesapla
         run: node scripts/build-match-features.js
       - name: V1 verilerini kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+actions@users.noreply.github.com"
-          git add data/latest.json data/latest-lite.json data/mackolik-archive.json data/mackolik-archive-lite.json data/mackolik-feed.json data/mackolik-health.json data/match-archive.json data/match-archive-lite.json data/stats-history/
+          git add data/latest.json data/latest-lite.json data/mackolik-archive.json data/mackolik-archive-lite.json data/mackolik-feed.json data/mackolik-health.json data/match-archive.json data/match-archive-lite.json data/match-features.json data/stats-history/
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "V1 saatlik Maçkolik ve BSD veri yenilemesi"
           git pull --rebase origin v1-revival
