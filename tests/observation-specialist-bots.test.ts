@@ -336,6 +336,8 @@ describe("match statistics bot", () => {
       cardObservation("cards-h1-away", "past-h1", "a", "away", "iddaa_card_count", "iddaa_card_count_v1", "iddaa_card_points", "first_half", "cards-h1-away-evidence"),
       cardObservation("red-ft-home", "past-red", "h", "home", "red_card_events", "red_card_events_v1", "events", "full_time", "red-ft-home-evidence"),
       cardObservation("red-ft-away", "past-red", "a", "away", "red_card_events", "red_card_events_v1", "events", "full_time", "red-ft-away-evidence"),
+      cardObservation("home-team-cards-history", "past-home-team-cards", "home", "away", "iddaa_card_count", "iddaa_card_count_v1", "iddaa_card_points", "full_time", "home-team-cards-history-evidence"),
+      cardObservation("away-team-cards-history", "past-away-team-cards", "away", "home", "iddaa_card_count", "iddaa_card_count_v1", "iddaa_card_points", "full_time", "away-team-cards-history-evidence"),
     ];
     const predict = vi.fn(({ observations: rows }: {
       selection: SharedExpertBotInput["selections"][number];
@@ -357,8 +359,8 @@ describe("match statistics bot", () => {
     ]));
     expect(byMarket.get("total-cards-over-under")?.map(item => item.period)).toEqual(["full_time", "full_time"]);
     expect(byMarket.get("first-half-total-cards-over-under")?.map(item => item.period)).toEqual(["first_half", "first_half"]);
-    expect(byMarket.get("home-team-cards-over-under")?.map(item => item.subjectId)).toEqual(["h"]);
-    expect(byMarket.get("away-team-cards-over-under")?.map(item => item.subjectId)).toEqual(["a"]);
+    expect(byMarket.get("home-team-cards-over-under")?.map(item => item.subjectId)).toEqual(["home"]);
+    expect(byMarket.get("away-team-cards-over-under")?.map(item => item.subjectId)).toEqual(["away"]);
     expect(byMarket.get("red-card-occurs")?.every(item => item.metric === "red_card_events")).toBe(true);
     expect(byMarket.get("red-card-occurs")?.every(item => item.metric !== "iddaa_card_count")).toBe(true);
   });
