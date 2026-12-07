@@ -100,6 +100,8 @@ export interface PlayerMarketSettlementInput {
   /** Required for player-and-team-win combo markets. */
   homeGoals?: number;
   awayGoals?: number;
+  tertiaryThreshold?: number;
+  matchGoalsLine?: number;
   /** Dynamic threshold shown in the actual bulletin; never guessed. */
   threshold?: number;
   /** Required for player score/assist/shot combo markets when the market specifies a line. */
