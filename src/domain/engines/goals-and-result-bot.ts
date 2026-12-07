@@ -5,6 +5,7 @@ import {
   type ExpertDataObservation,
   type ExpertForecast,
   type SharedExpertBotInput,
+  type MeaningVerifiedSelection,
 } from "./bot-contracts.js";
 
 export interface GoalResultModelContext {
@@ -12,6 +13,8 @@ export interface GoalResultModelContext {
   observations: readonly ExpertDataObservation[];
   marketId: string;
   selectionId: string;
+  firstHalfLine?: number;
+  secondHalfLine?: number;
 }
 
 export interface GoalResultModelPrediction {
@@ -50,16 +53,19 @@ const SUPPORTED_MARKETS = new Set([
   "total-goals-range",
   "first-half-goals-over-under",
   "second-half-goals-over-under",
+  "both-halves-over",
+  "both-halves-under",
 ]);
 
 function blockedForecast(
-  marketId: string,
-  selectionId: string,
+  selection: Pick<MeaningVerifiedSelection, "marketId" | "selectionId" | "firstHalfLine" | "secondHalfLine">,
   reason: string,
 ): ExpertForecast {
   return {
-    marketId,
-    selectionId,
+    marketId: selection.marketId,
+    selectionId: selection.selectionId,
+    ...(selection.firstHalfLine !== undefined ? { firstHalfLine: selection.firstHalfLine } : {}),
+    ...(selection.secondHalfLine !== undefined ? { secondHalfLine: selection.secondHalfLine } : {}),
     status: "blocked",
     rationaleCodes: [],
     sourceIds: [],
@@ -69,13 +75,14 @@ function blockedForecast(
 }
 
 function insufficientForecast(
-  marketId: string,
-  selectionId: string,
+  selection: Pick<MeaningVerifiedSelection, "marketId" | "selectionId" | "firstHalfLine" | "secondHalfLine">,
   reason: string,
 ): ExpertForecast {
   return {
-    marketId,
-    selectionId,
+    marketId: selection.marketId,
+    selectionId: selection.selectionId,
+    ...(selection.firstHalfLine !== undefined ? { firstHalfLine: selection.firstHalfLine } : {}),
+    ...(selection.secondHalfLine !== undefined ? { secondHalfLine: selection.secondHalfLine } : {}),
     status: "insufficient_data",
     rationaleCodes: [reason],
     sourceIds: [],
@@ -100,7 +107,7 @@ export function runGoalsAndResultBot(
       contractVersion: "1", botId: "goals-and-result", matchId: input.match.matchId,
       generatedAt: options.generatedAt, status: "blocked",
       forecasts: input.selections.map((selection) => blockedForecast(
-        selection.marketId, selection.selectionId, "selection_not_runtime_issued",
+        selection, "selection_not_runtime_issued",
       )),
       warnings: ["meaning_selection_provenance_failed"],
     };
@@ -115,15 +122,14 @@ export function runGoalsAndResultBot(
     if (!SUPPORTED_MARKETS.has(selection.marketId)) continue;
     if (selection.period === "unknown") {
       forecasts.push(blockedForecast(
-        selection.marketId, selection.selectionId, "unsupported_settlement_time_scope",
+        selection, "unsupported_settlement_time_scope",
       ));
       continue;
     }
 
     if (!model || model.calibrationStatus === "unavailable") {
       forecasts.push(insufficientForecast(
-        selection.marketId,
-        selection.selectionId,
+        selection,
         "validated_model_unavailable",
       ));
       continue;
@@ -131,8 +137,7 @@ export function runGoalsAndResultBot(
 
     if (!model.supportedMarketIds.includes(selection.marketId)) {
       forecasts.push(blockedForecast(
-        selection.marketId,
-        selection.selectionId,
+        selection,
         "market_not_supported_by_model",
       ));
       continue;
@@ -140,8 +145,7 @@ export function runGoalsAndResultBot(
 
     if (model.calibrationStatus !== "validated") {
       forecasts.push(blockedForecast(
-        selection.marketId,
-        selection.selectionId,
+        selection,
         "model_not_calibrated",
       ));
       continue;
@@ -166,7 +170,9 @@ export function runGoalsAndResultBot(
       const teamSubject = observation.subjectId === input.match.homeTeamId ||
         observation.subjectId === input.match.awayTeamId;
       const requiresBothHalves = selection.marketId === "first-second-half-btts-combination" ||
-        selection.marketId === "both-halves-btts";
+        selection.marketId === "both-halves-btts" ||
+        selection.marketId === "both-halves-over" ||
+        selection.marketId === "both-halves-under";
       const periodMatches = requiresBothHalves
         ? observation.period === "first_half" || observation.period === "second_half"
         : selection.period === "first_half"
@@ -205,23 +211,23 @@ export function runGoalsAndResultBot(
     );
     if (acceptedObservations.length === 0) {
       forecasts.push(insufficientForecast(
-        selection.marketId,
-        selection.selectionId,
+        selection,
         "no_complete_official_observations",
       ));
       continue;
     }
 
     const requiresBothHalves = selection.marketId === "first-second-half-btts-combination" ||
-      selection.marketId === "both-halves-btts";
+      selection.marketId === "both-halves-btts" ||
+      selection.marketId === "both-halves-over" ||
+      selection.marketId === "both-halves-under";
     if (requiresBothHalves) {
       const hasFirstHalf = acceptedObservations.some((item) => item.period === "first_half");
       const hasSecondHalf = acceptedObservations.some((item) => item.period === "second_half");
       if (!hasFirstHalf || !hasSecondHalf) {
         forecasts.push(insufficientForecast(
-          selection.marketId,
-          selection.selectionId,
-          "both_halves_evidence_required",
+          selection,
+        "both_halves_evidence_required",
         ));
         continue;
       }
@@ -234,11 +240,12 @@ export function runGoalsAndResultBot(
         observations: acceptedObservations,
         marketId: selection.marketId,
         selectionId: selection.selectionId,
+        ...(selection.firstHalfLine !== undefined ? { firstHalfLine: selection.firstHalfLine } : {}),
+        ...(selection.secondHalfLine !== undefined ? { secondHalfLine: selection.secondHalfLine } : {}),
       });
     } catch {
       forecasts.push(blockedForecast(
-        selection.marketId,
-        selection.selectionId,
+        selection,
         "model_execution_failed",
       ));
       continue;
@@ -246,8 +253,7 @@ export function runGoalsAndResultBot(
 
     if (prediction === null) {
       forecasts.push(insufficientForecast(
-        selection.marketId,
-        selection.selectionId,
+        selection,
         "model_declined_insufficient_features",
       ));
       continue;
@@ -257,8 +263,7 @@ export function runGoalsAndResultBot(
     const evidenceIds = [...new Set(prediction.evidenceIds)];
     if (evidenceIds.length === 0 || evidenceIds.some((id) => !validEvidenceIds.has(id))) {
       forecasts.push(blockedForecast(
-        selection.marketId,
-        selection.selectionId,
+        selection,
         "model_evidence_not_in_input",
       ));
       continue;
@@ -272,9 +277,8 @@ export function runGoalsAndResultBot(
       const citedSecondHalf = citedObservations.some((item) => item.period === "second_half");
       if (!citedFirstHalf || !citedSecondHalf) {
         forecasts.push(blockedForecast(
-          selection.marketId,
-          selection.selectionId,
-          "both_halves_evidence_not_cited",
+          selection,
+        "both_halves_evidence_not_cited",
         ));
         continue;
       }
@@ -284,6 +288,8 @@ export function runGoalsAndResultBot(
     forecasts.push({
       marketId: selection.marketId,
       selectionId: selection.selectionId,
+      ...(selection.firstHalfLine !== undefined ? { firstHalfLine: selection.firstHalfLine } : {}),
+      ...(selection.secondHalfLine !== undefined ? { secondHalfLine: selection.secondHalfLine } : {}),
       status: "priced",
       probability: prediction.probability,
       confidence: prediction.confidence,
@@ -314,7 +320,7 @@ export function runGoalsAndResultBot(
       contractVersion: "1", botId: "goals-and-result", matchId: input.match.matchId,
       generatedAt: options.generatedAt, status: "blocked",
       forecasts: forecasts.map(forecast => blockedForecast(
-        forecast.marketId, forecast.selectionId, skipValidation.errors.join(","),
+        forecast, skipValidation.errors.join(","),
       )),
       warnings: ["engine_output_validation_failed"],
     };
@@ -349,7 +355,7 @@ export function runGoalsAndResultBot(
       generatedAt: options.generatedAt,
       status: "blocked",
       forecasts: forecasts.map((forecast) =>
-        blockedForecast(forecast.marketId, forecast.selectionId, validation.errors.join(",")),
+        blockedForecast(forecast, validation.errors.join(",")),
       ),
       warnings: ["engine_output_validation_failed"],
     };
