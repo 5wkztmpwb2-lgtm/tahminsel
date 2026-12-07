@@ -32,6 +32,9 @@ describe("verified goal settlement gate", () => {
     expect(settleVerifiedFirstOrLastGoalTeamAndPeriod(accepted, "first", "home-first_half").outcome).toBe("win");
     expect(settleVerifiedFirstOrLastGoalTeamAndPeriod(accepted, "last", "away-second_half").outcome).toBe("win");
     expect(settleVerifiedTeamGoalsOverUnder(accepted, "home", "first_half", 0.5, "over").outcome).toBe("win");
+    expect(settleVerifiedTeamGoalsOverUnder(accepted, "away", "first_half", 0.5, "over").outcome).toBe("loss");
+    expect(settleVerifiedTeamGoalsOverUnder(accepted, "home", "full_time", 0.5, "over").outcome).toBe("win");
+    expect(settleVerifiedTeamGoalsOverUnder(accepted, "away", "full_time", 0.5, "under").outcome).toBe("loss");
     expect(settleVerifiedTeamToScore(accepted, "away", "second_half", "yes").outcome).toBe("win");
     expect(settleVerifiedBothHalvesGoalsOverUnder(accepted,0.5,0.5,"over","yes")).toMatchObject({status:"settled",outcome:"win",sourceIds:["official-feed"]});
     expect(settleVerifiedBothHalvesGoalsOverUnder(accepted,0.5,0.5,"over","no").outcome).toBe("loss");
