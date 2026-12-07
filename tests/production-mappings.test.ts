@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(254);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(252);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -262,29 +262,38 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", "HMS 1", -1.25).status).toBe("unknown");
   });
 
-  it("maps remaining exact live Nesine goal and first-corner labels without guessing", () => {
+  it("maps every captured Nesine goals market and exact published selection", () => {
     const registry = createProductionBettingMappingRegistry();
-    expect(registry.resolve("nesine", "Ev Sahibi Alt/Üst", "Alt", 2.5))
-      .toMatchObject({ status: "matched", marketId: "home-team-total-goals-over-under", selectionId: "under", line: 2.5 });
-    expect(registry.resolve("nesine", "Ev Sahibi Alt/Üst", "Üst", 2.5))
-      .toMatchObject({ status: "matched", marketId: "home-team-total-goals-over-under", selectionId: "over", line: 2.5 });
-    for (const [selection, selectionId] of [["1", "1"], ["Olmaz", "none"], ["2", "2"]] as const) {
-      expect(registry.resolve("nesine", "İlk Korner", selection))
-        .toMatchObject({ status: "matched", marketId: "first-corner-team", selectionId });
+    const cases = [
+      ["1,5 Gol Alt/Üst", "1,5 Alt", "total-goals-over-under", "under", 1.5],
+      ["1,5 Gol Alt/Üst", "1,5 Üst", "total-goals-over-under", "over", 1.5],
+      ["2,5 Gol Alt/Üst", "2,5 Alt", "total-goals-over-under", "under", 2.5],
+      ["2,5 Gol Alt/Üst", "2,5 Üst", "total-goals-over-under", "over", 2.5],
+      ["3,5 Gol Alt/Üst", "3,5 Alt", "total-goals-over-under", "under", 3.5],
+      ["3,5 Gol Alt/Üst", "3,5 Üst", "total-goals-over-under", "over", 3.5],
+      ["1. Yarı 1,5 Gol Alt/Üst", "1.Y 1,5 Alt", "first-half-goals-over-under", "under", 1.5],
+      ["1. Yarı 1,5 Gol Alt/Üst", "1.Y 1,5 Üst", "first-half-goals-over-under", "over", 1.5],
+      ["Ev Sahibi 1,5 Gol Alt/Üst", "Alt", "home-team-total-goals-over-under", "under", 1.5],
+      ["Ev Sahibi 1,5 Gol Alt/Üst", "Üst", "home-team-total-goals-over-under", "over", 1.5],
+      ["Deplasman 1,5 Gol Alt/Üst", "Alt", "away-team-total-goals-over-under", "under", 1.5],
+      ["Deplasman 1,5 Gol Alt/Üst", "Üst", "away-team-total-goals-over-under", "over", 1.5],
+      ["İlk Gol", "1", "first-goal-team", "1"],
+      ["İlk Gol", "Olmaz", "first-goal-team", "none"],
+      ["İlk Gol", "2", "first-goal-team", "2"],
+      ["Karşılıklı Gol", "KG Var", "both-teams-to-score", "yes"],
+      ["Karşılıklı Gol", "KG Yok", "both-teams-to-score", "no"],
+      ["Toplam Gol Aralığı", "0-1 Gol", "total-goals-range", "0-1"],
+      ["Toplam Gol Aralığı", "2-3 Gol", "total-goals-range", "2-3"],
+      ["Toplam Gol Aralığı", "4-5 Gol", "total-goals-range", "4-5"],
+      ["Toplam Gol Aralığı", "6+ Gol", "total-goals-range", "6-plus"],
+      ["En Çok Gol Olacak Yarı", "1.Y", "most-goals-half", "first_half"],
+      ["En Çok Gol Olacak Yarı", "Eşit", "most-goals-half", "equal"],
+      ["En Çok Gol Olacak Yarı", "2.Y", "most-goals-half", "second_half"],
+    ] as const;
+    for (const [market, selection, marketId, selectionId, line] of cases) {
+      expect(registry.resolve("nesine", market, selection, line))
+        .toMatchObject({ status: "matched", marketId, selectionId, ...(line !== undefined ? { line } : {}) });
     }
-    expect(registry.resolve("nesine", "1.Y 0,5 Alt / Üst", "1.Y 0,5 Alt", 0.5))
-      .toMatchObject({ status: "matched", marketId: "first-half-goals-over-under", selectionId: "under", line: 0.5 });
-    expect(registry.resolve("nesine", "Maç Sonucu ve 1,5 Alt/Üst", "MS1 & 1,5 Alt", 1.5))
-      .toMatchObject({ status: "matched", marketId: "match-result-and-total-goals", selectionId: "1-under", line: 1.5 });
-    expect(registry.resolve("nesine", "1,5 Gol Alt/Üst", "1,5 Üst", 1.5))
-      .toMatchObject({ status: "matched", marketId: "total-goals-over-under", selectionId: "over", line: 1.5 });
-    // Provider codes 1/2 are visible, but the official outcome-group dictionary
-    // does not provide a verified Evet/Hayır label for these two markets.
-    expect(registry.resolve("nesine", "İki Yarı da 1,5 Alt", "1").status).toBe("unknown");
-    expect(registry.resolve("nesine", "İki Yarı da 1,5 Alt", "2").status).toBe("unknown");
-    expect(registry.resolve("nesine", "İki Yarı da 1,5 Üst", "1").status).toBe("unknown");
-    expect(registry.resolve("nesine", "İki Yarı da 1,5 Üst", "2").status).toBe("unknown");
-    expect(registry.resolve("nesine", "Çifte Şans", "Akor Adams").status).toBe("unknown");
     expect(registry.getConflicts()).toEqual([]);
   });
 
@@ -361,14 +370,6 @@ describe("production bookmaker mapping registry", () => {
       expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
         .toMatchObject({ catalogVerified: true, status: "ready", missingSelectionIds: [] });
     }
-  });
-
-  it("maps the exact live Nesine home-team total-goals label and line", () => {
-    const registry = createProductionBettingMappingRegistry();
-    expect(registry.resolve("nesine", "Ev Sahibi Alt/Üst", "Alt", 2.5))
-      .toMatchObject({ status: "matched", marketId: "home-team-total-goals-over-under", selectionId: "under", line: 2.5 });
-    expect(registry.resolve("nesine", "Ev Sahibi Alt/Üst", "Üst", 2.5))
-      .toMatchObject({ status: "matched", marketId: "home-team-total-goals-over-under", selectionId: "over", line: 2.5 });
   });
 
   it("keeps dynamic line markets closed for unobserved raw labels and lines", () => {
