@@ -487,7 +487,7 @@ describe("canonical betting vocabulary",()=>{
   const evidenceByMarket:Record<string,string>={
    "second-half-goals-over-under":"iddaa-oyun-kurallari.pdf",
    
-   "most-cards-team":"iddaa-oyun-kurallari.pdf",
+
    "total-penalties-over-under":"iddaa-oyun-kurallari.pdf",
    
    "added-time-minutes":"iddaa-oyun-kurallari.pdf",
