@@ -99,6 +99,7 @@ if (events.length === 0) throw new Error("Nesine football bulletin returned no e
 const groups = buildMarketGroupIndex(filterData);
 const collected = new Map();
 const bothHalvesProviderDiagnostics = [];
+const bothHalvesTargetDiagnostics = [];
 let eventMarketRows = 0;
 
 for (const event of events) {
@@ -127,6 +128,22 @@ for (const event of events) {
     })).filter(item => item.providerSelectionId || item.rawSelectionName);
 
     if (/^İki Yarı da 1,5 (Alt|Üst)$/.test(rawMarketName ?? "")) {
+      if (/Horsens|Kopenhag/i.test(`${event?.HN ?? ""} ${event?.AN ?? ""}`)) {
+        bothHalvesTargetDiagnostics.push({
+          event: {
+            home: event?.HN, away: event?.AN,
+            keys: Object.keys(event ?? {}),
+            identifiers: Object.fromEntries(Object.entries(event ?? {}).filter(([key, value]) =>
+              /id|code|no|event|match/i.test(key) && ["string", "number"].includes(typeof value)
+            ))
+          },
+          rawMarketName,
+          market: { MTID: market?.MTID, MST: market?.MST, NO: market?.NO, ID: market?.ID, SOV: market?.SOV },
+          selections: selections.map(selection => ({
+            N: selection?.N, O: selection?.O, keys: Object.keys(selection ?? {})
+          }))
+        });
+      }
       bothHalvesProviderDiagnostics.push({
         rawMarketName,
         market: {
@@ -221,6 +238,7 @@ const { markets: marketRows, ...metadata } = report;
 console.log("NESINE_MARKET_REFERENCE_META=" + JSON.stringify(metadata));
 for (let index = 0; index < marketRows.length; index += 15) {
   console.log("NESINE_BOTH_HALVES_PROVIDER_DETAILS=" + JSON.stringify(bothHalvesProviderDiagnostics.slice(0, 6)));
+  console.log("NESINE_BOTH_HALVES_TARGET_DETAILS=" + JSON.stringify(bothHalvesTargetDiagnostics));
 console.log("NESINE_MARKET_REFERENCE_CHUNK=" + JSON.stringify({
     index: Math.floor(index / 15),
     markets: marketRows.slice(index, index + 15)
