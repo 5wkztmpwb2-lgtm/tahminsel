@@ -10,6 +10,8 @@ import {
 import type { SharedExpertBotInput } from "./bot-contracts.js";
 import { classifyMeaningVerifiedMarkets } from "../bets/expert-market-routing.js";
 import { previewBsdArchiveGoals } from "./bsd-archive-goals-preview.js";
+import { previewBsdArchiveStatistics } from "./bsd-archive-statistics-preview.js";
+import { previewBsdArchivePlayerPerformance } from "./bsd-archive-player-preview.js";
 
 /**
  * Read-only BSD-backed entry point for the existing expert pipeline.
@@ -49,5 +51,15 @@ export async function runBsdBackedExpertPredictionPipeline(params: {
     classification.accepted.goals_and_result,
     archive.input.observations,
   );
-  return { archive, classification, goalsPreview, decision };
+  const statisticsPreview = previewBsdArchiveStatistics(
+    archive.input.match,
+    classification.accepted.match_statistics,
+    archive.input.observations,
+  );
+  const playerPreview = previewBsdArchivePlayerPerformance(
+    archive.input.match,
+    classification.accepted.player_performance,
+    archive.input.observations,
+  );
+  return { archive, classification, goalsPreview, statisticsPreview, playerPreview, decision };
 }
