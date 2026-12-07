@@ -291,6 +291,24 @@ describe("central decision engine", () => {
     expect(result.warnings).toContain("player-performance:skipped:verified_player_observations_unavailable");
   });
 
+  it("does not silently accept a no_supported skip when the specialist owns selected markets", () => {
+    const playerSelection = {
+      marketId: "player-to-score", selectionId: "player-17",
+      marketLabelTr: "Oyuncu gol atar", selectionLabelTr: "Oyuncu 17 gol atar",
+      semanticVersion: "1", period: "match" as const,
+    };
+    issueTestSelections([playerSelection]);
+    const playerInput: SharedExpertBotInput = { ...input, selections: [playerSelection], observations: [] };
+    const skipped: ExpertBotOutput = {
+      contractVersion: "1", botId: "player-performance", matchId: "m1",
+      generatedAt: "2026-12-04T12:00:00Z", status: "skipped",
+      reason: "no_supported_player_markets", forecasts: [], warnings: [],
+    };
+    const result = runCentralDecisionEngine(playerInput, [skipped]);
+    expect(result.status).toBe("blocked");
+    expect(result.warnings).toContain("player-performance:skipped:no_supported_player_markets");
+  });
+
   it("marks the two omitted specialist outputs explicitly", () => {
     const result = runCentralDecisionEngine(input, []);
     expect(result.warnings).toContain("goals-and-result:missing_bot_output");
