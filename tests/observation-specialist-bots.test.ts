@@ -474,7 +474,7 @@ describe("match statistics bot", () => {
       {marketId:"second-half-most-corners-team",selectionId:"2",marketLabelTr:"İkinci Yarıda Kim Daha Çok Korner Kullanır",selectionLabelTr:"2 (Deplasman)",semanticVersion:"1",period:"second_half" as const},
       {marketId:"second-half-corners-over-under",selectionId:"over",line:3.5,marketLabelTr:"İkinci Yarı Korner Alt/Üst",selectionLabelTr:"Üst (3.5)",semanticVersion:"1",period:"second_half" as const},
     ];
-    issueTestSelections(selections);
+    const issuedSelections = issueTestSelections(selections);
     const observations=[
       {...base.observations[0]!,observationId:"corner-full-home",metric:"corners",period:"full_time" as const,evidenceId:"corner-full-home-e"},
       {...base.observations[0]!,observationId:"corner-first-home",metric:"corners",period:"first_half" as const,evidenceId:"corner-first-home-e"},
@@ -482,7 +482,7 @@ describe("match statistics bot", () => {
       {...base.observations[0]!,observationId:"corner-second-away",subjectId:"away",teamSide:"away" as const,metric:"corners",period:"second_half" as const,evidenceId:"corner-second-away-e"},
     ];
     const predict=vi.fn(({observations:rows})=>({probability:0.57,confidence:"medium" as const,rationaleCodes:["verified_corner_history"],evidenceIds:[rows[0]!.evidenceId]}));
-    const result=runMatchStatisticsBot({...base,selections,observations},{generatedAt:"2026-12-04T12:00:00Z",model:{...model,supportedMarketIds:selections.map(x=>x.marketId),predict}});
+    const result=runMatchStatisticsBot({...base,selections:issuedSelections,observations},{generatedAt:"2026-12-04T12:00:00Z",model:{...model,supportedMarketIds:issuedSelections.map(x=>x.marketId),predict}});
     expect(result.forecasts.map(x=>x.marketId)).toEqual(selections.map(x=>x.marketId));
     if(!result.forecasts.every(x=>x.status==="priced")) throw new Error(JSON.stringify(result.forecasts));
     expect(result.forecasts.every(x=>x.status==="priced"),JSON.stringify(result.forecasts)).toBe(true);
