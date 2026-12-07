@@ -46,7 +46,7 @@ describe("Nesine official UI reference mappings",()=>{
    ["Penaltı Olur Mu?","Hayır","penalty-occurs","no"]
   ];
   for(const [rawMarket,rawSelection,marketId,selectionId] of cases) expect(registry.resolve("nesine",rawMarket,rawSelection)).toMatchObject({status:"matched",marketId,selectionId});
-  expect(registry.resolve("nesine","1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol","1.Y X & Var").status).toBe("unknown");
+  expect(registry.resolve("nesine","1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol","1.Y X & Var")).toMatchObject({status:"matched",marketId:"first-half-result-and-btts",selectionId:"X-yes"});
   expect(registry.resolve("nesine","Hangi Takım Kaç Farkla Kazanır?","Dep. 3+").status).toBe("unknown");
  });
  it("does not fuzzy-match altered operator labels or invented outcomes",()=>{
