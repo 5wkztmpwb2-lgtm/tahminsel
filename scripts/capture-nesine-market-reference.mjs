@@ -98,6 +98,7 @@ if (events.length === 0) throw new Error("Nesine football bulletin returned no e
 
 const groups = buildMarketGroupIndex(filterData);
 const collected = new Map();
+const bothHalvesProviderDiagnostics = [];
 let eventMarketRows = 0;
 
 for (const event of events) {
@@ -124,6 +125,25 @@ for (const event of events) {
       providerSelectionId: positiveText(selection?.N ?? selection?.ID ?? selection?.OID),
       rawSelectionName: clean(selection?.ON ?? maskMap.get(String(selection?.N))?.title ?? selection?.N ?? "")
     })).filter(item => item.providerSelectionId || item.rawSelectionName);
+
+    if (/^İki Yarı da 1,5 (Alt|Üst)$/.test(rawMarketName ?? "")) {
+      bothHalvesProviderDiagnostics.push({
+        rawMarketName,
+        market: {
+          MN: market?.MN, SOV: market?.SOV, MTID: market?.MTID, MST: market?.MST,
+          MSTID: market?.MSTID, GROUPID: market?.GROUPID, GROUP_ID: market?.GROUP_ID,
+          NO: market?.NO, ID: market?.ID
+        },
+        outcomeGroup: group ? {
+          key: group.key, id: group.id, ID: group.ID, title: group.title,
+          name: group.name, outcomeMasks: group.outcomeMasks
+        } : null,
+        selections: selections.map(selection => ({
+          N: selection?.N, ID: selection?.ID, OID: selection?.OID,
+          ON: selection?.ON, OD: selection?.OD, ODD: selection?.ODD
+        }))
+      });
+    }
 
     if (!rawMarketName || outcomes.length === 0) continue;
     eventMarketRows++;
@@ -200,7 +220,8 @@ const report = {
 const { markets: marketRows, ...metadata } = report;
 console.log("NESINE_MARKET_REFERENCE_META=" + JSON.stringify(metadata));
 for (let index = 0; index < marketRows.length; index += 15) {
-  console.log("NESINE_MARKET_REFERENCE_CHUNK=" + JSON.stringify({
+  console.log("NESINE_BOTH_HALVES_PROVIDER_DETAILS=" + JSON.stringify(bothHalvesProviderDiagnostics.slice(0, 6)));
+console.log("NESINE_MARKET_REFERENCE_CHUNK=" + JSON.stringify({
     index: Math.floor(index / 15),
     markets: marketRows.slice(index, index + 15)
   }));
