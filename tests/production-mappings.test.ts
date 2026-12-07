@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(270);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(262);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -23,18 +23,15 @@ describe("production bookmaker mapping registry", () => {
       });
     expect(createProductionBettingMappingRegistry()
       .resolve("nesine", "Maç Sonucu", "Beraberlik").status).toBe("unknown");
-    expect(createProductionBettingMappingRegistry()
-      .resolve("nesine", "İki Yarı da 1,5 Alt", "1", 1.5))
-      .toMatchObject({ status: "matched", marketId: "both-halves-under", selectionId: "yes" });
-    expect(createProductionBettingMappingRegistry()
-      .resolve("nesine", "İki Yarı da 1,5 Alt", "2", 1.5))
-      .toMatchObject({ status: "matched", marketId: "both-halves-under", selectionId: "no" });
-    expect(createProductionBettingMappingRegistry()
-      .resolve("nesine", "İki Yarı da 1,5 Üst", "1", 1.5))
-      .toMatchObject({ status: "matched", marketId: "both-halves-over", selectionId: "yes" });
-    expect(createProductionBettingMappingRegistry()
-      .resolve("nesine", "İki Yarı da 1,5 Üst", "2", 1.5))
-      .toMatchObject({ status: "matched", marketId: "both-halves-over", selectionId: "no" });
+    for (const [market, selection] of [
+      ["İki Yarı da 1,5 Alt", "1"], ["İki Yarı da 1,5 Alt", "2"],
+      ["İki Yarı da 1,5 Üst", "1"], ["İki Yarı da 1,5 Üst", "2"],
+      ["İki Yarı da 1,5 Alt", "Evet"], ["İki Yarı da 1,5 Alt", "Hayır"],
+      ["İki Yarı da 1,5 Üst", "Evet"], ["İki Yarı da 1,5 Üst", "Hayır"],
+    ] as const) {
+      expect(createProductionBettingMappingRegistry().resolve("nesine", market, selection, 1.5).status)
+        .toBe("unknown");
+    }
     expect(createProductionBettingMappingRegistry()
       .resolve("iddaa", "İlk Yarı / Maç Sonucu", "1/0").status).toBe("unknown");
     expect(createProductionBettingMappingRegistry()
@@ -422,7 +419,7 @@ describe("production bookmaker mapping registry", () => {
         .toMatchObject({ catalogVerified: true, status: "ready" });
     }
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "second-half-goals-over-under"))
-      .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
+      .toMatchObject({ catalogVerified: false, status: "catalog_unverified", mappedSelectionIds: [], missingSelectionIds: ["over", "under"] });
     for (const marketId of [
       "home-team-first-half-goals-over-under",
       "away-team-first-half-goals-over-under",

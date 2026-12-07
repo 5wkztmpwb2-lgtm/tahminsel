@@ -195,7 +195,9 @@ describe("attachBsdArchiveObservations", () => {
       executor: {
         async query(_sql, values) {
           queryCount += 1;
-          expect(values).toEqual([39, 2026, 1000, 0]);
+          // Pipeline deliberately includes prior league seasons by default; NULL removes
+          // the SQL season predicate while downstream league/team/date filters remain active.
+          expect(values).toEqual([39, null, 1000, 0]);
           return { rows: [{
             record_key: archived.recordKey, source_id: "bsd", source_event_id: archived.sourceEventId,
             league_id: 39, season_id: 2026, match_status: "finished",
