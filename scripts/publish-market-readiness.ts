@@ -80,7 +80,7 @@ summary.productionReady =
 
 const report = {
   status: "success",
-  source: "Nesine-supported canonical markets + explicitly blocked ambiguous source markets",
+  source: "Nesine-supported canonical markets + explicitly blocked ambiguous outcome and settlement markets",
   updatedAt: new Date().toISOString(),
   summary: [summary],
   totalCatalogMarkets: INITIAL_MARKET_CATALOG.length,
