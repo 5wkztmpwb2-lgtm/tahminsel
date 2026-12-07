@@ -32,7 +32,7 @@ describe("production bookmaker mapping registry", () => {
   });
 
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(237);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(247);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -147,6 +147,35 @@ describe("production bookmaker mapping registry", () => {
       "away-team-wins-both-halves",
       "home-team-wins-a-half",
       "away-team-wins-a-half",
+    ]) {
+      expect(getProductionMarketMappingReadiness(["nesine"]).find(row => row.marketId === marketId))
+        .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
+    }
+  });
+
+  it("maps exact Nesine corner ranges and official odd/even labels", () => {
+    const registry = createProductionBettingMappingRegistry();
+    const cases: readonly [string, string, string, string][] = [
+      ["Toplam Korner Aralığı", "0-8", "total-corners-range", "0-8"],
+      ["Toplam Korner Aralığı", "9-11", "total-corners-range", "9-11"],
+      ["Toplam Korner Aralığı", "12+", "total-corners-range", "12-plus"],
+      ["1. Yarı Korner Aralığı", "0-4", "first-half-corners-range", "0-4"],
+      ["1. Yarı Korner Aralığı", "5-6", "first-half-corners-range", "5-6"],
+      ["1. Yarı Korner Aralığı", "7+", "first-half-corners-range", "7-plus"],
+      ["Korner Tek/Çift", "Tek", "corner-odd-even", "odd"],
+      ["Korner Tek/Çift", "Çift", "corner-odd-even", "even"],
+      ["1. Yarı Tek/Çift", "Tek", "first-half-score-odd-even", "odd"],
+      ["1. Yarı Tek/Çift", "Çift", "first-half-score-odd-even", "even"],
+    ];
+    for (const [market, selection, marketId, selectionId] of cases) {
+      expect(registry.resolve("nesine", market, selection))
+        .toMatchObject({ status: "matched", marketId, selectionId });
+    }
+    for (const marketId of [
+      "total-corners-range",
+      "first-half-corners-range",
+      "corner-odd-even",
+      "first-half-score-odd-even",
     ]) {
       expect(getProductionMarketMappingReadiness(["nesine"]).find(row => row.marketId === marketId))
         .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
