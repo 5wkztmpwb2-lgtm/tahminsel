@@ -62,12 +62,13 @@ describe("canonical market settlement dispatcher", () => {
 
   it("routes player selections to the match-specific player settlement contract", () => {
     const player: PlayerMarketSettlementInput = {
+      matchId: "match-player-1",
       marketId: "player-to-score", playerId: "player-7", homeTeamId: "home", awayTeamId: "away",
       playerTeamId: "home", matchStatus: "finished",
       participation: { playerId: "player-7", appeared: true, minutesPlayed: 90 },
       goals: [{ id: "goal-1", playerId: "player-7", ownGoal: false, minute: 50, period: "second_half", sequence: 1 }],
       goalsComplete: true,
-      evidence: { authority: "official", sourceId: "official-player-feed", evidenceId: "player-proof-1", checkedAt: "2026-12-08T18:00:00Z" },
+      evidence: { matchId: "match-player-1", authority: "official", sourceId: "official-player-feed", evidenceId: "player-proof-1", checkedAt: "2026-12-08T18:00:00Z" },
     };
     const result = settleCanonicalMarketSelection({
       marketId: "player-to-score", selectionId: "player-7", player,
@@ -81,7 +82,7 @@ describe("canonical market settlement dispatcher", () => {
       playerTeamId: "home", matchStatus: "finished",
       participation: { playerId: "player-7", appeared: true, minutesPlayed: 90 },
       goals: [], goalsComplete: true,
-      evidence: { authority: "official", sourceId: "official-player-feed", evidenceId: "player-proof-2", checkedAt: "2026-12-08T18:00:00Z" },
+      evidence: { matchId: "match-player-1", authority: "official", sourceId: "official-player-feed", evidenceId: "player-proof-2", checkedAt: "2026-12-08T18:00:00Z" },
     };
     const result = settleCanonicalMarketSelection({
       marketId: "player-to-score", selectionId: "player-8", player,
