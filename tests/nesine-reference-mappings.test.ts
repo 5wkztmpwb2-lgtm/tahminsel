@@ -90,8 +90,12 @@ describe("Nesine official UI reference mappings",()=>{
   for(const [raw,selectionId] of firstHalfBtts) {
    expect(production.resolve("nesine","1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol",raw)).toMatchObject({status:"matched",marketId:"first-half-result-and-btts",selectionId});
   }
+  expect(production.resolve("nesine","Karşılıklı Gol","Var")).toMatchObject({status:"matched",marketId:"both-teams-to-score",selectionId:"yes"});
+  expect(production.resolve("nesine","Karşılıklı Gol","Yok")).toMatchObject({status:"matched",marketId:"both-teams-to-score",selectionId:"no"});
+  expect(production.resolve("nesine","İlk Yarı Karşılıklı Gol","Var")).toMatchObject({status:"matched",marketId:"first-half-btts",selectionId:"yes"});
+  expect(production.resolve("nesine","İkinci Yarı Karşılıklı Gol","Yok")).toMatchObject({status:"matched",marketId:"second-half-btts",selectionId:"no"});
   const readiness=getProductionMarketMappingReadiness(["nesine"]);
-  for(const marketId of ["match-result","double-chance","first-half-result","second-half-result","half-time-full-time","first-half-result-and-btts"]) {
+  for(const marketId of ["match-result","double-chance","first-half-result","second-half-result","half-time-full-time","first-half-result-and-btts","both-teams-to-score","first-half-btts","second-half-btts"]) {
    expect(readiness.find(row=>row.marketId===marketId)?.status).toBe("ready");
   }
  });
