@@ -10,7 +10,8 @@ import {
   settleVerifiedTeamHalfGoalPattern,
   settleVerifiedTeamGoalBand,
   settleVerifiedTeamScoresBothHalves,
-  settleVerifiedGoalInAddedTime
+  settleVerifiedGoalInAddedTime,
+  settleVerifiedGoalInMinuteRange
 } from "../src/domain/bets/index.js";
 import type { GoalEventFeed } from "../src/domain/bets/index.js";
 
@@ -97,6 +98,14 @@ describe("verified goal settlement gate", () => {
     expect(settleVerifiedTeamScoresBothHalves(accepted,"home","maybe" as never)).toMatchObject({status:"blocked",cause:"invalid"});
   });
 
+  it("settles bulletin-provided goal-minute intervals including the 00:00 start boundary",()=>{
+    expect(settleVerifiedGoalInMinuteRange(accepted,0,5)).toMatchObject({status:"settled",outcome:"loss"});
+    expect(settleVerifiedGoalInMinuteRange(accepted,0,15)).toMatchObject({status:"settled",outcome:"win"});
+    expect(settleVerifiedGoalInMinuteRange(accepted,60,90)).toMatchObject({status:"settled",outcome:"win"});
+    expect(settleVerifiedGoalInMinuteRange(accepted,16,30)).toMatchObject({status:"settled",outcome:"loss"});
+    expect(settleVerifiedGoalInMinuteRange(accepted,0,91)).toMatchObject({status:"blocked",cause:"invalid"});
+  });
+
   it("settles first- and second-half stoppage-time goals only from explicit 45+N and 90+N events", () => {
     expect(settleVerifiedGoalInAddedTime(accepted,"first_half","no")).toMatchObject({status:"settled",outcome:"win"});
     expect(settleVerifiedGoalInAddedTime(accepted,"second_half","no")).toMatchObject({status:"settled",outcome:"win"});
@@ -129,6 +138,7 @@ describe("verified goal settlement gate", () => {
       expect(settleVerifiedTeamHalfGoalPattern(blocked, "home", "scored", "yes_yes").status).toBe("blocked");
       expect(settleVerifiedTeamGoalBand(blocked, "home", "first_half", "1").status).toBe("blocked");
       expect(settleVerifiedGoalInAddedTime(blocked,"first_half","yes").status).toBe("blocked");
+      expect(settleVerifiedGoalInMinuteRange(blocked,0,5).status).toBe("blocked");
       expect(settleVerifiedTeamScoresBothHalves(blocked, "home", "yes").status).toBe("blocked");
       expect(settleVerifiedTeamHalfGoalPattern(blocked,"home","scored","yes_no").status).toBe("blocked");
       expect(settleVerifiedTeamGoalBand(blocked,"home","first_half","1").status).toBe("blocked");
