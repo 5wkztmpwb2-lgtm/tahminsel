@@ -119,13 +119,12 @@ function periodMatches(selectionPeriod: string, observationPeriod: string): bool
 
 function cardSubjectMatches(
   item: ExpertDataObservation,
-  match: SharedExpertBotInput["match"],
   side: "home" | "away",
 ): boolean {
-  const expectedSubjectIds = side === "home"
-    ? new Set(["h", match.homeTeamId])
-    : new Set(["a", match.awayTeamId]);
-  return item.teamSide === side && expectedSubjectIds.has(item.subjectId);
+  if (item.teamSide !== side || !item.subjectId.trim()) return false;
+  if (item.subjectId === "h") return side === "home";
+  if (item.subjectId === "a") return side === "away";
+  return true;
 }
 
 function runObservationBot(
@@ -187,11 +186,15 @@ function runObservationBot(
     }
     const observations = input.observations.filter((item) => {
       const observedAt = Date.parse(item.observedAt);
+      const expectedTeamId = cardRule?.scope === "team"
+        ? cardRule.teamId === "home" ? input.match.homeTeamId : input.match.awayTeamId
+        : undefined;
       const cardScopeMatches = !cardRule
         ? item.subjectId === input.match.homeTeamId || item.subjectId === input.match.awayTeamId
         : cardRule.scope === "paired"
-          ? cardSubjectMatches(item, input.match, "home") || cardSubjectMatches(item, input.match, "away")
-          : cardSubjectMatches(item, input.match, cardRule.teamId);
+          ? cardSubjectMatches(item, "home") || cardSubjectMatches(item, "away")
+          : item.subjectId === expectedTeamId &&
+            (item.teamSide === "home" || item.teamSide === "away");
       return item.matchId !== input.match.matchId && item.matchId.trim().length > 0 &&
         cardScopeMatches && item.metric === expectedMetric && periodMatches(selection.period, item.period) &&
         (!cardRule || (item.metricDefinitionId === cardRule.metricDefinitionId && item.unit === cardRule.unit)) &&
@@ -222,11 +225,13 @@ function runObservationBot(
       }
       acceptedObservations = [...byHistoricalMatch.values()].flatMap((rows) => {
         if (cardRule.scope === "team") {
-          return rows.length === 1 && cardSubjectMatches(rows[0]!, input.match, cardRule.teamId)
-            ? rows : [];
+          const expectedTeamId = cardRule.teamId === "home"
+            ? input.match.homeTeamId : input.match.awayTeamId;
+          return rows.length === 1 && rows[0]!.subjectId === expectedTeamId &&
+            (rows[0]!.teamSide === "home" || rows[0]!.teamSide === "away") ? rows : [];
         }
-        const homeRows = rows.filter((item) => cardSubjectMatches(item, input.match, "home"));
-        const awayRows = rows.filter((item) => cardSubjectMatches(item, input.match, "away"));
+        const homeRows = rows.filter((item) => cardSubjectMatches(item, "home"));
+        const awayRows = rows.filter((item) => cardSubjectMatches(item, "away"));
         if (rows.length !== 2 || homeRows.length !== 1 || awayRows.length !== 1 ||
             homeRows[0]!.sourceId !== awayRows[0]!.sourceId ||
             homeRows[0]!.observedAt !== awayRows[0]!.observedAt) return [];
