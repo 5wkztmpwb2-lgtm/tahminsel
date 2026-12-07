@@ -77,6 +77,7 @@ describe("Nesine official UI reference mappings",()=>{
  it("enables only verified Nesine production markets and resolves 0/X aliases",()=>{
   const production=createProductionBettingMappingRegistry();
   expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.length).toBeGreaterThan(0);
+  expect(production.getConflicts()).toEqual([]);
   expect(production.resolve("nesine","Maç Sonucu","0")).toMatchObject({status:"matched",marketId:"match-result",selectionId:"X"});
   expect(production.resolve("nesine","İlk Yarı/Maç Sonucu","0/0")).toMatchObject({status:"matched",marketId:"half-time-full-time",selectionId:"X-X"});
   expect(production.resolve("nesine","1. Yarı Sonucu","1.Y 0")).toMatchObject({status:"matched",marketId:"first-half-result",selectionId:"X"});
