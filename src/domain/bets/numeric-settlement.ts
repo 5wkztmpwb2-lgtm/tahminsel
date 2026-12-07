@@ -185,7 +185,7 @@ export function settleSecondHalfOffsidesOverUnder(s:OffsideCountSnapshot,line:nu
 export type CardEventType="yellow"|"direct_red"|"second_yellow_red";
 export type CardPeriod="first_half"|"second_half";
 export type CardMarketPeriod=CardPeriod|"full_time";
-export interface CardEvent {id:string;type:CardEventType;period:CardPeriod;isPlayingParticipant:boolean;occurredDuringMarketPeriod:boolean;afterFinalWhistle:boolean}
+export interface CardEvent {id:string;type:CardEventType;period:CardPeriod;isPlayingParticipant:boolean;occurredDuringMarketPeriod:boolean;afterFinalWhistle:boolean;teamId?:string;teamSide?:"home"|"away"}
 export interface CardPointPolicy {yellow:number;directRed:number;secondYellowRed:number}
 /** Official iddaa total-card rule: yellow=1, direct red=2, second-yellow red=2; the second yellow is not separately counted. */
 export const IDDAA_CARD_COUNT_POLICY:CardPointPolicy={yellow:1,directRed:2,secondYellowRed:2};
