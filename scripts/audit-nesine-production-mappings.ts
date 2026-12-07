@@ -146,6 +146,33 @@ for (const eventValue of events) {
   }
 }
 
+// The provider publishes some exact binary football markets in its official
+// outcome-group dictionary even when no current fixture offers them. Audit these
+// dictionary labels separately; runtime fixture availability remains a separate gate.
+let sourceGroupSelectionRows = 0;
+for (const group of new Set(groups.values())) {
+  const rawMarketName = groupTitle(group);
+  if (!["Ev Sahibi Gol Yemez", "Deplasman Gol Yemez", "Kırmızı Kart"].includes(rawMarketName)) continue;
+  const masks = Array.isArray(group.outcomeMasks)
+    ? group.outcomeMasks as Array<Record<string, unknown>>
+    : [];
+  for (const mask of masks) {
+    const rawSelectionName = clean(mask.title);
+    if (!rawSelectionName) continue;
+    sourceGroupSelectionRows++;
+    const result = registry.resolve("nesine", rawMarketName, rawSelectionName);
+    const key = ["filter-group", rawMarketName, rawSelectionName].join("::");
+    const item = { rawMarketName, rawSelectionName };
+    if (result.status === "matched" && result.marketId && result.selectionId) {
+      matched.set(key, { ...item, marketId: result.marketId, selectionId: result.selectionId });
+    } else if (result.status === "conflicted") {
+      conflicted.set(key, { ...item, reason: result.reason });
+    } else {
+      unknown.set(key, { ...item, reason: result.reason });
+    }
+  }
+}
+
 const expectedMarketIds = [
   "match-result", "double-chance", "both-teams-to-score", "first-half-result",
   "second-half-result", "half-time-full-time", "total-goals-over-under",
@@ -167,6 +194,7 @@ const report = {
   supabaseCalls: 0,
   fixtureCount,
   sourceSelectionRows,
+  sourceGroupSelectionRows,
   uniqueMappedSourceSelections: matched.size,
   uniqueUnmappedSourceSelections: unknown.size,
   uniqueConflictedSourceSelections: conflicted.size,
