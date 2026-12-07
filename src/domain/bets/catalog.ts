@@ -20,7 +20,6 @@ const nesineFootballRulesEvidence = [{
  sourceVersion:"İddaa Oyun Planı, Futbol",
  notes:"Nesine üzerinde yayımlanan resmî İddaa futbol oyun planı; gol türü, tek/çift ve korner tek/çift seçeneklerinin anlamını tanımlar."
 }];
-const nesinePlayerGoalscorerSelectionTemplates = [{id:"player",labelTr:"Kaynakta belirtilen oyuncu",verification:"verified" as const,evidence:[...nesineFootballProgramEvidence,...nesineFootballRulesEvidence]}];
 
 const iddaaMatchSpecialEvidence = [{
  bookmaker:"iddaa" as const,
@@ -152,6 +151,7 @@ const nesineFootballProgramEvidence = [{
  checkedAt:"2026-12-05T00:00:00Z",
  notes:"Nesine resmî futbol programında ilgili market adları ve seçenekleri doğrudan listelenir."
 }];
+const nesinePlayerGoalscorerSelectionTemplates = [{id:"player",labelTr:"Kaynakta belirtilen oyuncu",verification:"verified" as const,evidence:[...nesineFootballProgramEvidence,...nesineFootballRulesEvidence]}];
 const verifiedNesineSelections=(pairs:readonly (readonly [string,string])[])=>selections(pairs).map(selection=>({...selection,verification:"verified" as const,evidence:nesineFootballProgramEvidence}));
 const verifiedFootballSelections=(pairs:readonly (readonly [string,string])[])=>selections(pairs).map(selection=>({...selection,verification:"verified" as const,evidence:[...nesineFootballProgramEvidence,...iddaaBulletinEvidence]}));
 const verifiedIddaaBulletinSelections=(pairs:readonly (readonly [string,string])[])=>selections(pairs).map(selection=>({...selection,verification:"verified" as const,evidence:iddaaBulletinEvidence}));
