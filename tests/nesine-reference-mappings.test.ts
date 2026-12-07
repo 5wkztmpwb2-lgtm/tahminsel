@@ -260,4 +260,9 @@ describe("Nesine official UI reference mappings",()=>{
   }
  });
 
+ it("normalizes Nesine MS1/MSX/MS2 combination labels without losing 0/X draw semantics",()=>{
+  const cases:readonly [string,string][]=[["MS1 & Var","1-yes"],["MSX & Var","X-yes"],["MS2 & Var","2-yes"],["MS1 & Yok","1-no"],["MSX & Yok","X-no"],["MS2 & Yok","2-no"]];
+  for(const [selection,selectionId] of cases) expect(productionRegistry.resolve("nesine","Maç Sonucu ve Karşılıklı Gol",selection)).toMatchObject({status:"matched",marketId:"match-result-and-btts",selectionId});
+ });
+
 });
