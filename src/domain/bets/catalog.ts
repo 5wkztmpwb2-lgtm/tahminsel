@@ -117,14 +117,14 @@ const iddaaRemainingFirstHalfEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"
 const iddaaGoalEventTimeEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/dosyalar/bayimalzemeleri/iddaa-oyun-kurallari.pdf",checkedAt:"2026-12-05T03:00:00+03:00",notes:"Resmî oyun kuralları bölüm 17: belirtilen golün, kornerin veya kartın gerçekleşeceği zaman aralığı tahmin edilir. Aralık seçenekleri güncel bültenden alınmalıdır."}];
 const nesineGoalTimeEvidence = [{bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol",checkedAt:"2026-12-07T05:50:00+03:00",notes:"Nesine resmî futbol programındaki Karşılaşma Özel Bahisleri bölümünde 00:00-05:00, 00:00-10:00, 00:00-15:00, 00:00-20:00, 00:00-25:00 ve 00:00-30:00 Dakika Aralığında Gol Olur seçenekleri listelenir."}];
 const verifiedGoalTimeEvidence = [...iddaaGoalEventTimeEvidence,...nesineGoalTimeEvidence];
-const verifiedGoalTimeSelections = () => [
+const verifiedGoalTimeSelections = () => ([
  ["minute_00_05","00:00-05:00 Dakika Aralığında Gol Olur"],
  ["minute_00_10","00:00-10:00 Dakika Aralığında Gol Olur"],
  ["minute_00_15","00:00-15:00 Dakika Aralığında Gol Olur"],
  ["minute_00_20","00:00-20:00 Dakika Aralığında Gol Olur"],
  ["minute_00_25","00:00-25:00 Dakika Aralığında Gol Olur"],
  ["minute_00_30","00:00-30:00 Dakika Aralığında Gol Olur"]
-].map(([id,labelTr])=>({id,labelTr,verification:"verified" as const,evidence:verifiedGoalTimeEvidence}));
+] as const).map(([id,labelTr])=>({id,labelTr,verification:"verified" as const,evidence:verifiedGoalTimeEvidence}));
 const iddaaNextGoalEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/dosyalar/bayimalzemeleri/iddaa-oyun-kurallari.pdf",checkedAt:"2026-12-05T03:00:00+03:00",notes:"Resmî oyun kuralları bölüm 16: ilk gol veya canlı bahis sırasında bir sonraki golü hangi takımın atacağı ya da gol olup olmayacağı tahmin edilir; kendi kalesine goller golün yazıldığı takıma sayılır."}];
 const iddaaFirstLastGoalPeriodEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/dosyalar/bayimalzemeleri/iddaa-oyun-kurallari.pdf",checkedAt:"2026-12-07T07:50:00+03:00",notes:"Resmî futbol oyun planı madde 16 ilk/sonraki gol pazarını maç genelinde; madde 20 ise ilk veya ikinci yarıda programda belirtilen X. golü tanımlar. Bu maddeler ilk/son gol takımı + periyot birleşik marketinin tam seçeneklerini tek başına doğrulamaz. İlgili bülten etiketi ve seçenekler ayrıca doğrulanana kadar market kapalı kalır."}];
 const iddaaFirstGoalTeamEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/ilk-golu-kim-atar-235",checkedAt:"2026-12-05T23:50:00+03:00",notes:"Resmî iddaa tanımı: maçın ilk golünü 90 dakika + hakem kayıp zamanında hangi takımın atacağı tahmin edilir. Seçenekler Ev Sahibi, Deplasman, Gol Olmaz. Kendi kalesine gol, oyun planı bölüm 16 gereği golün yazıldığı takıma aittir; uzatma devreleri ve seri penaltılar dahil değildir."}];
