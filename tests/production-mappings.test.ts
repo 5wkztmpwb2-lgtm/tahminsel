@@ -286,6 +286,27 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", "HMS 1", -1.25).status).toBe("unknown");
   });
 
+  it("maps remaining exact live Nesine goal and first-corner labels without guessing", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "Ev Sahibi Alt/Üst", "Alt", 2.5))
+      .toMatchObject({ status: "matched", marketId: "home-team-total-goals-over-under", selectionId: "under", line: 2.5 });
+    expect(registry.resolve("nesine", "Ev Sahibi Alt/Üst", "Üst", 2.5))
+      .toMatchObject({ status: "matched", marketId: "home-team-total-goals-over-under", selectionId: "over", line: 2.5 });
+    for (const [selection, selectionId] of [["1", "1"], ["Olmaz", "none"], ["2", "2"]] as const) {
+      expect(registry.resolve("nesine", "İlk Korner", selection))
+        .toMatchObject({ status: "matched", marketId: "first-corner-team", selectionId });
+    }
+    expect(registry.resolve("nesine", "1.Y 0,5 Alt / Üst", "1.Y 0,5 Alt", 0.5))
+      .toMatchObject({ status: "matched", marketId: "first-half-goals-over-under", selectionId: "under", line: 0.5 });
+    expect(registry.resolve("nesine", "Maç Sonucu ve 1,5 Alt/Üst", "MS1 & 1,5 Alt", 1.5))
+      .toMatchObject({ status: "matched", marketId: "match-result-and-total-goals", selectionId: "1-under", line: 1.5 });
+    expect(registry.resolve("nesine", "1,5 Gol Alt/Üst", "1,5 Üst", 1.5))
+      .toMatchObject({ status: "matched", marketId: "total-goals-over-under", selectionId: "over", line: 1.5 });
+    expect(registry.resolve("nesine", "İki Yarı da 1,5 Alt", "1").status).toBe("unknown");
+    expect(registry.resolve("nesine", "Çifte Şans", "Akor Adams").status).toBe("unknown");
+    expect(registry.getConflicts()).toEqual([]);
+  });
+
   it("maps exact Nesine clean-sheet and red-card outcomes", () => {
     const registry = createProductionBettingMappingRegistry();
     expect(registry.resolve("nesine", "Ev Sahibi Gol Yemez", "Evet"))
