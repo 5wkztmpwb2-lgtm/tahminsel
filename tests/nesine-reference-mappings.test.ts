@@ -113,6 +113,18 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","İlk Yarı Sonucu ve Karşılıklı Gol","1 ve Var")).toMatchObject({status:"matched",marketId:"first-half-result-and-btts",selectionId:"1-yes"});
   expect(production.resolve("nesine","İlk Yarı Sonucu ve Karşılıklı Gol","0 ve Yok")).toMatchObject({status:"matched",marketId:"first-half-result-and-btts",selectionId:"X-no"});
   expect(production.resolve("nesine","Karşılaşma Özel Bahisleri","00:00-05:00 Dakika Aralığında Gol Olur")).toMatchObject({status:"unknown"});
+  for(const [label,selectionId] of [
+    ["00:00-05:00 Dakika Aralığında Gol Olur","minute_00_05"],
+    ["00:00-10:00 Dakika Aralığında Gol Olur","minute_00_10"],
+    ["00:00-15:00 Dakika Aralığında Gol Olur","minute_00_15"],
+    ["00:00-20:00 Dakika Aralığında Gol Olur","minute_00_20"],
+    ["00:00-25:00 Dakika Aralığında Gol Olur","minute_00_25"],
+    ["00:00-30:00 Dakika Aralığında Gol Olur","minute_00_30"],
+  ] as const){
+    expect(production.resolve("nesine","Gol Hangi Aralıkta Olur",label)).toMatchObject({
+      status:"matched",marketId:"goal-time",selectionId,
+    });
+  }
   expect(production.resolve("nesine","İlk Yarı Sonucu ve Karşılıklı Gol","2 ve Yok")).toMatchObject({status:"unknown"});
   expect(production.resolve("nesine","Ev Sahibi 1.Y 0,5 Gol Alt/Üst","Üst")).toMatchObject({status:"unknown"});
   expect(production.resolve("nesine","Ev Sahibi 1.Y 0,5 Gol Alt/Üst","Üst",0.5)).toMatchObject({status:"matched",marketId:"home-first_half-goals-over-under",selectionId:"over",line:0.5});
