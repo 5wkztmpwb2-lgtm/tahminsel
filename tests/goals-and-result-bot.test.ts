@@ -194,7 +194,7 @@ describe("goals and result bot", () => {
     });
 
     expect(predict).not.toHaveBeenCalled();
-    expect(result.forecasts.every((item) => item.status === "insufficient_data")).toBe(true);
+    expect(result).toMatchObject({ status: "skipped", reason: "no_complete_official_observations", forecasts: [] });
   });
 
 
@@ -337,10 +337,7 @@ describe("goals and result bot", () => {
     });
 
     expect(predict).not.toHaveBeenCalled();
-    expect(result.forecasts[0]).toMatchObject({
-      status: "insufficient_data",
-      rationaleCodes: ["both_halves_evidence_required"],
-    });
+    expect(result).toMatchObject({ status: "skipped", reason: "both_halves_evidence_required", forecasts: [] });
   });
 
   it("requires the model to cite evidence from both halves", () => {

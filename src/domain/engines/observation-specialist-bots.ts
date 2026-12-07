@@ -32,6 +32,50 @@ export interface ObservationBotOptions {
   model?: ObservationBotModel;
 }
 
+const CARD_MARKET_RULES = {
+  "total-cards-over-under": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
+  "first-half-total-cards-over-under": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
+  "second-half-total-cards-over-under": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
+  "most-cards-team": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
+  "first-half-most-cards-team": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
+  "second-half-most-cards-team": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
+  "home-team-cards-over-under": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "team", teamId: "home",
+  },
+  "away-team-cards-over-under": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "team", teamId: "away",
+  },
+  "red-card-occurs": {
+    metric: "red_card_events", metricDefinitionId: "red_card_events_v1",
+    unit: "events", scope: "paired",
+  },
+  "direct-red-card": {
+    metric: "direct_red_card_events", metricDefinitionId: "direct_red_card_events_v1",
+    unit: "events", scope: "paired",
+  },
+} as const;
+
+const CARD_MARKET_IDS = Object.keys(CARD_MARKET_RULES);
 const MATCH_STAT_MARKETS = new Set([
   "total-corners-over-under", "first-half-corners-over-under",
   "first-half-shots-over-under", "total-shots-over-under",
@@ -39,6 +83,7 @@ const MATCH_STAT_MARKETS = new Set([
   "team-shots", "team-shots-on-target",
   "total-offsides-over-under", "first-half-offsides-over-under",
   "total-fouls", "first-half-fouls-committed", "second-half-fouls-committed",
+  ...CARD_MARKET_IDS,
 ]);
 
 function blocked(marketId: string, selectionId: string, reason: string): ExpertForecast {
@@ -72,6 +117,16 @@ function periodMatches(selectionPeriod: string, observationPeriod: string): bool
   return observationPeriod === "full_time" || observationPeriod === "match";
 }
 
+function cardSubjectMatches(
+  item: ExpertDataObservation,
+  side: "home" | "away",
+): boolean {
+  if (item.teamSide !== side || !item.subjectId.trim()) return false;
+  if (item.subjectId === "h") return side === "home";
+  if (item.subjectId === "a") return side === "away";
+  return true;
+}
+
 function runObservationBot(
   input: SharedExpertBotInput,
   options: ObservationBotOptions,
@@ -89,6 +144,10 @@ function runObservationBot(
       )),
       warnings: ["meaning_selection_provenance_failed"],
     };
+  }
+  if (!input.selections.some(selection => supportedMarkets.has(selection.marketId))) {
+    return { contractVersion: "1", botId, matchId: input.match.matchId,
+      generatedAt: options.generatedAt, status: "skipped", reason: "no_supported_statistics_markets", forecasts: [], warnings: [] };
   }
   for (const selection of input.selections) {
     if (!supportedMarkets.has(selection.marketId)) continue;
@@ -119,17 +178,29 @@ function runObservationBot(
       return source.status === "available" && sourceCounts.get(source.sourceId) === 1 &&
         Number.isFinite(checkedAt) && checkedAt <= generatedAtMs;
     }).map((source) => source.sourceId));
-    const expectedMetric = STAT_METRIC_BY_MARKET[selection.marketId];
+    const cardRule = CARD_MARKET_RULES[selection.marketId as keyof typeof CARD_MARKET_RULES];
+    const expectedMetric = cardRule?.metric ?? STAT_METRIC_BY_MARKET[selection.marketId];
     if (!expectedMetric) {
       forecasts.push(blocked(selection.marketId, selection.selectionId, "market_metric_mapping_missing"));
       continue;
     }
     const observations = input.observations.filter((item) => {
       const observedAt = Date.parse(item.observedAt);
+      const expectedTeamId = cardRule?.scope === "team"
+        ? cardRule.teamId === "home" ? input.match.homeTeamId : input.match.awayTeamId
+        : undefined;
+      const cardScopeMatches = !cardRule
+        ? item.subjectId === input.match.homeTeamId || item.subjectId === input.match.awayTeamId
+        : cardRule.scope === "paired"
+          ? cardSubjectMatches(item, "home") || cardSubjectMatches(item, "away")
+          : item.subjectId === expectedTeamId &&
+            (item.teamSide === "home" || item.teamSide === "away");
       return item.matchId !== input.match.matchId && item.matchId.trim().length > 0 &&
-        (item.subjectId === input.match.homeTeamId || item.subjectId === input.match.awayTeamId) && item.metric === expectedMetric && periodMatches(selection.period, item.period) &&
+        cardScopeMatches && item.metric === expectedMetric && periodMatches(selection.period, item.period) &&
+        (!cardRule || (item.metricDefinitionId === cardRule.metricDefinitionId && item.unit === cardRule.unit)) &&
         item.authority === "official" && item.completeness === "complete" &&
         Number.isFinite(item.value) && item.value >= 0 &&
+        (!cardRule || Number.isInteger(item.value)) &&
         Number.isFinite(observedAt) && Number.isFinite(kickoffMs) &&
         Number.isFinite(generatedAtMs) && observedAt < kickoffMs && observedAt <= generatedAtMs &&
         item.sourceId.trim().length > 0 && healthySources.has(item.sourceId) &&
@@ -142,9 +213,31 @@ function runObservationBot(
       evidenceCounts.set(item.evidenceId, (evidenceCounts.get(item.evidenceId) ?? 0) + 1);
       observationCounts.set(item.observationId, (observationCounts.get(item.observationId) ?? 0) + 1);
     }
-    const acceptedObservations = observations.filter((item) =>
+    let acceptedObservations = observations.filter((item) =>
       evidenceCounts.get(item.evidenceId) === 1 && observationCounts.get(item.observationId) === 1,
     );
+    if (cardRule?.scope === "paired" || cardRule?.scope === "team") {
+      const byHistoricalMatch = new Map<string, ExpertDataObservation[]>();
+      for (const item of acceptedObservations) {
+        const rows = byHistoricalMatch.get(item.matchId) ?? [];
+        rows.push(item);
+        byHistoricalMatch.set(item.matchId, rows);
+      }
+      acceptedObservations = [...byHistoricalMatch.values()].flatMap((rows) => {
+        if (cardRule.scope === "team") {
+          const expectedTeamId = cardRule.teamId === "home"
+            ? input.match.homeTeamId : input.match.awayTeamId;
+          return rows.length === 1 && rows[0]!.subjectId === expectedTeamId &&
+            (rows[0]!.teamSide === "home" || rows[0]!.teamSide === "away") ? rows : [];
+        }
+        const homeRows = rows.filter((item) => cardSubjectMatches(item, "home"));
+        const awayRows = rows.filter((item) => cardSubjectMatches(item, "away"));
+        if (rows.length !== 2 || homeRows.length !== 1 || awayRows.length !== 1 ||
+            homeRows[0]!.sourceId !== awayRows[0]!.sourceId ||
+            homeRows[0]!.observedAt !== awayRows[0]!.observedAt) return [];
+        return rows;
+      });
+    }
     if (acceptedObservations.length === 0) {
       forecasts.push(insufficient(selection.marketId, selection.selectionId, "no_complete_official_observations"));
       continue;
@@ -174,6 +267,12 @@ function runObservationBot(
       sourceIds: [...new Set(cited.map((item) => item.sourceId))], evidenceIds,
     });
   }
+  if (forecasts.length === 0 || forecasts.every(item => item.status === "insufficient_data")) {
+    const reason = forecasts[0]?.rationaleCodes[0] ?? "no_eligible_verified_statistics_markets";
+    return { contractVersion: "1", botId, matchId: input.match.matchId,
+      generatedAt: options.generatedAt, status: "skipped", reason, forecasts: [], warnings: ["statistics_data_not_prediction_ready"] };
+  }
+
   const status = forecasts.length === 0 ? "blocked"
     : forecasts.every((item) => item.status === "priced") ? "complete"
     : forecasts.every((item) => item.status === "blocked") ? "blocked" : "partial";

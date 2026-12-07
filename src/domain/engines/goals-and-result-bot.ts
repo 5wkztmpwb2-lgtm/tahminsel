@@ -106,6 +106,11 @@ export function runGoalsAndResultBot(
     };
   }
 
+  if (!input.selections.some(selection => SUPPORTED_MARKETS.has(selection.marketId))) {
+    return { contractVersion: "1", botId: "goals-and-result", matchId: input.match.matchId,
+      generatedAt: options.generatedAt, status: "skipped", reason: "no_supported_goal_markets", forecasts: [], warnings: [] };
+  }
+
   for (const selection of input.selections) {
     if (!SUPPORTED_MARKETS.has(selection.marketId)) continue;
     if (selection.period === "unknown") {
@@ -320,6 +325,20 @@ export function runGoalsAndResultBot(
         blockedForecast(forecast.marketId, forecast.selectionId, validation.errors.join(",")),
       ),
       warnings: ["engine_output_validation_failed"],
+    };
+  }
+
+  if (forecasts.length === 0 || (model !== undefined && forecasts.every(item => item.status === "insufficient_data"))) {
+    const reason = forecasts[0]?.rationaleCodes[0] ?? "no_eligible_verified_goal_markets";
+    return {
+      contractVersion: "1",
+      botId: "goals-and-result",
+      matchId: input.match.matchId,
+      generatedAt: options.generatedAt,
+      status: "skipped",
+      reason,
+      forecasts: [],
+      warnings: ["goal_data_not_prediction_ready"],
     };
   }
 

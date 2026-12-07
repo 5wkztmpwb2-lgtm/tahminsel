@@ -1,0 +1,25 @@
+name: Card Market Isolated Verification
+
+on:
+  push:
+    branches:
+      - feature/three-bot-contracts-isolated
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  card-market-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx vitest run tests/card-event-observation-adapter.test.ts tests/card-event-reconciliation.test.ts tests/observation-specialist-bots.test.ts tests/central-decision-engine.test.ts tests/bets-catalog.test.ts
+      - run: npm run typecheck
