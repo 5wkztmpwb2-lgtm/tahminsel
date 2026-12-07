@@ -6,6 +6,25 @@ import {
 } from "../src/domain/bets/index.js";
 
 describe("production bookmaker mapping registry", () => {
+  it("diagnoses current Nesine readiness gaps", () => {
+    const rows = getProductionMarketMappingReadiness(["nesine"]);
+    console.log("NESINE_READINESS_GAPS", JSON.stringify(rows.filter(row => row.status !== "ready").map(row => ({
+      marketId: row.marketId,
+      status: row.status,
+      catalogVerified: row.catalogVerified,
+      required: row.requiredSelectionIds,
+      mapped: row.mappedSelectionIds,
+      missing: row.missingSelectionIds,
+      invalid: row.invalidMappingCount,
+      conflicts: row.conflictCount,
+    }))));
+    console.log("NESINE_READINESS_SUMMARY", JSON.stringify(rows.reduce((acc, row) => {
+      acc[row.status] = (acc[row.status] ?? 0) + 1;
+      return acc;
+    }, {} as Record<string, number>)));
+    expect(rows.length).toBeGreaterThan(0);
+  });
+
   it("promotes only exact labels captured from the official live Nesine feed", () => {
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(225);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
