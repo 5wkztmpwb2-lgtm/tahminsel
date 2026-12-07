@@ -360,7 +360,7 @@ describe("goals and result bot", () => {
     expect(result.forecasts[0]?.status).toBe("priced");
   });
 
-  it("prices goal-time only from observations inside the issued minute interval",()=>{
+  it("prices goal-time from complete first-half goal-minute evidence",()=>{
     const selection={
       marketId:"goal-time",selectionId:"minute_00_05",
       marketLabelTr:"Gol Zamanı",selectionLabelTr:"00:00-05:00 Dakika Aralığında Gol Olur",
@@ -381,7 +381,7 @@ describe("goals and result bot", () => {
       model:{...model,supportedMarketIds:["goal-time"],predict},
     });
     expect(predict).toHaveBeenCalledTimes(1);
-    expect(predict.mock.calls[0]?.[0].observations.map(item=>item.value)).toEqual([3]);
+    expect(predict.mock.calls[0]?.[0].observations.map(item=>item.value)).toEqual([3,12]);
     expect(result.forecasts[0]).toMatchObject({
       status:"priced",marketId:"goal-time",selectionId:"minute_00_05",
       evidenceIds:["goal-minute-3-evidence"],
