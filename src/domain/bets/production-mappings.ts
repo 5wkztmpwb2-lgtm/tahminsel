@@ -353,6 +353,18 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Korner Tek/Çift", "Çift", "corner-odd-even", "even"),
   nesineMapping("1. Yarı Tek/Çift", "Tek", "first-half-score-odd-even", "odd"),
   nesineMapping("1. Yarı Tek/Çift", "Çift", "first-half-score-odd-even", "even"),
+
+  // Exact official Nesine composite goal markets and their visible selections.
+  nesineMapping("1.Y Sonucu ve 1.Y 1,5 Alt/Üst", "1.Y 1 & Alt", "first-half-result-and-total-goals", "1-under", 1.5),
+  nesineMapping("1.Y Sonucu ve 1.Y 1,5 Alt/Üst", "1.Y X & Alt", "first-half-result-and-total-goals", "X-under", 1.5),
+  nesineMapping("1.Y Sonucu ve 1.Y 1,5 Alt/Üst", "1.Y 2 & Alt", "first-half-result-and-total-goals", "2-under", 1.5),
+  nesineMapping("1.Y Sonucu ve 1.Y 1,5 Alt/Üst", "1.Y 1 & Üst", "first-half-result-and-total-goals", "1-over", 1.5),
+  nesineMapping("1.Y Sonucu ve 1.Y 1,5 Alt/Üst", "1.Y X & Üst", "first-half-result-and-total-goals", "X-over", 1.5),
+  nesineMapping("1.Y Sonucu ve 1.Y 1,5 Alt/Üst", "1.Y 2 & Üst", "first-half-result-and-total-goals", "2-over", 1.5),
+  nesineMapping("2,5 Alt/Üst ve Karşılıklı Gol", "Alt & Var", "total-goals-over-under-and-btts", "under-yes", 2.5),
+  nesineMapping("2,5 Alt/Üst ve Karşılıklı Gol", "Üst & Var", "total-goals-over-under-and-btts", "over-yes", 2.5),
+  nesineMapping("2,5 Alt/Üst ve Karşılıklı Gol", "Alt & Yok", "total-goals-over-under-and-btts", "under-no", 2.5),
+  nesineMapping("2,5 Alt/Üst ve Karşılıklı Gol", "Üst & Yok", "total-goals-over-under-and-btts", "over-no", 2.5),
 ];
 
 export function createProductionBettingMappingRegistry(): BettingMappingRegistry {
