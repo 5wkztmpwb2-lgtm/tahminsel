@@ -5,18 +5,14 @@ import {
 } from "../../../src/domain/engines/meaning-verified-selection.js";
 
 describe("production meaning-selection issuer", () => {
-  it("fails closed while the production operator mapping registry is empty", () => {
+  it("issues only a meaning-verified selection from an exact production source mapping", () => {
     const result = issueMeaningSelectionFromProductionSource({
       bookmaker: "nesine",
       rawMarketName: "Maç Sonucu",
       rawSelectionName: "1",
     });
 
-    expect(result.status).toBe("unknown");
-    if (result.status === "matched") {
-      throw new Error("An unconfigured production mapping must never issue a selection");
-    }
-    expect(result.reason).toContain("No exact source-specific mapping");
+    expect(result).toMatchObject({status:"matched",marketId:"match-result",selectionId:"1"});
   });
 
   it("does not mark a rejected or hand-built object as runtime issued", () => {
