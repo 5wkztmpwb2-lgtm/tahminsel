@@ -197,12 +197,19 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Korner Alt/Üst", "Üst", "total-corners-over-under", "over", 12.5),
 
   // First-half total corners.
+  // Exact live-bulletin line captured by the read-only Nesine audit.
+  nesineMapping("1. Yarı Korner Alt/Üst", "Alt", "first-half-corners-over-under", "under", 6.5),
+  nesineMapping("1. Yarı Korner Alt/Üst", "Üst", "first-half-corners-over-under", "over", 6.5),
   nesineMapping("1. Yarı Korner Alt/Üst", "Alt", "first-half-corners-over-under", "under", 3.5),
   nesineMapping("1. Yarı Korner Alt/Üst", "Üst", "first-half-corners-over-under", "over", 3.5),
   nesineMapping("1. Yarı Korner Alt/Üst", "Alt", "first-half-corners-over-under", "under", 4.5),
   nesineMapping("1. Yarı Korner Alt/Üst", "Üst", "first-half-corners-over-under", "over", 4.5),
   nesineMapping("1. Yarı Korner Alt/Üst", "Alt", "first-half-corners-over-under", "under", 5.5),
   nesineMapping("1. Yarı Korner Alt/Üst", "Üst", "first-half-corners-over-under", "over", 5.5),
+
+  // Exact live-bulletin line captured by the read-only Nesine audit.
+  nesineMapping("Korner Alt/Üst", "Alt", "total-corners-over-under", "under", 6.5),
+  nesineMapping("Korner Alt/Üst", "Üst", "total-corners-over-under", "over", 6.5),
 
   // Most corners: the official rules define ties as a draw.
   nesineMapping("En Çok Korner", "Ev.", "most-corners-team", "1"),
@@ -257,6 +264,13 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Handikaplı Maç Sonucu", "HMS 1", "handicap-match-result", "1", 2),
   nesineMapping("Handikaplı Maç Sonucu", "HMS X", "handicap-match-result", "X", 2),
   nesineMapping("Handikaplı Maç Sonucu", "HMS 2", "handicap-match-result", "2", 2),
+  // Additional exact integer handicap lines observed in the live Nesine bulletin.
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 1", "handicap-match-result", "1", -4),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS X", "handicap-match-result", "X", -4),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 2", "handicap-match-result", "2", -4),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 1", "handicap-match-result", "1", 3),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS X", "handicap-match-result", "X", 3),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 2", "handicap-match-result", "2", 3),
 
   // Taraf: exact Nesine labels for the three previously unmapped markets.
   nesineMapping("Hangi Takım Tur Atlar", "Ev Sahibi Takım", "which-team-advances", "home"),
