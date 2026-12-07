@@ -80,6 +80,7 @@ describe("verified goal settlement gate", () => {
     const bothAccepted = reconcileGoalEventFeeds("m-1",[bothHalves]);
     expect(settleVerifiedTeamScoresBothHalves(bothAccepted,"home","yes")).toMatchObject({status:"settled",outcome:"win"});
     expect(settleVerifiedTeamScoresBothHalves(bothAccepted,"home","no")).toMatchObject({status:"settled",outcome:"loss"});
+    expect(settleVerifiedTeamScoresBothHalves(accepted,"home","maybe" as never)).toMatchObject({status:"blocked",cause:"invalid"});
   });
 
   it("blocks unknown, conflicted and invalid source results before settlement", () => {
