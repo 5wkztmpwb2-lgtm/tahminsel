@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(254);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(258);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -128,6 +128,25 @@ describe("production bookmaker mapping registry", () => {
     ]) {
       expect(getProductionMarketMappingReadiness(["nesine"]).find(row => row.marketId === marketId))
         .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
+    }
+  });
+
+  it("maps both-halves 1.5 Alt/Üst provider codes to Evet/Hayır", () => {
+    const registry = createProductionBettingMappingRegistry();
+    const cases: readonly [string, string, string, string][] = [
+      ["İki Yarı da 1,5 Alt", "1", "both-halves-under", "yes"],
+      ["İki Yarı da 1,5 Alt", "2", "both-halves-under", "no"],
+      ["İki Yarı da 1,5 Üst", "1", "both-halves-over", "yes"],
+      ["İki Yarı da 1,5 Üst", "2", "both-halves-over", "no"],
+    ];
+    for (const [market, selection, marketId, selectionId] of cases) {
+      expect(registry.resolve("nesine", market, selection))
+        .toMatchObject({ status: "matched", marketId, selectionId });
+    }
+    const readiness = getProductionMarketMappingReadiness(["nesine"]);
+    for (const marketId of ["both-halves-under", "both-halves-over"]) {
+      expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
+        .toMatchObject({ catalogVerified: true, status: "ready", mappedSelectionIds: ["no", "yes"] });
     }
   });
 
