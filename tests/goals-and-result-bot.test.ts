@@ -388,6 +388,22 @@ describe("goals and result bot", () => {
     });
   });
 
+  it("blocks goal-time selections outside the verified interval catalog",()=>{
+    const selection={
+      marketId:"goal-time",selectionId:"minute_00_99",
+      marketLabelTr:"Gol Zamanı",selectionLabelTr:"Geçersiz dakika aralığı",
+      semanticVersion:"1",period:"match" as const,
+    };
+    issueTestSelections([selection]);
+    const predict=vi.fn();
+    const result=runGoalsAndResultBot({...baseInput,selections:[selection]},{
+      generatedAt:"2026-12-04T12:00:00.000Z",
+      model:{...model,supportedMarketIds:["goal-time"],predict},
+    });
+    expect(predict).not.toHaveBeenCalled();
+    expect(result.forecasts[0]).toMatchObject({status:"blocked",blockedReason:"goal_time_interval_not_supported"});
+  });
+
   it("requires both halves for verified team-scores-both-halves markets",()=>{
     const selection={
       marketId:"home-team-scores-both-halves",selectionId:"yes",
