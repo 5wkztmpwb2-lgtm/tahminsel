@@ -159,6 +159,8 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","Kim Daha Çok Korner Kullanır","0 (Beraberlik)")).toMatchObject({status:"matched",marketId:"most-corners-team",selectionId:"X"});
   expect(production.resolve("nesine","İlk Yarıda Kim Daha Çok Korner Kullanır","2 (Deplasman)")).toMatchObject({status:"matched",marketId:"first-half-most-corners-team",selectionId:"2"});
   expect(production.resolve("nesine","Uzatma Olur mu","Hayır")).toMatchObject({status:"matched",marketId:"extra-time-occurs",selectionId:"no"});
+  expect(production.resolve("nesine","Hangi Takım Tur Atlar","Ev Sahibi Takım")).toMatchObject({status:"matched",marketId:"team-to-qualify",selectionId:"home"});
+  expect(production.resolve("nesine","Hangi Takım Tur Atlar","Deplasman Takım")).toMatchObject({status:"matched",marketId:"team-to-qualify",selectionId:"away"});
   expect(production.resolve("nesine","Maç Sonucuna Nasıl Ulaşılır","Deplasman Penaltılarla")).toMatchObject({status:"matched",marketId:"match-result-method",selectionId:"away-penalties"});
   expect(production.resolve("nesine","Ev Sahibi Takım Hangi Yarıda Daha Çok Gol Atar","Eşit")).toMatchObject({status:"matched",marketId:"home-team-most-goals-half",selectionId:"equal"});
   expect(production.resolve("nesine","Deplasman Takımı Hangi Yarıda Daha Çok Gol Atar","2. Yarı")).toMatchObject({status:"matched",marketId:"away-team-most-goals-half",selectionId:"second_half"});
