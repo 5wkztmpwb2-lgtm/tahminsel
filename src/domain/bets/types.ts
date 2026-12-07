@@ -16,7 +16,7 @@ export interface CanonicalMarket {
   /** Dynamic European half-goal/corner/card/stat lines are passed separately from the selection identity. */
   linePolicy?: "european_half" | "european_handicap";
   /** Explicit operator settlement semantics; never inferred from a market label. */
-  settlementPolicy?: "iddaa_card_count" | "nesine_card_count";
+  settlementPolicy?: "iddaa_card_count" | "nesine_card_count" | "source_card_count";
   /** Reusable semantic outcomes for dynamic thresholds or player-name selections; numeric thresholds arrive separately only for threshold models. */
   selectionTemplates?: CanonicalSelection[];
   /** Dynamic operator choices: reusable over/under line outcomes, numeric threshold models, or player-name selections. */
