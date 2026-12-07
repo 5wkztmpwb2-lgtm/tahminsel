@@ -37,7 +37,7 @@ describe("player performance bot", () => {
     expect(result).toMatchObject({
       botId: "player-performance",
       status: "skipped",
-      reason: "verified_selected_player_metric_unavailable",
+      reason: "selected_player_not_in_verified_match_squad",
       forecasts: [],
     });
   });
@@ -53,6 +53,7 @@ describe("player performance bot", () => {
     };
     const result = runPlayerPerformanceBot({ ...input, observations: [...input.observations, playerObservation] }, {
       generatedAt: "2026-12-04T12:00:00Z",
+      squads: [{ teamId: "home", playerIds: ["player-17"], sourceId: "official-source", checkedAt: "2026-12-04T11:30:00Z", status: "confirmed" }],
       model: {
         modelId: "validated-player-model", modelVersion: "1", calibrationStatus: "validated",
         supportedMarketIds: ["player-to-score"],
@@ -86,6 +87,7 @@ describe("player performance bot", () => {
       observations: [...input.observations, selectedPlayerObservation],
     }, {
       generatedAt: "2026-12-04T12:00:00Z",
+      squads: [{ teamId: "home", playerIds: ["player-17"], sourceId: "official-source", checkedAt: "2026-12-04T11:30:00Z", status: "confirmed" }],
       model: {
         modelId: "validated-player-model", modelVersion: "1", calibrationStatus: "validated",
         supportedMarketIds: [],
@@ -115,6 +117,7 @@ describe("player performance bot", () => {
       observations: [...input.observations, otherPlayerObservation],
     }, {
       generatedAt: "2026-12-04T12:00:00Z",
+      squads: [{ teamId: "home", playerIds: ["player-17"], sourceId: "official-source", checkedAt: "2026-12-04T11:30:00Z", status: "confirmed" }],
       model: {
         modelId: "player-test", modelVersion: "1", calibrationStatus: "validated",
         supportedMarketIds: ["player-to-score"],
@@ -131,6 +134,7 @@ describe("player performance bot", () => {
   it("does not substitute team observations for player observations", () => {
     const result = runPlayerPerformanceBot(input, {
       generatedAt: "2026-12-04T12:00:00Z",
+      squads: [{ teamId: "home", playerIds: ["player-17"], sourceId: "official-source", checkedAt: "2026-12-04T11:30:00Z", status: "confirmed" }],
       model: {
         modelId: "player-test", modelVersion: "1", calibrationStatus: "validated",
         supportedMarketIds: ["player-to-score"],
