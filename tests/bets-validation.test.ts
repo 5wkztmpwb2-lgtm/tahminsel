@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { auditCanonicalMarketCatalog, findConflictingRawLabels, validateProductionMapping } from "../src/domain/bets/index.js";
+import { auditCanonicalMarketCatalog, findConflictingRawLabels, validateProductionMapping, INITIAL_MARKET_CATALOG } from "../src/domain/bets/index.js";
 import type { CanonicalMarket, SourceMarketLabel } from "../src/domain/bets/index.js";
 
 const evidence = { bookmaker: "iddaa" as const, sourceUrl: "https://www.iddaa.com/yardim/futbol", checkedAt: "2026-12-04T00:00:00Z" };
@@ -18,6 +18,18 @@ describe("production mapping gate", () => {
   });
   it("blocks unverified mappings", () => {
     expect(validateProductionMapping({ ...mapping, verification: "unverified" }, catalog).ready).toBe(false);
+  });
+  it("quarantines Nesine both-halves outcomes while raw source IDs remain unresolved", () => {
+    const market = INITIAL_MARKET_CATALOG.find(item => item.id === "both-halves-over")!;
+    const candidate: SourceMarketLabel = {
+      bookmaker: "nesine", rawMarketName: "İki Yarı da 1,5 Üst", rawSelectionName: "Evet",
+      marketId: "both-halves-over", selectionId: "yes", line: 1.5, verification: "verified",
+      evidence: [{ bookmaker: "nesine", sourceUrl: "https://www.nesine.com/iddaa/futbol", checkedAt: "2026-12-07T00:00:00Z" }],
+    };
+    expect(validateProductionMapping(candidate, [market])).toMatchObject({
+      ready: false,
+      reason: expect.stringContaining("outcomes remain quarantined"),
+    });
   });
   it("blocks missing canonical markets and selections", () => {
     expect(validateProductionMapping({ ...mapping, marketId: "missing" }, catalog).ready).toBe(false);
