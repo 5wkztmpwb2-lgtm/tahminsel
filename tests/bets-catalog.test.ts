@@ -58,8 +58,8 @@ describe("canonical betting vocabulary",()=>{
   expect(under).toMatchObject({labelTr:"İki Yarı da Alt (iki yarı için çizgi bültenden alınır)",verification:"verified",selectionModel:"both_halves_over_under",timeScope:"regulation_90_plus_stoppage",selections:[]});
   expect(over.selectionTemplates?.map(x=>x.id)).toEqual(["yes","no"]);
   expect(under.selectionTemplates?.map(x=>x.id)).toEqual(["yes","no"]);
-  expect(over.selectionTemplates?.[0]?.labelTr).toContain("ilk ve ikinci yarı");
-  expect(under.selectionTemplates?.[0]?.labelTr).toContain("ilk ve ikinci yarı");
+  expect(over.selectionTemplates?.[0]?.labelTr).toBe("İlk ve ikinci yarı kendi çizgisinin üstünde");
+  expect(under.selectionTemplates?.[0]?.labelTr).toBe("İlk ve ikinci yarı kendi çizgisinin altında");
   expect(hasVerifiedCatalogEvidence(over,"nesine","yes")).toBe(true);
   expect(hasVerifiedCatalogEvidence(under,"nesine","yes")).toBe(true);
   expect(auditCanonicalMarketCatalog([over,under])).toEqual([]);
