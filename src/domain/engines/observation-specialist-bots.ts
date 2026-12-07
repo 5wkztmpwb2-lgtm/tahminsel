@@ -77,7 +77,8 @@ const CARD_MARKET_RULES = {
 
 const CARD_MARKET_IDS = Object.keys(CARD_MARKET_RULES);
 const MATCH_STAT_MARKETS = new Set([
-  "total-corners-over-under", "first-half-corners-over-under",
+  "total-corners-over-under", "first-half-corners-over-under", "second-half-corners-over-under",
+  "most-corners-team", "first-half-most-corners-team", "second-half-most-corners-team",
   "first-half-shots-over-under", "total-shots-over-under",
   "total-shots-on-target-over-under", "first-half-shots-on-target-over-under",
   "team-shots", "team-shots-on-target",
@@ -98,6 +99,10 @@ function insufficient(marketId: string, selectionId: string, reason: string): Ex
 const STAT_METRIC_BY_MARKET: Readonly<Record<string, string>> = {
   "total-corners-over-under": "corners",
   "first-half-corners-over-under": "corners",
+  "second-half-corners-over-under": "corners",
+  "most-corners-team": "corners",
+  "first-half-most-corners-team": "corners",
+  "second-half-most-corners-team": "corners",
   "first-half-shots-over-under": "shots",
   "total-shots-over-under": "shots",
   "total-shots-on-target-over-under": "shots_on_target",
