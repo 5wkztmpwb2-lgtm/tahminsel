@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { settlePlayerMarket, type PlayerMarketSettlementInput } from "../src/domain/bets/player-market-settlement.js";
 
 const base: PlayerMarketSettlementInput = {
+  matchId: "match-player-1",
   marketId: "player-to-score",
   playerId: "player-7",
   homeTeamId: "home",
@@ -12,6 +13,7 @@ const base: PlayerMarketSettlementInput = {
   goals: [],
   goalsComplete: true,
   evidence: {
+    matchId: "match-player-1",
     authority: "official",
     sourceId: "official-match-feed",
     evidenceId: "match-player-settlement-1",
