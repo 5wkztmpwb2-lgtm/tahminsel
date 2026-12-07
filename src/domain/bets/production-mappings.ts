@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 252 exact source mappings across 50 canonical markets (Nesine live-capture labels reconciled; CI validation pending).
+ * Live reference set: 254 exact source mappings across 50 canonical markets (Nesine live-capture labels reconciled; CI validation pending).
  * The mapping gate still requires verified bookmaker-specific catalog and
  * outcome evidence; unsupported markets and unobserved labels remain closed.
  * Goller readiness tests require every source-backed canonical outcome to map.
@@ -232,6 +232,8 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Ev Sahibi 1,5 Gol Alt/Üst", "Üst", "home-team-total-goals-over-under", "over", 1.5),
   nesineMapping("Deplasman 1,5 Gol Alt/Üst", "Alt", "away-team-total-goals-over-under", "under", 1.5),
   nesineMapping("Deplasman 1,5 Gol Alt/Üst", "Üst", "away-team-total-goals-over-under", "over", 1.5),
+  nesineMapping("Ev Sahibi Alt/Üst", "Alt", "home-team-total-goals-over-under", "under", 2.5),
+  nesineMapping("Ev Sahibi Alt/Üst", "Üst", "home-team-total-goals-over-under", "over", 2.5),
 
   // Binary special markets whose exact Nesine labels and outcomes are present in the official outcome-group dictionary.
   nesineMapping("Ev Sahibi Gol Yemez", "Evet", "home-full_time-clean-sheet", "yes"),
