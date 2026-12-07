@@ -33,3 +33,5 @@ const report = {
 };
 writeFileSync("market-readiness.json", JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report.summary, null, 2));
+console.log("NESINE_MARKETS_MISSING=" + JSON.stringify(report.markets.filter((market) => market.status === "missing").map(({ id, label, categoryLabel, requiredSelectionCount }) => ({ id, label, categoryLabel, requiredSelectionCount }))));
+console.log("NESINE_MARKETS_UNVERIFIED=" + JSON.stringify(report.markets.filter((market) => market.status === "catalog_unverified").map(({ id, label, categoryLabel }) => ({ id, label, categoryLabel }))));
