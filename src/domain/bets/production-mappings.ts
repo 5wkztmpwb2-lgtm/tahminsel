@@ -222,7 +222,7 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("İlk Korner", "Olmaz", "first-corner-team", "none"),
   nesineMapping("İlk Korner", "2", "first-corner-team", "2"),
 
-  // Total card points: the rulebook counts yellow=1 and red=2.
+  // Card-points market intentionally has no production mapping: the available rulebook evidence defines card COUNT (yellow=1, red=2), not a separate points formula or settlement contract. Keep this market blocked until its own Nesine scoring rule and exact bulletin outcomes are verified.
 
   // Both halves at 1.5 goals: the official Nesine event page displays Evet/Hayır in feed selection-ID order.
 
