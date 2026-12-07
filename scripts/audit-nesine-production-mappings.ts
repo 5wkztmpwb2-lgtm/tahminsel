@@ -116,10 +116,17 @@ for (const eventValue of events) {
     const hasExplicitCornerLine = rawMarketName.endsWith("Korner Alt/Üst");
     const hasExplicitCardLine = rawMarketName.endsWith("Kart Puanı Alt/Üst");
     const hasExplicitHandicapLine = rawMarketName === "Handikaplı Maç Sonucu";
-    const line = (hasExplicitGoalLine || hasTeamGoalLine || hasExplicitCornerLine || hasExplicitCardLine || hasExplicitHandicapLine) &&
-      parsedLine !== null && Number.isFinite(parsedLine) &&
-      (hasExplicitHandicapLine || parsedLine > 0)
-      ? parsedLine
+    const hasExplicitCombinedGoalLine = rawMarketName.startsWith("Maç Sonucu ve ") &&
+      /\d+[,.]\d+\s*Alt\/Üst$/.test(rawMarketName);
+    const labelLineMatch = /(?:^|\s)(\d+[,.]\d+)\s*(?:Gol Alt\/Üst|Alt\s*\/\s*Üst)$/.exec(rawMarketName);
+    const labelLine = labelLineMatch ? Number(labelLineMatch[1].replace(",", ".")) : undefined;
+    const line = (hasExplicitGoalLine || hasTeamGoalLine || hasExplicitCornerLine || hasExplicitCardLine ||
+      hasExplicitHandicapLine || hasExplicitCombinedGoalLine) &&
+      ((parsedLine !== null && Number.isFinite(parsedLine) &&
+        (hasExplicitHandicapLine || parsedLine > 0)) ||
+        (labelLine !== undefined && Number.isFinite(labelLine) && labelLine > 0))
+      ? (parsedLine !== null && Number.isFinite(parsedLine) &&
+          (hasExplicitHandicapLine || parsedLine > 0) ? parsedLine : labelLine)
       : undefined;
 
     const selections = Array.isArray(market.OCA) ? market.OCA : [];
