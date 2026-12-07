@@ -187,7 +187,7 @@ describe("attachBsdArchiveObservations", () => {
   it("filters player markets before archive loading while preserving archive observations for the goals preview", async () => {
     const selections = [
       { marketId: "both-teams-to-score", selectionId: "yes", marketLabelTr: "Karşılıklı Gol", selectionLabelTr: "Var", semanticVersion: "1", period: "full_time" as const },
-      { marketId: "player-to-score", selectionId: "777", marketLabelTr: "Oyuncu Gol Atar", selectionLabelTr: "Oyuncu 777", semanticVersion: "1", period: "match" as const },
+      { marketId: "player-to-score", selectionId: "player", marketLabelTr: "Oyuncu Gol Atar", selectionLabelTr: "Kaynakta belirtilen oyuncu", semanticVersion: "1", period: "match" as const },
     ];
     issueTestSelections(selections);
     let queryCount = 0;
