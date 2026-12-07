@@ -354,10 +354,10 @@ export function runExpertPredictionPipeline(
   const goalMetrics = new Set(["goals", "team_goals_scored", "team_goals_conceded"]);
   const statisticMetrics = new Set([
     "corners", "shots", "shots_on_target", "offsides", "fouls",
-    "iddaa_card_count", "red_card_events",
+    "iddaa_card_count", "red_card_events", "direct_red_card_events",
   ]);
   const playerMetrics = new Set(Object.values(PLAYER_MARKET_METRICS));
-  const cardMetrics = new Set(["iddaa_card_count", "red_card_events"]);
+  const cardMetrics = new Set(["iddaa_card_count", "red_card_events", "direct_red_card_events"]);
   const scoped = (
     botId: ExpertBotId,
     metrics: ReadonlySet<string>,
