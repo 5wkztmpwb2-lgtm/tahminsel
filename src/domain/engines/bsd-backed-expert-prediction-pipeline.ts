@@ -26,7 +26,12 @@ export async function runBsdBackedExpertPredictionPipeline(params: {
   const archive = await attachBsdArchiveObservations(
     params.executor,
     params.input,
-    params.archiveOptions,
+    {
+      pageSize: params.archiveOptions?.pageSize ?? 1000,
+      maxPages: params.archiveOptions?.maxPages ?? 25,
+      checkedAt: params.archiveOptions?.checkedAt,
+      includePriorSeasons: params.archiveOptions?.includePriorSeasons ?? true,
+    },
   );
   const classification = classifyMeaningVerifiedMarkets(archive.input.selections);
   const botSelections = [
