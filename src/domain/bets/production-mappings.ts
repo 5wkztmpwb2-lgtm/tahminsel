@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 225 exact source mappings across 39 canonical markets (CI validation passed 2026-12-07).
+ * Live reference set: 247 exact source mappings across 49 canonical markets (Nesine range and odd/even labels added; CI validation pending).
  * The mapping gate still requires verified bookmaker-specific catalog and
  * outcome evidence; unsupported markets and unobserved labels remain closed.
  * Goller readiness tests require every source-backed canonical outcome to map.
@@ -344,6 +344,18 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Ev Sahibi Herhangi Bir Yarıyı Kazanır", "Hayır", "home-team-wins-a-half", "no"),
   nesineMapping("Deplasman Herhangi Bir Yarıyı Kazanır", "Evet", "away-team-wins-a-half", "yes"),
   nesineMapping("Deplasman Herhangi Bir Yarıyı Kazanır", "Hayır", "away-team-wins-a-half", "no"),
+
+  // Exact Nesine bulletin range and odd/even labels.
+  nesineMapping("Toplam Korner Aralığı", "0-8", "total-corners-range", "0-8"),
+  nesineMapping("Toplam Korner Aralığı", "9-11", "total-corners-range", "9-11"),
+  nesineMapping("Toplam Korner Aralığı", "12+", "total-corners-range", "12-plus"),
+  nesineMapping("1. Yarı Korner Aralığı", "0-4", "first-half-corners-range", "0-4"),
+  nesineMapping("1. Yarı Korner Aralığı", "5-6", "first-half-corners-range", "5-6"),
+  nesineMapping("1. Yarı Korner Aralığı", "7+", "first-half-corners-range", "7-plus"),
+  nesineMapping("Korner Tek/Çift", "Tek", "corner-odd-even", "odd"),
+  nesineMapping("Korner Tek/Çift", "Çift", "corner-odd-even", "even"),
+  nesineMapping("1. Yarı Tek/Çift", "Tek", "first-half-score-odd-even", "odd"),
+  nesineMapping("1. Yarı Tek/Çift", "Çift", "first-half-score-odd-even", "even"),
 ];
 
 export function createProductionBettingMappingRegistry(): BettingMappingRegistry {
