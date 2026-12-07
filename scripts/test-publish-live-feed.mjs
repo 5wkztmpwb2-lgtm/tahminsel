@@ -29,6 +29,11 @@ const latest = {
       homeScore: 2, awayScore: 1
     },
     {
+      id: "postponed", mackolikId: "postponed", sourceProvider: "Maçkolik",
+      home: "Postponed Home", away: "Postponed Away", league: "La Liga",
+      date: "2026-12-07T15:00:00.000Z", status: "Postponed", completed: false
+    },
+    {
       id: "mackolik-old", mackolikId: "old", sourceProvider: "Maçkolik",
       home: "Old Recent", away: "Old Recent 2", league: "La Liga",
       date: "2026-11-29T12:00:00.000Z", status: "FT", completed: true
@@ -58,6 +63,7 @@ const odds = {
 const readiness = { markets: [{ id: "h2h_3_way", categoryLabel: "Taraf" }] };
 const feed = buildLiveFeed(latest, odds, { now, marketReadiness: readiness });
 assert.equal(feed.counts.total, 3);
+assert.equal(feed.matches.some(match => match.id === "postponed"), false);
 assert.equal(feed.counts.upcoming, 2);
 assert.equal(feed.counts.recent, 1);
 assert.equal(feed.counts.withOdds, 1);
