@@ -280,4 +280,62 @@ describe("official player market settlement", () => {
     expect(result).toMatchObject({ status: "pending", reason: "complete_official_substitution_events_missing" });
   });
 
+
+  it("settles player combo only when every published component condition passes", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-combo",
+      statisticsComplete: true,
+      statistics: { shots: 3, shots_on_target: 2, fouls_committed: 1 },
+      comboConditions: [
+        { metric: "shots", minimum: 2 },
+        { metric: "shots_on_target", minimum: 1 },
+        { metric: "fouls_committed", minimum: 1 },
+      ],
+    });
+    expect(result).toMatchObject({ status: "won", observedValue: 3 });
+  });
+
+  it("does not settle a player combo when one published condition fails", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-combo",
+      statisticsComplete: true,
+      statistics: { shots: 3, shots_on_target: 0 },
+      comboConditions: [
+        { metric: "shots", minimum: 2 },
+        { metric: "shots_on_target", minimum: 1 },
+      ],
+    });
+    expect(result).toMatchObject({ status: "lost", observedValue: 1 });
+  });
+
+  it("settles a source-defined player special action only for the exact action code", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-special-action",
+      expectedSpecialActionCode: "clearance_block",
+      threshold: 2,
+      specialAction: {
+        matchId: "match-player-1", playerId: "player-7", actionCode: "clearance_block",
+        count: 2, sourceId: "official-match-feed", evidenceId: "special-action-1",
+      },
+    });
+    expect(result.status).toBe("won");
+  });
+
+  it("keeps special-action settlement pending when the provider action code does not match", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-special-action",
+      expectedSpecialActionCode: "clearance_block",
+      threshold: 1,
+      specialAction: {
+        matchId: "match-player-1", playerId: "player-7", actionCode: "interception",
+        count: 4, sourceId: "official-match-feed", evidenceId: "special-action-2",
+      },
+    });
+    expect(result).toMatchObject({ status: "pending", reason: "official_player_special_action_code_or_observation_missing" });
+  });
+
 });
