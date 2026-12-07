@@ -496,7 +496,7 @@ describe("match statistics bot", () => {
       {marketId:"total-passes-completed",selectionId:"at-least",threshold:500,marketLabelTr:"Karşılaşmada En Az İsabetli Pas",selectionLabelTr:"En az 500",semanticVersion:"1",period:"full_time" as const},
     ];
     issueTestSelections(selections);
-    const metricByMarket=[["goalkeeper_saves","saves"],["throw_ins","throwins"],["passes_completed","passes"]];
+    const metricByMarket=[["goalkeeper_saves","saves"],["throw_ins","throwins"],["passes_completed","passes"]] as const;
     const observations=metricByMarket.flatMap(([metric,prefix])=>["home","away"].map((subjectId,side)=>({
       ...base.observations[0]!,observationId:prefix+"-"+subjectId,subjectId,metric,
       metricDefinitionId:metric+"-v1",value:side===0?6:7,unit:"count",period:"full_time" as const,
