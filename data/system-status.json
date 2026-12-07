@@ -1,39 +1,39 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-07T05:23:32.670Z",
+  "generatedAt": "2026-12-07T06:16:36.496Z",
   "overallStatus": "warning",
   "freshness": [
     {
       "id": "fixtures",
       "label": "Fikstür ve maç arşivi",
-      "updatedAt": "2026-12-07T04:59:17.301Z",
+      "updatedAt": "2026-12-07T06:15:33.576Z",
       "maxAgeHours": 0.5,
       "status": "success",
-      "ageMinutes": 24
+      "ageMinutes": 1
     },
     {
       "id": "odds",
       "label": "Gerçek bahis oranları",
-      "updatedAt": "2026-12-07T04:59:20.036Z",
+      "updatedAt": "2026-12-07T06:15:38.002Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 24
+      "ageMinutes": 1
     },
     {
       "id": "bot",
       "label": "Bot tahmin ve başarı verisi",
-      "updatedAt": "2026-12-07T04:59:55.496Z",
+      "updatedAt": "2026-12-07T06:16:19.395Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 24
+      "ageMinutes": 0
     },
     {
       "id": "coupons",
       "label": "Sistem kupon havuzu",
-      "updatedAt": "2026-12-07T05:00:02.282Z",
+      "updatedAt": "2026-12-07T06:16:27.452Z",
       "maxAgeHours": 26,
       "status": "success",
-      "ageMinutes": 24
+      "ageMinutes": 0
     }
   ],
   "sources": [
@@ -41,14 +41,14 @@
       "id": "mackolik",
       "label": "Maçkolik ana maç kaynağı",
       "status": "success",
-      "checkedAt": "2026-12-07T04:59:17.301Z",
+      "checkedAt": "2026-12-07T06:15:33.576Z",
       "detail": "995 maç eşleştirildi."
     },
     {
       "id": "espn",
       "label": "ESPN yedek maç kaynağı",
       "status": "success",
-      "checkedAt": "2026-12-07T04:58:30.307Z",
+      "checkedAt": "2026-12-07T06:14:40.306Z",
       "detail": "ESPN: 506 istekte 0 hata"
     },
     {
@@ -62,10 +62,23 @@
       "id": "odds_nesine",
       "label": "Nesine bahis sağlayıcısı",
       "status": "success",
-      "checkedAt": "2026-12-07T04:59:22.277Z",
-      "detail": "1826 maç · 50939 pazar · 243063 seçenek · 81 beklenen maç · çalışma: success"
+      "checkedAt": "2026-12-07T06:15:40.304Z",
+      "detail": "1882 maç · 54338 pazar · 257889 seçenek · 137 beklenen maç · çalışma: success"
     }
   ],
-  "operations": [],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-07T04:59:17.301Z\",\"success\"],[\"odds\",\"2026-12-07T04:59:20.036Z\",\"success\"],[\"bot\",\"2026-12-07T04:59:55.496Z\",\"success\"],[\"coupons\",\"2026-12-07T05:00:02.282Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-07T04:59:17.301Z\",\"995 maç eşleştirildi.\"],[\"espn\",\"success\",\"2026-12-07T04:58:30.307Z\",\"ESPN: 506 istekte 0 hata\"],[\"bsd\",\"warning\",\"2026-12-06T01:52:53.913Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-07T04:59:22.277Z\",\"1826 maç · 50939 pazar · 243063 seçenek · 81 beklenen maç · çalışma: success\"]],\"operations\":[]}"
+  "operations": [
+    {
+      "id": 47762193083,
+      "name": "Tahminsel Otomatik Veri Güncelleme",
+      "label": "Maç verileri ve arşiv",
+      "branch": "main",
+      "event": "schedule",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-07T06:14:18Z",
+      "updatedAt": "2026-12-07T06:14:21Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47762193083"
+    }
+  ],
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-07T06:15:33.576Z\",\"success\"],[\"odds\",\"2026-12-07T06:15:38.002Z\",\"success\"],[\"bot\",\"2026-12-07T06:16:19.395Z\",\"success\"],[\"coupons\",\"2026-12-07T06:16:27.452Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-07T06:15:33.576Z\",\"995 maç eşleştirildi.\"],[\"espn\",\"success\",\"2026-12-07T06:14:40.306Z\",\"ESPN: 506 istekte 0 hata\"],[\"bsd\",\"warning\",\"2026-12-06T01:52:53.913Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-07T06:15:40.304Z\",\"1882 maç · 54338 pazar · 257889 seçenek · 137 beklenen maç · çalışma: success\"]],\"operations\":[[47762193083,\"in_progress\",null,\"2026-12-07T06:14:21Z\"]]}"
 }
