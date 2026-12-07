@@ -1,5 +1,5 @@
 import type { CardEventReconciliation } from "./card-event-reconciliation.js";
-import { IDDAA_CARD_COUNT_POLICY, calculateCardCountForPeriod, calculateCardPointsForPeriod, isValidCardPointPolicy, settleEuropeanOverUnder } from "./numeric-settlement.js";
+import { IDDAA_CARD_COUNT_POLICY, NESINE_CARD_COUNT_POLICY, calculateCardCountForPeriod, calculateCardPointsForPeriod, isValidCardPointPolicy, settleEuropeanOverUnder } from "./numeric-settlement.js";
 import type { CardMarketPeriod, CardPointPolicy, OverUnderSide } from "./numeric-settlement.js";
 
 export type VerifiedCardSettlement =
@@ -138,4 +138,9 @@ export function settleVerifiedIddaaCardCountOverUnder(
  side:OverUnderSide
 ):VerifiedCardSettlement {
  return settleVerifiedCardPointsOverUnder(reconciliation,period,IDDAA_CARD_COUNT_POLICY,line,side);
+}
+
+/** Settles Nesine card markets using Nesine source-specific scoring rules. */
+export function settleVerifiedNesineCardCountOverUnder(reconciliation:CardEventReconciliation,period:CardMarketPeriod,line:number,side:OverUnderSide):VerifiedCardSettlement {
+ return settleVerifiedCardPointsOverUnder(reconciliation,period,NESINE_CARD_COUNT_POLICY,line,side);
 }
