@@ -24,6 +24,10 @@ const row = (rawMarketName: string, rawSelectionName: string, marketId: string, 
  * Additional markets must be added only with exact source labels and evidence.
  */
 export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
+  row("Hangi Takım Tur Atlar", "Ev Sahibi Takım", "team-to-qualify", "home"),
+  row("Hangi Takım Tur Atlar", "Deplasman Takım", "team-to-qualify", "away"),
+  row("Hangi Takım Tur Atlar?", "Ev Sahibi Takım", "team-to-qualify", "home"),
+  row("Hangi Takım Tur Atlar?", "Deplasman Takım", "team-to-qualify", "away"),
   row("İlk Yarı Sonucu", "1", "first-half-result", "1"),
   row("İlk Yarı Sonucu", "0", "first-half-result", "X"),
   row("İlk Yarı Sonucu", "X", "first-half-result", "X"),
