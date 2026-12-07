@@ -51,13 +51,12 @@ function marketGroupName(group) {
 }
 
 function resolveMarketGroup(market, groups) {
-  // MTID is the outcome-group key in the live Nesine filter feed. Resolve it
-  // before MST, which is a different market-type identifier and can collide.
+  // Only explicit outcome-group identifiers are valid here. MST is a
+  // market-type identifier, not an outcome-group key; falling back to it
+  // can silently attach a player market to an unrelated goals market.
   const ids = [
-    market?.MTID, market?.MSTID, market?.GROUPID, market?.GROUP_ID,
-    market?.MKTID, market?.OUTCOME_GROUP_ID, market?.OUTCOMEGROUPID,
-    market?.MST, market?.MT, market?.NO, market?.ID,
-    market?.MARKETID, market?.MARKET_ID, market?.OGID, market?.OUTCOMEGROUPID
+    market?.MTID, market?.GROUPID, market?.GROUP_ID,
+    market?.MKTID, market?.OUTCOME_GROUP_ID, market?.OUTCOMEGROUPID
   ];
   for (const id of ids) {
     if (id !== undefined && id !== null && groups.has(String(id))) return groups.get(String(id));
@@ -113,7 +112,7 @@ for (const event of events) {
     if (!providerMarketId || selections.length === 0) continue;
 
     const group = resolveMarketGroup(market, groups);
-    const rawMarketName = clean(market?.MN) || marketGroupName(group) || "";
+    const rawMarketName = marketGroupName(group) || clean(market?.MN);
     const lineText = positiveText(market?.SOV);
     const period = positiveText(market?.PERIOD ?? market?.period ?? market?.periodName ?? market?.period_name);
     const maskMap = new Map(
