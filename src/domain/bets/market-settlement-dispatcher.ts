@@ -106,6 +106,11 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
 
   const score = needScore(request);
   if (score) {
+    const scoreValues = [score.halfTimeHome, score.halfTimeAway, score.fullTimeHome, score.fullTimeAway];
+    if (!scoreValues.every(value => Number.isInteger(value) && value >= 0) ||
+      score.fullTimeHome < score.halfTimeHome || score.fullTimeAway < score.halfTimeAway) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "invalid_or_inconsistent_official_score" };
+    }
     const evidence = request.scoreEvidence;
     if (!request.matchId?.trim() || !evidence || evidence.matchId !== request.matchId ||
       evidence.authority !== "official" || !evidence.sourceId?.trim() ||
@@ -189,7 +194,7 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
     }
   }
 
-  if (value) return finish(request, value);
+  if (value) return finish(request, value, request.scoreEvidence ? [request.scoreEvidence.sourceId] : undefined);
   if (request.marketId === "red-card-occurs" && request.cards?.status === "accepted") {
     const result = settleRedCardOccurs(request.cards.events);
     return finish(request, result, request.cards.sourceIds);
@@ -255,7 +260,10 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
     return finish(request, { status: "settled", outcome: result.outcome }, result.sourceIds);
   }
 
-  if (request.marketId.includes("cards") && request.cards?.status === "accepted" && request.line !== undefined && request.cardPeriod) {
+  const supportedCardMarkets = ["total-cards-over-under", "first-half-total-cards-over-under",
+    "second-half-total-cards-over-under", "home-team-cards-over-under", "away-team-cards-over-under"];
+  if (supportedCardMarkets.includes(request.marketId) && request.cards?.status === "accepted" &&
+    request.line !== undefined && request.cardPeriod) {
     const expectedPeriod: CardMarketPeriod = request.marketId.includes("first-half") ? "first_half"
       : request.marketId.includes("second-half") ? "second_half" : "full_time";
     if (request.cardPeriod !== expectedPeriod) {
