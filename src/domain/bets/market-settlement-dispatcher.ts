@@ -194,7 +194,10 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
 
   const expectedMetric = statMetricForMarket(request.marketId);
   if (expectedMetric && request.statistics) {
-    if (request.statistics.metric !== expectedMetric || request.line === undefined || !request.statisticPeriod) {
+    const expectedPeriod = request.marketId.includes("first-half") ? "first_half"
+      : request.marketId.includes("second-half") ? "second_half" : "full_time";
+    if (request.statistics.metric !== expectedMetric || request.line === undefined ||
+      request.statisticPeriod !== expectedPeriod) {
       return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "statistic_definition_period_or_line_mismatch" };
     }
     const result = settleVerifiedStatOverUnder(request.statistics, request.statisticPeriod, request.line, request.selectionId as OverUnderSide);
@@ -203,9 +206,17 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
   }
 
   if (request.marketId.includes("cards") && request.cards?.status === "accepted" && request.line !== undefined && request.cardPeriod) {
+    const expectedPeriod: CardMarketPeriod = request.marketId.includes("first-half") ? "first_half"
+      : request.marketId.includes("second-half") ? "second_half" : "full_time";
+    if (request.cardPeriod !== expectedPeriod) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "card_period_does_not_match_market_definition", sourceIds: request.cards.sourceIds };
+    }
     const side = request.selectionId as OverUnderSide;
     const teamSide = request.marketId.startsWith("home-team-") ? "home"
       : request.marketId.startsWith("away-team-") ? "away" : undefined;
+    if (teamSide && request.cards.events.some(event => event.teamSide === undefined)) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "team_scoped_card_events_missing_team_identity", sourceIds: request.cards.sourceIds };
+    }
     const events = teamSide ? request.cards.events.filter(event => event.teamSide === teamSide) : request.cards.events;
     const count = calculateCardPointsForPeriod(events, IDDAA_CARD_COUNT_POLICY, request.cardPeriod);
     if (!Number.isInteger(count) || count < 0) return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "invalid_reconciled_card_count", sourceIds: request.cards.sourceIds };
