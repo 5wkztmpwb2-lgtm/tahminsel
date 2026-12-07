@@ -8,7 +8,8 @@ import {
   settleTeamCleanSheet,
   settleTeamHalfGoalPattern,
   settleTeamGoalBand,
-  settleGoalInAddedTime
+  settleGoalInAddedTime,
+  settleGoalInMinuteRange
 } from "./numeric-settlement.js";
 import type {
   FirstLastGoalKind,
@@ -167,4 +168,14 @@ export function settleVerifiedGoalInAddedTime(
   const checked = verifiedEvents(reconciliation);
   if (!checked.ok) return checked.result;
   return finish(settleGoalInAddedTime(checked.events.events, period, selection), checked.events);
+}
+
+
+/** Settles a bulletin-provided inclusive minute interval against accepted official goal events. */
+export function settleVerifiedGoalInMinuteRange(
+  reconciliation: GoalEventReconciliation, startMinute: number, endMinute: number
+): VerifiedGoalSettlement {
+  const checked = verifiedEvents(reconciliation);
+  if (!checked.ok) return checked.result;
+  return finish(settleGoalInMinuteRange(checked.events.events, startMinute, endMinute, "yes"), checked.events);
 }
