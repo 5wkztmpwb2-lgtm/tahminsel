@@ -29,7 +29,7 @@ const nesineRulesEvidence = [{
   bookmaker: "nesine" as const,
   sourceUrl: "https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf",
   checkedAt: "2026-12-07T01:44:00Z",
-  notes: "Official Nesine football rules: first-half total goals; total cards with yellow=1 and red/double-yellow red=2; total corners by match/half with unused corners excluded and repeated corners counted once; most-corners team and tie settlement."
+  notes: "Official Nesine football rules: first-half total goals; three-way handicap result supports whole-number and decimal handicap lines, with the adjusted score deciding 1/X/2; total cards with yellow=1 and red/double-yellow red=2; total corners by match/half with unused corners excluded and repeated corners counted once; most-corners team and tie settlement."
 }];
 
 function nesineMapping(
@@ -259,6 +259,9 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Handikaplı Maç Sonucu", "HMS X", "handicap-match-result", "X", 2),
   nesineMapping("Handikaplı Maç Sonucu", "HMS 2", "handicap-match-result", "2", 2),
   // Additional exact integer handicap lines observed in the live Nesine bulletin.
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 1", "handicap-match-result", "1", -5),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS X", "handicap-match-result", "X", -5),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 2", "handicap-match-result", "2", -5),
   nesineMapping("Handikaplı Maç Sonucu", "HMS 1", "handicap-match-result", "1", -4),
   nesineMapping("Handikaplı Maç Sonucu", "HMS X", "handicap-match-result", "X", -4),
   nesineMapping("Handikaplı Maç Sonucu", "HMS 2", "handicap-match-result", "2", -4),
