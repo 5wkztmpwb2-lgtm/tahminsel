@@ -69,13 +69,18 @@ describe("Nesine official UI reference mappings",()=>{
  it("keeps reference mappings outside the production registry",()=>{
   expect(registry.resolve("iddaa","Maç Sonucu","1").status).toBe("unknown");
  });
- it("maps the screenshot-confirmed Nesine both-halves 1.5 Alt/Üst labels without guessing provider numeric codes",()=>{
+ it("fails closed for both-halves Alt/Üst until exact Nesine source selection identities exist",()=>{
   const production=createProductionBettingMappingRegistry();
-  expect(production.resolve("nesine","İki Yarı da 1,5 Alt","Evet",1.5)).toEqual({status:"matched",marketId:"both-halves-under",selectionId:"yes",line:1.5});
-  expect(production.resolve("nesine","İki Yarı da 1,5 Alt","Hayır",1.5)).toEqual({status:"matched",marketId:"both-halves-under",selectionId:"no",line:1.5});
-  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet",1.5)).toEqual({status:"matched",marketId:"both-halves-over",selectionId:"yes",line:1.5});
-  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Hayır",1.5)).toEqual({status:"matched",marketId:"both-halves-over",selectionId:"no",line:1.5});
-  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet",2.5).status).toBe("unknown");
+  for(const [market,selection,line] of [
+   ["İki Yarı da 1,5 Alt","Evet",1.5],
+   ["İki Yarı da 1,5 Alt","Hayır",1.5],
+   ["İki Yarı da 1,5 Üst","Evet",1.5],
+   ["İki Yarı da 1,5 Üst","Hayır",1.5],
+  ] as const) expect(production.resolve("nesine",market,selection,line).status).toBe("unknown");
+  for(const [market,selection] of [
+   ["İki Yarı da 1,5 Alt","1"],["İki Yarı da 1,5 Alt","2"],
+   ["İki Yarı da 1,5 Üst","1"],["İki Yarı da 1,5 Üst","2"],
+  ] as const) expect(production.resolve("nesine",market,selection,1.5).status).toBe("unknown");
  });
 
 
@@ -94,10 +99,14 @@ describe("Nesine official UI reference mappings",()=>{
  });
  it("rejects wrong, incomplete, and unknown canonical outcome codes without fuzzy fallback",()=>{
   const production=createProductionBettingMappingRegistry();
-  // Correct source labels resolve; wrong or incomplete aliases do not.
+  // Exact production labels are MS 1/MS X/MS 2. The short raw alias "2"
+  // is absent under "Maç Sonucu" and must remain unknown.
+  expect(production.resolve("nesine","Maç Sonucu","MS 1")).toMatchObject({status:"matched",marketId:"match-result",selectionId:"1"});
+  expect(production.resolve("nesine","Maç Sonucu","MS X")).toMatchObject({status:"matched",marketId:"match-result",selectionId:"X"});
+  expect(production.resolve("nesine","Maç Sonucu","MS 2")).toMatchObject({status:"matched",marketId:"match-result",selectionId:"2"});
   expect(production.resolve("nesine","Maç Sonucu","1")).toMatchObject({status:"matched",marketId:"match-result",selectionId:"1"});
   expect(production.resolve("nesine","Maç Sonucu","X")).toMatchObject({status:"matched",marketId:"match-result",selectionId:"X"});
-  expect(production.resolve("nesine","Maç Sonucu","2")).toMatchObject({status:"matched",marketId:"match-result",selectionId:"2"});
+  expect(production.resolve("nesine","Maç Sonucu","2").status).toBe("unknown");
   for(const invalid of ["","3","1X","draw","HOME","unknown","0-0","1/1"]){
    expect(production.resolve("nesine","Maç Sonucu",invalid).status).toBe("unknown");
   }
