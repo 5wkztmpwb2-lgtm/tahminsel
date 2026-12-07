@@ -1,5 +1,5 @@
 import {describe,expect,it} from "vitest";
-import {BettingMappingRegistry,INITIAL_MARKET_CATALOG} from "../src/domain/bets/index.js";
+import {BettingMappingRegistry,INITIAL_MARKET_CATALOG,createProductionBettingMappingRegistry} from "../src/domain/bets/index.js";
 import {NESINE_REFERENCE_MAPPINGS} from "./fixtures/nesine-reference-mappings.js";
 
 const registry=new BettingMappingRegistry(NESINE_REFERENCE_MAPPINGS,INITIAL_MARKET_CATALOG);
@@ -57,4 +57,13 @@ describe("Nesine official UI reference mappings",()=>{
  it("keeps reference mappings outside the production registry",()=>{
   expect(registry.resolve("iddaa","Maç Sonucu","1").status).toBe("unknown");
  });
+ it("maps the screenshot-confirmed Nesine both-halves 1.5 Alt/Üst labels without guessing provider numeric codes",()=>{
+  const production=createProductionBettingMappingRegistry();
+  expect(production.resolve("nesine","İki Yarı da 1,5 Alt","Evet",1.5)).toEqual({status:"matched",marketId:"both-halves-under",selectionId:"yes",line:1.5});
+  expect(production.resolve("nesine","İki Yarı da 1,5 Alt","Hayır",1.5)).toEqual({status:"matched",marketId:"both-halves-under",selectionId:"no",line:1.5});
+  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet",1.5)).toEqual({status:"matched",marketId:"both-halves-over",selectionId:"yes",line:1.5});
+  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Hayır",1.5)).toEqual({status:"matched",marketId:"both-halves-over",selectionId:"no",line:1.5});
+  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet",2.5).status).toBe("unknown");
+ });
+
 });
