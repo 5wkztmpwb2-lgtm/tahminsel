@@ -188,11 +188,11 @@ const expectedMarketIds = [
   "total-goals-range", "total-goals-odd-even", "first-goal-team", "most-goals-half",
   "first-half-goals-over-under", "total-corners-over-under",
   "first-half-corners-over-under", "most-corners-team",
-  "first-half-most-corners-team", "total-cards-over-under",
+  "first-half-most-corners-team",
   "handicap-match-result", "home-team-total-goals-over-under",
   "away-team-total-goals-over-under", "home-full_time-clean-sheet",
   "away-full_time-clean-sheet", "red-card-occurs",
-  // Both-halves Alt/Üst provider codes 1/2 remain intentionally unmapped until outcome meaning is verified.
+  // Both-halves and card-points markets remain blocked until their exact source outcome contracts are verified.
 ];
 const intentionallyBlockedSourceMarkets = new Map<string, { marketId: string; reason: string }>([
   ["İki Yarı da 1,5 Alt", {
@@ -202,6 +202,10 @@ const intentionallyBlockedSourceMarkets = new Map<string, { marketId: string; re
   ["İki Yarı da 1,5 Üst", {
     marketId: "both-halves-over",
     reason: "Provider selection IDs 1/2 have no verified Evet/Hayır meaning in the official outcome-group dictionary; keep both outcomes blocked.",
+  }],
+  ["Kart Puanı Alt/Üst", {
+    marketId: "total-cards-points",
+    reason: "The source says card-points, not total card-count. The official game plan's card-count rule does not verify this separate points-market contract; keep all lines blocked.",
   }],
 ]);
 const matchedMarketIds = [...new Set([...matched.values()].map(row => row.marketId))].sort();
@@ -213,10 +217,15 @@ const blockedMarketSummary = [...intentionallyBlockedSourceMarkets].map(([rawMar
   rawMarketName,
   reason: detail.reason,
   selections: [...new Set(blockedSourceSelections.filter(row => row.rawMarketName === rawMarketName).map(row => row.rawSelectionName))].sort(),
+  lines: [...new Set(blockedSourceSelections.filter(row => row.rawMarketName === rawMarketName).map(row => String(row.line ?? "")))].filter(Boolean).sort(),
 })).filter(group => group.selections.length > 0);
+const blockedGroupsByName = new Map(blockedMarketSummary.map(group => [group.rawMarketName, group]));
+const blockedCardPoints = blockedGroupsByName.get("Kart Puanı Alt/Üst");
 const blockedSourceCoverageComplete = blockedMarketSummary.length === intentionallyBlockedSourceMarkets.size &&
-  blockedSourceSelections.length === 4 &&
-  blockedMarketSummary.every(group => group.selections.length === 2);
+  blockedSourceSelections.length === 16 &&
+  ["İki Yarı da 1,5 Alt", "İki Yarı da 1,5 Üst"].every(name => blockedGroupsByName.get(name)?.selections.length === 2) &&
+  blockedCardPoints?.selections.length === 2 &&
+  blockedCardPoints.lines.join(",") === "1.5,2.5,3.5,4.5,5.5,6.5";
 const readiness = getProductionMarketMappingReadiness(["nesine"]);
 const readinessSummary = readiness.reduce((summary, row) => {
   summary[row.status] = (summary[row.status] ?? 0) + 1;
