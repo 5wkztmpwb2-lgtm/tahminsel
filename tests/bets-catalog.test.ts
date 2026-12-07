@@ -265,6 +265,7 @@ describe("canonical betting vocabulary",()=>{
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
+   expect(market.evidence?.some(e=>e.bookmaker==="nesine" && e.notes.includes("seçim kodu 1 ve 2"))).toBe(true);
    expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(false);
   }
  });
