@@ -373,35 +373,29 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
     return settle(goals.some(goal => goal.playerId === input.playerId) && exactScore, "player_goal_and_exact_match_score_checked");
   }
   if (["player-shots-and-goals-combo", "player-shots-shots-on-target-goals-combo",
-    "player-shots-on-target-and-goals-combo", "player-shots-on-target-and-team-win-combo",
-    "player-goals-and-team-win-combo", "player-goals-team-win-and-match-over-combo"].includes(input.marketId)) {
+    "player-shots-on-target-and-goals-combo", "player-shots-on-target-and-team-win-combo"].includes(input.marketId)) {
     const goals = eligibleGoals(input, true);
     const shots = eligibleShots(input);
     if (!goals || !shots) return output(input, "pending", "complete_official_player_goal_and_shot_events_missing");
     const playerGoals = goals.filter(goal => goal.playerId === input.playerId).length;
     const playerShots = shots.filter(shot => shot.playerId === input.playerId);
     const onTarget = playerShots.filter(shot => shot.onTarget).length;
-    const shotThreshold = input.threshold;
-    const goalThreshold = input.secondaryThreshold;
-    if (!Number.isInteger(shotThreshold) || shotThreshold! < 1) return output(input, "pending", "published_shot_threshold_missing");
+    const primary = input.threshold;
+    if (!Number.isInteger(primary) || primary! < 1) return output(input, "pending", "published_player_threshold_missing");
     if (input.marketId === "player-shots-and-goals-combo" ||
-      input.marketId === "player-shots-on-target-and-goals-combo" ||
-      input.marketId === "player-goals-and-team-win-combo" ||
-      input.marketId === "player-goals-team-win-and-match-over-combo") {
-      if (!Number.isInteger(goalThreshold) || goalThreshold! < 1) return output(input, "pending", "published_goal_threshold_missing");
-    }
-    const shotsCondition = input.marketId === "player-shots-and-goals-combo"
-      ? playerShots.length >= shotThreshold!
-      : onTarget >= shotThreshold!;
-    if (input.marketId === "player-shots-and-goals-combo" || input.marketId === "player-shots-on-target-and-goals-combo") {
-      return settle(shotsCondition && playerGoals >= goalThreshold!, "player_shot_and_goal_thresholds_checked");
+      input.marketId === "player-shots-on-target-and-goals-combo") {
+      if (!Number.isInteger(input.secondaryThreshold) || input.secondaryThreshold! < 1) {
+        return output(input, "pending", "published_goal_threshold_missing");
+      }
+      const shotValue = input.marketId === "player-shots-and-goals-combo" ? playerShots.length : onTarget;
+      return settle(shotValue >= primary! && playerGoals >= input.secondaryThreshold!, "player_shot_and_goal_thresholds_checked");
     }
     if (input.marketId === "player-shots-shots-on-target-goals-combo") {
       if (!Number.isInteger(input.secondaryThreshold) || input.secondaryThreshold! < 1 ||
         !Number.isInteger(input.tertiaryThreshold) || input.tertiaryThreshold! < 1) {
         return output(input, "pending", "all_three_published_player_thresholds_required");
       }
-      return settle(playerShots.length >= shotThreshold! && onTarget >= input.secondaryThreshold! &&
+      return settle(playerShots.length >= primary! && onTarget >= input.secondaryThreshold! &&
         playerGoals >= input.tertiaryThreshold!, "player_shot_on_target_goal_thresholds_checked");
     }
     if (!Number.isInteger(input.homeGoals) || !Number.isInteger(input.awayGoals)) {
@@ -409,18 +403,30 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
     }
     const teamWon = input.playerTeamId === input.homeTeamId
       ? input.homeGoals! > input.awayGoals! : input.awayGoals! > input.homeGoals!;
-    if (input.marketId === "player-shots-on-target-and-team-win-combo") {
-      return settle(onTarget >= shotThreshold! && teamWon, "player_shots_on_target_and_team_win_checked");
+    return settle(onTarget >= primary! && teamWon, "player_shots_on_target_and_team_win_checked");
+  }
+
+  if (input.marketId === "player-goals-and-team-win-combo" ||
+    input.marketId === "player-goals-team-win-and-match-over-combo") {
+    const goals = eligibleGoals(input, true);
+    if (!goals) return output(input, "pending", "complete_official_player_goal_events_missing");
+    const playerGoals = goals.filter(goal => goal.playerId === input.playerId).length;
+    if (!Number.isInteger(input.threshold) || input.threshold! < 1) {
+      return output(input, "pending", "published_goal_threshold_missing");
     }
-    if (!Number.isInteger(goalThreshold) || goalThreshold! < 1) return output(input, "pending", "published_goal_threshold_missing");
+    if (!Number.isInteger(input.homeGoals) || !Number.isInteger(input.awayGoals)) {
+      return output(input, "pending", "official_final_score_missing");
+    }
+    const teamWon = input.playerTeamId === input.homeTeamId
+      ? input.homeGoals! > input.awayGoals! : input.awayGoals! > input.homeGoals!;
     if (input.marketId === "player-goals-and-team-win-combo") {
-      return settle(playerGoals >= goalThreshold! && teamWon, "player_goals_and_team_win_checked");
+      return settle(playerGoals >= input.threshold! && teamWon, "player_goals_and_team_win_checked");
     }
     if (!Number.isFinite(input.matchGoalsLine) || input.matchGoalsLine! < 0) {
       return output(input, "pending", "published_match_goals_line_missing");
     }
     const matchOver = input.homeGoals! + input.awayGoals! > input.matchGoalsLine!;
-    return settle(playerGoals >= goalThreshold! && teamWon && matchOver, "player_goals_team_win_and_match_over_checked");
+    return settle(playerGoals >= input.threshold! && teamWon && matchOver, "player_goals_team_win_and_match_over_checked");
   }
 
   if (input.marketId === "player-to-assist") {
