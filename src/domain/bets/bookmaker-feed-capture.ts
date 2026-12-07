@@ -19,6 +19,9 @@ export interface RawBookmakerMarket {
   shape?: string;
   /** Exact line/handicap value, kept separate from the selection label. */
   line?: string | number;
+  /** Separate bulletin lines for markets evaluated independently in both halves. */
+  firstHalfLine?: string | number;
+  secondHalfLine?: string | number;
   /** Exact provider bookmaker key, e.g. Iddaa; not assumed to be a native operator ID. */
   sourceBookmakerKey?: string;
 }
@@ -56,6 +59,8 @@ export interface CapturedBookmakerSelection {
   period?: string;
   shape?: string;
   line?: string | number;
+  firstHalfLine?: string | number;
+  secondHalfLine?: string | number;
   oddsDecimal: number;
   marketId: string;
   selectionId: string;
@@ -78,6 +83,8 @@ export interface QuarantinedBookmakerSelection {
   period?: string;
   shape?: string;
   line?: string | number;
+  firstHalfLine?: string | number;
+  secondHalfLine?: string | number;
   reason: string;
   mappingStatus: MarketMappingResult["status"];
 }
@@ -165,7 +172,9 @@ export function captureBookmakerSnapshot(
         (market.sourceMarketId !== undefined && !validText(market.sourceMarketId)) ||
         (market.period !== undefined && !validText(market.period)) ||
         (market.shape !== undefined && !validText(market.shape)) ||
-        !validOptionalLine(market.line)) {
+        !validOptionalLine(market.line) ||
+        !validOptionalLine(market.firstHalfLine) || !validOptionalLine(market.secondHalfLine) ||
+        ((market.firstHalfLine === undefined) !== (market.secondHalfLine === undefined))) {
       return { status: "invalid_snapshot", reason: "A market has no valid name or selections array", accepted: [], quarantined: [] };
     }
     for (const selection of market.selections) {
@@ -200,6 +209,8 @@ export function captureBookmakerSnapshot(
           ...(market.period !== undefined ? { period: market.period } : {}),
           ...(market.shape !== undefined ? { shape: market.shape } : {}),
           ...(market.line !== undefined ? { line: market.line } : {}),
+          ...(market.firstHalfLine !== undefined ? { firstHalfLine: market.firstHalfLine } : {}),
+          ...(market.secondHalfLine !== undefined ? { secondHalfLine: market.secondHalfLine } : {}),
           reason: !sourceIdentityValid ? "Provider bookmaker key does not match the declared bookmaker" : snapshot.labelProvenance === "aggregator_normalized" ? "Aggregator-normalized labels are not operator-native evidence" : oddsDecimal === undefined ? "Odds must be a finite decimal price greater than 1" : mapping.reason ?? "No verified canonical mapping",
           mappingStatus: mapping.status
         });
@@ -223,6 +234,8 @@ export function captureBookmakerSnapshot(
         ...(market.period !== undefined ? { period: market.period } : {}),
         ...(market.shape !== undefined ? { shape: market.shape } : {}),
         ...(market.line !== undefined ? { line: market.line } : {}),
+        ...(market.firstHalfLine !== undefined ? { firstHalfLine: market.firstHalfLine } : {}),
+        ...(market.secondHalfLine !== undefined ? { secondHalfLine: market.secondHalfLine } : {}),
         oddsDecimal,
         marketId: mapping.marketId,
         selectionId: mapping.selectionId
