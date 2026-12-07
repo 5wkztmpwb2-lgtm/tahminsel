@@ -12,7 +12,7 @@ describe("production meaning-selection issuer", () => {
       rawSelectionName: "1",
     });
 
-    expect(result).toMatchObject({status:"matched",marketId:"match-result",selectionId:"1"});
+    expect(result).toMatchObject({status:"matched",selection:{marketId:"match-result",selectionId:"1"}});
   });
 
   it("does not mark a rejected or hand-built object as runtime issued", () => {
