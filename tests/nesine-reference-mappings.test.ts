@@ -33,7 +33,7 @@ describe("Nesine official UI reference mappings",()=>{
   const cases:readonly [string,string,string,string][]=[
    ["Maç Sonucu ve Karşılıklı Gol","MS1 & Var","match-result-and-btts","1-yes"],
    ["Maç Sonucu ve Karşılıklı Gol","MSX & Yok","match-result-and-btts","X-no"],
-   ["1. Yarı / 2. Yarı Karşılıklı Gol","Evet/Hayır","first-second-half-btts-combination","total-goals-odd-even","first-half-score-odd-even","corner-odd-even","goal-method","first-goal-team","yes-no"],
+   ["1. Yarı / 2. Yarı Karşılıklı Gol","Evet/Hayır","first-second-half-btts-combination","total-goals-odd-even","first-half-score-odd-even","corner-odd-even","goal-method","first-goal-team","first-half-double-chance","second-half-double-chance","draw-no-bet","match-result-and-btts","yes-no"],
    ["1. Yarı Çifte Şans","1.Y X-2","first-half-double-chance","x2"],
    ["1. Yarı Sonucu","1.Y X","first-half-result","X"],
    ["2. Yarı Sonucu","2.Y 2","second-half-result","2"],
@@ -103,6 +103,10 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","Korner Tek/Çift","Tek")).toMatchObject({status:"matched",marketId:"corner-odd-even",selectionId:"odd"});
   expect(production.resolve("nesine","Golün Atılış Şekli","Penaltı")).toMatchObject({status:"matched",marketId:"goal-method",selectionId:"penalty"});
   expect(production.resolve("nesine","İlk Golü Atan Takım","Olmaz (Gol Yok)")).toMatchObject({status:"matched",marketId:"first-goal-team",selectionId:"none"});
+  expect(production.resolve("nesine","İlk Yarı Çifte Şans","0 veya 2")).toMatchObject({status:"matched",marketId:"first-half-double-chance",selectionId:"x2"});
+  expect(production.resolve("nesine","İkinci Yarı Çifte Şans","1 veya 2")).toMatchObject({status:"matched",marketId:"second-half-double-chance",selectionId:"12"});
+  expect(production.resolve("nesine","Beraberlikte İade","Ev Sahibi")).toMatchObject({status:"matched",marketId:"draw-no-bet",selectionId:"1"});
+  expect(production.resolve("nesine","Maç Sonucu ve Karşılıklı Gol","0 & Yok")).toMatchObject({status:"matched",marketId:"match-result-and-btts",selectionId:"X-no"});
   const readiness=getProductionMarketMappingReadiness(["nesine"]);
   for(const marketId of ["match-result","double-chance","first-half-result","second-half-result","half-time-full-time","first-half-result-and-btts","both-teams-to-score","first-half-btts","second-half-btts","home-team-scores-both-halves","away-team-scores-both-halves","first-second-half-btts-combination","total-goals-odd-even","first-half-score-odd-even","corner-odd-even","goal-method","first-goal-team"]) {
    expect(readiness.find(row=>row.marketId===marketId)?.status).toBe("ready");
