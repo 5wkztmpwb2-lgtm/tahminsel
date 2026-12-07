@@ -189,8 +189,17 @@ describe("market mapping readiness audit", () => {
       requiredSelectionIds:["over","under"],mappedSelectionIds:["over","under"],missingSelectionIds:[]
     });
   });
+  it("verifies 0.5-equivalent team-score and first-half clean-sheet meanings while leaving alias mappings unavailable",()=>{
+    const ids=["home-first_half-to-score","away-first_half-to-score","home-first_half-clean-sheet","away-first_half-clean-sheet","home-full_time-to-score","away-full_time-to-score"];
+    const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG,[],["iddaa","nesine"]).filter(item=>ids.includes(item.marketId));
+    expect(report).toHaveLength(12);
+    for(const row of report) expect(row).toMatchObject({
+      status:"missing",catalogVerified:true,requiredSelectionIds:["no","yes"],
+      mappedSelectionIds:[],missingSelectionIds:["no","yes"]
+    });
+  });
   it("keeps unsupported team-goal bands, half patterns and added-time goals blocked without exact source evidence",()=>{
-    for(const marketId of ["home-first_half-goal-band","home-second_half-goal-band","home-full_time-goal-band","away-first_half-goal-band","away-second_half-goal-band","away-full_time-goal-band","home-first_half-to-score","away-first_half-to-score","home-second_half-to-score","away-second_half-to-score","home-first_half-clean-sheet","away-first_half-clean-sheet","home-second_half-clean-sheet","away-second_half-clean-sheet","home-full_time-to-score","away-full_time-to-score","home-team-concede-half-pattern","away-team-concede-half-pattern","home-half-goals-and-full-time-result","home-half-conceded-and-full-time-result","away-half-goals-and-full-time-result","away-half-conceded-and-full-time-result","home-team-goals-and-match-result","away-team-goals-and-match-result"]){
+    for(const marketId of ["home-first_half-goal-band","home-second_half-goal-band","home-full_time-goal-band","away-first_half-goal-band","away-second_half-goal-band","away-full_time-goal-band","home-second_half-to-score","away-second_half-to-score","home-second_half-clean-sheet","away-second_half-clean-sheet","home-team-concede-half-pattern","away-team-concede-half-pattern","home-half-goals-and-full-time-result","home-half-conceded-and-full-time-result","away-half-goals-and-full-time-result","away-half-conceded-and-full-time-result","home-team-goals-and-match-result","away-team-goals-and-match-result"]){
       const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id===marketId),[],["nesine"]);
       expect(report[0]).toMatchObject({
         bookmaker:"nesine",marketId,status:"catalog_unverified",catalogVerified:false,
