@@ -7,7 +7,8 @@ import {
   settleVerifiedTeamToScore,
   settleVerifiedTeamCleanSheet,
   settleVerifiedTeamHalfGoalPattern,
-  settleVerifiedTeamGoalBand
+  settleVerifiedTeamGoalBand,
+  settleVerifiedTeamScoresBothHalves
 } from "../src/domain/bets/index.js";
 import type { GoalEventFeed } from "../src/domain/bets/index.js";
 
@@ -64,6 +65,21 @@ describe("verified goal settlement gate", () => {
     const noGoalResult = reconcileGoalEventFeeds("m-1",[{...official,events:[]}]);
     expect(settleVerifiedTeamHalfGoalPattern(noGoalResult,"home","scored","no_no")).toMatchObject({status:"settled",outcome:"win"});
     expect(settleVerifiedTeamHalfGoalPattern(noGoalResult,"away","conceded","no_no")).toMatchObject({status:"settled",outcome:"win"});
+  });
+
+  it("settles the verified team-scores-both-halves yes/no market from each half independently", () => {
+    expect(settleVerifiedTeamScoresBothHalves(accepted,"home","no")).toMatchObject({status:"settled",outcome:"win"});
+    expect(settleVerifiedTeamScoresBothHalves(accepted,"home","yes")).toMatchObject({status:"settled",outcome:"loss"});
+    const bothHalves: GoalEventFeed = {
+      ...official,
+      events: [
+        homeGoal,
+        {...awayGoal,goalId:"g3",scoringSide:"home" as const,matchMinute:80,sequence:3}
+      ]
+    };
+    const bothAccepted = reconcileGoalEventFeeds("m-1",[bothHalves]);
+    expect(settleVerifiedTeamScoresBothHalves(bothAccepted,"home","yes")).toMatchObject({status:"settled",outcome:"win"});
+    expect(settleVerifiedTeamScoresBothHalves(bothAccepted,"home","no")).toMatchObject({status:"settled",outcome:"loss"});
   });
 
   it("blocks unknown, conflicted and invalid source results before settlement", () => {
