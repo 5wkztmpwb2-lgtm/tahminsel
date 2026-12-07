@@ -28,7 +28,7 @@ describe("production bookmaker mapping registry", () => {
       const market = INITIAL_MARKET_CATALOG.find(item => item.id === row.marketId)!;
       const category = getMarketUiCategory(market);
       const group = acc[category] ??= { ready: 0, catalog_unverified: 0, missing: 0, partial: 0, unverified: 0, conflicted: 0 };
-      group[row.status] += 1;
+      group[row.status] = (group[row.status] ?? 0) + 1;
       return acc;
     }, {} as Record<string, Record<string, number>>);
     console.log("NESINE_READINESS_BY_CATEGORY", JSON.stringify(grouped));
