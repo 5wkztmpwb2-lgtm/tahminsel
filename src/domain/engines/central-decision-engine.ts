@@ -8,6 +8,8 @@ import {
   validateExpertBotOutput,
   type ExpertBotOutput,
   type ExpertBotId,
+  type ExpertDataObservation,
+  type ExpertForecast,
   type SharedExpertBotInput,
 } from "./bot-contracts.js";
 import { meaningSelectionIdentityKey } from "./bot-contracts.js";
@@ -32,6 +34,117 @@ export interface CentralDecisionResult {
   candidates: readonly CentralDecisionCandidate[];
   rejected: readonly { botId: ExpertBotId; reason: string }[];
   warnings: readonly string[];
+}
+
+type CardEvidenceRule = {
+  metric: "iddaa_card_count" | "red_card_events";
+  metricDefinitionId: "iddaa_card_count_v1" | "red_card_events_v1";
+  unit: "iddaa_card_points" | "events";
+  scope: "paired" | "team";
+  teamSide?: "home" | "away";
+};
+
+const CARD_EVIDENCE_RULES: Readonly<Record<string, CardEvidenceRule>> = {
+  "total-cards-over-under": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
+  "first-half-total-cards-over-under": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
+  "home-team-cards-over-under": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "team", teamSide: "home",
+  },
+  "away-team-cards-over-under": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "team", teamSide: "away",
+  },
+  "red-card-occurs": {
+    metric: "red_card_events", metricDefinitionId: "red_card_events_v1",
+    unit: "events", scope: "paired",
+  },
+};
+
+function cardSubjectMatches(
+  item: ExpertDataObservation,
+  input: SharedExpertBotInput,
+  side: "home" | "away",
+): boolean {
+  const subjectIds = side === "home"
+    ? new Set(["h", input.match.homeTeamId])
+    : new Set(["a", input.match.awayTeamId]);
+  return item.teamSide === side && subjectIds.has(item.subjectId);
+}
+
+function cardForecastEvidenceFailure(
+  input: SharedExpertBotInput,
+  forecast: ExpertForecast,
+  generatedAt: string,
+): string | null {
+  const rule = CARD_EVIDENCE_RULES[forecast.marketId];
+  if (!rule) return null;
+  const selection = input.selections.find(item =>
+    item.marketId === forecast.marketId && item.selectionId === forecast.selectionId,
+  );
+  if (!selection) return "card_selection_not_in_verified_input";
+  const expectedPeriod = selection.period === "first_half" ? "first_half"
+    : selection.period === "second_half" ? "second_half" : "full_time";
+  const evidenceIds = forecast.evidenceIds;
+  if (evidenceIds.length === 0 || new Set(evidenceIds).size !== evidenceIds.length) {
+    return "card_evidence_ids_missing_or_duplicated";
+  }
+  const selected = input.observations.filter(item => evidenceIds.includes(item.evidenceId));
+  if (selected.length !== evidenceIds.length) return "card_evidence_not_in_input";
+  const sourceCounts = new Map<string, number>();
+  const evidenceCounts = new Map<string, number>();
+  const observationCounts = new Map<string, number>();
+  for (const source of input.sources) sourceCounts.set(source.sourceId, (sourceCounts.get(source.sourceId) ?? 0) + 1);
+  for (const item of input.observations) {
+    evidenceCounts.set(item.evidenceId, (evidenceCounts.get(item.evidenceId) ?? 0) + 1);
+    observationCounts.set(item.observationId, (observationCounts.get(item.observationId) ?? 0) + 1);
+  }
+  const kickoffMs = Date.parse(input.match.kickoffAt);
+  const generatedAtMs = Date.parse(generatedAt);
+  for (const item of selected) {
+    const observedAtMs = Date.parse(item.observedAt);
+    const source = input.sources.find(candidate => candidate.sourceId === item.sourceId);
+    if (item.metric !== rule.metric || item.metricDefinitionId !== rule.metricDefinitionId ||
+        item.unit !== rule.unit || item.period !== expectedPeriod ||
+        item.authority !== "official" || item.completeness !== "complete" ||
+        !Number.isInteger(item.value) || item.value < 0 ||
+        !item.observationId.trim() || !item.evidenceId.trim() ||
+        evidenceCounts.get(item.evidenceId) !== 1 || observationCounts.get(item.observationId) !== 1 ||
+        !source || sourceCounts.get(item.sourceId) !== 1 || source.status !== "available" ||
+        !Number.isFinite(Date.parse(source.checkedAt)) || Date.parse(source.checkedAt) > generatedAtMs ||
+        !Number.isFinite(observedAtMs) || observedAtMs >= kickoffMs || observedAtMs > generatedAtMs ||
+        item.matchId === input.match.matchId || !item.matchId.trim()) {
+      return "card_observation_contract_failed";
+    }
+  }
+  const byMatch = new Map<string, ExpertDataObservation[]>();
+  for (const item of selected) {
+    const rows = byMatch.get(item.matchId) ?? [];
+    rows.push(item);
+    byMatch.set(item.matchId, rows);
+  }
+  for (const rows of byMatch.values()) {
+    if (rule.scope === "team") {
+      if (rows.length !== 1 || !cardSubjectMatches(rows[0]!, input, rule.teamSide!)) {
+        return "card_team_observation_identity_failed";
+      }
+    } else {
+      const homeRows = rows.filter(item => cardSubjectMatches(item, input, "home"));
+      const awayRows = rows.filter(item => cardSubjectMatches(item, input, "away"));
+      if (rows.length !== 2 || homeRows.length !== 1 || awayRows.length !== 1 ||
+          homeRows[0]!.sourceId !== awayRows[0]!.sourceId ||
+          homeRows[0]!.observedAt !== awayRows[0]!.observedAt) {
+        return "card_home_away_pair_incomplete_or_mismatched";
+      }
+    }
+  }
+  return null;
 }
 
 const OWNED_MARKETS: Record<ExpertBotId, ReadonlySet<string>> = {
@@ -135,6 +248,11 @@ export function runCentralDecisionEngine(
 
     for (const forecast of output.forecasts) {
       if (forecast.status !== "priced") continue;
+      const cardEvidenceFailure = cardForecastEvidenceFailure(input, forecast, output.generatedAt);
+      if (cardEvidenceFailure) {
+        rejected.push({ botId: output.botId, reason: cardEvidenceFailure });
+        continue;
+      }
       if (!OWNED_MARKETS[output.botId].has(forecast.marketId)) {
         rejected.push({ botId: output.botId, reason: "market_outside_bot_ownership" });
         continue;
