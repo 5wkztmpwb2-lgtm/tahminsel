@@ -94,8 +94,10 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","Karşılıklı Gol","Yok")).toMatchObject({status:"matched",marketId:"both-teams-to-score",selectionId:"no"});
   expect(production.resolve("nesine","İlk Yarı Karşılıklı Gol","Var")).toMatchObject({status:"matched",marketId:"first-half-btts",selectionId:"yes"});
   expect(production.resolve("nesine","İkinci Yarı Karşılıklı Gol","Yok")).toMatchObject({status:"matched",marketId:"second-half-btts",selectionId:"no"});
+  expect(production.resolve("nesine","Ev Sahibi Her İki Yarıda da Gol Atar mı?","Evet")).toMatchObject({status:"matched",marketId:"home-team-scores-both-halves",selectionId:"yes"});
+  expect(production.resolve("nesine","Deplasman Her İki Yarıda da Gol Atar mı?","Hayır")).toMatchObject({status:"matched",marketId:"away-team-scores-both-halves",selectionId:"no"});
   const readiness=getProductionMarketMappingReadiness(["nesine"]);
-  for(const marketId of ["match-result","double-chance","first-half-result","second-half-result","half-time-full-time","first-half-result-and-btts","both-teams-to-score","first-half-btts","second-half-btts"]) {
+  for(const marketId of ["match-result","double-chance","first-half-result","second-half-result","half-time-full-time","first-half-result-and-btts","both-teams-to-score","first-half-btts","second-half-btts","home-team-scores-both-halves","away-team-scores-both-halves"]) {
    expect(readiness.find(row=>row.marketId===marketId)?.status).toBe("ready");
   }
  });
