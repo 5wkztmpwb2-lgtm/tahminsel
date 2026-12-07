@@ -293,7 +293,7 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
     if (!["unverified", "verified", "conflicted"].includes(market.verification)) {
       issues.push({ code: "invalid_market_verification", marketId, message: "Market verification status is invalid" });
     }
-    const dynamicSelectionModels = ["team_or_total_threshold", "team_threshold", "match_threshold", "percentage_threshold", "player_threshold", "player_selection", "over_under_line", "handicap_result", "both_halves_over_under"];
+    const dynamicSelectionModels = ["team_or_total_threshold", "team_threshold", "match_threshold", "percentage_threshold", "player_threshold", "player_selection", "over_under_line", "handicap_result", "both_halves_over_under", "match_yes_no"];
     if (market.selectionModel !== undefined && !dynamicSelectionModels.includes(market.selectionModel)) {
       issues.push({ code: "invalid_selection_model", marketId, message: "Dynamic selection model is unsupported" });
     }
@@ -304,10 +304,10 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
       if (Array.isArray(market.selections) && market.selections.length > 0) {
         issues.push({ code: "dynamic_market_has_static_selections", marketId, message: "Dynamic threshold market cannot invent a static selection list" });
       }
-      if (market.selectionModel !== "player_selection" && market.selectionModel !== "over_under_line" && market.selectionModel !== "handicap_result" && market.selectionModel !== "both_halves_over_under" && market.thresholdPolicy === undefined) {
+      if (market.selectionModel !== "player_selection" && market.selectionModel !== "over_under_line" && market.selectionModel !== "handicap_result" && market.selectionModel !== "both_halves_over_under" && market.selectionModel !== "match_yes_no" && market.thresholdPolicy === undefined) {
         issues.push({ code: "dynamic_market_missing_threshold_policy", marketId, message: "Dynamic threshold market requires an explicit threshold policy" });
       }
-      if ((market.selectionModel === "player_selection" || market.selectionModel === "over_under_line" || market.selectionModel === "both_halves_over_under") && market.thresholdPolicy !== undefined) {
+      if ((market.selectionModel === "player_selection" || market.selectionModel === "over_under_line" || market.selectionModel === "both_halves_over_under" || market.selectionModel === "match_yes_no") && market.thresholdPolicy !== undefined) {
         issues.push({ code: "invalid_threshold_policy", marketId, message: "Player-name and over/under line markets must not declare a numeric threshold policy" });
       }
       if (market.selectionModel === "both_halves_over_under" && market.linePolicy !== undefined) {
