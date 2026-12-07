@@ -6,7 +6,7 @@ import {
   settleHomeTeamWinsAtLeastOneHalf, settleHomeTeamWinsBothHalves, settleMatchResult,
   settleMatchResultAndBtts, settleMatchResultAndTotalGoals, settleMostGoalsHalf, settleSecondHalfBtts,
   settleSecondHalfDoubleChance, settleSecondHalfGoalsOverUnder, settleSecondHalfResult,
-  settleTeamMostGoalsHalf, settleTeamWinToNil, settleTotalGoalsOverUnderAndBtts,
+  settleTeamGoalsAndMatchResult, settleTeamMostGoalsHalf, settleTeamWinToNil, settleTotalGoalsOverUnderAndBtts,
   settleWinningMargin, type FootballScoreSnapshot
 } from "./settlement.js";
 import {
@@ -134,6 +134,21 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
       case "half-time-full-time": value = settleHalfTimeFullTime(score); break;
       case "match-result-and-total-goals":
         if (request.line !== undefined) value = settleMatchResultAndTotalGoals(score, request.line);
+        break;
+      case "first-half-result-and-total-goals": {
+        if (request.line === undefined) break;
+        const firstHalfResult = score.halfTimeHome > score.halfTimeAway ? "1"
+          : score.halfTimeHome < score.halfTimeAway ? "2" : "X";
+        const firstHalfGoals = score.halfTimeHome + score.halfTimeAway;
+        const side = firstHalfGoals > request.line ? "over" : "under";
+        value = { status: "settled", winningSelectionId: firstHalfResult + "-" + side };
+        break;
+      }
+      case "home-team-goals-and-match-result":
+        value = settleTeamGoalsAndMatchResult(score, "home");
+        break;
+      case "away-team-goals-and-match-result":
+        value = settleTeamGoalsAndMatchResult(score, "away");
         break;
       case "match-result-and-btts": value = settleMatchResultAndBtts(score); break;
       case "total-goals-over-under":
