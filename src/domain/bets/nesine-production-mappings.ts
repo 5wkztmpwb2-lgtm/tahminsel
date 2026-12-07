@@ -423,6 +423,6 @@ export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
   row("Gol Hangi Aralıkta Olur","00:00-10:00 Dakika Aralığında Gol Olur","goal-time","minute_00_10",undefined,nesineGoalTimeEvidence),
   row("Gol Hangi Aralıkta Olur","00:00-15:00 Dakika Aralığında Gol Olur","goal-time","minute_00_15",undefined,nesineGoalTimeEvidence),
   row("Gol Hangi Aralıkta Olur","00:00-20:00 Dakika Aralığında Gol Olur","goal-time","minute_00_20",undefined,nesineGoalTimeEvidence),
-  row("Gol Hangi Aralıkta Gol Olur","00:00-25:00 Dakika Aralığında Gol Olur","goal-time","minute_00_25",undefined,nesineGoalTimeEvidence),
-  row("Gol Hangi Aralıkta Gol Olur","00:00-30:00 Dakika Aralığında Gol Olur","goal-time","minute_00_30",undefined,nesineGoalTimeEvidence)
+  row("Gol Hangi Aralıkta Olur","00:00-25:00 Dakika Aralığında Gol Olur","goal-time","minute_00_25",undefined,nesineGoalTimeEvidence),
+  row("Gol Hangi Aralıkta Olur","00:00-30:00 Dakika Aralığında Gol Olur","goal-time","minute_00_30",undefined,nesineGoalTimeEvidence)
 ];
