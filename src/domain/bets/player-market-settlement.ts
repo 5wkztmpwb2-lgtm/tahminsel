@@ -2,6 +2,7 @@ export type PlayerSettlementStatus = "won" | "lost" | "void" | "pending" | "unsu
 export type PlayerMarketEventPeriod = "first_half" | "second_half" | "extra_time";
 
 export interface PlayerSettlementEvidence {
+  matchId: string;
   authority: "official";
   sourceId: string;
   evidenceId: string;
@@ -73,6 +74,7 @@ export interface PlayerMatchStatistics {
 }
 
 export interface PlayerMarketSettlementInput {
+  matchId: string;
   marketId: string;
   /** Canonical player ID from the exact match-specific player selection. */
   playerId: string;
@@ -138,7 +140,7 @@ function output(input: PlayerMarketSettlementInput, status: PlayerSettlementStat
 
 function validEvidence(input: PlayerMarketSettlementInput): boolean {
   const e = input.evidence;
-  return e?.authority === "official" && Boolean(e.sourceId?.trim()) &&
+  return e?.authority === "official" && Boolean(input.matchId?.trim()) && e.matchId === input.matchId && Boolean(e.sourceId?.trim()) &&
     Boolean(e.evidenceId?.trim()) && Number.isFinite(Date.parse(e.checkedAt ?? ""));
 }
 
