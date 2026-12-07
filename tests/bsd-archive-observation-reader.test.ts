@@ -64,7 +64,7 @@ describe("read-only BSD archive observation reader", () => {
       }
     }, { leagueId: "4", seasonId: "2026", limit: 20, offset: 0 });
     expect(result).toMatchObject({ scannedRecords: 1, mappedRecords: 1, rejectedRecords: 0 });
-    expect(result.observations).toHaveLength(4);
+    expect(result.observations).toHaveLength(12);
     expect(result.observations.every(row => row.metric.startsWith("team_goals_"))).toBe(true);
   });
 
