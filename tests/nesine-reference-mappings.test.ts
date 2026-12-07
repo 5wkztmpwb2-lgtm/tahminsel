@@ -4,6 +4,7 @@ import {NESINE_REFERENCE_MAPPINGS} from "./fixtures/nesine-reference-mappings.js
 import {createProductionBettingMappingRegistry,getProductionMarketMappingReadiness,PRODUCTION_SOURCE_MARKET_MAPPINGS} from "../src/domain/bets/production-mappings.js";
 
 const registry=new BettingMappingRegistry(NESINE_REFERENCE_MAPPINGS,INITIAL_MARKET_CATALOG);
+const productionRegistry=createProductionBettingMappingRegistry();
 
 describe("Nesine official UI reference mappings",()=>{
  it("maps the exact public match-result labels",()=>{
@@ -192,4 +193,18 @@ describe("Nesine official UI reference mappings",()=>{
  it("keeps reference mappings outside the production registry",()=>{
   expect(registry.resolve("iddaa","Maç Sonucu","1").status).toBe("unknown");
  });
+ it("maps Nesine total-card, home/away-card and most-cards markets exactly",()=>{
+  const cases:readonly [string,string,string,string][]=[
+   ["Toplam Kart Sayısı Alt / Üst","Alt","total-cards-over-under","under"],
+   ["Toplam Kart Sayısı Alt / Üst","Üst","total-cards-over-under","over"],
+   ["Ev Sahibi Takımı Toplam Kart Sayısı Alt / Üst","Üst","home-team-cards-over-under","over"],
+   ["Deplasman Takımı Toplam Kart Sayısı Alt / Üst","Alt","away-team-cards-over-under","under"],
+   ["Hangi Takım Daha Fazla Kart Görür","1 (Ev Sahibi)","most-cards-team","1"],
+   ["Hangi Takım Daha Fazla Kart Görür","0 (Beraberlik)","most-cards-team","X"],
+   ["Hangi Takım Daha Fazla Kart Görür","2 (Deplasman)","most-cards-team","2"]
+  ];
+  for(const [market,selection,marketId,selectionId] of cases) expect(productionRegistry.resolve("nesine",market,selection)).toMatchObject({status:"matched",marketId,selectionId});
+  expect(getProductionMarketMappingReadiness(["nesine"]).filter(row=>["total-cards-over-under","home-team-cards-over-under","away-team-cards-over-under","most-cards-team"].includes(row.marketId)).every(row=>row.status==="ready")).toBe(true);
+ });
+
 });
