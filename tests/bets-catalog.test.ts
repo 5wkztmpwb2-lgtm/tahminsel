@@ -155,8 +155,19 @@ describe("canonical betting vocabulary",()=>{
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
   }
  });
+ it("verifies added-time goal meaning without claiming an operator market mapping",()=>{
+  const first=INITIAL_MARKET_CATALOG.find(x=>x.id==="first-half-added-time-goal")!;
+  const second=INITIAL_MARKET_CATALOG.find(x=>x.id==="second-half-added-time-goal")!;
+  expect(first).toMatchObject({verification:"verified",timeScope:"first_half_added_time_only"});
+  expect(second).toMatchObject({verification:"verified",timeScope:"second_half_added_time_only"});
+  for(const market of [first,second]){
+    expect(market.selections.map(selection=>selection.id)).toEqual(["yes","no"]);
+    expect(market.selections.every(selection=>selection.verification==="verified")).toBe(true);
+    expect(market.evidence?.every(evidence=>evidence.bookmaker==="iddaa")).toBe(true);
+  }
+ });
  it("catalogs remaining official player and match special markets without inventing options",()=>{
-  for(const id of ["first-half-added-time-goal","second-half-added-time-goal","three-substitutions-same-time","direct-red-card","goalkeeper-opponent-half-touch","halftime-substitution","any-player-two-plus-assists","team-running-distance","total-running-distance"]){
+  for(const id of ["three-substitutions-same-time","direct-red-card","goalkeeper-opponent-half-touch","halftime-substitution","any-player-two-plus-assists","team-running-distance","total-running-distance"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
