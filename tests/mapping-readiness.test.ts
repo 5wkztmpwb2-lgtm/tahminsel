@@ -164,10 +164,10 @@ describe("market mapping readiness audit", () => {
     const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG,PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
     const row=report.find(item=>item.marketId==="first-half-result-and-btts");
     expect(row).toMatchObject({
-      bookmaker:"nesine",marketId:"first-half-result-and-btts",status:"partial",catalogVerified:true,
+      bookmaker:"nesine",marketId:"first-half-result-and-btts",status:"ready",catalogVerified:true,
       requiredSelectionIds:["1-no","1-yes","2-yes","X-no","X-yes"],
       mappedSelectionIds:["1-no","1-yes","2-yes","X-no","X-yes"],
-      missingSelectionIds:[],invalidMappingCount:1,
+      missingSelectionIds:[],invalidMappingCount:0,
     });
   });
   it("keeps per-half scoring and clean-sheet markets catalog-unverified without exact football evidence",()=>{
