@@ -9,7 +9,8 @@ on:
       - scripts/publish-pool-stats.mjs
       - scripts/publish-market-readiness.ts
       - src/domain/bets/**
-      - .github/workflows/tahminsel-pages.yml\n      - .github/workflows/bsd-ten-league-backfill.yml
+      - .github/workflows/tahminsel-pages.yml
+      - .github/workflows/bsd-ten-league-backfill.yml
   workflow_dispatch:
 
 permissions:
@@ -24,7 +25,7 @@ concurrency:
 jobs:
   deploy:
     environment:
-      name: github-pages
+      name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
@@ -59,4 +60,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
         with:
-          artifact_name: github-pages
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
