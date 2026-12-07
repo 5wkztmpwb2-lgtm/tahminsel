@@ -66,6 +66,21 @@ function requiresBothHalvesEvidence(marketId: string): boolean {
   return BOTH_HALVES_MARKETS.has(marketId);
 }
 
+interface GoalMinuteRange { startMinute:number; endMinute:number }
+function goalMinuteRangeForSelection(selectionId:string):GoalMinuteRange|null {
+  const match=/^minute_(\d{2})_(\d{2})$/.exec(selectionId);
+  if(!match)return null;
+  const startMinute=Number(match[1]);
+  const endMinute=Number(match[2]);
+  if(!Number.isInteger(startMinute)||!Number.isInteger(endMinute)||startMinute<0||endMinute>90||startMinute>=endMinute)return null;
+  return {startMinute,endMinute};
+}
+function goalMinutePeriodMatches(period:string,range:GoalMinuteRange):boolean {
+  if(range.endMinute<=45)return period==="first_half";
+  if(range.startMinute>=46)return period==="second_half";
+  return period==="first_half"||period==="second_half";
+}
+
 function blockedForecast(
   selection: Pick<MeaningVerifiedSelection, "marketId" | "selectionId" | "line" | "threshold" | "firstHalfLine" | "secondHalfLine">,
   reason: string,
@@ -164,6 +179,13 @@ export function runGoalsAndResultBot(
       continue;
     }
 
+    const goalTimeRange = selection.marketId==="goal-time"
+      ? goalMinuteRangeForSelection(selection.selectionId)
+      : null;
+    if(selection.marketId==="goal-time"&&!goalTimeRange){
+      forecasts.push(blockedForecast(selection,"goal_time_interval_not_supported"));
+      continue;
+    }
     const kickoffMs = Date.parse(input.match.kickoffAt);
     const generatedAtMs = Date.parse(options.generatedAt);
     const sourceCounts = new Map<string, number>();
@@ -188,7 +210,10 @@ export function runGoalsAndResultBot(
         observation.subjectId === input.match.awayTeamId;
       const requiresBothHalves = requiresBothHalvesEvidence(selection.marketId);
       const periodMatches = selection.marketId === "goal-time"
-        ? observation.period === "first_half"
+        ? goalTimeRange !== null &&
+          observation.value >= goalTimeRange.startMinute &&
+          observation.value <= goalTimeRange.endMinute &&
+          goalMinutePeriodMatches(observation.period,goalTimeRange)
         : requiresBothHalves
           ? observation.period === "first_half" || observation.period === "second_half"
           : selection.period === "first_half"
