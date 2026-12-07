@@ -162,6 +162,7 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","Deplasman Takımı Hangi Yarıda Daha Çok Gol Atar","2. Yarı")).toMatchObject({status:"matched",marketId:"away-team-most-goals-half",selectionId:"second_half"});
   expect(production.resolve("nesine","Hangi Takım Kaç Farkla Kazanır","Deplasman 3+")).toMatchObject({status:"matched",marketId:"winning-margin",selectionId:"away-3-plus"});
   expect(production.resolve("nesine","Gol Atan Oyuncu","Arda Güler")).toMatchObject({status:"matched",marketId:"player-to-score",selectionId:"player"});
+  expect(production.resolve("nesine","Herhangi Bir Gol Atan Oyuncu","Arda Güler")).toMatchObject({status:"matched",marketId:"player-to-score",selectionId:"player"});
   expect(production.resolve("nesine","İlk Golü Atan Oyuncu","Kylian Mbappé")).toMatchObject({status:"matched",marketId:"player-first-goalscorer",selectionId:"player"});
   expect(production.resolve("nesine","Son Golü Atan Oyuncu","Erling Haaland")).toMatchObject({status:"matched",marketId:"player-last-goalscorer",selectionId:"player"});
   expect(production.resolve("nesine","Sıradaki Golü Atan Oyuncu","Hakan Çalhanoğlu")).toMatchObject({status:"matched",marketId:"player-next-goalscorer",selectionId:"player"});
