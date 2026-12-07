@@ -234,14 +234,20 @@ describe("Nesine official UI reference mappings",()=>{
   expect(getProductionMarketMappingReadiness(["nesine"]).filter(row=>["total-goals-odd-even","first-half-score-odd-even","corner-odd-even"].includes(row.marketId)).every(row=>row.status==="ready")).toBe(true);
  });
 
- it("maps both-halves 1.5 goal markets with exact Nesine yes/no outcomes",()=>{
+ it("maps both-halves markets and requires two independent bulletin lines",()=>{
   const cases:readonly [string,string,string,string][]=[
-   ["İki Yarı da 1,5 Üst","Evet","both-halves-over","yes"],
-   ["İki Yarı da 1,5 Üst","Hayır","both-halves-over","no"],
-   ["İki Yarı da 1,5 Alt","Evet","both-halves-under","yes"],
-   ["İki Yarı da 1,5 Alt","Hayır","both-halves-under","no"]
+   ["İki Yarı da Üst","Evet","both-halves-over","yes"],
+   ["İki Yarı da Üst","Hayır","both-halves-over","no"],
+   ["İki Yarı da Alt","Evet","both-halves-under","yes"],
+   ["İki Yarı da Alt","Hayır","both-halves-under","no"]
   ];
-  for(const [market,selection,marketId,selectionId] of cases) expect(productionRegistry.resolve("nesine",market,selection)).toMatchObject({status:"matched",marketId,selectionId});
+  for(const [market,selection,marketId,selectionId] of cases) {
+   expect(productionRegistry.resolve("nesine",market,selection).status).toBe("unknown");
+   expect(productionRegistry.resolve("nesine",market,selection,undefined,undefined,{firstHalf:0.5,secondHalf:1.5})).toMatchObject({status:"matched",marketId,selectionId,firstHalfLine:0.5,secondHalfLine:1.5});
+  }
+  expect(productionRegistry.resolve("nesine","İki Yarı da Üst","Evet",undefined,undefined,{firstHalf:0.5,secondHalf:undefined as unknown as number}).status).toBe("unknown");
+  expect(productionRegistry.resolve("nesine","İki Yarı da Üst","Evet",undefined,undefined,{firstHalf:0.25,secondHalf:1.5}).status).toBe("unknown");
+  expect(productionRegistry.resolve("nesine","İki Yarı da Üst","Evet",undefined,undefined,{firstHalf:0.5,secondHalf:1.5},).status).toBe("matched");
   expect(getProductionMarketMappingReadiness(["nesine"]).filter(row=>["both-halves-over","both-halves-under"].includes(row.marketId)).every(row=>row.status==="ready")).toBe(true);
  });
 
