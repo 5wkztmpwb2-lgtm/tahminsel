@@ -260,13 +260,12 @@ describe("canonical betting vocabulary",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="match-result-and-total-goals")?.selections.map(x=>x.id)).toEqual(["1-under","X-under","2-under","1-over","X-over","2-over"]);
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under-and-btts")).toMatchObject({verification:"unverified",selections:[]});
  });
- it("verifies both-halves 1.5 Alt/Üst outcomes from the Nesine bulletin",()=>{
+ it("keeps both-halves 1.5 markets blocked until Nesine outcome meanings are verified",()=>{
   for(const id of ["both-halves-over","both-halves-under"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market.verification).toBe("verified");
-   expect(market.selections.map(x=>x.id)).toEqual(["yes","no"]);
-   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
-   expect(market.evidence?.some(e=>e.bookmaker==="nesine" && e.sourceUrl==="https://www.nesine.com/iddaa/futbol" && e.notes.includes("3356802"))).toBe(true);
+   expect(market.verification).toBe("unverified");
+   expect(market.selections).toEqual([]);
+   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(false);
   }
  });
  it("records iddaa directory-only markets without promoting their unknown selections",()=>{
