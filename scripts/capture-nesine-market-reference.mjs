@@ -180,6 +180,7 @@ const report = {
   uniqueMarketVariants: markets.length,
   uniqueProviderMarketIds: new Set(markets.map(row => row.providerMarketId)).size,
   uniqueProviderMarketTypeIds: new Set(markets.map(row => row.providerMarketTypeId).filter(Boolean)).size,
+  filterGroupCount: new Set(groups.values()).size,
   markets
 };
 
@@ -189,5 +190,21 @@ for (let index = 0; index < marketRows.length; index += 15) {
   console.log("NESINE_MARKET_REFERENCE_CHUNK=" + JSON.stringify({
     index: Math.floor(index / 15),
     markets: marketRows.slice(index, index + 15)
+  }));
+}
+
+const filterGroups = [...new Set(groups.values())].map(group => ({
+  providerGroupId: positiveText(group.key ?? group.id ?? group.ID ?? group.MST),
+  title: marketGroupName(group),
+  category: positiveText(group.ctitle),
+  outcomes: (Array.isArray(group.outcomeMasks) ? group.outcomeMasks : []).map(mask => ({
+    id: positiveText(mask?.outcomeID),
+    label: clean(mask?.title)
+  })).filter(outcome => outcome.id || outcome.label)
+})).sort((a, b) => (a.providerGroupId ?? "").localeCompare(b.providerGroupId ?? ""));
+for (let index = 0; index < filterGroups.length; index += 15) {
+  console.log("NESINE_FILTER_GROUPS_CHUNK=" + JSON.stringify({
+    index: Math.floor(index / 15),
+    groups: filterGroups.slice(index, index + 15)
   }));
 }
