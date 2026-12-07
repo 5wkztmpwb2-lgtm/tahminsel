@@ -416,7 +416,7 @@ export type GoalTimeSelection="yes"|"no";
 /** Added-time goals use their displayed base minute (45+ => 45, 90+ => 90). Minute ranges are inclusive. */
 export function settleGoalInMinuteRange(events:readonly TimedGoalEvent[],startMinute:number,endMinute:number,selection:GoalTimeSelection):BinarySettlement {
  if(!Array.isArray(events))return {status:"invalid",reason:"Invalid goal event list"};
- if(!Number.isInteger(startMinute)||!Number.isInteger(endMinute)||startMinute<1||endMinute>90||startMinute>endMinute)return {status:"invalid",reason:"Invalid inclusive goal-minute range"};
+ if(!Number.isInteger(startMinute)||!Number.isInteger(endMinute)||startMinute<0||endMinute>90||startMinute>endMinute)return {status:"invalid",reason:"Invalid inclusive goal-minute range"};
  if(selection!=="yes"&&selection!=="no")return {status:"invalid",reason:"Unknown goal-time selection"};
  const ids=new Set<string>();
  let found=false;
