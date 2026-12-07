@@ -119,4 +119,30 @@ describe("official player market settlement", () => {
     expect(result).toMatchObject({ status: "won", observedValue: 2 });
   });
 
+
+  it("settles foot-specific shots on target from official shot events", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-right-foot-shot-on-target",
+      shotsComplete: true,
+      shots: [
+        { id: "shot-1", playerId: "player-7", minute: 33, period: "first_half", onTarget: true, bodyPart: "right_foot", outsidePenaltyArea: false },
+        { id: "shot-2", playerId: "player-8", minute: 60, period: "second_half", onTarget: true, bodyPart: "left_foot", outsidePenaltyArea: false },
+      ],
+    });
+    expect(result.status).toBe("won");
+  });
+
+  it("settles player goals plus team win without requiring unrelated shot data", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-goals-and-team-win-combo",
+      threshold: 1,
+      homeGoals: 2,
+      awayGoals: 0,
+      goals: [{ id: "g1", playerId: "player-7", ownGoal: false, minute: 40, period: "first_half", sequence: 1 }],
+    });
+    expect(result.status).toBe("won");
+  });
+
 });
