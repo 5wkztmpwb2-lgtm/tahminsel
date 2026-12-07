@@ -20,6 +20,7 @@ import type { StatCountReconciliation, ReconciledStatMetric } from "./stat-count
 import type { CardEventReconciliation } from "./card-event-reconciliation.js";
 import type { GoalEventReconciliation } from "./goal-event-reconciliation.js";
 import type { CornerEventReconciliation } from "./corner-event-reconciliation.js";
+import type { KnockoutResultReconciliation } from "./knockout-result-reconciliation.js";
 import { MATCH_LEVEL_PLAYER_MARKETS, settlePlayerMarket, type PlayerMarketSettlementInput } from "./player-market-settlement.js";
 import { settleVerifiedFirstOrLastGoalTeam, settleVerifiedTeamGoalsOverUnder, settleVerifiedTeamToScore } from "./verified-goal-settlement.js";
 import { settleEuropeanOverUnder } from "./numeric-settlement.js";
@@ -42,6 +43,7 @@ export interface MarketSettlementRequest {
   cardPeriod?: CardMarketPeriod;
   goals?: GoalEventReconciliation;
   cornerEvents?: CornerEventReconciliation;
+  knockout?: KnockoutResultReconciliation;
   player?: PlayerMarketSettlementInput;
 }
 export interface MarketSettlementResult {
@@ -234,6 +236,79 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
     }
   }
 
+  if (request.marketId === "which-team-advances") {
+    if (request.knockout?.status !== "accepted" || !request.knockout.result.advancingTeam) {
+      const unavailable = request.knockout;
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: unavailable?.status === "accepted" ? "official_tournament_advancement_result_missing"
+          : unavailable?.reason ?? "official_knockout_result_reconciliation_missing",
+        ...(unavailable?.status === "conflicted" ? { sourceIds: unavailable.sourceIds } : {}) };
+    }
+    return finish(request, { status: "settled", winningSelectionId: request.knockout.result.advancingTeam }, request.knockout.sourceIds);
+  }
+
+  if (request.marketId === "match-result-method") {
+    if (!score) return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+      reason: "official_regulation_score_missing" };
+    const regulationWinner = score.fullTimeHome > score.fullTimeAway ? "home"
+      : score.fullTimeAway > score.fullTimeHome ? "away" : undefined;
+    if (regulationWinner) {
+      return finish(request, { status: "settled", winningSelectionId: regulationWinner + "-regular" },
+        request.scoreEvidence ? [request.scoreEvidence.sourceId] : undefined);
+    }
+    if (request.knockout?.status !== "accepted") {
+      const unavailable = request.knockout;
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: unavailable?.reason ?? "official_extra_time_and_shootout_result_missing",
+        ...(unavailable?.status === "conflicted" ? { sourceIds: unavailable.sourceIds } : {}) };
+    }
+    const facts = request.knockout.result;
+    if (!facts.extraTimePlayed) return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+      reason: "extra_time_not_confirmed_for_drawn_regulation_result", sourceIds: request.knockout.sourceIds };
+    const extraTimeWinner = facts.extraTimeHomeGoals > facts.extraTimeAwayGoals ? "home"
+      : facts.extraTimeAwayGoals > facts.extraTimeHomeGoals ? "away" : undefined;
+    if (extraTimeWinner) {
+      return finish(request, { status: "settled", winningSelectionId: extraTimeWinner + "-extra-time" }, request.knockout.sourceIds);
+    }
+    if (!facts.penaltyShootoutPlayed || facts.penaltyShootoutHomeGoals === undefined || facts.penaltyShootoutAwayGoals === undefined) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: "official_penalty_shootout_result_missing", sourceIds: request.knockout.sourceIds };
+    }
+    const penaltyWinner = facts.penaltyShootoutHomeGoals > facts.penaltyShootoutAwayGoals ? "home" : "away";
+    return finish(request, { status: "settled", winningSelectionId: penaltyWinner + "-penalties" }, request.knockout.sourceIds);
+  }
+
+  if (request.marketId === "extra-time-result") {
+    if (request.knockout?.status !== "accepted") {
+      const unavailable = request.knockout;
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: unavailable?.reason ?? "official_extra_time_result_missing",
+        ...(unavailable?.status === "conflicted" ? { sourceIds: unavailable.sourceIds } : {}) };
+    }
+    const facts = request.knockout.result;
+    if (!facts.extraTimePlayed) return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+      reason: "extra_time_not_played_market_void_rule_requires_provider_confirmation", sourceIds: request.knockout.sourceIds };
+    const winner = facts.extraTimeHomeGoals > facts.extraTimeAwayGoals ? "1"
+      : facts.extraTimeHomeGoals < facts.extraTimeAwayGoals ? "2" : "X";
+    return finish(request, { status: "settled", winningSelectionId: winner }, request.knockout.sourceIds);
+  }
+
+  if (request.marketId === "penalty-shootout-winner") {
+    if (request.knockout?.status !== "accepted") {
+      const unavailable = request.knockout;
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: unavailable?.reason ?? "official_penalty_shootout_result_missing",
+        ...(unavailable?.status === "conflicted" ? { sourceIds: unavailable.sourceIds } : {}) };
+    }
+    const facts = request.knockout.result;
+    if (!facts.penaltyShootoutPlayed || facts.penaltyShootoutHomeGoals === undefined || facts.penaltyShootoutAwayGoals === undefined) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: "penalty_shootout_not_played_market_void_rule_requires_provider_confirmation", sourceIds: request.knockout.sourceIds };
+    }
+    const winner = facts.penaltyShootoutHomeGoals > facts.penaltyShootoutAwayGoals ? "home" : "away";
+    return finish(request, { status: "settled", winningSelectionId: winner }, request.knockout.sourceIds);
+  }
+
   if (value) return finish(request, value, request.scoreEvidence ? [request.scoreEvidence.sourceId] : undefined);
   if (request.marketId === "red-card-occurs" && request.cards?.status === "accepted") {
     const result = settleRedCardOccurs(request.cards.events);
@@ -356,10 +431,10 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
     return finish(request, { status: "settled", outcome: settled.outcome }, request.cards.sourceIds);
   }
 
-  if (request.statistics?.status === "unknown" || request.cards?.status === "unknown" || request.goals?.status === "unknown" || request.cornerEvents?.status === "unknown") {
+  if (request.statistics?.status === "unknown" || request.cards?.status === "unknown" || request.goals?.status === "unknown" || request.cornerEvents?.status === "unknown" || request.knockout?.status === "unknown") {
     return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "official_settlement_data_not_available" };
   }
-  if (request.statistics?.status === "conflicted" || request.cards?.status === "conflicted" || request.goals?.status === "conflicted" || request.cornerEvents?.status === "conflicted") {
+  if (request.statistics?.status === "conflicted" || request.cards?.status === "conflicted" || request.goals?.status === "conflicted" || request.cornerEvents?.status === "conflicted" || request.knockout?.status === "conflicted") {
     return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "official_sources_conflict" };
   }
   return { status: "unsupported", marketId: request.marketId, selectionId: request.selectionId, reason: "no_verified_settlement_contract_for_market" };
