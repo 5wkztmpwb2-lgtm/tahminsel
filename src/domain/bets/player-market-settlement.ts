@@ -537,7 +537,7 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
   if (input.marketId === "direct-red-card") {
     const cards = eligibleCards(input);
     if (!cards) return output(input, "pending", "complete_official_player_card_events_missing");
-    const directReds = cards.filter(card => card.kind === "direct_red");
+    const directReds = cards.filter(card => card.kind === "direct_red" && (card.period === "first_half" || card.period === "second_half"));
     return settle(directReds.length > 0, "official_direct_red_card_without_prior_yellow_checked", directReds.length);
   }
 
