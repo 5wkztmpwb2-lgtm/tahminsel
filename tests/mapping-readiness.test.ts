@@ -198,13 +198,20 @@ describe("market mapping readiness audit", () => {
       });
     }
   });
-  it("keeps verified goal-time interval semantics blocked until exact source mapping shape is known",()=>{
-    const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id==="goal-time"),[],["iddaa","nesine"]);
-    expect(report).toHaveLength(2);
-    for(const row of report) expect(row).toMatchObject({
-      status:"missing",catalogVerified:true,
+  it("requires exact Nesine mappings for verified goal-time intervals",()=>{
+    const catalog=INITIAL_MARKET_CATALOG.filter(market=>market.id==="goal-time");
+    const iddaa=buildMarketMappingReadiness(catalog,[],["iddaa"]);
+    expect(iddaa[0]).toMatchObject({
+      bookmaker:"iddaa",status:"missing",catalogVerified:true,
       requiredSelectionIds:["minute_00_05","minute_00_10","minute_00_15","minute_00_20","minute_00_25","minute_00_30"],
       mappedSelectionIds:[],missingSelectionIds:["minute_00_05","minute_00_10","minute_00_15","minute_00_20","minute_00_25","minute_00_30"]
+    });
+    const nesine=buildMarketMappingReadiness(catalog,PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
+    expect(nesine[0]).toMatchObject({
+      bookmaker:"nesine",status:"ready",catalogVerified:true,
+      requiredSelectionIds:["minute_00_05","minute_00_10","minute_00_15","minute_00_20","minute_00_25","minute_00_30"],
+      mappedSelectionIds:["minute_00_05","minute_00_10","minute_00_15","minute_00_20","minute_00_25","minute_00_30"],
+      missingSelectionIds:[]
     });
   });
   it("keeps added-time semantics verified while requiring exact operator mappings",()=>{
