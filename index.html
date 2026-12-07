@@ -101,7 +101,7 @@ const $=id=>document.getElementById(id);
 const esc=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const number=value=>new Intl.NumberFormat("tr-TR").format(Number(value||0));
 const dateTime=value=>{const d=new Date(value);return Number.isNaN(d.getTime())?"Saat bilinmiyor":new Intl.DateTimeFormat("tr-TR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}).format(d)};
-const price=value=>Number.isFinite(Number(value))?Number(value).toFixed(2):"—";
+const price=value=>value===null||value===undefined||value===""?"—":Number.isFinite(Number(value))?Number(value).toFixed(2):"—";
 async function getJson(file){const response=await fetch(file+"?v="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error(file+" yüklenemedi");return response.json()}
 function showSection(id){document.querySelectorAll(".section").forEach(node=>node.classList.toggle("active",node.id===id));document.querySelectorAll(".nav button").forEach(button=>button.classList.toggle("active",button.dataset.target===id))}
 document.querySelectorAll(".nav button").forEach(button=>button.addEventListener("click",()=>showSection(button.dataset.target)));
