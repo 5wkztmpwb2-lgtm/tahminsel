@@ -20,6 +20,16 @@ describe("raw bookmaker snapshot capture",()=>{
   expect(result.quarantined.every(x=>x.sourceUrl===snapshot.sourceUrl && x.payloadHash===snapshot.payloadHash)).toBe(true);
   expect(result.quarantined[0]).toMatchObject({rawMarketName:"Maç Sonucu",rawSelectionName:"1",sourceBookmakerKey:"Iddaa",sourceMarketId:"market-1x2",sourceSelectionId:"outcome-home",period:"full_time",shape:"moneyline"});
  });
+ it("preserves the two independent bulletin lines for both-halves markets",()=>{
+  const result=captureBookmakerSnapshot({...snapshot,markets:[{name:"İki Yarı da Üst",firstHalfLine:0.5,secondHalfLine:1.5,selections:[{name:"Evet",odds:"1.85"}]}]},registry);
+  expect(result.status).toBe("captured");
+  if(result.status!=="captured")return;
+  expect(result.quarantined[0]).toMatchObject({firstHalfLine:0.5,secondHalfLine:1.5});
+ });
+ it("rejects a both-halves feed market when only one half line is present",()=>{
+  const result=captureBookmakerSnapshot({...snapshot,markets:[{name:"İki Yarı da Üst",firstHalfLine:0.5,selections:[{name:"Evet",odds:"1.85"}]}]},registry);
+  expect(result).toMatchObject({status:"invalid_snapshot",accepted:[],quarantined:[]});
+ });
  it("quarantines invalid prices without dropping the raw selection",()=>{
   const result=captureBookmakerSnapshot({...snapshot,labelProvenance:"aggregator_normalized",markets:[{name:"Maç Sonucu",selections:[{name:"1",odds:"suspended"}]}]},registry);
   expect(result.status).toBe("captured");
