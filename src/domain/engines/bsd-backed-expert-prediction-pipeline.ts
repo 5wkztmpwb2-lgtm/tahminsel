@@ -23,9 +23,18 @@ export async function runBsdBackedExpertPredictionPipeline(params: {
   predictionOptions: ExpertPredictionPipelineOptions;
   archiveOptions?: BsdArchiveMatchLoadOptions;
 }) {
+  const classification = classifyMeaningVerifiedMarkets(params.input.selections);
+  // Player markets are intentionally outside the active product scope.
+  // Filter before archive loading so the read-only loader does not fetch
+  // player-specific history for selections that production will not price.
+  const botSelections = [
+    ...classification.accepted.goals_and_result,
+    ...classification.accepted.match_statistics,
+  ];
+  const routedInput = { ...params.input, selections: botSelections };
   const archive = await attachBsdArchiveObservations(
     params.executor,
-    params.input,
+    routedInput,
     {
       pageSize: params.archiveOptions?.pageSize ?? 1000,
       maxPages: params.archiveOptions?.maxPages ?? 25,
@@ -33,15 +42,6 @@ export async function runBsdBackedExpertPredictionPipeline(params: {
       includePriorSeasons: params.archiveOptions?.includePriorSeasons ?? true,
     },
   );
-  const classification = classifyMeaningVerifiedMarkets(archive.input.selections);
-  // Player markets are intentionally out of the active product scope.
-  // Keep their classification visible for audit, but never send them to the
-  // production prediction/coupon decision path.
-  const botSelections = [
-    ...classification.accepted.goals_and_result,
-    ...classification.accepted.match_statistics,
-  ];
-  const routedInput = { ...archive.input, selections: botSelections };
   const decision = runExpertPredictionPipeline(
     routedInput,
     params.predictionOptions,
