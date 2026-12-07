@@ -464,7 +464,7 @@ describe("canonical betting vocabulary",()=>{
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
-   expect(market.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf") && (e.notes ?? "").includes("Her periyot kendi süresi"))).toBe(true);
+   expect(market.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf") && (e.notes ?? "").includes("tam seçeneklerini tek başına doğrulamaz"))).toBe(true);
   }
  });
  it("verifies last-goal team outcomes and excludes extra time",()=>{
