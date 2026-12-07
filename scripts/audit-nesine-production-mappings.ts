@@ -118,10 +118,11 @@ for (const eventValue of events) {
     const hasExplicitHandicapLine = rawMarketName === "Handikaplı Maç Sonucu";
     const hasExplicitCombinedGoalLine = rawMarketName.startsWith("Maç Sonucu ve ") &&
       /\d+[,.]\d+\s*Alt\/Üst$/.test(rawMarketName);
+    const hasExplicitFirstHalfGoalLine = /^1\.Y\s+\d+[,.]\d+\s+Alt\s*\/\s*Üst$/.test(rawMarketName);
     const labelLineMatch = /(?:^|\s)(\d+[,.]\d+)\s*(?:Gol Alt\/Üst|Alt\s*\/\s*Üst)$/.exec(rawMarketName);
     const labelLine = labelLineMatch ? Number(labelLineMatch[1].replace(",", ".")) : undefined;
     const line = (hasExplicitGoalLine || hasTeamGoalLine || hasExplicitCornerLine || hasExplicitCardLine ||
-      hasExplicitHandicapLine || hasExplicitCombinedGoalLine) &&
+      hasExplicitHandicapLine || hasExplicitCombinedGoalLine || hasExplicitFirstHalfGoalLine) &&
       ((parsedLine !== null && Number.isFinite(parsedLine) &&
         (hasExplicitHandicapLine || parsedLine > 0)) ||
         (labelLine !== undefined && Number.isFinite(labelLine) && labelLine > 0))
