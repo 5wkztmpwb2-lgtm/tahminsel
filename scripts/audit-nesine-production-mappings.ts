@@ -1,4 +1,5 @@
-import { createProductionBettingMappingRegistry } from "../src/domain/bets/index.js";
+import { createProductionBettingMappingRegistry, getProductionMarketMappingReadiness } from "../src/domain/bets/index.js";
+import { INITIAL_MARKET_CATALOG } from "../src/domain/bets/catalog.js";
 
 const HEADERS = {
   Accept: "application/json, text/plain, */*",
@@ -186,9 +187,33 @@ const expectedMarketIds = [
 ];
 const matchedMarketIds = [...new Set([...matched.values()].map(row => row.marketId))].sort();
 const missingExpectedMarketIds = expectedMarketIds.filter(id => !matchedMarketIds.includes(id));
+const readiness = getProductionMarketMappingReadiness(["nesine"]);
+const readinessSummary = readiness.reduce((summary, row) => {
+  summary[row.status] = (summary[row.status] ?? 0) + 1;
+  return summary;
+}, {} as Record<string, number>);
+const catalogById = new Map(INITIAL_MARKET_CATALOG.map(market => [market.id, market]));
+const nonReadyMarkets = readiness.filter(row => row.status !== "ready").map(row => ({
+  marketId: row.marketId,
+  label: catalogById.get(row.marketId)?.labelTr ?? row.marketId,
+  status: row.status,
+  missingSelectionIds: row.missingSelectionIds,
+  mappedSelectionIds: row.mappedSelectionIds,
+  conflictCount: row.conflictCount,
+}));
+const unknownReasonCounts = [...unknown.values()].reduce((counts, row) => {
+  const reason = row.reason ?? "unspecified";
+  counts[reason] = (counts[reason] ?? 0) + 1;
+  return counts;
+}, {} as Record<string, number>);
 const report = {
   status: missingExpectedMarketIds.length === 0 && conflicted.size === 0 ? "success" : "review_required",
   source: "Nesine public football bulletin and official outcome-group filters",
+  mappingReadinessSummary: readinessSummary,
+  catalogUnverifiedMarketCount: readinessSummary.catalog_unverified ?? 0,
+  missingMarketMappingCount: readinessSummary.missing ?? 0,
+  nonReadyMarkets,
+  unknownReasonCounts,
   capturedAt: new Date().toISOString(),
   bsdApiCalls: 0,
   supabaseCalls: 0,
