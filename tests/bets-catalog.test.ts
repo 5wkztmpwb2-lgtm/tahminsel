@@ -2,6 +2,15 @@ import {describe,expect,it} from "vitest";
 import {describeFirstHalfResultAndBttsSelection} from "../src/domain/bets/first-half-result-btts-semantics.js";
 import {FIRST_HALF_RESULT_AND_BTTS,HALF_TIME_FULL_TIME_MARKET,INITIAL_MARKET_CATALOG,auditCanonicalMarketCatalog,hasVerifiedCatalogEvidence,normalizeMatchResultSelection,normalizeFirstHalfResultSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
 describe("canonical betting vocabulary",()=>{
+ it("verifies only the three Nesine player-goalscorer markets with dynamic player identities",()=>{
+  for(const id of ["player-to-score","player-first-goalscorer","player-last-goalscorer"]) {
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market).toMatchObject({verification:"verified",selectionModel:"player_selection",timeScope:"regulation_90_plus_stoppage",selections:[]});
+   expect(market.selectionTemplates).toEqual([expect.objectContaining({id:"player",verification:"verified"})]);
+   expect(hasVerifiedCatalogEvidence(market,"nesine","player")).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"iddaa","player")).toBe(false);
+  }
+ });
  it("defines exact-score meanings and settlement periods without inventing score options",()=>{
   const firstHalf=INITIAL_MARKET_CATALOG.find(x=>x.id==="first-half-score")!;
   expect(firstHalf.verification).toBe("unverified");
