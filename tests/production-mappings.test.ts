@@ -7,7 +7,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(172);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(201);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -28,6 +28,47 @@ describe("production bookmaker mapping registry", () => {
       .resolve("iddaa", "İlk Yarı Sonucu ve Karşılıklı Gol", "2 ve Yok").status).toBe("unknown");
     expect(createProductionBettingMappingRegistry()
       .resolve("nesine", "1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y X & Var").status).toBe("unknown");
+  });
+
+  it("maps every observed Nesine Goller selection to its canonical meaning", () => {
+    const registry = createProductionBettingMappingRegistry();
+    const cases: readonly [string, string, string, string][] = [
+      ["Karşılıklı Gol", "Var", "both-teams-to-score", "yes"],
+      ["Karşılıklı Gol", "Yok", "both-teams-to-score", "no"],
+      ["1. Yarı Karşılıklı Gol", "Var", "first-half-btts", "yes"],
+      ["1. Yarı Karşılıklı Gol", "Yok", "first-half-btts", "no"],
+      ["2. Yarı Karşılıklı Gol", "Var", "second-half-btts", "yes"],
+      ["2. Yarı Karşılıklı Gol", "Yok", "second-half-btts", "no"],
+      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Evet", "first-second-half-btts-combination", "yes-yes"],
+      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Hayır", "first-second-half-btts-combination", "yes-no"],
+      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Evet", "first-second-half-btts-combination", "no-yes"],
+      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Hayır", "first-second-half-btts-combination", "no-no"],
+      ["Ev Sahibi İki Yarıda da Gol", "Atar", "home-team-scores-both-halves", "yes"],
+      ["Ev Sahibi İki Yarıda da Gol", "Atamaz", "home-team-scores-both-halves", "no"],
+      ["Deplasman İki Yarıda da Gol", "Atar", "away-team-scores-both-halves", "yes"],
+      ["Deplasman İki Yarıda da Gol", "Atamaz", "away-team-scores-both-halves", "no"],
+      ["İlk Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y 1 & Var", "first-half-result-and-btts", "1-yes"],
+      ["İlk Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y X & Var", "first-half-result-and-btts", "X-yes"],
+      ["İlk Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y 2 & Var", "first-half-result-and-btts", "2-yes"],
+      ["İlk Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y 1 & Yok", "first-half-result-and-btts", "1-no"],
+      ["İlk Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y X & Yok", "first-half-result-and-btts", "X-no"],
+      ["İlk Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y 2 & Yok", "first-half-result-and-btts", "2-no"],
+      ["Maç Sonucu ve Karşılıklı Gol", "MS1 & Var", "match-result-and-btts", "1-yes"],
+      ["Maç Sonucu ve Karşılıklı Gol", "MSX & Var", "match-result-and-btts", "X-yes"],
+      ["Maç Sonucu ve Karşılıklı Gol", "MS2 & Var", "match-result-and-btts", "2-yes"],
+      ["Maç Sonucu ve Karşılıklı Gol", "MS1 & Yok", "match-result-and-btts", "1-no"],
+      ["Maç Sonucu ve Karşılıklı Gol", "MSX & Yok", "match-result-and-btts", "X-no"],
+      ["Maç Sonucu ve Karşılıklı Gol", "MS2 & Yok", "match-result-and-btts", "2-no"],
+      ["İlk Golü Hangi Takım Atar?", "1", "first-goal-team", "1"],
+      ["İlk Golü Hangi Takım Atar?", "Olmaz", "first-goal-team", "none"],
+      ["İlk Golü Hangi Takım Atar?", "2", "first-goal-team", "2"],
+    ];
+
+    for (const [market, selection, marketId, selectionId] of cases) {
+      expect(registry.resolve("nesine", market, selection))
+        .toMatchObject({ status: "matched", marketId, selectionId });
+    }
+    expect(registry.getConflicts()).toEqual([]);
   });
 
   it("resolves exact first-half/full-time and combined market meanings", () => {
