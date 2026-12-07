@@ -45,7 +45,7 @@ const input: SharedExpertBotInput = {
   sources: [{ sourceId: "official-feed", status: "available", checkedAt: "2026-12-04T11:00:00.000Z" }],
 };
 
-const output: Extract<ExpertBotOutput, { status: "complete" }> = {
+const output: Omit<ExpertBotOutput, "status" | "reason"> & { status: "complete" } = {
   contractVersion: "1",
   botId: "goals-and-result",
   matchId: "match-1",
