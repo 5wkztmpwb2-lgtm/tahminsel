@@ -140,11 +140,7 @@ const selections=(pairs:readonly (readonly [string,string])[])=>pairs.map(([id,l
 const verifiedNesineRulebookSelections=(pairs:readonly (readonly [string,string])[])=>selections(pairs).map(selection=>({...selection,verification:"verified" as const,evidence:nesineFootballRulesEvidence}));
 const iddaaBothHalvesOverEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/iki-yari-da-ust-12253",checkedAt:"2026-12-06T00:00:00+03:00",notes:"Resmî iddaa tanımı, belirlenen gol çizgisinin karşılaşmanın iki yarısında da ayrı ayrı değerlendirilmesini tarif eder. Her iki yarı için uygulanacak çizgi/seçenek sözleşmesi canlı bültenden doğrulanmadan tahmin üretilmez."}];
 const iddaaBothHalvesUnderEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/iki-yari-da-alt-12252",checkedAt:"2026-12-06T00:00:00+03:00",notes:"Resmî iddaa Alt tanımı, belirlenen gol çizgisinin karşılaşmanın iki yarısında da ayrı ayrı değerlendirilmesini tarif eder. Her iki yarı için uygulanacak çizgi/seçenek sözleşmesi canlı bültenden doğrulanmadan tahmin üretilmez."}];
- bookmaker:"nesine" as const,
- sourceUrl:"https://www.nesine.com/iddaa/futbol",
- checkedAt:"2026-12-07T05:04:00Z",
- notes:"Nesine resmî bültenindeki D. Bükreş - Otelul Galati karşılaşması (code=3356802) 'İki Yarı da 1,5 Alt' ve 'İki Yarı da 1,5 Üst' marketlerini Evet/Hayır seçenekleriyle gösterir. Aynı karşılaşmanın ham feed kaydı provider market/type 528/729 ve 529/730 için selection ID 1 ve 2'yi aynı sırada verir; bu nedenle 1=Evet, 2=Hayır eşlemesi doğrudan bülten sırasıyla doğrulanmıştır."
-}];
+
 const iddaaFootballMarketDirectoryEvidence = [{
  bookmaker:"iddaa" as const,
  sourceUrl:"https://www.iddaa.com/yardim/futbol",
