@@ -32,7 +32,7 @@ describe("production bookmaker mapping registry", () => {
   });
 
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(252);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(254);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -359,6 +359,14 @@ describe("production bookmaker mapping registry", () => {
       expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
         .toMatchObject({ catalogVerified: true, status: "ready", missingSelectionIds: [] });
     }
+  });
+
+  it("maps the exact live Nesine home-team total-goals label and line", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "Ev Sahibi Alt/Üst", "Alt", 2.5))
+      .toMatchObject({ status: "matched", marketId: "home-team-total-goals-over-under", selectionId: "under", line: 2.5 });
+    expect(registry.resolve("nesine", "Ev Sahibi Alt/Üst", "Üst", 2.5))
+      .toMatchObject({ status: "matched", marketId: "home-team-total-goals-over-under", selectionId: "over", line: 2.5 });
   });
 
   it("keeps dynamic line markets closed for unobserved raw labels and lines", () => {
