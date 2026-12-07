@@ -400,6 +400,8 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ catalogVerified: true, status: "partial", invalidMappingCount: 6 });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "second-half-goals-over-under"))
       .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
+    expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "both-halves-btts"))
+      .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
     for (const marketId of [
       "home-team-first-half-goals-over-under",
       "away-team-first-half-goals-over-under",
