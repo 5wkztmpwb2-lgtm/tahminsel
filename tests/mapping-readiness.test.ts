@@ -222,6 +222,20 @@ describe("market mapping readiness audit", () => {
       });
     }
   });
+  it("keeps first/last goal team semantics verified but requires exact provider option mappings",()=>{
+    const ids=["last-goal-team","first-goal-team-and-period","last-goal-team-and-period"];
+    const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>ids.includes(market.id)),[],["iddaa","nesine"]);
+    expect(report).toHaveLength(6);
+    for(const id of ids){
+      const iddaa=report.find(row=>row.marketId===id&&row.bookmaker==="iddaa")!;
+      expect(iddaa.status).toBe("missing");
+      expect(iddaa.catalogVerified).toBe(true);
+      expect(iddaa.mappedSelectionIds).toEqual([]);
+      expect(iddaa.missingSelectionIds).toHaveLength(id==="last-goal-team"?3:5);
+      const nesine=report.find(row=>row.marketId===id&&row.bookmaker==="nesine")!;
+      expect(nesine).toMatchObject({status:"catalog_unverified",catalogVerified:false,requiredSelectionIds:[],mappedSelectionIds:[]});
+    }
+  });
   it("requires exact Nesine mappings for verified goal-time intervals",()=>{
     const catalog=INITIAL_MARKET_CATALOG.filter(market=>market.id==="goal-time");
     const iddaa=buildMarketMappingReadiness(catalog,[],["iddaa"]);
