@@ -290,7 +290,7 @@ describe("canonical betting vocabulary",()=>{
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
   }
  });
- it("keeps total and first-half card markets verified with the iddaa count rule",()=>{
+ it("keeps total and first-half card markets verified with source-specific card count rules",()=>{
   for(const id of ["total-cards-over-under","first-half-total-cards-over-under"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("verified");
