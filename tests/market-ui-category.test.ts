@@ -9,6 +9,8 @@ describe("market UI categories",()=>{
  it.each([
   ["match-result","side"],
   ["total-goals-over-under","over_under"],
+  ["both-halves-over","over_under"],
+  ["both-halves-under","over_under"],
   ["first-half-result-and-btts","goals"],
   ["corner-odd-even","corners_cards"],
   ["match-score","score"],
