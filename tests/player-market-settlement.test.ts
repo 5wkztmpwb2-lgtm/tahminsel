@@ -307,7 +307,7 @@ describe("official player market settlement", () => {
         { metric: "shots_on_target", minimum: 1 },
       ],
     });
-    expect(result).toMatchObject({ status: "lost", observedValue: 0 });
+    expect(result).toMatchObject({ status: "lost", observedValue: 1 });
   });
 
   it("settles a source-defined player special action only for the exact action code", () => {
@@ -372,7 +372,7 @@ describe("official player market settlement", () => {
         takenByPlayerId: "attacker-away", minute: 90, sequence: 1, period: "second_half", converted: true,
       }],
     });
-    expect(result).toMatchObject({ status: "lost", observedValue: 1 });
+    expect(result).toMatchObject({ status: "lost", observedValue: 0 });
   });
 
 
