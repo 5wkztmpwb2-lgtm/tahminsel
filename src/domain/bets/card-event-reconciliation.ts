@@ -7,6 +7,9 @@ export interface CardEventFeed {
   completeness: "complete" | "incomplete";
   fetchedAt: string;
   definitionId: string;
+  /** Optional for legacy aggregate feeds; required by the team-scoped observation adapter. */
+  homeTeamId?: string;
+  awayTeamId?: string;
   events: readonly CardEvent[];
 }
 
@@ -17,6 +20,8 @@ export type CardEventReconciliation =
       events: CardEvent[];
       sourceIds: string[];
       confidence: "single_official_source" | "multi_source_agreement";
+      homeTeamId?: string;
+      awayTeamId?: string;
     }
   | { status: "unknown"; reason: string }
   | { status: "conflicted"; reason: string; sourceIds: string[] }
@@ -26,7 +31,7 @@ function validTimestamp(value: string): boolean {
   return typeof value === "string" && Number.isFinite(Date.parse(value));
 }
 
-function validCardEvents(events: readonly CardEvent[]): boolean {
+function validCardEvents(events: readonly CardEvent[], feed?: CardEventFeed): boolean {
   if (!Array.isArray(events)) return false;
   const ids = new Set<string>();
   for (const event of events) {
@@ -36,29 +41,45 @@ function validCardEvents(events: readonly CardEvent[]): boolean {
         typeof event.isPlayingParticipant !== "boolean" ||
         typeof event.occurredDuringMarketPeriod !== "boolean" ||
         typeof event.afterFinalWhistle !== "boolean") return false;
+    if (event.teamId !== undefined || event.teamSide !== undefined) {
+      if (typeof event.teamId !== "string" || !event.teamId.trim() ||
+          (event.teamSide !== "home" && event.teamSide !== "away") ||
+          !feed?.homeTeamId || !feed.awayTeamId ||
+          event.teamId !== (event.teamSide === "home" ? feed.homeTeamId : feed.awayTeamId)) return false;
+    }
     ids.add(event.id);
+  }
+  if (feed && (feed.homeTeamId !== undefined || feed.awayTeamId !== undefined)) {
+    if (typeof feed.homeTeamId !== "string" || !feed.homeTeamId.trim() ||
+        typeof feed.awayTeamId !== "string" || !feed.awayTeamId.trim() ||
+        feed.homeTeamId === feed.awayTeamId ||
+        events.some(event => !event.teamId || !event.teamSide)) return false;
   }
   return true;
 }
 
+function eventFactKey(event: CardEvent): string {
+  return JSON.stringify([
+    event.type, event.period, event.isPlayingParticipant,
+    event.occurredDuringMarketPeriod, event.afterFinalWhistle,
+    event.teamId ?? null, event.teamSide ?? null,
+  ]);
+}
+
 function canonicalEvents(events: readonly CardEvent[]): CardEvent[] {
-  return [...events].map(event => ({ ...event })).sort((a, b) => a.id.localeCompare(b.id));
+  return [...events].map(event => ({ ...event })).sort((a, b) =>
+    eventFactKey(a).localeCompare(eventFactKey(b)) || a.id.localeCompare(b.id),
+  );
 }
 
 function sameEvents(a: readonly CardEvent[], b: readonly CardEvent[]): boolean {
-  const left = canonicalEvents(a);
-  const right = canonicalEvents(b);
-  return left.length === right.length && left.every((event, index) => {
-    const other = right[index]!;
-    return event.id === other.id && event.type === other.type &&
-      event.period === other.period &&
-      event.isPlayingParticipant === other.isPlayingParticipant &&
-      event.occurredDuringMarketPeriod === other.occurredDuringMarketPeriod &&
-      event.afterFinalWhistle === other.afterFinalWhistle;
-  });
+  const left = canonicalEvents(a), right = canonicalEvents(b);
+  return left.length === right.length && left.every((event, index) =>
+    eventFactKey(event) === eventFactKey(right[index]!),
+  );
 }
 
-/** Card events reconcile only when source definitions match and complete feeds agree event-for-event. */
+/** Card events reconcile only when source definitions and complete event facts agree. */
 export function reconcileCardEventFeeds(
   expectedMatchId: string,
   expectedDefinitionId: string,
@@ -78,7 +99,7 @@ export function reconcileCardEventFeeds(
         (feed.authority !== "official" && feed.authority !== "secondary") ||
         (feed.completeness !== "complete" && feed.completeness !== "incomplete") ||
         typeof feed.definitionId !== "string" || !feed.definitionId.trim() ||
-        !validCardEvents(feed.events))
+        !validCardEvents(feed.events, feed))
       return { status: "invalid", reason: "Malformed card-event feed metadata or events" };
     if (feed.matchId !== expectedMatchId)
       return { status: "invalid", reason: "Card-event feed belongs to a different match" };
@@ -95,9 +116,12 @@ export function reconcileCardEventFeeds(
     return { status: "unknown", reason: "No complete official card-event feed is available" };
 
   const completeFeeds = feeds.filter(feed => feed.completeness === "complete");
-  const baseline = canonicalEvents(completeOfficial[0]!.events);
+  const baselineFeed = completeOfficial[0]!;
+  const baseline = canonicalEvents(baselineFeed.events);
   for (const feed of completeFeeds) {
-    if (!sameEvents(baseline, feed.events))
+    const sameTeams = feed.homeTeamId === baselineFeed.homeTeamId &&
+      feed.awayTeamId === baselineFeed.awayTeamId;
+    if (!sameTeams || !sameEvents(baseline, feed.events))
       return {
         status: "conflicted",
         reason: "Complete card-event feeds disagree; settlement is blocked",
@@ -110,6 +134,8 @@ export function reconcileCardEventFeeds(
     definitionId: expectedDefinitionId,
     events: baseline,
     sourceIds: completeFeeds.map(feed => feed.sourceId),
-    confidence: completeFeeds.length > 1 ? "multi_source_agreement" : "single_official_source"
+    confidence: completeFeeds.length > 1 ? "multi_source_agreement" : "single_official_source",
+    ...(baselineFeed.homeTeamId ? { homeTeamId: baselineFeed.homeTeamId } : {}),
+    ...(baselineFeed.awayTeamId ? { awayTeamId: baselineFeed.awayTeamId } : {}),
   };
 }
