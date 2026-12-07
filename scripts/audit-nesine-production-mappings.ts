@@ -122,8 +122,7 @@ for (const eventValue of events) {
     const labelLineMatch = /(?:^|\s)(\d+[,.]\d+)\s*(?:Gol Alt\/Üst|Alt\s*\/\s*Üst)$/.exec(rawMarketName);
     const labelLine = labelLineMatch ? Number(labelLineMatch[1].replace(",", ".")) : undefined;
     const line = (hasExplicitGoalLine || hasTeamGoalLine || hasExplicitCornerLine || hasExplicitCardLine ||
-      hasExplicitHandicapLine || hasExplicitCombinedGoalLine || hasExplicitFirstHalfGoalLine ||
-) &&
+      hasExplicitHandicapLine || hasExplicitCombinedGoalLine || hasExplicitFirstHalfGoalLine) &&
       ((parsedLine !== null && Number.isFinite(parsedLine) &&
         (hasExplicitHandicapLine || parsedLine > 0)) ||
         (labelLine !== undefined && Number.isFinite(labelLine) && labelLine > 0))
