@@ -225,6 +225,7 @@ export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
   row("Hangi Takım Kaç Farkla Kazanır", "Deplasman 2", "winning-margin", "away-2"),
   row("Hangi Takım Kaç Farkla Kazanır", "Deplasman 3+", "winning-margin", "away-3-plus"),
   row("Sıradaki Golü Atan Oyuncu", "*", "player-next-goalscorer", "player"),
+  row("Herhangi Bir Gol Atan Oyuncu", "*", "player-to-score", "player"),
   row("Gol Atan Oyuncu", "*", "player-to-score", "player"),
   row("İlk Golü Atan Oyuncu", "*", "player-first-goalscorer", "player"),
   row("Son Golü Atan Oyuncu", "*", "player-last-goalscorer", "player"),
