@@ -352,30 +352,31 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
         const ordered = [...goals].sort((a, b) => a.minute - b.minute || a.sequence - b.sequence);
         const selected = input.marketId === "player-first-goalscorer" ? ordered[0] : ordered[ordered.length - 1];
         if (!selected) return settle(false, "no_qualifying_goal_in_market_period");
-        if (selected && input.participation?.substitutedOnMinute !== undefined) {
-          if (selected.minute < input.participation!.substitutedOnMinute) {
+        const participation = input.participation;
+        if (participation?.substitutedOnMinute !== undefined) {
+          if (selected.minute < participation.substitutedOnMinute) {
             return output(input, "void", "selected_player_entered_after_scoring_event");
           }
-          if (selected.minute === input.participation.substitutedOnMinute &&
-            input.participation!.substitutedOnSequence === undefined) {
+          if (selected.minute === participation.substitutedOnMinute &&
+            participation.substitutedOnSequence === undefined) {
             return output(input, "pending", "same_minute_substitution_order_unverified");
           }
-          if (selected.minute === input.participation.substitutedOnMinute &&
-            input.participation.substitutedOnSequence! > selected.sequence) {
+          if (selected.minute === participation.substitutedOnMinute &&
+            participation.substitutedOnSequence! > selected.sequence) {
             return output(input, "void", "selected_player_entered_after_scoring_event");
           }
         }
-        if (input.marketId === "player-last-goalscorer" && selected &&
-          input.participation?.substitutedOffMinute !== undefined) {
-          if (selected.minute > input.participation.substitutedOffMinute) {
+        if (input.marketId === "player-last-goalscorer" &&
+          participation?.substitutedOffMinute !== undefined) {
+          if (selected.minute > participation.substitutedOffMinute) {
             return output(input, "void", "selected_player_substituted_before_last_goal");
           }
-          if (selected.minute === input.participation.substitutedOffMinute &&
-            input.participation!.substitutedOffSequence === undefined) {
+          if (selected.minute === participation.substitutedOffMinute &&
+            participation.substitutedOffSequence === undefined) {
             return output(input, "pending", "same_minute_substitution_order_unverified");
           }
-          if (selected.minute === input.participation.substitutedOffMinute &&
-            input.participation.substitutedOffSequence! < selected.sequence) {
+          if (selected.minute === participation.substitutedOffMinute &&
+            participation.substitutedOffSequence! < selected.sequence) {
             return output(input, "void", "selected_player_substituted_before_last_goal");
           }
         }
@@ -578,7 +579,7 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
     return settle(penalties.some(event => event.awardedToPlayerId === input.playerId), "player_won_penalty_event_checked");
   }
   if (input.marketId === "player-substituted-off") {
-    if (input.participation.substitutedOffMinute === undefined) return output(input, "pending", "official_substitution_event_missing");
+    if (input.participation?.substitutedOffMinute === undefined) return output(input, "pending", "official_substitution_event_missing");
     return settle(true, "player_substituted_off_event_checked", input.participation.substitutedOffMinute);
   }
   if (input.marketId === "player-score-and-correct-match-score") {
