@@ -43,7 +43,7 @@ export interface GoalsAndResultBotOptions {
 
 const SUPPORTED_GOAL_RESULT_FAMILIES: ReadonlySet<string> = new Set([
   "match_result", "double_chance", "half_time_full_time", "half_result_and_btts",
-  "both_teams_to_score", "goals", "half_goals", "other_score", "team_goals",
+  "both_teams_to_score", "goals", "half_goals", "other_score", "team_goals", "goal_time",
 ]);
 const SUPPORTED_GOAL_RESULT_PERIODS: ReadonlySet<string> = new Set([
   "regulation_90_plus_stoppage", "first_half_plus_stoppage", "second_half_plus_stoppage",
@@ -179,17 +179,20 @@ export function runGoalsAndResultBot(
       const observedAtMs = Date.parse(observation.observedAt);
       const goalMetric = observation.metric === "goals" ||
         observation.metric === "team_goals_scored" ||
-        observation.metric === "team_goals_conceded";
+        observation.metric === "team_goals_conceded" ||
+        (selection.marketId === "goal-time" && observation.metric === "goal_minute");
       const teamSubject = observation.subjectId === input.match.homeTeamId ||
         observation.subjectId === input.match.awayTeamId;
       const requiresBothHalves = requiresBothHalvesEvidence(selection.marketId);
-      const periodMatches = requiresBothHalves
-        ? observation.period === "first_half" || observation.period === "second_half"
-        : selection.period === "first_half"
-          ? observation.period === "first_half"
-          : selection.period === "second_half"
-            ? observation.period === "second_half"
-            : observation.period === "full_time" || observation.period === "match";
+      const periodMatches = selection.marketId === "goal-time"
+        ? observation.period === "first_half"
+        : requiresBothHalves
+          ? observation.period === "first_half" || observation.period === "second_half"
+          : selection.period === "first_half"
+            ? observation.period === "first_half"
+            : selection.period === "second_half"
+              ? observation.period === "second_half"
+              : observation.period === "full_time" || observation.period === "match";
       return observation.matchId !== input.match.matchId &&
         observation.matchId.trim().length > 0 &&
         teamSubject && goalMetric && periodMatches &&
