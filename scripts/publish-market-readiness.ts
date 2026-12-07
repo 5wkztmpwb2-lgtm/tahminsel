@@ -43,9 +43,20 @@ const supportedMarketIds = new Set([
   ...blockedMarkets.keys(),
 ]);
 const supportedMarkets = INITIAL_MARKET_CATALOG.filter((market) => supportedMarketIds.has(market.id));
+const verifiedMappedMarketCount = rows.filter((row) =>
+  row.catalogVerified && row.mappedSelectionIds.length > 0,
+).length;
+const verifiedUnmappedMarketCount = rows.filter((row) =>
+  row.catalogVerified && row.mappedSelectionIds.length === 0,
+).length;
+const quarantinedMarketCount = INITIAL_MARKET_CATALOG.length -
+  verifiedMappedMarketCount - verifiedUnmappedMarketCount;
 const summary = {
   bookmaker: "nesine",
   totalMarkets: supportedMarkets.length,
+  verifiedMappedMarketCount,
+  verifiedUnmappedMarketCount,
+  quarantinedMarketCount,
   ready: 0,
   partial: 0,
   missing: 0,
