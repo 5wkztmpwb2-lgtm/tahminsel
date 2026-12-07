@@ -495,6 +495,15 @@ export function settleTeamGoalsOverUnder(events:readonly TeamGoalEvent[],team:Go
  return settleEuropeanOverUnder(actual,line,side);
 }
 
+/** Total goals across both teams in one period; own goals follow the official scoring-side attribution. */
+export function settleTotalGoalsOverUnder(events:readonly TeamGoalEvent[],period:TeamGoalCountPeriod,line:number,side:OverUnderSide):BinarySettlement {
+ if(period!=="first_half"&&period!=="second_half"&&period!=="full_time")return {status:"invalid",reason:"Unknown total-goal period"};
+ if(!validTeamGoalEvents(events))return {status:"invalid",reason:"Invalid or inconsistent goal event data"};
+ const unique=events.filter((event,index)=>events.findIndex(other=>other.goalId===event.goalId)===index);
+ const actual=unique.filter(event=>period==="full_time"||event.period===period).length;
+ return settleEuropeanOverUnder(actual,line,side);
+}
+
 
 /** Team-to-score means at least one goal credited to that team's official scoring side in the selected period. */
 export function settleTeamToScore(events:readonly TeamGoalEvent[],team:GoalScoringSide,period:TeamGoalCountPeriod,selection:YesNoSelection):BinarySettlement {
