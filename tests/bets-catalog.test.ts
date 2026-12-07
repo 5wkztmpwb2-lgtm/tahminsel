@@ -804,4 +804,15 @@ describe("canonical betting vocabulary",()=>{
   expect(production.resolve("nesine","Maç Sonucu ve 3,5 Alt/Üst","MS1 & 3,5 Alt",3.5)).toMatchObject({status:"matched",marketId:"match-result-and-total-goals",line:3.5});
   expect(production.resolve("nesine","Maç Sonucu ve 4,5 Alt/Üst","MS1 & 4,5 Alt",4.5)).toMatchObject({status:"unknown"});
  });
+
+  it("models match-level player events with explicit yes/no templates, not player names", () => {
+    for (const id of ["three-substitutions-same-time", "halftime-substitution", "any-player-two-plus-assists", "goalkeepers-face-penalty"]) {
+      const market = INITIAL_MARKET_CATALOG.find(item => item.id === id)!;
+      expect(market.selectionModel).toBe("match_yes_no");
+      expect(market.selectionTemplates?.map(item => item.id)).toEqual(["yes", "no"]);
+      expect(market.selections).toEqual([]);
+      expect(market.verification).toBe("unverified");
+    }
+  });
+
 });
