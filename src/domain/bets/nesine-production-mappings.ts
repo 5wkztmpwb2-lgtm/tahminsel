@@ -112,6 +112,13 @@ export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
   row("Kırmızı Kart Olur mu", "Hayır", "red-card-occurs", "no"),
   row("Penaltı Olur mu", "Evet", "penalty-occurs", "yes"),
   row("Penaltı Olur mu", "Hayır", "penalty-occurs", "no"),
+  row("İkinci Yarı Sonucu", "1 (Ev Sahibi)", "second-half-result", "1"),
+  row("İkinci Yarı Sonucu", "0 (Beraberlik)", "second-half-result", "X"),
+  row("İkinci Yarı Sonucu", "X", "second-half-result", "X"),
+  row("İkinci Yarı Sonucu", "2 (Deplasman)", "second-half-result", "2"),
+  row("Hangi Yarıda Daha Çok Gol Olur", "1. Yarı", "most-goals-half", "first_half"),
+  row("Hangi Yarıda Daha Çok Gol Olur", "Eşit", "most-goals-half", "equal"),
+  row("Hangi Yarıda Daha Çok Gol Olur", "2. Yarı", "most-goals-half", "second_half"),
 
   row("Çifte Şans", "1-X", "double-chance", "1x"),
   row("Çifte Şans", "1-0", "double-chance", "1x"),
