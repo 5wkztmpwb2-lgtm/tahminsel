@@ -2,6 +2,9 @@ import type { MarketSettlementResult } from "./market-settlement-dispatcher.js";
 
 export type CouponLegStatus = "won" | "lost" | "void" | "pending" | "unsupported";
 
+const MAX_COUPON_LEGS = 30;
+const MAX_COUPON_COLUMNS = 10_000;
+
 export interface CouponSettlementLeg {
   id: string;
   odds: number;
@@ -53,12 +56,18 @@ function money(value: number): number {
   return Math.round((value + Number.EPSILON) * 100) / 100;
 }
 
-function combinations<T>(values: readonly T[], choose: number): T[][] {
+function combinations<T>(values: readonly T[], choose: number): T[][] | null {
   if (choose < 0 || choose > values.length) return [];
   if (choose === 0) return [[]];
   const output: T[][] = [];
+  let exceededLimit = false;
   const walk = (start: number, current: T[]) => {
+    if (exceededLimit) return;
     if (current.length === choose) {
+      if (output.length >= MAX_COUPON_COLUMNS) {
+        exceededLimit = true;
+        return;
+      }
       output.push([...current]);
       return;
     }
@@ -67,14 +76,16 @@ function combinations<T>(values: readonly T[], choose: number): T[][] {
       current.push(values[i]!);
       walk(i + 1, current);
       current.pop();
+      if (exceededLimit) return;
     }
   };
   walk(0, []);
-  return output;
+  return exceededLimit ? null : output;
 }
 
 function buildColumns(input: CouponSettlementInput): string[][] | null {
   const ids = input.legs.map(leg => leg.id);
+  if (ids.length > MAX_COUPON_LEGS) return null;
   const bankers = input.bankerLegIds ?? [];
   if (new Set(bankers).size !== bankers.length || bankers.some(id => !ids.includes(id))) return null;
   if (input.mode === "single") return [ids];
@@ -85,9 +96,9 @@ function buildColumns(input: CouponSettlementInput): string[][] | null {
   const columns: string[][] = [];
   for (const size of input.systemSizes) {
     if (!Number.isInteger(size) || size < 1 || size > ids.length || size < bankers.length) return null;
-    for (const chosen of combinations(nonBankers, size - bankers.length)) {
-      columns.push([...bankers, ...chosen]);
-    }
+    const chosenColumns = combinations(nonBankers, size - bankers.length);
+    if (!chosenColumns || columns.length + chosenColumns.length > MAX_COUPON_COLUMNS) return null;
+    for (const chosen of chosenColumns) columns.push([...bankers, ...chosen]);
   }
   return columns.length > 0 ? columns : null;
 }
@@ -137,8 +148,13 @@ export function settleCoupon(input: CouponSettlementInput): CouponSettlementResu
   });
 
   const totalColumns = settledColumns.length;
-  const totalStake = money(stakePerColumn * totalColumns);
-  const totalReturn = money(settledColumns.reduce((sum, column) => sum + column.returnAmount, 0));
+  const rawTotalStake = stakePerColumn * totalColumns;
+  const rawTotalReturn = settledColumns.reduce((sum, column) => sum + column.returnAmount, 0);
+  if (!Number.isFinite(rawTotalStake) || !Number.isFinite(rawTotalReturn)) {
+    return { status: "invalid", reason: "coupon_calculation_exceeds_safe_numeric_range" };
+  }
+  const totalStake = money(rawTotalStake);
+  const totalReturn = money(rawTotalReturn);
   const netProfit = money(totalReturn - totalStake);
   const outcome = netProfit > 0 ? "won" : netProfit < 0 ? "lost" : "refunded";
 
