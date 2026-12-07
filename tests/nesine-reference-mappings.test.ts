@@ -107,8 +107,11 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","İkinci Yarı Çifte Şans","1 veya 2")).toMatchObject({status:"matched",marketId:"second-half-double-chance",selectionId:"12"});
   expect(production.resolve("nesine","Beraberlikte İade","Ev Sahibi")).toMatchObject({status:"matched",marketId:"draw-no-bet",selectionId:"1"});
   expect(production.resolve("nesine","Maç Sonucu ve Karşılıklı Gol","0 & Yok")).toMatchObject({status:"matched",marketId:"match-result-and-btts",selectionId:"X-no"});
+  expect(production.resolve("nesine","Toplam Gol Alt/Üst","Alt",2.5)).toMatchObject({status:"matched",marketId:"total-goals-over-under",selectionId:"under",line:2.5});
+  expect(production.resolve("nesine","Toplam Gol Alt/Üst","Üst",1.5)).toMatchObject({status:"matched",marketId:"total-goals-over-under",selectionId:"over",line:1.5});
+  expect(production.resolve("nesine","Toplam Gol Sayısı","2–3 Gol")).toMatchObject({status:"matched",marketId:"total-goals-range",selectionId:"2-3"});
   const readiness=getProductionMarketMappingReadiness(["nesine"]);
-  for(const marketId of ["match-result","double-chance","first-half-result","second-half-result","half-time-full-time","first-half-result-and-btts","both-teams-to-score","first-half-btts","second-half-btts","home-team-scores-both-halves","away-team-scores-both-halves","first-second-half-btts-combination","total-goals-odd-even","first-half-score-odd-even","corner-odd-even","goal-method","first-goal-team","first-half-double-chance","second-half-double-chance","draw-no-bet","match-result-and-btts"]) {
+  for(const marketId of ["match-result","double-chance","first-half-result","second-half-result","half-time-full-time","first-half-result-and-btts","both-teams-to-score","first-half-btts","second-half-btts","home-team-scores-both-halves","away-team-scores-both-halves","first-second-half-btts-combination","total-goals-odd-even","first-half-score-odd-even","corner-odd-even","goal-method","first-goal-team","first-half-double-chance","second-half-double-chance","draw-no-bet","match-result-and-btts","total-goals-over-under","total-goals-range"]) {
    expect(readiness.find(row=>row.marketId===marketId)?.status).toBe("ready");
   }
  });
