@@ -237,8 +237,11 @@ describe("expert bot contracts", () => {
       }],
     };
     expect(validateExpertBotOutput(validInput, validOutput).valid).toBe(true);
-    const { secondHalfLine: omittedSecondLine, ...forecastWithoutSecondHalfLine } = validOutput.forecasts[0]!;
-    expect(omittedSecondLine).toBe(1.5);
+    const forecastWithoutSecondHalfLine = {
+      marketId: selection.marketId, selectionId: selection.selectionId,
+      firstHalfLine: 0.5,
+      status: "insufficient_data" as const, rationaleCodes: [], sourceIds: [], evidenceIds: [],
+    };
     expect(validateExpertBotOutput(validInput, {
       ...validOutput,
       forecasts: [forecastWithoutSecondHalfLine],
