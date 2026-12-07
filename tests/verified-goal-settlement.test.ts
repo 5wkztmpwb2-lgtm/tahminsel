@@ -30,13 +30,13 @@ describe("verified goal settlement gate", () => {
     expect(settleVerifiedTeamToScore(accepted, "away", "second_half", "yes").outcome).toBe("win");
   });
 
-  it("settles per-half clean sheets from the opponent's verified scoring events",()=>{
-    expect(settleVerifiedTeamCleanSheet(accepted,"home","first_half","yes")).toMatchObject({
+  it("settles full-time clean sheets from the opponent's verified scoring events",()=>{
+    expect(settleVerifiedTeamCleanSheet(accepted,"home","full_time","no")).toMatchObject({
       status:"settled",outcome:"win",sourceIds:["official-feed"],
     });
-    expect(settleVerifiedTeamCleanSheet(accepted,"away","first_half","yes").outcome).toBe("loss");
-    expect(settleVerifiedTeamCleanSheet(accepted,"home","second_half","no").outcome).toBe("win");
-    expect(settleVerifiedTeamCleanSheet(accepted,"away","second_half","yes").outcome).toBe("win");
+    expect(settleVerifiedTeamCleanSheet(accepted,"away","full_time","no").outcome).toBe("win");
+    expect(settleVerifiedTeamCleanSheet(accepted,"home","full_time","yes").outcome).toBe("loss");
+    expect(settleVerifiedTeamCleanSheet(accepted,"away","full_time","yes").outcome).toBe("loss");
   });
 
   it("blocks unknown, conflicted and invalid source results before settlement", () => {
@@ -50,7 +50,7 @@ describe("verified goal settlement gate", () => {
       expect(settleVerifiedFirstOrLastGoalTeam(blocked, "first", "home").status).toBe("blocked");
       expect(settleVerifiedTeamGoalsOverUnder(blocked, "home", "full_time", 0.5, "over").status).toBe("blocked");
       expect(settleVerifiedTeamToScore(blocked, "away", "full_time", "yes").status).toBe("blocked");
-      expect(settleVerifiedTeamCleanSheet(blocked, "home", "first_half", "yes").status).toBe("blocked");
+      expect(settleVerifiedTeamCleanSheet(blocked, "home", "full_time", "yes").status).toBe("blocked");
     }
   });
 
