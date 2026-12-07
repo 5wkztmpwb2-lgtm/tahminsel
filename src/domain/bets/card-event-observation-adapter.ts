@@ -86,6 +86,7 @@ export function mapReconciledCardEventsToObservations(
       const redEvents = events.filter(event =>
         event.type === "direct_red" || event.type === "second_yellow_red"
       ).length;
+      const directRedEvents = events.filter(event => event.type === "direct_red").length;
       const base = `${context.evidencePrefix}:${feed.matchId}:${period}:${team.side}`;
       const common = {
         matchId: feed.matchId,
@@ -117,6 +118,16 @@ export function mapReconciledCardEventsToObservations(
         value: redEvents,
         unit: "events",
         evidenceId: `${context.evidencePrefix}:${feed.matchId}:red-card-events:${period}:${team.side}`,
+      });
+      output.push({
+        ...common,
+        subjectId: team.side === "home" ? "h" : "a",
+        observationId: `${base}:direct-red-card-events`,
+        metricDefinitionId: "direct_red_card_events_v1",
+        metric: "direct_red_card_events",
+        value: directRedEvents,
+        unit: "events",
+        evidenceId: `${context.evidencePrefix}:${feed.matchId}:direct-red-card-events:${period}:${team.side}`,
       });
     }
   }
