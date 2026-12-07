@@ -60,7 +60,9 @@ describe("Nesine official UI reference mappings",()=>{
    ["İlk Yarı/Maç Sonucu","0/1","half-time-full-time","X-1"],
    ["İlk Yarı/Maç Sonucu","0/0","half-time-full-time","X-X"],
    ["İlk Yarı/Maç Sonucu","0/2","half-time-full-time","X-2"],
-   ["İlk Yarı/Maç Sonucu","2/0","half-time-full-time","2-X"]
+   ["İlk Yarı/Maç Sonucu","2/0","half-time-full-time","2-X"],
+   ["1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol","1.Y 0 & Var","first-half-result-and-btts","X-yes"],
+   ["1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol","1.Y 0 & Yok","first-half-result-and-btts","X-no"]
   ];
   for(const [market,selection,marketId,selectionId] of cases) {
    expect(registry.resolve("nesine",market,selection)).toMatchObject({status:"matched",marketId,selectionId});
