@@ -13,16 +13,15 @@ describe("canonical betting vocabulary",()=>{
  });
  it("defines exact-score meanings and settlement periods without inventing score options",()=>{
   const firstHalf=INITIAL_MARKET_CATALOG.find(x=>x.id==="first-half-score")!;
-  expect(firstHalf.verification).toBe("unverified");
+  expect(firstHalf.verification).toBe("verified");
   expect(firstHalf.timeScope).toBe("first_half_plus_stoppage");
-  expect(firstHalf.selections).toEqual([]);
-  expect(firstHalf.labelTr).toContain("listelenmeyen skorlar");
-  expect(firstHalf.labelTr).toContain("3+ gol");
+  expect(firstHalf.selections.map(x=>x.id)).toEqual(["score-1-0","score-2-0","score-2-1","score-0-0","score-1-1","score-2-2","score-0-1","score-0-2","score-1-2","other"]);
+  expect(firstHalf.labelTr).toBe("İlk Yarı Skoru");
   expect(firstHalf.evidence?.some(e=>e.sourceUrl.endsWith("/ilk-yari-skoru-7434"))).toBe(true);
   const fullTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="match-score")!;
-  expect(fullTime.verification).toBe("unverified");
+  expect(fullTime.verification).toBe("verified");
   expect(fullTime.timeScope).toBe("regulation_90_plus_stoppage");
-  expect(fullTime.selections).toEqual([]);
+  expect(fullTime.selections).toHaveLength(29);
   expect(fullTime.labelTr).toContain("uzatma ve penaltılar hariç");
   expect(fullTime.evidence?.some(e=>e.sourceUrl.endsWith("/mac-skoru-274"))).toBe(true);
  });
