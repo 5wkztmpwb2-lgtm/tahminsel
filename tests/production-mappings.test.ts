@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(265);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(269);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -40,10 +40,14 @@ describe("production bookmaker mapping registry", () => {
       ["1. Yarı Karşılıklı Gol", "Yok", "first-half-btts", "no"],
       ["2. Yarı Karşılıklı Gol", "Var", "second-half-btts", "yes"],
       ["2. Yarı Karşılıklı Gol", "Yok", "second-half-btts", "no"],
-      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Evet", "first-second-half-btts-combination", "yes-yes"],
-      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Hayır", "first-second-half-btts-combination", "yes-no"],
-      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Evet", "first-second-half-btts-combination", "no-yes"],
-      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Hayır", "first-second-half-btts-combination", "no-no"],
+      ["Penaltı Olur Mu?", "Evet", "penalty-occurs", "yes"],
+      ["Penaltı Olur Mu?", "Hayır", "penalty-occurs", "no"],
+      ["Toplam Kart Sayısı Alt / Üst", "Alt", "total-cards-over-under", "under", 2.5],
+      ["Toplam Kart Sayısı Alt / Üst", "Üst", "total-cards-over-under", "over", 2.5],
+      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Evet", "both-halves-btts", "yes-yes"],
+      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Hayır", "both-halves-btts", "yes-no"],
+      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Evet", "both-halves-btts", "no-yes"],
+      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Hayır", "both-halves-btts", "no-no"],
       ["Ev Sahibi İki Yarıda da Gol", "Atar", "home-team-scores-both-halves", "yes"],
       ["Ev Sahibi İki Yarıda da Gol", "Atamaz", "home-team-scores-both-halves", "no"],
       ["Deplasman İki Yarıda da Gol", "Atar", "away-team-scores-both-halves", "yes"],
@@ -409,7 +413,7 @@ describe("production bookmaker mapping registry", () => {
       "both-teams-to-score",
       "first-half-btts",
       "second-half-btts",
-      "first-second-half-btts-combination",
+      "both-halves-btts",
       "home-team-scores-both-halves",
       "away-team-scores-both-halves",
       "first-half-result-and-btts",
@@ -426,7 +430,7 @@ describe("production bookmaker mapping registry", () => {
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "second-half-goals-over-under"))
       .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "both-halves-btts"))
-      .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
+      .toMatchObject({ catalogVerified: true, status: "ready", missingSelectionIds: [] });
     for (const marketId of [
       "home-team-first-half-goals-over-under",
       "away-team-first-half-goals-over-under",
