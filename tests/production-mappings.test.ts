@@ -8,39 +8,8 @@ import {
 } from "../src/domain/bets/index.js";
 
 describe("production bookmaker mapping registry", () => {
-  it("diagnoses current Nesine readiness gaps", () => {
-    const rows = getProductionMarketMappingReadiness(["nesine"]);
-    console.log("NESINE_READINESS_GAPS", JSON.stringify(rows.filter(row => row.status !== "ready").map(row => ({
-      marketId: row.marketId,
-      status: row.status,
-      catalogVerified: row.catalogVerified,
-      required: row.requiredSelectionIds,
-      mapped: row.mappedSelectionIds,
-      missing: row.missingSelectionIds,
-      invalid: row.invalidMappingCount,
-      conflicts: row.conflictCount,
-    }))));
-    console.log("NESINE_READINESS_SUMMARY", JSON.stringify(rows.reduce((acc, row) => {
-      acc[row.status] = (acc[row.status] ?? 0) + 1;
-      return acc;
-    }, {} as Record<string, number>)));
-    const grouped = rows.reduce((acc, row) => {
-      const market = INITIAL_MARKET_CATALOG.find(item => item.id === row.marketId)!;
-      const category = getMarketUiCategory(market);
-      const group = acc[category] ??= { ready: 0, catalog_unverified: 0, missing: 0, partial: 0, unverified: 0, conflicted: 0 };
-      group[row.status] = (group[row.status] ?? 0) + 1;
-      return acc;
-    }, {} as Record<string, Record<string, number>>);
-    console.log("NESINE_READINESS_BY_CATEGORY", JSON.stringify(grouped));
-    console.log("NESINE_GOLLER_GAPS", JSON.stringify(rows.filter(row => {
-      const market = INITIAL_MARKET_CATALOG.find(item => item.id === row.marketId)!;
-      return getMarketUiCategory(market) === "goals" && row.status !== "ready";
-    }).map(row => ({ marketId: row.marketId, status: row.status, missing: row.missingSelectionIds }))));
-    expect(rows.length).toBeGreaterThan(0);
-  });
-
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(225);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(237);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -126,6 +95,39 @@ describe("production bookmaker mapping registry", () => {
         .toMatchObject({ status: "matched", marketId, selectionId });
     }
     expect(registry.getConflicts()).toEqual([]);
+  });
+
+  it("maps all observed Nesine team first-half totals and half-win selections", () => {
+    const registry = createProductionBettingMappingRegistry();
+    const cases: readonly [string, string, string, string, number?][] = [
+      ["Ev Sahibi 1.Y 0,5 Gol Alt/Üst", "Alt", "home-team-first-half-goals-over-under", "under", 0.5],
+      ["Ev Sahibi 1.Y 0,5 Gol Alt/Üst", "Üst", "home-team-first-half-goals-over-under", "over", 0.5],
+      ["Deplasman 1.Y 0,5 Gol Alt/Üst", "Alt", "away-team-first-half-goals-over-under", "under", 0.5],
+      ["Deplasman 1.Y 0,5 Gol Alt/Üst", "Üst", "away-team-first-half-goals-over-under", "over", 0.5],
+      ["Ev Sahibi Her İki Yarıyı da Kazanır", "Evet", "home-team-wins-both-halves", "yes"],
+      ["Ev Sahibi Her İki Yarıyı da Kazanır", "Hayır", "home-team-wins-both-halves", "no"],
+      ["Deplasman Her İki Yarıyı da Kazanır", "Evet", "away-team-wins-both-halves", "yes"],
+      ["Deplasman Her İki Yarıyı da Kazanır", "Hayır", "away-team-wins-both-halves", "no"],
+      ["Ev Sahibi Herhangi Bir Yarıyı Kazanır", "Evet", "home-team-wins-a-half", "yes"],
+      ["Ev Sahibi Herhangi Bir Yarıyı Kazanır", "Hayır", "home-team-wins-a-half", "no"],
+      ["Deplasman Herhangi Bir Yarıyı Kazanır", "Evet", "away-team-wins-a-half", "yes"],
+      ["Deplasman Herhangi Bir Yarıyı Kazanır", "Hayır", "away-team-wins-a-half", "no"],
+    ];
+    for (const [market, selection, marketId, selectionId, line] of cases) {
+      expect(registry.resolve("nesine", market, selection, line))
+        .toMatchObject({ status: "matched", marketId, selectionId });
+    }
+    for (const marketId of [
+      "home-team-first-half-goals-over-under",
+      "away-team-first-half-goals-over-under",
+      "home-team-wins-both-halves",
+      "away-team-wins-both-halves",
+      "home-team-wins-a-half",
+      "away-team-wins-a-half",
+    ]) {
+      expect(getProductionMarketMappingReadiness(["nesine"]).find(row => row.marketId === marketId))
+        .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
+    }
   });
 
   it("resolves exact first-half/full-time and combined market meanings", () => {
