@@ -86,6 +86,7 @@ const registry = createProductionBettingMappingRegistry();
 const matched = new Map<string, { marketId: string; selectionId: string; rawMarketName: string; rawSelectionName: string; line?: number }>();
 const unknown = new Map<string, { rawMarketName: string; rawSelectionName: string; line?: number; reason?: string }>();
 const conflicted = new Map<string, { rawMarketName: string; rawSelectionName: string; line?: number; reason?: string }>();
+const blockedRawSelectionDiagnostics: Array<Record<string, unknown>> = [];
 let fixtureCount = 0;
 let sourceSelectionRows = 0;
 
@@ -143,6 +144,15 @@ for (const eventValue of events) {
       const selection = selectionValue as Record<string, unknown>;
       const rawSelectionName = clean(selection.ON ?? maskMap.get(String(selection.N))?.title ?? selection.N);
       if (!rawSelectionName) continue;
+      if (["İki Yarı da 1,5 Alt", "İki Yarı da 1,5 Üst", "Kart Puanı Alt/Üst"].includes(rawMarketName) && blockedRawSelectionDiagnostics.length < 120) {
+        blockedRawSelectionDiagnostics.push({
+          rawMarketName,
+          marketKeys: Object.keys(market).sort(),
+          marketIdentifiers: Object.fromEntries(Object.entries(market).filter(([key]) => /id|group|market|type|name|mask|outcome/i.test(key))),
+          group: group ? { keys: Object.keys(group).sort(), title: groupTitle(group), outcomeMasks: group.outcomeMasks ?? null } : null,
+          selection,
+        });
+      }
       sourceSelectionRows++;
       const result = registry.resolve("nesine", rawMarketName, rawSelectionName, line);
       const key = [rawMarketName, rawSelectionName, line ?? ""].join("::");
@@ -319,6 +329,7 @@ const report = {
   mappedSamples: [...matched.values()].slice(0, 50),
   unknownSamples: unexpectedUnknownSelections.slice(0, 30),
   blockedSamples: blockedSourceSelections.slice(0, 30),
+  blockedRawSelectionDiagnostics,
   conflictedSamples: [...conflicted.values()].slice(0, 20),
 };
 console.log("NESINE_PRODUCTION_MAPPING_AUDIT=" + JSON.stringify(report));
