@@ -7,14 +7,15 @@ const nesineEvidence = [{
   notes: "Nesine resmî futbol programındaki tam market ve seçim etiketleri; beraberlik 0/X kaynak gösterimleri aynı kanonik X kimliğine bağlanır."
 }];
 
-const row = (rawMarketName: string, rawSelectionName: string, marketId: string, selectionId: string): SourceMarketLabel => ({
+const row = (rawMarketName: string, rawSelectionName: string, marketId: string, selectionId: string, line?: number): SourceMarketLabel => ({
   bookmaker: "nesine",
   rawMarketName,
   rawSelectionName,
   marketId,
   selectionId,
   verification: "verified",
-  evidence: nesineEvidence
+  evidence: nesineEvidence,
+  ...(line !== undefined ? { line } : {})
 });
 
 /**
@@ -70,8 +71,14 @@ export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
   row("Maç Sonucu ve Karşılıklı Gol", "1 & Yok", "match-result-and-btts", "1-no"),
   row("Maç Sonucu ve Karşılıklı Gol", "0 & Yok", "match-result-and-btts", "X-no"),
   row("Maç Sonucu ve Karşılıklı Gol", "2 & Yok", "match-result-and-btts", "2-no"),
-  row("Toplam Gol Alt/Üst", "Alt", "total-goals-over-under", "under"),
-  row("Toplam Gol Alt/Üst", "Üst", "total-goals-over-under", "over"),
+  row("2.5 Gol Alt / Üst", "Alt", "total-goals-over-under", "under", 2.5),
+  row("2.5 Gol Alt / Üst", "Üst", "total-goals-over-under", "over", 2.5),
+  row("3.5 Gol Alt / Üst", "Alt", "total-goals-over-under", "under", 3.5),
+  row("3.5 Gol Alt / Üst", "Üst", "total-goals-over-under", "over", 3.5),
+  row("Korner Sayısı Alt / Üst", "Alt", "total-corners-over-under", "under"),
+  row("Korner Sayısı Alt / Üst", "Üst", "total-corners-over-under", "over"),
+  row("İlk Yarı Korner Sayısı Alt / Üst", "Alt", "first-half-corners-over-under", "under"),
+  row("İlk Yarı Korner Sayısı Alt / Üst", "Üst", "first-half-corners-over-under", "over"),
   row("Toplam Gol Sayısı", "0–1 Gol", "total-goals-range", "0-1"),
   row("Toplam Gol Sayısı", "2–3 Gol", "total-goals-range", "2-3"),
   row("Toplam Gol Sayısı", "4–5 Gol", "total-goals-range", "4-5"),
