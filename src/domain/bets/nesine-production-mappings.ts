@@ -6,15 +6,21 @@ const nesineEvidence = [{
   checkedAt: "2026-12-05T00:00:00Z",
   notes: "Nesine resmî futbol programındaki tam market ve seçim etiketleri; beraberlik 0/X kaynak gösterimleri aynı kanonik X kimliğine bağlanır."
 }];
+const nesineTeamGoalEvidence = [{
+  bookmaker:"nesine" as const,
+  sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3359622",
+  checkedAt:"2026-12-07T05:45:00+03:00",
+  notes:"Nesine resmî futbol programında ev/deplasman maç geneli 0,5 Gol Alt/Üst ve ev/deplasman 1.Y 0,5 Gol Alt/Üst marketlerinin tam kaynak etiketleri."
+}];
 
-const row = (rawMarketName: string, rawSelectionName: string, marketId: string, selectionId: string, line?: number): SourceMarketLabel => ({
+const row = (rawMarketName: string, rawSelectionName: string, marketId: string, selectionId: string, line?: number, evidence=nesineEvidence): SourceMarketLabel => ({
   bookmaker: "nesine",
   rawMarketName,
   rawSelectionName,
   marketId,
   selectionId,
   verification: "verified",
-  evidence: nesineEvidence,
+  evidence,
   ...(line !== undefined ? { line } : {})
 });
 
@@ -391,5 +397,13 @@ export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
   row("İlk Yarı/Maç Sonucu", "2/1", "half-time-full-time", "2-1"),
   row("İlk Yarı/Maç Sonucu", "2/X", "half-time-full-time", "2-X"),
   row("İlk Yarı/Maç Sonucu", "2/0", "half-time-full-time", "2-X"),
-  row("İlk Yarı/Maç Sonucu", "2/2", "half-time-full-time", "2-2")
+  row("İlk Yarı/Maç Sonucu", "2/2", "half-time-full-time", "2-2"),
+  row("Ev Sahibi 1.Y 0,5 Gol Alt/Üst","Üst","home-first_half-goals-over-under","over",0.5,nesineTeamGoalEvidence),
+  row("Ev Sahibi 1.Y 0,5 Gol Alt/Üst","Alt","home-first_half-goals-over-under","under",0.5,nesineTeamGoalEvidence),
+  row("Deplasman 1.Y 0,5 Gol Alt/Üst","Üst","away-first_half-goals-over-under","over",0.5,nesineTeamGoalEvidence),
+  row("Deplasman 1.Y 0,5 Gol Alt/Üst","Alt","away-first_half-goals-over-under","under",0.5,nesineTeamGoalEvidence),
+  row("Ev Sahibi 0,5 Gol Alt/Üst","Üst","home-full_time-goals-over-under","over",0.5,nesineTeamGoalEvidence),
+  row("Ev Sahibi 0,5 Gol Alt/Üst","Alt","home-full_time-goals-over-under","under",0.5,nesineTeamGoalEvidence),
+  row("Deplasman 0,5 Gol Alt/Üst","Üst","away-full_time-goals-over-under","over",0.5,nesineTeamGoalEvidence),
+  row("Deplasman 0,5 Gol Alt/Üst","Alt","away-full_time-goals-over-under","under",0.5,nesineTeamGoalEvidence)
 ];
