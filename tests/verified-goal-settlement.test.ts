@@ -51,6 +51,19 @@ describe("verified goal settlement gate", () => {
     expect(settleVerifiedTeamGoalBand(accepted,"away","first_half","0")).toMatchObject({status:"settled",outcome:"win"});
     expect(settleVerifiedTeamGoalBand(accepted,"home","full_time","1")).toMatchObject({status:"settled",outcome:"win"});
     expect(settleVerifiedTeamGoalBand(accepted,"away","full_time","1")).toMatchObject({status:"settled",outcome:"win"});
+    const fourHomeGoals: GoalEventFeed = {
+      ...official,
+      events: [1,2,3,4].map((n)=>({
+        goalId:`home-${n}`,scoringSide:"home" as const,matchMinute:n*10,
+        period:"first_half" as const,sequence:n
+      }))
+    };
+    const fourGoalResult = reconcileGoalEventFeeds("m-1",[fourHomeGoals]);
+    expect(settleVerifiedTeamGoalBand(fourGoalResult,"home","first_half","4_plus")).toMatchObject({status:"settled",outcome:"win"});
+    expect(settleVerifiedTeamGoalBand(fourGoalResult,"home","first_half","3")).toMatchObject({status:"settled",outcome:"loss"});
+    const noGoalResult = reconcileGoalEventFeeds("m-1",[{...official,events:[]}]);
+    expect(settleVerifiedTeamHalfGoalPattern(noGoalResult,"home","scored","no_no")).toMatchObject({status:"settled",outcome:"win"});
+    expect(settleVerifiedTeamHalfGoalPattern(noGoalResult,"away","conceded","no_no")).toMatchObject({status:"settled",outcome:"win"});
   });
 
   it("blocks unknown, conflicted and invalid source results before settlement", () => {
