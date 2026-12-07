@@ -784,6 +784,7 @@ describe("canonical betting vocabulary",()=>{
   expect(production.resolve("nesine","1,5 Gol Alt/Üst","1,5 Üst",1.75)).toMatchObject({status:"unknown"});
   expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet",1.5)).toMatchObject({status:"matched",marketId:"both-halves-over",selectionId:"yes",line:1.5});
   expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet")).toMatchObject({status:"unknown"});
+  expect(production.resolve("nesine","İki Yarı da Üst","0/2",1.5)).toMatchObject({status:"unknown"});
   expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet",1.75)).toMatchObject({status:"unknown"});
   expect(production.resolve("nesine","İki Yarı da 1,5 Üst","1",1.5)).toMatchObject({status:"unknown"});
   expect(production.resolve("nesine","İki Yarı da 1,5 Üst","2",1.5)).toMatchObject({status:"unknown"});
