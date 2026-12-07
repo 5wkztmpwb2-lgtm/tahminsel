@@ -78,12 +78,6 @@ describe("production bookmaker mapping registry", () => {
       ["Maç Sonucu ve 3,5 Alt/Üst", "MS1 & 3,5 Üst", "match-result-and-total-goals", "1-over", 3.5],
       ["Maç Sonucu ve 3,5 Alt/Üst", "MSX & 3,5 Üst", "match-result-and-total-goals", "X-over", 3.5],
       ["Maç Sonucu ve 3,5 Alt/Üst", "MS2 & 3,5 Üst", "match-result-and-total-goals", "2-over", 3.5],
-      ["Maç Sonucu ve 4,5 Alt/Üst", "MS1 & 4,5 Alt", "match-result-and-total-goals", "1-under", 4.5],
-      ["Maç Sonucu ve 4,5 Alt/Üst", "MSX & 4,5 Alt", "match-result-and-total-goals", "X-under", 4.5],
-      ["Maç Sonucu ve 4,5 Alt/Üst", "MS2 & 4,5 Alt", "match-result-and-total-goals", "2-under", 4.5],
-      ["Maç Sonucu ve 4,5 Alt/Üst", "MS1 & 4,5 Üst", "match-result-and-total-goals", "1-over", 4.5],
-      ["Maç Sonucu ve 4,5 Alt/Üst", "MSX & 4,5 Üst", "match-result-and-total-goals", "X-over", 4.5],
-      ["Maç Sonucu ve 4,5 Alt/Üst", "MS2 & 4,5 Üst", "match-result-and-total-goals", "2-over", 4.5],
       ["İlk Golü Hangi Takım Atar?", "1", "first-goal-team", "1"],
       ["İlk Golü Hangi Takım Atar?", "Olmaz", "first-goal-team", "none"],
       ["İlk Golü Hangi Takım Atar?", "2", "first-goal-team", "2"],
@@ -193,6 +187,8 @@ describe("production bookmaker mapping registry", () => {
     });
     expect(registry.resolve("nesine", "2,5 Gol Alt/Üst", "2,5 Üst", 1.5).status).toBe("unknown");
     expect(registry.resolve("nesine", "2,5 Gol Alt/Üst", "2,5 Üst", 2.25).status).toBe("unknown");
+    // Tahminsel exposes goal totals only on the agreed European half-goal lines.
+    expect(registry.resolve("nesine", "Maç Sonucu ve 4,5 Alt/Üst", "MS1 & 4,5 Üst", 4.5).status).toBe("unknown");
   });
 
   it("maps live European goal, corner and card lines without guessing", () => {
