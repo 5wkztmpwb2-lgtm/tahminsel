@@ -133,7 +133,7 @@ describe("Nesine official UI reference mappings",()=>{
 
   expect(production.resolve("nesine","İkinci Yarı Karşılıklı Gol","Var")).toMatchObject({status:"matched",marketId:"second-half-btts",selectionId:"yes"});
   expect(production.resolve("nesine","İkinci Yarı Toplam Gol Tek/Çift","Çift")).toMatchObject({status:"matched",marketId:"second-half-goals-odd-even",selectionId:"even"});
-  expect(production.resolve("nesine","Deplasman Korner Tek/Çift","Tek")).toMatchObject({status:"matched",marketId:"away-team-corners-odd-even","which-team-scores","home-team-win-to-nil","away-team-win-to-nil","first-corner-team","most-corners-team","first-half-most-corners-team","extra-time-occurs","match-result-method",selectionId:"odd"});
+  expect(production.resolve("nesine","Deplasman Korner Tek/Çift","Tek")).toMatchObject({status:"matched",marketId:"away-team-corners-odd-even" ,selectionId:"odd"});
   expect(production.resolve("nesine","Ev Sahibi Her İki Yarıyı da Kazanır mı","Evet")).toMatchObject({status:"matched",marketId:"home-team-wins-both-halves",selectionId:"yes"});
   expect(production.resolve("nesine","Ev Sahibi Maç Geneli Gol Yemez","Evet")).toMatchObject({status:"matched",marketId:"home-full_time-clean-sheet",selectionId:"yes"});
   expect(production.resolve("nesine","Kırmızı Kart Olur mu","Hayır")).toMatchObject({status:"matched",marketId:"red-card-occurs",selectionId:"no"});
