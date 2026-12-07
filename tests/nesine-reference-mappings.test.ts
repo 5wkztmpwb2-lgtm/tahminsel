@@ -108,6 +108,9 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","İkinci Yarı Çifte Şans","1 veya 2")).toMatchObject({status:"matched",marketId:"second-half-double-chance",selectionId:"12"});
   expect(production.resolve("nesine","Beraberlikte İade","Ev Sahibi")).toMatchObject({status:"matched",marketId:"draw-no-bet",selectionId:"1"});
   expect(production.resolve("nesine","Maç Sonucu ve Karşılıklı Gol","0 & Yok")).toMatchObject({status:"matched",marketId:"match-result-and-btts",selectionId:"X-no"});
+  expect(production.resolve("nesine","İlk Yarı Sonucu ve Karşılıklı Gol","1 ve Var")).toMatchObject({status:"matched",marketId:"first-half-result-and-btts",selectionId:"1-yes"});
+  expect(production.resolve("nesine","İlk Yarı Sonucu ve Karşılıklı Gol","0 ve Yok")).toMatchObject({status:"matched",marketId:"first-half-result-and-btts",selectionId:"X-no"});
+  expect(production.resolve("nesine","İlk Yarı Sonucu ve Karşılıklı Gol","2 ve Yok")).toMatchObject({status:"matched",marketId:"first-half-result-and-btts",selectionId:"2-no"});
   expect(production.resolve("nesine","2.5 Gol Alt / Üst","Alt",2.5)).toMatchObject({status:"matched",marketId:"total-goals-over-under",selectionId:"under",line:2.5});
   expect(production.resolve("nesine","3.5 Gol Alt / Üst","Üst",3.5)).toMatchObject({status:"matched",marketId:"total-goals-over-under",selectionId:"over",line:3.5});
   expect(production.resolve("nesine","2.5 Gol Alt / Üst","Alt").status).toBe("unknown");
