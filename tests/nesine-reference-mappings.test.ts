@@ -114,8 +114,17 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","Toplam Gol Alt/Üst","Üst",2.25).status).toBe("unknown");
 
   expect(production.resolve("nesine","Toplam Gol Sayısı","2–3 Gol")).toMatchObject({status:"matched",marketId:"total-goals-range",selectionId:"2-3"});
+  expect(production.resolve("nesine","Toplam Korner Aralığı","9–11")).toMatchObject({status:"matched",marketId:"total-corners-range",selectionId:"9-11"});
+  expect(production.resolve("nesine","İlk Yarı Korner Aralığı","7+")).toMatchObject({status:"matched",marketId:"first-half-corners-range",selectionId:"7-plus"});
+  expect(production.resolve("nesine","İkinci Yarı Karşılıklı Gol","Var")).toMatchObject({status:"matched",marketId:"second-half-btts",selectionId:"yes"});
+  expect(production.resolve("nesine","İkinci Yarı Toplam Gol Tek/Çift","Çift")).toMatchObject({status:"matched",marketId:"second-half-goals-odd-even",selectionId:"even"});
+  expect(production.resolve("nesine","Deplasman Korner Tek/Çift","Tek")).toMatchObject({status:"matched",marketId:"away-team-corners-odd-even",selectionId:"odd"});
+  expect(production.resolve("nesine","Ev Sahibi Her İki Yarıyı da Kazanır mı","Evet")).toMatchObject({status:"matched",marketId:"home-team-wins-both-halves",selectionId:"yes"});
+  expect(production.resolve("nesine","Ev Sahibi Maç Geneli Gol Yemez","Evet")).toMatchObject({status:"matched",marketId:"home-full_time-clean-sheet",selectionId:"yes"});
+  expect(production.resolve("nesine","Kırmızı Kart Olur mu","Hayır")).toMatchObject({status:"matched",marketId:"red-card-occurs",selectionId:"no"});
+  expect(production.resolve("nesine","Penaltı Olur mu","Evet")).toMatchObject({status:"matched",marketId:"penalty-occurs",selectionId:"yes"});
   const readiness=getProductionMarketMappingReadiness(["nesine"]);
-  for(const marketId of ["match-result","double-chance","first-half-result","second-half-result","half-time-full-time","first-half-result-and-btts","both-teams-to-score","first-half-btts","second-half-btts","home-team-scores-both-halves","away-team-scores-both-halves","first-second-half-btts-combination","total-goals-odd-even","first-half-score-odd-even","corner-odd-even","goal-method","first-goal-team","first-half-double-chance","second-half-double-chance","draw-no-bet","match-result-and-btts","total-goals-over-under","total-goals-range"]) {
+  for(const marketId of ["match-result","double-chance","first-half-result","second-half-result","half-time-full-time","first-half-result-and-btts","both-teams-to-score","first-half-btts","second-half-btts","home-team-scores-both-halves","away-team-scores-both-halves","first-second-half-btts-combination","total-goals-odd-even","first-half-score-odd-even","corner-odd-even","goal-method","first-goal-team","first-half-double-chance","second-half-double-chance","draw-no-bet","match-result-and-btts","total-goals-over-under","total-goals-range","total-corners-range","first-half-corners-range","home-team-wins-both-halves","away-team-wins-both-halves","home-team-wins-a-half","away-team-wins-a-half","home-full_time-clean-sheet","away-full_time-clean-sheet","red-card-occurs","penalty-occurs","second-half-goals-odd-even","home-team-goals-odd-even","away-team-goals-odd-even","first-half-corners-odd-even","second-half-corners-odd-even","home-team-corners-odd-even","away-team-corners-odd-even"]) {
    expect(readiness.find(row=>row.marketId===marketId)?.status).toBe("ready");
   }
  });
