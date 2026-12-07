@@ -189,6 +189,21 @@ describe("market mapping readiness audit", () => {
       requiredSelectionIds:["over","under"],mappedSelectionIds:["over","under"],missingSelectionIds:[]
     });
   });
+  it("readies Nesine both-half scoring and half-win goal markets",()=>{
+    const ids=[
+      "home-team-scores-both-halves","away-team-scores-both-halves",
+      "home-team-wins-both-halves","away-team-wins-both-halves",
+      "home-team-wins-a-half","away-team-wins-a-half",
+      "most-goals-half","home-team-most-goals-half","away-team-most-goals-half",
+    ];
+    const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG,PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"])
+      .filter(item=>ids.includes(item.marketId));
+    expect(report).toHaveLength(ids.length);
+    for(const row of report){
+      expect(row).toMatchObject({bookmaker:"nesine",status:"ready",catalogVerified:true,missingSelectionIds:[]});
+      expect(row.mappedSelectionIds).toEqual(row.requiredSelectionIds);
+    }
+  });
   it("verifies 0.5-equivalent team-score and first-half clean-sheet meanings while leaving alias mappings unavailable",()=>{
     const ids=["home-first_half-to-score","away-first_half-to-score","home-first_half-clean-sheet","away-first_half-clean-sheet","home-full_time-to-score","away-full_time-to-score"];
     const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG,[],["iddaa","nesine"]).filter(item=>ids.includes(item.marketId));
