@@ -110,10 +110,12 @@ for (const eventValue of events) {
       : Number(String(lineValue).replace(",", "."));
     const hasExplicitGoalLine = rawMarketName.endsWith(" Gol Alt/Üst") &&
       rawMarketName.charCodeAt(0) >= 48 && rawMarketName.charCodeAt(0) <= 57;
+    const hasTeamGoalLine = (rawMarketName.startsWith("Ev Sahibi ") || rawMarketName.startsWith("Deplasman ")) &&
+      rawMarketName.endsWith(" Gol Alt/Üst");
     const hasExplicitCornerLine = rawMarketName.endsWith("Korner Alt/Üst");
     const hasExplicitCardLine = rawMarketName.endsWith("Kart Puanı Alt/Üst");
     const hasExplicitHandicapLine = rawMarketName === "Handikaplı Maç Sonucu";
-    const line = (hasExplicitGoalLine || hasExplicitCornerLine || hasExplicitCardLine || hasExplicitHandicapLine) &&
+    const line = (hasExplicitGoalLine || hasTeamGoalLine || hasExplicitCornerLine || hasExplicitCardLine || hasExplicitHandicapLine) &&
       parsedLine !== null && Number.isFinite(parsedLine) &&
       (hasExplicitHandicapLine || parsedLine > 0)
       ? parsedLine
