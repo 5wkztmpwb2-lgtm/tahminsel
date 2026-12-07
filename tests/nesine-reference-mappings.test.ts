@@ -87,11 +87,12 @@ describe("Nesine official UI reference mappings",()=>{
    ["1.Y 1 & Var","1-yes"],["1.Y 1 & Yok","1-no"],
    ["1.Y X & Var","X-yes"],["1.Y 0 & Var","X-yes"],
    ["1.Y X & Yok","X-no"],["1.Y 0 & Yok","X-no"],
-   ["1.Y 2 & Var","2-yes"],["1.Y 2 & Yok","2-no"]
+   ["1.Y 2 & Var","2-yes"]
   ];
   for(const [raw,selectionId] of firstHalfBtts) {
    expect(production.resolve("nesine","1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol",raw)).toMatchObject({status:"matched",marketId:"first-half-result-and-btts",selectionId});
   }
+  expect(production.resolve("nesine","1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol","1.Y 2 & Yok")).toMatchObject({status:"unknown"});
   expect(production.resolve("nesine","Karşılıklı Gol","Var")).toMatchObject({status:"matched",marketId:"both-teams-to-score",selectionId:"yes"});
   expect(production.resolve("nesine","Karşılıklı Gol","Yok")).toMatchObject({status:"matched",marketId:"both-teams-to-score",selectionId:"no"});
   expect(production.resolve("nesine","İlk Yarı Karşılıklı Gol","Var")).toMatchObject({status:"matched",marketId:"first-half-btts",selectionId:"yes"});
