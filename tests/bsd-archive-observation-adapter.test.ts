@@ -13,7 +13,7 @@ function makeRecord() {
     fetchedAt: "2026-12-05T01:00:00Z",
     event: {
       id: eventId, status: "finished", kickoff_at: "2026-11-30T18:00:00Z",
-      home_team_id: 101, away_team_id: 202, home_score: 2, away_score: 1
+      home_team_id: 101, away_team_id: 202, home_score: 2, away_score: 1, home_score_ht: 1, away_score_ht: 1
     },
     coverage,
     sections: {
@@ -42,13 +42,15 @@ function makeRecord() {
 describe("BSD archive observation adapter", () => {
   it("converts archived per-side counters into secondary, paired historical observations", () => {
     const observations = mapBsdArchiveRecordToObservations(makeRecord());
-    expect(observations).toHaveLength(28);
+    expect(observations).toHaveLength(40);
     expect(observations.every(item => item.authority === "secondary")).toBe(true);
     expect(observations.every(item => item.completeness === "complete")).toBe(true);
     expect(observations.filter(item => item.metric === "corners" && item.period === "full_time")
       .map(item => [item.teamSide, item.subjectId, item.value]))
       .toEqual([["home", "101", 6], ["away", "202", 4]]);
     expect(observations.every(item => item.matchId === "bsd:event:9081")).toBe(true);
+    expect(observations.filter(item => item.metric === "team_goals_scored" && item.period === "second_half").map(item => item.value)).toEqual([1, 0]);
+    expect(observations.filter(item => item.metric === "team_goals_conceded" && item.period === "first_half").map(item => item.value)).toEqual([1, 1]);
   });
 
   it("never interprets the archived odds section as statistical observations", () => {
@@ -65,7 +67,7 @@ describe("BSD archive observation adapter", () => {
     const after = mapBsdArchiveRecordToObservations(record);
 
     expect(after).toEqual(before);
-    expect(after).toHaveLength(28);
+    expect(after).toHaveLength(40);
     expect(after.every(item => item.metric !== "goals" && item.metric !== "odds")).toBe(true);
   });
 
@@ -79,7 +81,7 @@ describe("BSD archive observation adapter", () => {
       }
     });
     const observations = mapBsdArchiveRecordToObservations(record);
-    expect(observations).toHaveLength(28);
+    expect(observations).toHaveLength(40);
     expect(observations.every(item => !String(item.metric).includes("odds"))).toBe(true);
     expect(observations.every(item => item.sourceId === "bsd-archive")).toBe(true);
   });
@@ -91,6 +93,17 @@ describe("BSD archive observation adapter", () => {
     const observations = mapBsdArchiveRecordToObservations(record);
     expect(observations.some(item => item.metric === "corners" && item.period === "full_time")).toBe(false);
     expect(observations.some(item => item.metric === "shots" && item.period === "full_time")).toBe(true);
+  });
+
+  it("projects final and half-time scores even when the archive has no stats section", () => {
+    const record = makeRecord();
+    delete record.sections.stats;
+    record.presentSections = ["event"];
+    delete record.sectionFetchStatus.stats;
+    const observations = mapBsdArchiveRecordToObservations(record);
+    expect(observations).toHaveLength(12);
+    expect(observations.every(item => item.metric.startsWith("team_goals_"))).toBe(true);
+    expect(observations.every(item => item.authority === "secondary")).toBe(true);
   });
 
   it("rejects records without stable team identities or finished-match provenance", () => {
