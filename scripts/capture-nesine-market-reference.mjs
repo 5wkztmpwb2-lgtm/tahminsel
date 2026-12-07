@@ -93,6 +93,23 @@ const [feed, filterData] = await Promise.all([
   getJson(FILTERS_URL)
 ]);
 
+// Inspect the official event page's script manifest for provider-side outcome-label dictionaries.
+try {
+  const pageResponse = await fetch("https://www.nesine.com/iddaa/futbol?code=3356802", {
+    headers: HEADERS,
+    signal: AbortSignal.timeout(30000)
+  });
+  const pageHtml = await pageResponse.text();
+  const scriptUrls = [...pageHtml.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["']/gi)]
+    .map(match => new URL(match[1], "https://www.nesine.com").toString());
+  console.log("NESINE_PAGE_SCRIPT_URLS=" + JSON.stringify({
+    status: pageResponse.status,
+    scripts: scriptUrls.filter(url => /nesine/i.test(url) || /bundle|main|app|chunk|runtime/i.test(url)).slice(0, 30)
+  }));
+} catch (error) {
+  console.log("NESINE_PAGE_SCRIPT_URLS_ERROR=" + String(error));
+}
+
 const events = Array.isArray(feed?.sg?.EA) ? feed.sg.EA : [];
 if (events.length === 0) throw new Error("Nesine football bulletin returned no events.");
 
