@@ -37,8 +37,8 @@ export interface CentralDecisionResult {
 }
 
 type CardEvidenceRule = {
-  metric: "iddaa_card_count" | "red_card_events";
-  metricDefinitionId: "iddaa_card_count_v1" | "red_card_events_v1";
+  metric: "iddaa_card_count" | "red_card_events" | "direct_red_card_events";
+  metricDefinitionId: "iddaa_card_count_v1" | "red_card_events_v1" | "direct_red_card_events_v1";
   unit: "iddaa_card_points" | "events";
   scope: "paired" | "team";
   teamSide?: "home" | "away";
