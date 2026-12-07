@@ -19,7 +19,7 @@ import { settleVerifiedStatOverUnder } from "./verified-stat-settlement.js";
 import type { StatCountReconciliation, ReconciledStatMetric } from "./stat-count-reconciliation.js";
 import type { CardEventReconciliation } from "./card-event-reconciliation.js";
 import type { GoalEventReconciliation } from "./goal-event-reconciliation.js";
-import { settlePlayerMarket, type PlayerMarketSettlementInput } from "./player-market-settlement.js";
+import { MATCH_LEVEL_PLAYER_MARKETS, settlePlayerMarket, type PlayerMarketSettlementInput } from "./player-market-settlement.js";
 import { settleVerifiedFirstOrLastGoalTeam, settleVerifiedTeamGoalsOverUnder, settleVerifiedTeamToScore } from "./verified-goal-settlement.js";
 import { settleEuropeanOverUnder } from "./numeric-settlement.js";
 import type { OverUnderSide, CardMarketPeriod } from "./numeric-settlement.js";
@@ -104,11 +104,18 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
     return { status: "unsupported", marketId: request?.marketId ?? "", selectionId: request?.selectionId ?? "", reason: "market_and_selection_identity_required" };
   }
   if (request.player) {
-    if (request.player.marketId !== request.marketId || request.player.playerId !== request.selectionId) {
+    const matchLevel = MATCH_LEVEL_PLAYER_MARKETS.has(request.marketId);
+    const identityValid = matchLevel
+      ? request.player.playerId === "__match__" && (request.selectionId === "yes" || request.selectionId === "no")
+      : request.player.playerId === request.selectionId;
+    if (request.player.marketId !== request.marketId || !identityValid) {
       return { status: "unsupported", marketId: request.marketId, selectionId: request.selectionId, reason: "player_selection_identity_mismatch" };
     }
     const playerResult = settlePlayerMarket(request.player);
-    return { status: playerResult.status, marketId: request.marketId, selectionId: request.selectionId,
+    const status = matchLevel && (playerResult.status === "won" || playerResult.status === "lost")
+      ? ((playerResult.status === "won") === (request.selectionId === "yes") ? "won" : "lost")
+      : playerResult.status;
+    return { status, marketId: request.marketId, selectionId: request.selectionId,
       reason: playerResult.reason, ...(playerResult.evidence ? { sourceIds: [playerResult.evidence.sourceId] } : {}),
       ...(playerResult.observedValue === undefined ? {} : { observedValue: playerResult.observedValue }) };
   }
