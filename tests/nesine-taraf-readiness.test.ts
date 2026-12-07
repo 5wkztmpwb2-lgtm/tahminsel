@@ -32,18 +32,22 @@ describe("Nesine Taraf market readiness", () => {
 
   it("normalizes 0 and X draw aliases to the same canonical X outcome", () => {
     const registry = createProductionBettingMappingRegistry();
-    const aliases: readonly [string, string][] = [
-      ["Maç Sonucu", "0"], ["Maç Sonucu", "X"],
-      ["İlk Yarı Sonucu", "0"], ["İlk Yarı Sonucu", "X"],
-      ["1. Yarı Sonucu", "1.Y 0"], ["1. Yarı Sonucu", "1.Y X"],
-      ["2. Yarı Sonucu", "2.Y 0"], ["2. Yarı Sonucu", "2.Y X"],
-      ["Uzatma Devrelerinin Sonucu", "0"], ["Uzatma Devrelerinin Sonucu", "X"],
-      ["İlk Yarı/Maç Sonucu", "1/0"], ["İlk Yarı/Maç Sonucu", "0/1"],
-      ["İlk Yarı/Maç Sonucu", "0/0"], ["İlk Yarı/Maç Sonucu", "0/2"],
-      ["İlk Yarı/Maç Sonucu", "2/0"],
+    const aliases: readonly [string, string, string][] = [
+      ["Maç Sonucu", "0", "X"], ["Maç Sonucu", "X", "X"],
+      ["İlk Yarı Sonucu", "0", "X"], ["İlk Yarı Sonucu", "X", "X"],
+      ["1. Yarı Sonucu", "1.Y 0", "X"], ["1. Yarı Sonucu", "1.Y X", "X"],
+      ["2. Yarı Sonucu", "2.Y 0", "X"], ["2. Yarı Sonucu", "2.Y X", "X"],
+      ["Uzatma Devrelerinin Sonucu", "0", "X"], ["Uzatma Devrelerinin Sonucu", "X", "X"],
+      ["Hangi Takım Kaç Farkla Kazanır?", "0", "X"],
+      ["Hangi Takım Kaç Farkla Kazanır", "0", "X"],
+      ["İlk Yarı/Maç Sonucu", "1/0", "1-X"], ["İlk Yarı/Maç Sonucu", "0/1", "X-1"],
+      ["İlk Yarı/Maç Sonucu", "0/0", "X-X"], ["İlk Yarı/Maç Sonucu", "0/2", "X-2"],
+      ["İlk Yarı/Maç Sonucu", "2/0", "2-X"],
+      ["Çifte Şans", "1-0", "1x"], ["Çifte Şans", "0-2", "x2"],
     ];
-    for (const [market, selection] of aliases) {
-      expect(registry.resolve("nesine", market, selection)).toMatchObject({ status: "matched", selectionId: "X" });
+    for (const [market, selection, canonicalSelectionId] of aliases) {
+      expect(registry.resolve("nesine", market, selection))
+        .toMatchObject({ status: "matched", selectionId: canonicalSelectionId });
     }
     for (const line of [-3, -2, -1, 1, 2]) {
       expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", "HMS 0", line))
