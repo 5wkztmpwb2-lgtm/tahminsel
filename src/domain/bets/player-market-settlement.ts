@@ -1,5 +1,3 @@
-import type { OverUnderSide } from "./numeric-settlement.js";
-
 export type PlayerSettlementStatus = "won" | "lost" | "void" | "pending" | "unsupported";
 export type PlayerMarketEventPeriod = "first_half" | "second_half" | "extra_time";
 
