@@ -8,7 +8,7 @@ const nesineEvidence = [{
 }];
 const nesineTeamGoalEvidence = [{
   bookmaker:"nesine" as const,
-  sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3359622",
+  sourceUrl:"https://www.nesine.com/iddaa/futbol",
   checkedAt:"2026-12-07T05:45:00+03:00",
   notes:"Nesine resmî futbol programında ev/deplasman maç geneli 0,5 Gol Alt/Üst ve ev/deplasman 1.Y 0,5 Gol Alt/Üst marketlerinin tam kaynak etiketleri."
 }];
