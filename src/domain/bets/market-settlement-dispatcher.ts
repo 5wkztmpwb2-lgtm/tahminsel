@@ -26,6 +26,8 @@ import type { OverUnderSide, CardMarketPeriod } from "./numeric-settlement.js";
 export type MarketSettlementStatus = "won" | "lost" | "void" | "pending" | "unsupported";
 export interface MarketSettlementRequest {
   marketId: string;
+  matchId?: string;
+  scoreEvidence?: { matchId: string; sourceId: string; evidenceId: string; authority: "official"; checkedAt: string };
   selectionId: string;
   line?: number;
   handicap?: number;
@@ -103,6 +105,15 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
   }
 
   const score = needScore(request);
+  if (score) {
+    const evidence = request.scoreEvidence;
+    if (!request.matchId?.trim() || !evidence || evidence.matchId !== request.matchId ||
+      evidence.authority !== "official" || !evidence.sourceId?.trim() ||
+      !evidence.evidenceId?.trim() || !Number.isFinite(Date.parse(evidence.checkedAt))) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: "official_match_score_evidence_missing_or_wrong_match" };
+    }
+  }
   let value: CanonicalResult | undefined;
 
   if (score) {
