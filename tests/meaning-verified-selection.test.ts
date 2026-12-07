@@ -15,6 +15,25 @@ describe("runtime meaning-selection provenance", () => {
     })).toMatchObject({ status: "unknown" });
   });
 
+  it("issues both-halves goal meanings only when both independent bulletin lines are present", () => {
+    expect(issueMeaningSelectionFromProductionSource({
+      bookmaker: "nesine", rawMarketName: "İki Yarı da Üst", rawSelectionName: "Evet",
+    })).toMatchObject({ status: "unknown" });
+    const issued = issueMeaningSelectionFromProductionSource({
+      bookmaker: "nesine", rawMarketName: "İki Yarı da Üst", rawSelectionName: "Evet",
+      firstHalfLine: 0.5, secondHalfLine: 1.5,
+    });
+    expect(issued).toMatchObject({
+      status: "matched",
+      selection: {
+        marketId: "both-halves-over", selectionId: "yes",
+        firstHalfLine: 0.5, secondHalfLine: 1.5,
+        selectionLabelTr: "İlk ve ikinci yarı kendi çizgisinin üstünde (İY 0.5 / 2Y 1.5)",
+      },
+    });
+    if (issued.status === "matched") expect(isRuntimeIssuedMeaningSelection(issued.selection)).toBe(true);
+  });
+
   it("issues only exact BSD aggregate keys whose canonical market and outcome are verified", () => {
     const cases = [
       ["home_win", "match-result", "1", "full_time"],
