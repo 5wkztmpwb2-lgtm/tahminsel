@@ -1,3 +1,4 @@
+import { extractNesineMarketPeriodLine } from "./nesine-market-reference-normalizer.mjs";
 const HEADERS = {
   Accept: "application/json, text/plain, */*",
   Origin: "https://www.nesine.com",
@@ -113,8 +114,7 @@ for (const event of events) {
 
     const group = resolveMarketGroup(market, groups);
     const rawMarketName = marketGroupName(group) || clean(market?.MN);
-    const lineText = positiveText(market?.SOV);
-    const period = positiveText(market?.PERIOD ?? market?.period ?? market?.periodName ?? market?.period_name);
+    const { line: lineText, period } = extractNesineMarketPeriodLine(market);
     const maskMap = new Map(
       (Array.isArray(group?.outcomeMasks) ? group.outcomeMasks : [])
         .filter(mask => mask?.outcomeID !== undefined && mask?.outcomeID !== null)

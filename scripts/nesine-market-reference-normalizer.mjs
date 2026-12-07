@@ -1,0 +1,26 @@
+function textValue(value) {
+  return value === undefined || value === null ? null : String(value).trim() || null;
+}
+
+/**
+ * Nesine's period-market filter group 664 uses SOV2 for the period and SOV3
+ * for its line. Preserve those fields instead of silently dropping period
+ * goal/corner markets from the source capture.
+ */
+export function extractNesineMarketPeriodLine(market) {
+  const sov3 = textValue(market?.SOV3);
+  const sov3Number = sov3 === null ? NaN : Number(sov3);
+  const line = Number.isFinite(sov3Number) && sov3Number > 0
+    ? sov3
+    : textValue(market?.SOV);
+
+  const period = textValue(
+    market?.PERIOD ??
+    market?.period ??
+    market?.periodName ??
+    market?.period_name ??
+    market?.SOV2
+  );
+
+  return { line, period };
+}
