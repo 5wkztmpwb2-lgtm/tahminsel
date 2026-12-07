@@ -212,6 +212,14 @@ const intentionallyBlockedSourceMarkets = new Map<string, { marketId: string; re
     marketId: "total-cards-points",
     reason: "The source says card-points, not total card-count. The official game plan's card-count rule does not verify this separate points-market contract; keep all lines blocked.",
   }],
+  ["İlk Yarı Kalanını Kim Kazanır 0:0", {
+    marketId: "live-first-half-remainder-result",
+    reason: "Live remainder-result market: raw selections 1/2/3 are captured, but their source-specific outcome definitions are not verified; quarantine without mapping.",
+  }],
+  ["Maçın Geri Kalanını Kim Kazanır 0:0", {
+    marketId: "live-match-remainder-result",
+    reason: "Live remainder-result market: raw selections 1/2/3 are captured, but their source-specific outcome definitions are not verified; quarantine without mapping.",
+  }],
 ]);
 const matchedMarketIds = [...new Set([...matched.values()].map(row => row.marketId))].sort();
 const missingExpectedMarketIds = expectedMarketIds.filter(id => !matchedMarketIds.includes(id));
@@ -227,10 +235,14 @@ const blockedMarketSummary = [...intentionallyBlockedSourceMarkets].map(([rawMar
 const blockedGroupsByName = new Map(blockedMarketSummary.map(group => [group.rawMarketName, group]));
 const blockedCardPoints = blockedGroupsByName.get("Kart Puanı Alt/Üst");
 const blockedSourceCoverageComplete = blockedMarketSummary.length === intentionallyBlockedSourceMarkets.size &&
-  blockedSourceSelections.length === 16 &&
+  blockedSourceSelections.length === 22 &&
   ["İki Yarı da 1,5 Alt", "İki Yarı da 1,5 Üst"].every(name => blockedGroupsByName.get(name)?.selections.length === 2) &&
   blockedCardPoints?.selections.length === 2 &&
-  blockedCardPoints.lines.join(",") === "1.5,2.5,3.5,4.5,5.5,6.5";
+  blockedCardPoints.lines.join(",") === "1.5,2.5,3.5,4.5,5.5,6.5,7.5" &&
+  ["İlk Yarı Kalanını Kim Kazanır 0:0", "Maçın Geri Kalanını Kim Kazanır 0:0"].every(name => {
+    const group = blockedGroupsByName.get(name);
+    return group?.selections.length === 3 && group.selections.join(",") === "1,2,3";
+  });
 const readiness = getProductionMarketMappingReadiness(["nesine"]);
 const readinessSummary = readiness.reduce((summary, row) => {
   summary[row.status] = (summary[row.status] ?? 0) + 1;
