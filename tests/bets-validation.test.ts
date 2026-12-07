@@ -48,7 +48,9 @@ describe("production mapping gate", () => {
       firstHalfLine: 0.5, secondHalfLine: 1.5,
     };
     expect(validateProductionMapping(candidate, [market])).toEqual({ ready: true });
-    expect(validateProductionMapping({ ...candidate, secondHalfLine: undefined }, [market]).ready).toBe(false);
+    const missingSecondLine = { ...candidate };
+    delete missingSecondLine.secondHalfLine;
+    expect(validateProductionMapping(missingSecondLine, [market]).ready).toBe(false);
     expect(validateProductionMapping({ ...candidate, firstHalfLine: 1.75 }, [market]).ready).toBe(false);
     expect(validateProductionMapping({ ...candidate, secondHalfLine: 4.5 }, [market]).ready).toBe(false);
   });
