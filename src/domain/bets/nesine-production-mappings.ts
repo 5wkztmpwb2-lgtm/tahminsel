@@ -14,7 +14,7 @@ const nesineTeamGoalEvidence = [{
 }];
 const nesineGoalTimeEvidence = [{
   bookmaker:"nesine" as const,
-  sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3359622",
+  sourceUrl:"https://www.nesine.com/iddaa/futbol",
   checkedAt:"2026-12-07T08:35:00+03:00",
   notes:"Nesine resmî futbol bülteninde Karşılaşma Özel Bahisleri başlığı altında altı gol dakika aralığı seçeneği tam etiketleriyle listelenir."
 }];
