@@ -43,7 +43,7 @@ export async function runBsdBackedExpertPredictionPipeline(params: {
     },
   );
   const decision = runExpertPredictionPipeline(
-    routedInput,
+    archive.input,
     params.predictionOptions,
   );
   const goalsPreview = previewBsdArchiveGoals(
