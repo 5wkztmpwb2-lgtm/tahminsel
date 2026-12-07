@@ -209,6 +209,12 @@ describe("production bookmaker mapping registry", () => {
       selectionId: "over",
       line: 9.5,
     });
+    expect(registry.resolve("nesine", "Korner Alt/Üst", "Alt", 6.5)).toMatchObject({
+      status: "matched", marketId: "total-corners-over-under", selectionId: "under", line: 6.5,
+    });
+    expect(registry.resolve("nesine", "1. Yarı Korner Alt/Üst", "Üst", 6.5)).toMatchObject({
+      status: "matched", marketId: "first-half-corners-over-under", selectionId: "over", line: 6.5,
+    });
     expect(registry.resolve("nesine", "1. Yarı Korner Alt/Üst", "Alt", 4.5)).toMatchObject({
       status: "matched",
       marketId: "first-half-corners-over-under",
@@ -257,6 +263,13 @@ describe("production bookmaker mapping registry", () => {
       selectionId: "2",
       line: 2,
     });
+    for (const line of [-4, 3]) {
+      for (const [selection, canonical] of [["HMS 1", "1"], ["HMS X", "X"], ["HMS 2", "2"]] as const) {
+        expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", selection, line)).toMatchObject({
+          status: "matched", marketId: "handicap-match-result", selectionId: canonical, line,
+        });
+      }
+    }
     expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", "HMS 1", -1.25).status).toBe("unknown");
   });
 
