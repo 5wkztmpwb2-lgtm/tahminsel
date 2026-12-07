@@ -5,6 +5,7 @@ on:
     branches: ["v2-clean-start"]
     paths:
       - "scripts/capture-nesine-market-reference.mjs"
+      - "scripts/audit-nesine-production-mappings.ts"
       - ".github/workflows/nesine-market-reference-capture.yml"
   workflow_dispatch:
 
@@ -26,3 +27,5 @@ jobs:
           node-version: 22
       - name: Capture exact Nesine market and selection labels
         run: node scripts/capture-nesine-market-reference.mjs
+      - name: Audit exact live labels against the production mapping registry
+        run: npx tsx scripts/audit-nesine-production-mappings.ts
