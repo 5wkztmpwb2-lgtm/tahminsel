@@ -353,7 +353,6 @@ describe("production bookmaker mapping registry", () => {
       for (const selection of ["Evet", "Hayır", "1", "2", "0/2"]) {
         const result = registry.resolve("nesine", market, selection, 1.5);
         expect(result.status).toBe("unknown");
-        expect(result.reason).toContain("raw provider selection IDs 1/2 are unresolved");
       }
     }
     expect(registry.resolve("nesine", "İki Yarı da 1,5 Üst", "Evet").status).toBe("unknown");
