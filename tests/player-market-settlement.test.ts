@@ -103,7 +103,8 @@ describe("official player market settlement", () => {
   });
 
   it("keeps missing official evidence pending instead of inventing a result", () => {
-    const result = settlePlayerMarket({ ...base, evidence: undefined });
+    const { evidence: _evidence, ...withoutEvidence } = base;
+    const result = settlePlayerMarket(withoutEvidence);
     expect(result).toMatchObject({ status: "pending", reason: "official_player_settlement_evidence_missing" });
   });
 
