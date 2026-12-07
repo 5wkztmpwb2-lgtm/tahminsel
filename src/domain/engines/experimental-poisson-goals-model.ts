@@ -3,6 +3,7 @@ import type {
   GoalResultModelContext,
   GoalResultModelPrediction,
 } from "./goals-and-result-bot.js";
+import type { ObservationAuthority } from "./bot-contracts.js";
 
 const GOALS_FOR = "team_goals_scored";
 const GOALS_AGAINST = "team_goals_conceded";
@@ -18,12 +19,13 @@ interface GoalRates {
 function isEligibleGoalObservation(
   observation: GoalResultModelContext["observations"][number],
   teamId: string,
+  allowedAuthorities: ReadonlySet<ObservationAuthority>,
 ): boolean {
   return observation.subjectId === teamId &&
     (observation.metric === GOALS_FOR || observation.metric === GOALS_AGAINST) &&
     observation.period === "full_time" &&
     observation.unit === "goals" &&
-    observation.authority === "official" &&
+    allowedAuthorities.has(observation.authority) &&
     observation.completeness === "complete" &&
     Number.isInteger(observation.value) &&
     observation.value >= 0 &&
@@ -35,7 +37,7 @@ function mean(values: readonly number[]): number | null {
   return values.reduce((sum, value) => sum + value, 0) / values.length;
 }
 
-function deriveGoalRates(context: GoalResultModelContext): GoalRates | null {
+function deriveGoalRates(context: GoalResultModelContext, allowedAuthorities: ReadonlySet<ObservationAuthority>): GoalRates | null {
   const { homeTeamId, awayTeamId, kickoffAt, matchId } = context.match;
   const kickoffMs = Date.parse(kickoffAt);
   if (!Number.isFinite(kickoffMs) || !homeTeamId || !awayTeamId || homeTeamId === awayTeamId) {
@@ -48,8 +50,8 @@ function deriveGoalRates(context: GoalResultModelContext): GoalRates | null {
       observation.matchId.trim().length > 0 &&
       Number.isFinite(observedAt) &&
       observedAt < kickoffMs &&
-      (isEligibleGoalObservation(observation, homeTeamId) ||
-        isEligibleGoalObservation(observation, awayTeamId)) &&
+      (isEligibleGoalObservation(observation, homeTeamId, allowedAuthorities) ||
+        isEligibleGoalObservation(observation, awayTeamId, allowedAuthorities)) &&
       observation.sourceId.trim().length > 0 &&
       observation.evidenceId.trim().length > 0;
   });
@@ -155,13 +157,24 @@ function calculateProbability(
   return null;
 }
 
+export interface ExperimentalPoissonGoalsOptions {
+  /** Defaults to official-only; secondary is opt-in for diagnostic previews, never production forecasts. */
+  allowedAuthorities?: readonly ObservationAuthority[];
+}
+
 /**
  * An intentionally experimental independent-Poisson baseline.
  * It is useful for pipeline and backtest development, but must not be enabled
  * for production pricing until out-of-sample calibration is independently
  * demonstrated and the model's calibration status is explicitly upgraded.
  */
-export function createExperimentalPoissonGoalsModel(): GoalResultModel {
+export function createExperimentalPoissonGoalsModel(
+  options: ExperimentalPoissonGoalsOptions = {},
+): GoalResultModel {
+  const allowedAuthorities = new Set<ObservationAuthority>(options.allowedAuthorities ?? ["official"]);
+  if (allowedAuthorities.size === 0 || [...allowedAuthorities].some(value => value !== "official" && value !== "secondary")) {
+    throw new Error("At least one valid observation authority is required");
+  }
   return {
     modelId: "independent-poisson-goals",
     modelVersion: "1.0.0",
@@ -172,7 +185,7 @@ export function createExperimentalPoissonGoalsModel(): GoalResultModel {
       "total-goals-over-under",
     ],
     predict(context: GoalResultModelContext): GoalResultModelPrediction | null {
-      const rates = deriveGoalRates(context);
+      const rates = deriveGoalRates(context, allowedAuthorities);
       if (!rates) return null;
 
       const probability = calculateProbability(
@@ -188,7 +201,7 @@ export function createExperimentalPoissonGoalsModel(): GoalResultModel {
         confidence: "low",
         rationaleCodes: [
           "independent_poisson_baseline",
-          "last_five_to_ten_complete_official_team_goal_samples",
+          `last_five_to_ten_complete_${[...allowedAuthorities].join("_and_")}_team_goal_samples`,
         ],
         evidenceIds: rates.evidenceIds,
       };
