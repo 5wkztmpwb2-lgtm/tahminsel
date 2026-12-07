@@ -285,8 +285,8 @@ describe("Nesine official UI reference mappings",()=>{
    ["Uzatma Devrelerinin Sonucu","0","extra-time-result","X"],
    ["Seri Penaltı Atışlarını Hangi Takım Kazanır","Ev Sahibi","penalty-shootout-winner","home"],
    ["Seri Penaltı Atışlarını Hangi Takım Kazanır","Deplasman","penalty-shootout-winner","away"],
-   ["Hangi Takım Tur Atlar","Ev Sahibi Takım","which-team-advances","home"],
-   ["Hangi Takım Tur Atlar","Deplasman Takım","which-team-advances","away"],
+   ["Hangi Takım Tur Atlar","Ev Sahibi Takım","team-to-qualify","home"],
+   ["Hangi Takım Tur Atlar","Deplasman Takım","team-to-qualify","away"],
   ];
   for(const [market,selection,marketId,selectionId] of cases){
    expect(productionRegistry.resolve("nesine",market,selection)).toMatchObject({status:"matched",marketId,selectionId});
@@ -294,7 +294,7 @@ describe("Nesine official UI reference mappings",()=>{
  });
  
  it("marks every Taraf market in the app panel fully mapped and Nesine-verified",()=>{
-  const ids=["half-time-full-time","first-half-result","match-result","double-chance","which-team-advances","handicap-match-result","second-half-result","first-half-double-chance","second-half-double-chance","draw-no-bet","winning-margin","match-result-method","extra-time-result","penalty-shootout-winner"];
+  const ids=["half-time-full-time","first-half-result","match-result","double-chance","team-to-qualify","handicap-match-result","second-half-result","first-half-double-chance","second-half-double-chance","draw-no-bet","winning-margin","match-result-method","extra-time-result","penalty-shootout-winner"];
   const rows=getProductionMarketMappingReadiness(["nesine"]).filter(row=>ids.includes(row.marketId));
   expect(rows).toHaveLength(ids.length);
   expect(rows.filter(row=>row.status!=="ready").map(row=>({marketId:row.marketId,status:row.status,missing:row.missingSelectionIds,invalid:row.invalidMappingCount}))).toEqual([]);
