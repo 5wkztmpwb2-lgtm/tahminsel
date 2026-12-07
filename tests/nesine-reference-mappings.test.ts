@@ -108,7 +108,7 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","Beraberlikte İade","Ev Sahibi")).toMatchObject({status:"matched",marketId:"draw-no-bet",selectionId:"1"});
   expect(production.resolve("nesine","Maç Sonucu ve Karşılıklı Gol","0 & Yok")).toMatchObject({status:"matched",marketId:"match-result-and-btts",selectionId:"X-no"});
   const readiness=getProductionMarketMappingReadiness(["nesine"]);
-  for(const marketId of ["match-result","double-chance","first-half-result","second-half-result","half-time-full-time","first-half-result-and-btts","both-teams-to-score","first-half-btts","second-half-btts","home-team-scores-both-halves","away-team-scores-both-halves","first-second-half-btts-combination","total-goals-odd-even","first-half-score-odd-even","corner-odd-even","goal-method","first-goal-team"]) {
+  for(const marketId of ["match-result","double-chance","first-half-result","second-half-result","half-time-full-time","first-half-result-and-btts","both-teams-to-score","first-half-btts","second-half-btts","home-team-scores-both-halves","away-team-scores-both-halves","first-second-half-btts-combination","total-goals-odd-even","first-half-score-odd-even","corner-odd-even","goal-method","first-goal-team","first-half-double-chance","second-half-double-chance","draw-no-bet","match-result-and-btts"]) {
    expect(readiness.find(row=>row.marketId===marketId)?.status).toBe("ready");
   }
  });
