@@ -20,6 +20,12 @@ const nesineFootballRulesEvidence = [{
  sourceVersion:"İddaa Oyun Planı, Futbol",
  notes:"Nesine resmî futbol oyun planı: ilk/ikinci yarı/maç sonucu için Çifte Şans seçenekleri 1 veya 0, 0 veya 2, 1 veya 2 olarak tanımlanır; Beraberlikte İade maçın veya ilgili yarının beraber bitmesi halinde 1.00 oranla sonuçlanır. Ayrıca ilk yarı/maç sonucu, ilk gol, toplam gol, handikaplı maç sonucu ve korner/kart kurallarını tanımlar. Toplam kartta sarı=1, kırmızı veya çift sarıdan kırmızı=2; kullanılmayan korner sayılmaz, tekrar korner bir kez sayılır."
 }];
+const nesineGoalMethodEvidence = [{
+ bookmaker:"nesine" as const,
+ sourceUrl:"https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf",
+ checkedAt:"2026-12-07T04:50:00Z",
+ notes:"Resmî oyun planı Madde 24 (Golün Türü): belirtilen golün atılış şekli; Serbest Vuruş (korner dahil), Penaltı, Kendi Kalesine, Kafa, Şut veya Hiçbiri. Bu kaynak pazarın anlamını ve altı sonucunu doğrular; canlı bültendeki ham market etiketi ayrıca gözlenmeden üretim eşlemesi açılmaz."
+}];
 
 const iddaaMatchSpecialEvidence = [{
  bookmaker:"iddaa" as const,
@@ -276,8 +282,8 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"var-check",family:"var",labelTr:"VAR Kontrolü (kaynakça doğrulanacak)",verification:"unverified",selections:[]},
  {id:"var-review",family:"var",labelTr:"Hakem VAR Monitörüne Gider mi?",verification:"verified",timeScope:"regulation_90_plus_stoppage",evidence:iddaaVarMonitorEvidence,selections:selections([["yes","Evet"],["no","Hayır"]]).map(selection=>({...selection,verification:"verified" as const,evidence:iddaaVarMonitorEvidence}))},
  {id:"var-decision-changed",family:"var",labelTr:"VAR Sonrası Hakem Kararı Değişti (kaynakça doğrulanacak)",verification:"unverified",selections:[]},
- // No matching Nesine feed label has been observed; keep this market hidden until evidence exists.
- {id:"goal-method",family:"goal_method",timeScope:"regulation_90_plus_stoppage",labelTr:"Golün Atılış Şekli",verification:"unverified",evidence:[],selections:selections([["free-kick","Serbest Vuruş (korner dahil)"],["penalty","Penaltı"],["own-goal","Kendi Kalesine"],["header","Kafa"],["shot","Şut"],["none","Hiçbiri"]])},
+ // Rulebook semantics are verified; production stays closed until a live raw label is observed.
+ {id:"goal-method",family:"goal_method",timeScope:"regulation_90_plus_stoppage",labelTr:"Golün Atılış Şekli",verification:"verified",evidence:nesineGoalMethodEvidence,selections:selections([["free-kick","Serbest Vuruş (korner dahil)"],["penalty","Penaltı"],["own-goal","Kendi Kalesine"],["header","Kafa"],["shot","Şut"],["none","Hiçbiri"]]).map(selection=>({...selection,verification:"verified" as const,evidence:nesineGoalMethodEvidence}))},
  {id:"corner-odd-even",family:"odd_even",timeScope:"regulation_90_plus_stoppage",labelTr:"Korner Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["odd","Tek"],["even","Çift"]])},
  {id:"first-half-score-odd-even",family:"odd_even",timeScope:"first_half_plus_stoppage",labelTr:"İlk Yarı Toplam Gol Tek/Çift",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["odd","Tek"],["even","Çift"]])},
  {id:"total-goals-odd-even",family:"odd_even",timeScope:"regulation_90_plus_stoppage",labelTr:"Maç Geneli Toplam Gol Tek/Çift",verification:"verified",evidence:verifiedFootballEvidence,selections:verifiedFootballSelections([["odd","Tek"],["even","Çift"]])},
