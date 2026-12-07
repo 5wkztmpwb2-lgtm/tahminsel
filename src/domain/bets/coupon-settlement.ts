@@ -1,3 +1,5 @@
+import type { MarketSettlementResult } from "./market-settlement-dispatcher.js";
+
 export type CouponLegStatus = "won" | "lost" | "void" | "pending" | "unsupported";
 
 export interface CouponSettlementLeg {
@@ -18,6 +20,14 @@ export interface CouponSettlementBase {
 export type CouponSettlementInput =
   | (CouponSettlementBase & { mode: "single"; systemSizes?: never })
   | (CouponSettlementBase & { mode: "system"; systemSizes: readonly number[] });
+
+export interface CouponMarketSettlementLeg extends Omit<CouponSettlementLeg, "status"> {
+  settlement: Pick<MarketSettlementResult, "status">;
+}
+
+export type MarketCouponSettlementInput =
+  | (Omit<CouponSettlementBase, "legs"> & { legs: readonly CouponMarketSettlementLeg[]; mode: "single"; systemSizes?: never })
+  | (Omit<CouponSettlementBase, "legs"> & { legs: readonly CouponMarketSettlementLeg[]; mode: "system"; systemSizes: readonly number[] });
 
 export interface CouponSettlementColumn {
   legIds: string[];
@@ -145,4 +155,12 @@ export function settleCoupon(input: CouponSettlementInput): CouponSettlementResu
     columns: settledColumns,
     reason: "official_leg_results_and_fixed_odds_coupon_rules_evaluated",
   };
+}
+
+/** Bridges canonical market results directly into coupon-level settlement. */
+export function settleMarketCoupon(input: MarketCouponSettlementInput): CouponSettlementResult {
+  return settleCoupon({
+    ...input,
+    legs: input.legs.map(({ settlement, ...leg }) => ({ ...leg, status: settlement.status })),
+  } as CouponSettlementInput);
 }
