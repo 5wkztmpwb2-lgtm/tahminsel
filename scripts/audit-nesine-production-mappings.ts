@@ -108,7 +108,7 @@ for (const eventValue of events) {
     const parsedLine = lineValue === undefined || lineValue === null || lineValue === ""
       ? null
       : Number(String(lineValue).replace(",", "."));
-    const line = /^\\d+(?:[,.]\\d+)?\\s+Gol Alt\\/Üst$/i.test(rawMarketName) &&
+    const line = /^\d+(?:[,.]\d+)?\s+Gol Alt\/Üst$/i.test(rawMarketName) &&
       parsedLine !== null && Number.isFinite(parsedLine) && parsedLine > 0
       ? parsedLine
       : undefined;
