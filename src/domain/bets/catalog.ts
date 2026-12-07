@@ -146,7 +146,7 @@ const nesineGoalMarketRulesEvidence = [{
  bookmaker:"nesine" as const,
  sourceUrl:"https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf",
  checkedAt:"2026-12-07T07:15:00Z",
- notes:"Nesine resmî futbol oyun kuralları: Madde 11(5) ilk/son gol marketlerini; Madde 16 ilk ve sonraki golü; Madde 17 gol zaman aralıklarını ve ilave sürenin dahil, uzatmanın hariç tutulmasını; Madde 20 ilk/ikinci yarı X'inci golü; Madde 21 karşılıklı golü; Madde 22 maç/yarı/takım toplam gol Alt/Üst'ünü; Madde 43 yalnızca uzatma devrelerinde atılan toplam golü tanımlar. Her marketin zaman kapsamı katalogdaki timeScope ile sınırlandırılır."
+ notes:"Nesine resmî futbol oyun kuralları: Madde 11(5) ilk/son gol marketlerini; Madde 16 ilk ve sonraki golü; Madde 17 gol zaman aralıklarını ve ilave sürenin dahil, uzatmanın hariç tutulmasını; Madde 20 ilk/ikinci yarı X'inci golü; Madde 21 karşılıklı golü; Madde 22 maç/yarı/takım toplam gol Alt/Üst'ünü; Madde 43 yalnızca uzatma devrelerinde atılan toplam golü tanımlar; seri penaltı atışları bu toplama dahil değildir. Her marketin zaman kapsamı katalogdaki timeScope ile sınırlandırılır."
 }];
 const nesineBothHalvesOutcomeLabelsEvidence = [{
  bookmaker:"nesine" as const,
