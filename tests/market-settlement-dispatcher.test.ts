@@ -114,4 +114,35 @@ describe("canonical market settlement dispatcher", () => {
     expect(result).toMatchObject({ status: "unsupported", reason: "selection_id_not_in_canonical_market_contract" });
   });
 
+
+  it("routes match-level player event markets through yes/no selections", () => {
+    const player: PlayerMarketSettlementInput = {
+      matchId: "match-player-1", marketId: "halftime-substitution", playerId: "__match__",
+      homeTeamId: "home", awayTeamId: "away", playerTeamId: "home", matchStatus: "finished",
+      substitutionsComplete: true,
+      substitutions: [{
+        id: "half-time-sub-1", teamId: "home", minute: 45, sequence: 1, phase: "half_time",
+        playerOffIds: ["h1"], playerOnIds: ["h2"],
+      }],
+      evidence: { matchId: "match-player-1", authority: "official", sourceId: "official-player-feed",
+        evidenceId: "player-event-proof-1", checkedAt: "2026-12-08T18:00:00Z" },
+    };
+    const yes = settleCanonicalMarketSelection({ marketId: "halftime-substitution", selectionId: "yes", player });
+    const no = settleCanonicalMarketSelection({ marketId: "halftime-substitution", selectionId: "no", player });
+    expect(yes.status).toBe("won");
+    expect(no.status).toBe("lost");
+  });
+
+  it("rejects a match-level player market without its explicit yes/no outcome", () => {
+    const player: PlayerMarketSettlementInput = {
+      matchId: "match-player-1", marketId: "halftime-substitution", playerId: "__match__",
+      homeTeamId: "home", awayTeamId: "away", playerTeamId: "home", matchStatus: "finished",
+      substitutionsComplete: true, substitutions: [],
+      evidence: { matchId: "match-player-1", authority: "official", sourceId: "official-player-feed",
+        evidenceId: "player-event-proof-2", checkedAt: "2026-12-08T18:00:00Z" },
+    };
+    const result = settleCanonicalMarketSelection({ marketId: "halftime-substitution", selectionId: "player-7", player });
+    expect(result).toMatchObject({ status: "unsupported", reason: "player_selection_identity_mismatch" });
+  });
+
 });
