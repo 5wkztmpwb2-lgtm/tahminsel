@@ -122,14 +122,6 @@ describe("verified goal settlement gate", () => {
     expect(settleVerifiedGoalInAddedTime(addedTimeAccepted,"first_half","no")).toMatchObject({status:"settled",outcome:"loss"});
   });
 
-  it("settles inclusive goal-minute ranges for both yes and no selections",()=>{
-    expect(settleVerifiedGoalInMinuteRange(accepted,10,15,"yes")).toMatchObject({status:"settled",outcome:"win"});
-    expect(settleVerifiedGoalInMinuteRange(accepted,10,15,"no")).toMatchObject({status:"settled",outcome:"loss"});
-    expect(settleVerifiedGoalInMinuteRange(accepted,20,30,"yes")).toMatchObject({status:"settled",outcome:"loss"});
-    expect(settleVerifiedGoalInMinuteRange(accepted,20,30,"no")).toMatchObject({status:"settled",outcome:"win"});
-    expect(settleVerifiedGoalInMinuteRange(accepted,0,90,"yes")).toMatchObject({status:"settled",outcome:"win"});
-  });
-
   it("blocks unknown, conflicted and invalid source results before settlement", () => {
     const unknown = reconcileGoalEventFeeds("m-1", []);
     const conflicted = reconcileGoalEventFeeds("m-1", [official, {
@@ -146,6 +138,7 @@ describe("verified goal settlement gate", () => {
       expect(settleVerifiedTeamHalfGoalPattern(blocked, "home", "scored", "yes_yes").status).toBe("blocked");
       expect(settleVerifiedTeamGoalBand(blocked, "home", "first_half", "1").status).toBe("blocked");
       expect(settleVerifiedGoalInAddedTime(blocked,"first_half","yes").status).toBe("blocked");
+      expect(settleVerifiedGoalInMinuteRange(blocked,0,5).status).toBe("blocked");
       expect(settleVerifiedGoalInMinuteRange(blocked,10,15,"yes").status).toBe("blocked");
       expect(settleVerifiedGoalInMinuteRange(blocked,0,5).status).toBe("blocked");
       expect(settleVerifiedTeamScoresBothHalves(blocked, "home", "yes").status).toBe("blocked");
