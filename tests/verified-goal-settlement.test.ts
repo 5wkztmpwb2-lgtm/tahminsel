@@ -96,6 +96,7 @@ describe("verified goal settlement gate", () => {
       expect(settleVerifiedTeamCleanSheet(blocked, "home", "full_time", "yes").status).toBe("blocked");
       expect(settleVerifiedTeamHalfGoalPattern(blocked, "home", "scored", "yes_yes").status).toBe("blocked");
       expect(settleVerifiedTeamGoalBand(blocked, "home", "first_half", "1").status).toBe("blocked");
+      expect(settleVerifiedTeamScoresBothHalves(blocked, "home", "yes").status).toBe("blocked");
       expect(settleVerifiedTeamHalfGoalPattern(blocked,"home","scored","yes_no").status).toBe("blocked");
       expect(settleVerifiedTeamGoalBand(blocked,"home","first_half","1").status).toBe("blocked");
     }
