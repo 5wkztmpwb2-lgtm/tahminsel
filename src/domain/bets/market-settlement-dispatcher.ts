@@ -280,6 +280,10 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
 
   const expectedMetric = statMetricForMarket(request.marketId);
   if (expectedMetric && request.statistics) {
+    if (request.statistics.status !== "accepted") {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: request.statistics.reason, ...(request.statistics.status === "conflicted" ? { sourceIds: request.statistics.sourceIds } : {}) };
+    }
     const expectedPeriod = request.marketId.includes("first-half") ? "first_half"
       : request.marketId.includes("second-half") ? "second_half" : "full_time";
     if (request.statistics.metric !== expectedMetric || request.line === undefined ||
