@@ -300,7 +300,7 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
     if (market.timeScope !== undefined && !["regulation_90_plus_stoppage", "first_half_plus_stoppage", "second_half_plus_stoppage", "first_half_added_time_only", "second_half_added_time_only", "half_time_interval_only", "remaining_match_only", "pre_match_only", "regulation_plus_extra_time", "extra_time_only", "regulation_plus_extra_time_and_shootout"].includes(market.timeScope)) {
       issues.push({ code: "invalid_time_scope", marketId, message: "Market time scope is unsupported" });
     }
-    if (market.settlementPolicy !== undefined && market.settlementPolicy !== "iddaa_card_count" && market.settlementPolicy !== "nesine_card_count") {
+    if (market.settlementPolicy !== undefined && market.settlementPolicy !== "iddaa_card_count" && market.settlementPolicy !== "nesine_card_count" && market.settlementPolicy !== "source_card_count") {
       issues.push({ code: "invalid_settlement_policy", marketId, message: "Market settlement policy is unsupported" });
     }
     if (market.linePolicy !== undefined && market.linePolicy !== "european_half" && market.linePolicy !== "european_handicap") {
