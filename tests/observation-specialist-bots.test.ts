@@ -489,4 +489,24 @@ describe("match statistics bot", () => {
     expect(predict).toHaveBeenCalledTimes(4);
   });
 
+  it("routes verified Nesine match-total saves, throw-ins and completed passes with exact thresholds",()=>{
+    const selections=[
+      {marketId:"total-goalkeeper-saves",selectionId:"at-least",threshold:5,marketLabelTr:"Karşılaşma Toplam Kaleci Kurtarışı",selectionLabelTr:"En az 5",semanticVersion:"1",period:"full_time" as const},
+      {marketId:"total-throw-ins",selectionId:"at-least",threshold:20,marketLabelTr:"Maç Geneli Toplam Taç Atışı",selectionLabelTr:"En az 20",semanticVersion:"1",period:"full_time" as const},
+      {marketId:"total-passes-completed",selectionId:"at-least",threshold:500,marketLabelTr:"Karşılaşmada En Az İsabetli Pas",selectionLabelTr:"En az 500",semanticVersion:"1",period:"full_time" as const},
+    ];
+    issueTestSelections(selections);
+    const metricByMarket=[["goalkeeper_saves","saves"],["throw_ins","throwins"],["passes_completed","passes"]];
+    const observations=metricByMarket.flatMap(([metric,prefix])=>["home","away"].map((subjectId,side)=>({
+      ...base.observations[0]!,observationId:prefix+"-"+subjectId,subjectId,metric,
+      metricDefinitionId:metric+"-v1",value:side===0?6:7,unit:"count",period:"full_time" as const,
+      evidenceId:prefix+"-"+subjectId+"-e",
+    })));
+    const predict=vi.fn(({observations:rows})=>({probability:0.56,confidence:"medium" as const,rationaleCodes:["verified_match_stat_history"],evidenceIds:[rows[0]!.evidenceId]}));
+    const result=runMatchStatisticsBot({...base,selections,observations},{generatedAt:"2026-12-04T12:00:00Z",model:{...model,supportedMarketIds:selections.map(x=>x.marketId),predict}});
+    expect(result.forecasts.map(x=>[x.marketId,x.threshold])).toEqual(selections.map(x=>[x.marketId,x.threshold]));
+    expect(result.forecasts.every(x=>x.status==="priced")).toBe(true);
+    expect(predict).toHaveBeenCalledTimes(3);
+  });
+
 });
