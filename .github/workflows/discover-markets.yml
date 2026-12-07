@@ -1,4 +1,4 @@
-name: Tahminsel BSD Oran ve Pazar Güncelleme
+name: Tahminsel Diğer Sağlayıcı Pazar ve Oran Güncelleme
 
 # Otomatik oran güncellemeleri ana 15 dakikalık veri hattında çalışır.
 # Bu iş akışı yalnızca gerektiğinde elle test/onarım için tutulur.
@@ -28,16 +28,8 @@ jobs:
         with:
           node-version: 20
 
-      - name: BSD fikstürlerini ve etkinlik kimliklerini eşleştir
-        run: node scripts/merge-bsd-fixtures.js
-        env:
-          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
       - name: Nesine gerçek futbol bahis pazarlarını ve oranlarını çek
         run: node scripts/nesine-market-odds.js
-      - name: BSD gerçek oranlarını ve pazarları çek
-        run: node scripts/bsd-market-odds.js
-        env:
-          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
       - name: iddaa.com tüm futbol pazarlarını ve bahis seçeneklerini çek
         run: node scripts/iddaa-market-odds.js
       - name: Bilyoner futbol bahis pazarlarını ve oranlarını çek
@@ -58,7 +50,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Yeni oran veya pazar verisi yok."
           else
-            git commit -m "BSD gerçek bahis oranlarını güncelle"
+            git commit -m "Diğer sağlayıcı pazar ve oranlarını güncelle"
             for attempt in 1 2 3; do
               git pull --rebase origin main
               if git push; then exit 0; fi

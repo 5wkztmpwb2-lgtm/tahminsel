@@ -6,7 +6,7 @@ const path = require("node:path");
 const ROOT = path.join(process.cwd(), "data");
 const PROVIDERS = [
   { key: "nesine", label: "Nesine", source: "Nesine", env: "NESINE_OUTCOME", summary: "nesine" },
-  { key: "bsd", label: "BSD", source: "BSD", env: "BSD_OUTCOME", summary: "bsd" }
+  { key: "bsd", label: "BSD", source: "BSD", env: "BSD_OUTCOME", summary: "bsd", enabled: false }
 ];
 
 function readJson(file, fallback = {}) {
