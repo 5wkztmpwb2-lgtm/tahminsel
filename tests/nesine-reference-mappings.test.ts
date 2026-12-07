@@ -121,6 +121,15 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","Ev Sahibi 0,5 Gol Alt/Üst","Alt",0.5)).toMatchObject({status:"matched",marketId:"home-full_time-goals-over-under",selectionId:"under",line:0.5});
   expect(production.resolve("nesine","Deplasman 0,5 Gol Alt/Üst","Üst",0.5)).toMatchObject({status:"matched",marketId:"away-full_time-goals-over-under",selectionId:"over",line:0.5});
   expect(production.resolve("nesine","Deplasman 0,5 Gol Alt/Üst","Alt",0.5)).toMatchObject({status:"matched",marketId:"away-full_time-goals-over-under",selectionId:"under",line:0.5});
+  expect(production.resolve("nesine","Ev Sahibi 1,5 Gol Alt/Üst","Üst",1.5)).toMatchObject({status:"matched",marketId:"home-full_time-goals-over-under",selectionId:"over",line:1.5});
+  expect(production.resolve("nesine","Ev Sahibi 1,5 Gol Alt/Üst","Alt",1.5)).toMatchObject({status:"matched",marketId:"home-full_time-goals-over-under",selectionId:"under",line:1.5});
+  expect(production.resolve("nesine","Ev Sahibi 2,5 Gol Alt/Üst","Üst",2.5)).toMatchObject({status:"matched",marketId:"home-full_time-goals-over-under",selectionId:"over",line:2.5});
+  expect(production.resolve("nesine","Ev Sahibi 2,5 Gol Alt/Üst","Alt",2.5)).toMatchObject({status:"matched",marketId:"home-full_time-goals-over-under",selectionId:"under",line:2.5});
+  expect(production.resolve("nesine","Deplasman 1,5 Gol Alt/Üst","Üst",1.5)).toMatchObject({status:"matched",marketId:"away-full_time-goals-over-under",selectionId:"over",line:1.5});
+  expect(production.resolve("nesine","Deplasman 1,5 Gol Alt/Üst","Alt",1.5)).toMatchObject({status:"matched",marketId:"away-full_time-goals-over-under",selectionId:"under",line:1.5});
+  expect(production.resolve("nesine","Deplasman 2,5 Gol Alt/Üst","Üst",2.5)).toMatchObject({status:"matched",marketId:"away-full_time-goals-over-under",selectionId:"over",line:2.5});
+  expect(production.resolve("nesine","Deplasman 2,5 Gol Alt/Üst","Alt",2.5)).toMatchObject({status:"matched",marketId:"away-full_time-goals-over-under",selectionId:"under",line:2.5});
+  expect(production.resolve("nesine","Ev Sahibi 1,5 Gol Alt/Üst","Üst",1.75).status).toBe("unknown");
   expect(production.resolve("nesine","2.5 Gol Alt / Üst","Alt",2.5)).toMatchObject({status:"matched",marketId:"total-goals-over-under",selectionId:"under",line:2.5});
   expect(production.resolve("nesine","3.5 Gol Alt / Üst","Üst",3.5)).toMatchObject({status:"matched",marketId:"total-goals-over-under",selectionId:"over",line:3.5});
   expect(production.resolve("nesine","2.5 Gol Alt / Üst","Alt").status).toBe("unknown");
