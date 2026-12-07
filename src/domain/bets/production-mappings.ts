@@ -256,6 +256,15 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("İlk Yarı/Maç Sonucu", "0/0", "half-time-full-time", "X-X"),
   nesineMapping("İlk Yarı/Maç Sonucu", "0/2", "half-time-full-time", "X-2"),
   nesineMapping("İlk Yarı/Maç Sonucu", "2/0", "half-time-full-time", "2-X"),
+
+  // The official Nesine category label is published without a trailing question mark.
+  nesineMapping("Hangi Takım Kaç Farkla Kazanır", "Ev. 3+", "winning-margin", "home-3-plus"),
+  nesineMapping("Hangi Takım Kaç Farkla Kazanır", "Ev. 2", "winning-margin", "home-2"),
+  nesineMapping("Hangi Takım Kaç Farkla Kazanır", "Ev. 1", "winning-margin", "home-1"),
+  nesineMapping("Hangi Takım Kaç Farkla Kazanır", "0", "winning-margin", "X"),
+  nesineMapping("Hangi Takım Kaç Farkla Kazanır", "Dep. 1", "winning-margin", "away-1"),
+  nesineMapping("Hangi Takım Kaç Farkla Kazanır", "Dep. 2", "winning-margin", "away-2"),
+  nesineMapping("Hangi Takım Kaç Farkla Kazanır", "Dep. 3+", "winning-margin", "away-3-plus"),
 ];
 
 export function createProductionBettingMappingRegistry(): BettingMappingRegistry {
