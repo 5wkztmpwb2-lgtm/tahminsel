@@ -97,6 +97,17 @@ function periodMatches(selectionPeriod: string, observationPeriod: string): bool
   return observationPeriod === "full_time" || observationPeriod === "match";
 }
 
+function cardSubjectMatches(
+  item: ExpertDataObservation,
+  match: SharedExpertBotInput["match"],
+  side: "home" | "away",
+): boolean {
+  const expectedSubjectIds = side === "home"
+    ? new Set(["h", match.homeTeamId])
+    : new Set(["a", match.awayTeamId]);
+  return item.teamSide === side && expectedSubjectIds.has(item.subjectId);
+}
+
 function runObservationBot(
   input: SharedExpertBotInput,
   options: ObservationBotOptions,
@@ -159,9 +170,8 @@ function runObservationBot(
       const cardScopeMatches = !cardRule
         ? item.subjectId === input.match.homeTeamId || item.subjectId === input.match.awayTeamId
         : cardRule.scope === "paired"
-          ? (item.teamSide === "home" || item.teamSide === "away") && item.subjectId.trim().length > 0
-          : item.subjectId === (cardRule.teamId === "home" ? input.match.homeTeamId : input.match.awayTeamId) &&
-            (item.teamSide === "home" || item.teamSide === "away");
+          ? cardSubjectMatches(item, input.match, "home") || cardSubjectMatches(item, input.match, "away")
+          : cardSubjectMatches(item, input.match, cardRule.teamId);
       return item.matchId !== input.match.matchId && item.matchId.trim().length > 0 &&
         cardScopeMatches && item.metric === expectedMetric && periodMatches(selection.period, item.period) &&
         (!cardRule || (item.metricDefinitionId === cardRule.metricDefinitionId && item.unit === cardRule.unit)) &&
@@ -191,11 +201,15 @@ function runObservationBot(
         byHistoricalMatch.set(item.matchId, rows);
       }
       acceptedObservations = [...byHistoricalMatch.values()].flatMap((rows) => {
-        if (cardRule.scope === "team") return rows.length === 1 ? rows : [];
-        const homeRows = rows.filter((item) => item.teamSide === "home");
-        const awayRows = rows.filter((item) => item.teamSide === "away");
+        if (cardRule.scope === "team") {
+          return rows.length === 1 && cardSubjectMatches(rows[0]!, input.match, cardRule.teamId)
+            ? rows : [];
+        }
+        const homeRows = rows.filter((item) => cardSubjectMatches(item, input.match, "home"));
+        const awayRows = rows.filter((item) => cardSubjectMatches(item, input.match, "away"));
         if (rows.length !== 2 || homeRows.length !== 1 || awayRows.length !== 1 ||
-            homeRows[0]!.subjectId === awayRows[0]!.subjectId) return [];
+            homeRows[0]!.sourceId !== awayRows[0]!.sourceId ||
+            homeRows[0]!.observedAt !== awayRows[0]!.observedAt) return [];
         return rows;
       });
     }
