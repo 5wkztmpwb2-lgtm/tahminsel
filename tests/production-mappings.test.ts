@@ -23,6 +23,12 @@ describe("production bookmaker mapping registry", () => {
       });
     expect(createProductionBettingMappingRegistry()
       .resolve("nesine", "Maç Sonucu", "Beraberlik").status).toBe("unknown");
+    expect(createProductionBettingMappingRegistry()
+      .resolve("nesine", "Maç Sonucu", "2").status).toBe("unknown");
+    expect(createProductionBettingMappingRegistry()
+      .resolve("nesine", "Maç Sonucu", "MS 2")).toMatchObject({
+        status: "matched", marketId: "match-result", selectionId: "2",
+      });
     for (const [market, selection] of [
       ["İki Yarı da 1,5 Alt", "1"], ["İki Yarı da 1,5 Alt", "2"],
       ["İki Yarı da 1,5 Üst", "1"], ["İki Yarı da 1,5 Üst", "2"],
