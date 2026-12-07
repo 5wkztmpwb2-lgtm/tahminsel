@@ -43,18 +43,21 @@ function buildMarketGroupIndex(filterData) {
 }
 
 function marketGroupName(group) {
-  for (const value of [group?.ctitle, group?.title, group?.name, group?.marketName, group?.label]) {
+  // The provider's title is the displayed label; ctitle is only its broad category.
+  for (const value of [group?.title, group?.name, group?.marketName, group?.label, group?.ctitle]) {
     if (typeof value === "string" && value.trim()) return value.trim();
   }
   return null;
 }
 
 function resolveMarketGroup(market, groups) {
+  // MTID is the outcome-group key in the live Nesine filter feed. Resolve it
+  // before MST, which is a different market-type identifier and can collide.
   const ids = [
-    market?.MST, market?.MTID, market?.MT, market?.MSTID, market?.GROUPID,
-    market?.GROUP_ID, market?.MKTID, market?.NO, market?.ID,
-    market?.MARKETID, market?.MARKET_ID, market?.OGID, market?.OUTCOMEGROUPID,
-    market?.OUTCOME_GROUP_ID
+    market?.MTID, market?.MSTID, market?.GROUPID, market?.GROUP_ID,
+    market?.MKTID, market?.OUTCOME_GROUP_ID, market?.OUTCOME_GROUP_ID,
+    market?.MST, market?.MT, market?.NO, market?.ID,
+    market?.MARKETID, market?.MARKET_ID, market?.OGID, market?.OUTCOMEGROUPID
   ];
   for (const id of ids) {
     if (id !== undefined && id !== null && groups.has(String(id))) return groups.get(String(id));
@@ -95,7 +98,7 @@ for (const event of events) {
     : Array.isArray(event?.MSA) ? event.MSA : [];
 
   for (const market of sourceMarkets) {
-    const providerMarketId = positiveText(market?.MST ?? market?.MTID ?? market?.MT ?? market?.NO ?? market?.ID);
+    const providerMarketId = positiveText(market?.MTID ?? market?.MSTID ?? market?.GROUPID ?? market?.GROUP_ID ?? market?.MST ?? market?.MT ?? market?.NO ?? market?.ID);
     const selections = Array.isArray(market?.OCA) ? market.OCA : [];
     if (!providerMarketId || selections.length === 0) continue;
 
@@ -120,6 +123,9 @@ for (const event of events) {
     if (!row) {
       row = {
         providerMarketId,
+        providerMarketTypeId: positiveText(market?.MST),
+        providerMarketNo: positiveText(market?.NO),
+        providerMarketRecordId: positiveText(market?.ID),
         rawMarketName,
         line: lineText,
         period,
@@ -144,6 +150,9 @@ for (const event of events) {
 const markets = [...collected.values()]
   .map(row => ({
     providerMarketId: row.providerMarketId,
+    providerMarketTypeId: row.providerMarketTypeId,
+    providerMarketNo: row.providerMarketNo,
+    providerMarketRecordId: row.providerMarketRecordId,
     rawMarketName: row.rawMarketName,
     line: row.line,
     period: row.period,
@@ -170,6 +179,7 @@ const report = {
   eventMarketRows,
   uniqueMarketVariants: markets.length,
   uniqueProviderMarketIds: new Set(markets.map(row => row.providerMarketId)).size,
+  uniqueProviderMarketTypeIds: new Set(markets.map(row => row.providerMarketTypeId).filter(Boolean)).size,
   markets
 };
 
