@@ -108,8 +108,9 @@ for (const eventValue of events) {
     const parsedLine = lineValue === undefined || lineValue === null || lineValue === ""
       ? null
       : Number(String(lineValue).replace(",", "."));
-    const line = /^\d+(?:[,.]\d+)?\s+Gol Alt\/Üst$/i.test(rawMarketName) &&
-      parsedLine !== null && Number.isFinite(parsedLine) && parsedLine > 0
+    const hasExplicitGoalLine = rawMarketName.endsWith(" Gol Alt/Üst") &&
+      rawMarketName.charCodeAt(0) >= 48 && rawMarketName.charCodeAt(0) <= 57;
+    const line = hasExplicitGoalLine && parsedLine !== null && Number.isFinite(parsedLine) && parsedLine > 0
       ? parsedLine
       : undefined;
 
