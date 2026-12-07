@@ -349,7 +349,7 @@ describe("official player market settlement", () => {
       penalties: [
         {
           id: "penalty-home", awardedToPlayerId: "attacker-away", goalkeeperId: "keeper-home",
-          takenByPlayerId: "attacker-away", minute: 90, sequence: 1, period: "second_half", converted: true,
+          takenByPlayerId: "attacker-away", minute: 120, sequence: 1, period: "penalty_shootout", converted: true,
         },
         {
           id: "penalty-shootout-away", awardedToPlayerId: "attacker-home", goalkeeperId: "keeper-away",
@@ -467,6 +467,29 @@ describe("official player market settlement", () => {
       penaltiesComplete: false,
     });
     expect(result).toMatchObject({ status: "pending", reason: "complete_official_penalty_events_missing" });
+  });
+
+
+  it("does not count a regulation penalty as a goalkeeper shootout encounter", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "goalkeepers-face-penalty",
+      playerId: "__match__",
+      homeGoalkeeperId: "keeper-home",
+      awayGoalkeeperId: "keeper-away",
+      penaltiesComplete: true,
+      penalties: [
+        {
+          id: "reg-penalty-home", awardedToPlayerId: "attacker-away", goalkeeperId: "keeper-home",
+          takenByPlayerId: "attacker-away", minute: 90, sequence: 1, period: "second_half", converted: true,
+        },
+        {
+          id: "shootout-penalty-away", awardedToPlayerId: "attacker-home", goalkeeperId: "keeper-away",
+          takenByPlayerId: "attacker-home", minute: 120, sequence: 2, period: "penalty_shootout", converted: false,
+        },
+      ],
+    });
+    expect(result).toMatchObject({ status: "lost", observedValue: 1 });
   });
 
 });
