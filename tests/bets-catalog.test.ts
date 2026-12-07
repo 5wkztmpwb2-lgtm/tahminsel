@@ -521,6 +521,19 @@ describe("canonical betting vocabulary",()=>{
    expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(false);
   }
  });
+ it("keeps second-half team-goal Alt/Üst lines structurally defined but unverified",()=>{
+  for(const id of ["home-second_half-goals-over-under","away-second_half-goals-over-under"]){
+    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+    expect(market.verification).toBe("unverified");
+    expect(market.timeScope).toBe("second_half_plus_stoppage");
+    expect(market.linePolicy).toBe("european_half");
+    expect(market.selectionModel).toBe("over_under_line");
+    expect(market.selections).toEqual([]);
+    expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["under","over"]);
+    expect(market.selectionTemplates?.every(x=>x.verification==="unverified")).toBe(true);
+    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
+  }
+ });
  it("uses exact official iddaa options for match-result method and extra-time markets",()=>{
   const cases=[
    ["match-result-method","mac-sonucuna-nasil-ulasilir-269"],
