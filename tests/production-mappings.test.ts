@@ -334,10 +334,6 @@ describe("production bookmaker mapping registry", () => {
       "away-full_time-clean-sheet",
       "red-card-occurs",
     ];
-    console.log("NESINE_READINESS_TARGETS", JSON.stringify(readinessTargets.map(marketId => ({
-      marketId,
-      row: readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId),
-    }))));
     for (const marketId of readinessTargets) {
       expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
         .toMatchObject({ catalogVerified: true, status: "ready" });
