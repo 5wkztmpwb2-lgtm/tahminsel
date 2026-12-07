@@ -208,7 +208,9 @@ export function hasVerifiedCatalogEvidence(
 
   // Legacy whole-market checks remain strict when no outcome is specified.
   if (selectionId === undefined) {
-    return market.verification === "verified" && canonicalSelections.every((selection) => {
+    // A market can be conflicted for one bookmaker yet fully verified for another.
+    // Whole-market readiness is therefore evaluated against this bookmaker's evidence.
+    return canonicalSelections.every((selection) => {
       if (selection.verification !== "verified" || !isEvidenceList(selection.evidence)) return false;
       const evidence = selection.evidence.filter((item: EvidenceRecord) => item.bookmaker === bookmaker);
       return evidence.length > 0 && evidence.every((item: EvidenceRecord) =>
