@@ -298,6 +298,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market.selections.map(x=>x.id)).toEqual(["under","over"]);
    expect(market.selections.every(x=>x.verification==="verified" && x.evidence.some(e=>e.bookmaker==="iddaa"))).toBe(true);
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+   if(id==="total-cards-over-under")expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
   }
  });
  it("keeps unverified conceded-in-both-halves combinations hidden without source selections",()=>{
@@ -365,6 +366,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market.selections.map(x=>x.id)).toEqual(["under","over"]);
    expect(market.evidence?.some(e=>e.sourceUrl.includes(urlPart))).toBe(true);
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
   }
  });
  it("declares European half-line policy for verified total goals Alt/Üst",()=>{
