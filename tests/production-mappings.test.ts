@@ -7,26 +7,28 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("does not promote test fixtures or guessed labels into production", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toEqual([]);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.length).toBeGreaterThan(0);
+    expect(createProductionBettingMappingRegistry()
+      .resolve("nesine", "Maç Sonucu", "0")).toMatchObject({status:"matched",marketId:"match-result",selectionId:"X"});
     expect(createProductionBettingMappingRegistry()
       .resolve("iddaa", "İlk Yarı / Maç Sonucu", "1/0").status).toBe("unknown");
   });
 
-  it("keeps Nesine rulebook markets catalog-verified but unmapped until raw labels are captured",()=>{
+  it("activates only exact Nesine mappings while keeping other bookmakers isolated",()=>{
     const readiness=getProductionMarketMappingReadiness(["nesine","iddaa"]);
-    expect(readiness.find(row=>row.bookmaker==="nesine" && row.marketId==="match-result")).toMatchObject({catalogVerified:true,status:"missing",mappedSelectionIds:[]});
+    expect(readiness.find(row=>row.bookmaker==="nesine" && row.marketId==="match-result")).toMatchObject({catalogVerified:true,status:"ready",mappedSelectionIds:["1","2","X"]});
     expect(readiness.find(row=>row.bookmaker==="iddaa" && row.marketId==="match-result")).toMatchObject({catalogVerified:true,status:"missing",mappedSelectionIds:[]});
-    expect(readiness.find(row=>row.bookmaker==="nesine" && row.marketId==="goal-method")).toMatchObject({catalogVerified:true,status:"missing"});
+    expect(readiness.find(row=>row.bookmaker==="nesine" && row.marketId==="goal-method")).toMatchObject({catalogVerified:true,status:"ready"});
   });
-  it("keeps verified dynamic line semantics unmapped until exact Nesine labels are promoted",()=>{
-    expect(getProductionMarketMappingReadiness(["nesine"]).find(row=>row.marketId==="total-goals-over-under")).toMatchObject({catalogVerified:true,status:"missing",requiredSelectionIds:["over","under"],mappedSelectionIds:[]});
+  it("activates dynamic goal and corner lines only for their exact verified source labels",()=>{
+    expect(getProductionMarketMappingReadiness(["nesine"]).find(row=>row.marketId==="total-goals-over-under")).toMatchObject({catalogVerified:true,status:"ready",requiredSelectionIds:["over","under"],mappedSelectionIds:["over","under"]});
   });
   it("reports verified market definitions separately from missing raw source mappings", () => {
     const readiness = getProductionMarketMappingReadiness(["nesine", "iddaa", "bilyoner"]);
     for (const bookmaker of ["nesine", "iddaa", "bilyoner"] as const) {
       expect(readiness.find((row) =>
         row.bookmaker === bookmaker && row.marketId === "half-time-full-time",
-      )).toMatchObject({ catalogVerified: true, status: "missing" });
+      )).toMatchObject({ catalogVerified: true, status: bookmaker==="nesine" ? "ready" : "missing" });
     }
   });
 
