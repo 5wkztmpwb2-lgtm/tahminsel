@@ -111,8 +111,6 @@ export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
   row("Korner Sayısı Alt / Üst", "Üst", "total-corners-over-under", "over"),
   row("İlk Yarı Korner Sayısı Alt / Üst", "Alt", "first-half-corners-over-under", "under"),
   row("İlk Yarı Korner Sayısı Alt / Üst", "Üst", "first-half-corners-over-under", "over"),
-  row("İkinci Yarı Korner Sayısı Alt / Üst", "Alt", "second-half-corners-over-under", "under"),
-  row("İkinci Yarı Korner Sayısı Alt / Üst", "Üst", "second-half-corners-over-under", "over"),
   row("İlk Yarı Toplam Gol Alt / Üst", "Alt", "first-half-goals-over-under", "under"),
   row("İlk Yarı Toplam Gol Alt / Üst", "Üst", "first-half-goals-over-under", "over"),
   row("Maç Sonucu ve Alt / Üst", "1 & Alt", "match-result-and-total-goals", "1-under"),
