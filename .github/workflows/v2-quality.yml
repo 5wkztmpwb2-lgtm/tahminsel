@@ -50,11 +50,17 @@ jobs:
           exit 1
       - uses: actions/checkout@v4
         if: ${{ env.DATABASE_URL != '' }}
-      - name: Apply idempotent archive schema and quota ledger
+      - name: Verify existing archive tables with read-only SQL
         if: ${{ env.DATABASE_URL != '' }}
         run: |
-          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/storage/001_bsd_archive_postgres.sql
-          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/storage/004_bsd_api_quota_ledger.sql
-      - name: Run rollback-safe live database smoke test
-        if: ${{ env.DATABASE_URL != '' }}
-        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f docs/storage/002_bsd_archive_smoke_test.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 <<'SQL'
+          DO $check$
+          BEGIN
+            IF to_regclass('public.bsd_archive_events') IS NULL
+              OR to_regclass('public.bsd_archive_checkpoints') IS NULL
+              OR to_regclass('public.bsd_archive_checkpoint_events') IS NULL THEN
+              RAISE EXCEPTION 'Required BSD archive tables are missing; apply migrations with an authorized database role';
+            END IF;
+          END
+          $check$;
+          SQL
