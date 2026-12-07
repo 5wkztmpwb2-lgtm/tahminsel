@@ -222,6 +222,28 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Uzatma Devrelerinin Sonucu", "2", "extra-time-result", "2"),
   nesineMapping("Seri Penaltı Atışlarını Hangi Takım Kazanır", "Ev Sahibi", "penalty-shootout-winner", "home"),
   nesineMapping("Seri Penaltı Atışlarını Hangi Takım Kazanır", "Deplasman", "penalty-shootout-winner", "away"),
+
+  // Draw aliases: Nesine may expose the draw as either 0 or X.
+  nesineMapping("Maç Sonucu", "1", "match-result", "1"),
+  nesineMapping("Maç Sonucu", "X", "match-result", "X"),
+  nesineMapping("Maç Sonucu", "0", "match-result", "X"),
+  nesineMapping("1. Yarı Sonucu", "1.Y 0", "first-half-result", "X"),
+  nesineMapping("1. Yarı Sonucu", "0", "first-half-result", "X"),
+  nesineMapping("İlk Yarı Sonucu", "1", "first-half-result", "1"),
+  nesineMapping("İlk Yarı Sonucu", "0", "first-half-result", "X"),
+  nesineMapping("İlk Yarı Sonucu", "X", "first-half-result", "X"),
+  nesineMapping("İlk Yarı Sonucu", "2", "first-half-result", "2"),
+  nesineMapping("2. Yarı Sonucu", "2.Y 0", "second-half-result", "X"),
+  nesineMapping("2. Yarı Sonucu", "2.Y 1", "second-half-result", "1"),
+  nesineMapping("2. Yarı Sonucu", "2.Y X", "second-half-result", "X"),
+  nesineMapping("2. Yarı Sonucu", "2.Y 2", "second-half-result", "2"),
+  nesineMapping("Çifte Şans", "1-0", "double-chance", "1x"),
+  nesineMapping("Çifte Şans", "0-2", "double-chance", "x2"),
+  nesineMapping("İlk Yarı / Maç Sonucu", "1/0", "half-time-full-time", "1-X"),
+  nesineMapping("İlk Yarı / Maç Sonucu", "0/1", "half-time-full-time", "X-1"),
+  nesineMapping("İlk Yarı / Maç Sonucu", "0/0", "half-time-full-time", "X-X"),
+  nesineMapping("İlk Yarı / Maç Sonucu", "0/2", "half-time-full-time", "X-2"),
+  nesineMapping("İlk Yarı / Maç Sonucu", "2/0", "half-time-full-time", "2-X"),
 ];
 
 export function createProductionBettingMappingRegistry(): BettingMappingRegistry {
