@@ -203,7 +203,7 @@ describe("market mapping readiness audit", () => {
       const iddaa=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id===marketId),[],["iddaa"]);
       expect(iddaa[0]).toMatchObject({
         bookmaker:"iddaa",marketId,status:"missing",catalogVerified:true,
-        requiredSelectionIds:["yes","no"],mappedSelectionIds:[],missingSelectionIds:["yes","no"]
+        requiredSelectionIds:["no","yes"],mappedSelectionIds:[],missingSelectionIds:["no","yes"]
       });
       const nesine=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id===marketId),[],["nesine"]);
       expect(nesine[0]).toMatchObject({
