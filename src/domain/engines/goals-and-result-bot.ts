@@ -18,6 +18,7 @@ export interface GoalResultModelContext {
   threshold?: number;
   firstHalfLine?: number;
   secondHalfLine?: number;
+  /** Parsed interval for goal-time selections; paired with interval events and first-half team-goal counts. */
   goalMinuteRange?: { startMinute: number; endMinute: number };
 }
 
