@@ -210,4 +210,19 @@ describe("official player market settlement", () => {
     expect(result).toMatchObject({ status: "won", reason: "player_scored_after_missing_penalty_checked" });
   });
 
+
+  it("settles goalkeeper opponent-half touches from that goalkeeper's official touch events", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "goalkeeper-opponent-half-touch",
+      playerRole: "goalkeeper",
+      touchesComplete: true,
+      touches: [
+        { id: "touch-1", playerId: "player-7", minute: 20, period: "first_half", fieldZone: "own_half" },
+        { id: "touch-2", playerId: "player-7", minute: 85, period: "second_half", fieldZone: "opponent_half" },
+      ],
+    });
+    expect(result.status).toBe("won");
+  });
+
 });
