@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(272);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(262);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -363,10 +363,10 @@ describe("production bookmaker mapping registry", () => {
     for (const marketId of ["both-halves-over", "both-halves-under"]) {
       expect(readiness.find(row => row.marketId === marketId))
         .toMatchObject({
-          status: "unverified",
+          status: "missing",
           catalogVerified: true,
           mappedSelectionIds: [],
-          invalidMappingCount: 2,
+          invalidMappingCount: 0,
         });
     }
     expect(registry.getConflicts()).toEqual([]);
@@ -422,7 +422,7 @@ describe("production bookmaker mapping registry", () => {
         .toMatchObject({ catalogVerified: true, status: "ready" });
     }
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "match-result-and-total-goals"))
-      .toMatchObject({ catalogVerified: true, status: "partial", invalidMappingCount: 6 });
+      .toMatchObject({ catalogVerified: true, status: "ready", invalidMappingCount: 0 });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "second-half-goals-over-under"))
       .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "both-halves-btts"))
