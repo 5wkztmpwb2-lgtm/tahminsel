@@ -206,6 +206,25 @@ const unknownReasonCounts = [...unknown.values()].reduce((counts, row) => {
   counts[reason] = (counts[reason] ?? 0) + 1;
   return counts;
 }, {} as Record<string, number>);
+const unknownMarketGroups = [...unknown.values()].reduce((groups, row) => {
+  const key = row.rawMarketName;
+  let group = groups.get(key);
+  if (!group) {
+    group = { rawMarketName: key, selections: new Set<string>(), reasons: new Set<string>(), lines: new Set<string>() };
+    groups.set(key, group);
+  }
+  group.selections.add(row.rawSelectionName);
+  group.reasons.add(row.reason ?? "unspecified");
+  if (row.line !== undefined) group.lines.add(String(row.line));
+  return groups;
+}, new Map<string, { rawMarketName: string; selections: Set<string>; reasons: Set<string>; lines: Set<string> }>());
+const unknownMarketSummary = [...unknownMarketGroups.values()].map(group => ({
+  rawMarketName: group.rawMarketName,
+  selectionCount: group.selections.size,
+  selections: [...group.selections].sort((a, b) => a.localeCompare(b, "tr")),
+  reasons: [...group.reasons],
+  lines: [...group.lines].sort(),
+})).sort((a, b) => a.rawMarketName.localeCompare(b.rawMarketName, "tr"));
 const report = {
   status: missingExpectedMarketIds.length === 0 && conflicted.size === 0 ? "success" : "review_required",
   source: "Nesine public football bulletin and official outcome-group filters",
@@ -214,6 +233,8 @@ const report = {
   missingMarketMappingCount: readinessSummary.missing ?? 0,
   nonReadyMarkets,
   unknownReasonCounts,
+  unknownMarketCount: unknownMarketSummary.length,
+  unknownMarketSummary,
   capturedAt: new Date().toISOString(),
   bsdApiCalls: 0,
   supabaseCalls: 0,
