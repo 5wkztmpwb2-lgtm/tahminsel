@@ -205,7 +205,7 @@ describe("Nesine official UI reference mappings",()=>{
    expect(result,market+" / "+selection+" => "+JSON.stringify(result)).toMatchObject({status:"matched",marketId,selectionId,line});
   }
   const winnerCases:readonly [string,string][]=[["1 (Ev Sahibi)","1"],["0 (Beraberlik)","X"],["2 (Deplasman)","2"]];
-  for(const [selection,selectionId] of winnerCases) expect(productionRegistry.resolve("nesine","Hangi Takım Daha Fazla Kart Görür",selection)).toMatchObject({status:"matched",marketId:"most-cards-team",selectionId});
+  for(const [selection,selectionId] of winnerCases){ const result=productionRegistry.resolve("nesine","Hangi Takım Daha Fazla Kart Görür",selection); expect(result,selection+" => "+JSON.stringify(result)).toMatchObject({status:"matched",marketId:"most-cards-team",selectionId}); }
   expect(getProductionMarketMappingReadiness(["nesine"]).filter(row=>["total-cards-over-under","home-team-cards-over-under","away-team-cards-over-under","most-cards-team"].includes(row.marketId)).every(row=>row.status==="ready")).toBe(true);
  });
 
