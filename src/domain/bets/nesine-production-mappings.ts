@@ -51,6 +51,7 @@ export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
   row("1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y X & Yok", "first-half-result-and-btts", "X-no"),
   row("1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y 0 & Yok", "first-half-result-and-btts", "X-no"),
   row("1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y 2 & Var", "first-half-result-and-btts", "2-yes"),
+  row("1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y 2 & Yok", "first-half-result-and-btts", "2-no"),
 
   row("İlk Yarı/Maç Sonucu", "1/1", "half-time-full-time", "1-1"),
   row("İlk Yarı/Maç Sonucu", "1/X", "half-time-full-time", "1-X"),
