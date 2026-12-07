@@ -249,7 +249,15 @@ export function runCentralDecisionEngine(
       continue;
     }
     if (output.status === "skipped") {
-      if (!output.reason.startsWith("no_supported_")) warnings.push(`${output.botId}:skipped:${output.reason}`);
+      const hasOwnedSelection = input.selections.some(selection =>
+        OWNED_MARKETS[output.botId].has(selection.marketId),
+      );
+      // A skipped specialist is acceptable only when it had no selections to
+      // evaluate. Otherwise surface the no-prediction state, including generic
+      // no_supported_* skips, so the engine cannot report a false ready state.
+      if (hasOwnedSelection || !output.reason.startsWith("no_supported_")) {
+        warnings.push(`${output.botId}:skipped:${output.reason}`);
+      }
       continue;
     }
     const forecastKeys = new Set(
