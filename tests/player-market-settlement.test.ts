@@ -226,4 +226,58 @@ describe("official player market settlement", () => {
     expect(result.status).toBe("won");
   });
 
+
+  it("settles three substitutions made in one official substitution sequence", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "three-substitutions-same-time",
+      playerId: "__match__",
+      substitutionsComplete: true,
+      substitutions: [{
+        id: "sub-batch-1", teamId: "home", minute: 65, sequence: 8, phase: "during_play",
+        playerOffIds: ["h1", "h2", "h3"], playerOnIds: ["h4", "h5", "h6"],
+      }],
+    });
+    expect(result).toMatchObject({ status: "won", observedValue: 3 });
+  });
+
+  it("settles a substitution during the half-time interval", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "halftime-substitution",
+      playerId: "__match__",
+      substitutionsComplete: true,
+      substitutions: [{
+        id: "sub-half-time", teamId: "away", minute: 45, sequence: 1, phase: "half_time",
+        playerOffIds: ["a1"], playerOnIds: ["a2"],
+      }],
+    });
+    expect(result.status).toBe("won");
+  });
+
+  it("settles when any player records at least two official assists", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "any-player-two-plus-assists",
+      playerId: "__match__",
+      goalsComplete: true,
+      goals: [
+        { id: "g1", playerId: "scorer-1", ownGoal: false, minute: 20, period: "first_half", sequence: 1, assistedByPlayerId: "assist-king" },
+        { id: "g2", playerId: "scorer-2", ownGoal: false, minute: 70, period: "second_half", sequence: 2, assistedByPlayerId: "assist-king" },
+      ],
+    });
+    expect(result).toMatchObject({ status: "won", observedValue: 2 });
+  });
+
+  it("keeps substitution markets pending when official substitution feed is incomplete", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "halftime-substitution",
+      playerId: "__match__",
+      substitutions: [],
+      substitutionsComplete: false,
+    });
+    expect(result).toMatchObject({ status: "pending", reason: "complete_official_substitution_events_missing" });
+  });
+
 });
