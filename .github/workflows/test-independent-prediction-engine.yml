@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - experiment/new-prediction-engine-2026-12-02
+      - experiment/v2-archive-backed-backtest
     paths:
       - "scripts/bet-market-rules.js"
       - "scripts/test-bet-market-rules.js"

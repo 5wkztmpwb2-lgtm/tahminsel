@@ -8,6 +8,7 @@ const Features = require("./build-match-features.js");
 
 const root = path.resolve(__dirname, "..");
 const input = path.join(root, "data", "latest.json");
+const archiveInput = path.join(root, "data", "match-archive.json");
 const output = path.join(root, "data", "prediction-engine-backtest.json");
 
 function outcome(row, market) {
@@ -323,12 +324,76 @@ function leagueBreakdown(predictions, markets) {
   }));
 }
 
+
+function archiveRowsByLeague(archive) {
+  const grouped = {};
+  for (const item of archive?.matches || []) {
+    const status = String(item.status || "").toLowerCase();
+    if (!item.completed || status.includes("postponed") || status.includes("cancelled") ||
+        status.includes("canceled") || status.includes("abandoned") ||
+        !item.leagueSlug || !item.home || !item.away ||
+        item.homeScore === null || item.homeScore === undefined ||
+        item.awayScore === null || item.awayScore === undefined) continue;
+    const teams = item.statistics?.teamStatistics || [];
+    const homeStats = teams.find(team => Features.normalizeTeam(team.team) === Features.normalizeTeam(item.home));
+    const awayStats = teams.find(team => Features.normalizeTeam(team.team) === Features.normalizeTeam(item.away));
+    const statValue = (team, ...names) => {
+      const stat = (team?.statistics || []).find(value => names.includes(value.name));
+      return stat ? Number(String(stat.displayValue ?? stat.value ?? "").replace(",", ".")) : null;
+    };
+    const row = {
+      date: item.date, home: item.home, away: item.away,
+      ft_home: item.homeScore, ft_away: item.awayScore,
+      ht_home: item.halfTimeHomeScore ?? item.htHomeScore ?? null,
+      ht_away: item.halfTimeAwayScore ?? item.htAwayScore ?? null,
+      home_shots: statValue(homeStats, "totalShots"), away_shots: statValue(awayStats, "totalShots"),
+      home_target: statValue(homeStats, "shotsOnTarget"), away_target: statValue(awayStats, "shotsOnTarget"),
+      home_fouls: statValue(homeStats, "foulsCommitted"), away_fouls: statValue(awayStats, "foulsCommitted"),
+      home_corners: statValue(homeStats, "wonCorners"), away_corners: statValue(awayStats, "wonCorners"),
+      home_yellow: statValue(homeStats, "yellowCards"), away_yellow: statValue(awayStats, "yellowCards"),
+      home_red: statValue(homeStats, "redCards"), away_red: statValue(awayStats, "redCards"),
+      home_offsides: statValue(homeStats, "offsides", "totalOffsides"),
+      away_offsides: statValue(awayStats, "offsides", "totalOffsides"),
+      home_throw_ins: statValue(homeStats, "throwIns", "totalThrowIns"),
+      away_throw_ins: statValue(awayStats, "throwIns", "totalThrowIns"),
+      home_goal_kicks: statValue(homeStats, "goalKicks", "totalGoalKicks"),
+      away_goal_kicks: statValue(awayStats, "goalKicks", "totalGoalKicks")
+    };
+    (grouped[item.leagueSlug] ||= []).push(row);
+  }
+  return grouped;
+}
+
+function mergeHistoryRows(history, archive) {
+  const merged = {};
+  const archived = archiveRowsByLeague(archive);
+  const leagues = new Set([...Object.keys(history || {}), ...Object.keys(archived)]);
+  for (const league of leagues) {
+    const rows = [...(Array.isArray(history?.[league]) ? history[league] : []),
+      ...(archived[league] || [])];
+    const deduped = new Map();
+    for (const row of rows) {
+      const date = String(row.date || "").slice(0, 10);
+      const key = [date, Features.normalizeTeam(row.home), Features.normalizeTeam(row.away)].join("|");
+      if (!date || !row.home || !row.away) continue;
+      const quality = value => Object.values(Features.metricRow(value))
+        .filter(item => item !== null && item !== undefined && Number.isFinite(item)).length;
+      const old = deduped.get(key);
+      if (!old || quality(row) > quality(old)) deduped.set(key, row);
+    }
+    merged[league] = [...deduped.values()];
+  }
+  return merged;
+}
+
 function run() {
   if (!fs.existsSync(input)) {
     throw new Error("Girdi bulunamadı: data/latest.json");
   }
   const latest = JSON.parse(fs.readFileSync(input, "utf8"));
-  const historyByLeague = latest.stats_history || {};
+  const archive = fs.existsSync(archiveInput)
+    ? JSON.parse(fs.readFileSync(archiveInput, "utf8")) : { matches: [] };
+  const historyByLeague = mergeHistoryRows(latest.stats_history || {}, archive);
   const accumulators = Object.fromEntries(Engine.MARKETS.map(key => [key, scoreAccumulator()]));
   const evaluated = [];
   let targetCount = 0;
@@ -401,7 +466,8 @@ function run() {
     engine: "Tahminsel Independent Goal Engine",
     version: Engine.VERSION,
     method: "Chronological walk-forward; only records strictly earlier than kickoff are used",
-    source: "latest.stats_history",
+    source: "latest.stats_history + completed match-archive (deduplicated)",
+    archiveMatchesIncluded: Object.values(archiveRowsByLeague(archive)).reduce((sum, rows) => sum + rows.length, 0),
     targetMatches: targetCount,
     estimatedMatches: estimatedCount,
     evaluatedPredictions: evaluated.length,
@@ -434,5 +500,7 @@ module.exports = {
   evaluateCalibrated,
   temporalValidation,
   leagueBreakdown,
+  archiveRowsByLeague,
+  mergeHistoryRows,
   run
 };
