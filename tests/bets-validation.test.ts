@@ -23,7 +23,7 @@ describe("production mapping gate", () => {
     const market = INITIAL_MARKET_CATALOG.find(item => item.id === "both-halves-over")!;
     const candidate: SourceMarketLabel = {
       bookmaker: "nesine", rawMarketName: "İki Yarı da 1,5 Üst", rawSelectionName: "Evet",
-      marketId: "both-halves-over", selectionId: "yes", line: 1.5, verification: "verified",
+      marketId: "both-halves-over", selectionId: "yes", firstHalfLine: 1.5, secondHalfLine: 1.5, verification: "verified",
       evidence: [{ bookmaker: "nesine", sourceUrl: "https://www.nesine.com/iddaa/futbol", checkedAt: "2026-12-07T00:00:00Z" }],
     };
     expect(validateProductionMapping(candidate, [market])).toMatchObject({
