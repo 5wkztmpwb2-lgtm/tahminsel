@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { settleCoupon } from "../src/domain/bets/index.js";
+import { settleCanonicalMarketSelection, settleCoupon, settleMarketCoupon } from "../src/domain/bets/index.js";
 
 describe("Nesine fixed-odds coupon settlement", () => {
   it("settles an accumulator and calculates return and net profit", () => {
@@ -110,4 +110,24 @@ describe("Nesine fixed-odds coupon settlement", () => {
     expect(settleCoupon({ mode: "single", stakePerColumn: 1, legs: [{ id: "a", odds: 2, status: "won" }, { id: "a", odds: 2, status: "won" }] }).status).toBe("invalid");
     expect(settleCoupon({ mode: "system", systemSizes: [4], stakePerColumn: 1, legs: [{ id: "a", odds: 2, status: "won" }] }).status).toBe("invalid");
   });
+
+  it("consumes canonical market settlement results directly for coupon settlement", () => {
+    const marketResult = settleCanonicalMarketSelection({
+      marketId: "match-result",
+      selectionId: "1",
+      matchId: "coupon-match-1",
+      score: { halfTimeHome: 1, halfTimeAway: 0, fullTimeHome: 2, fullTimeAway: 1 },
+      scoreEvidence: {
+        matchId: "coupon-match-1", sourceId: "official-score", evidenceId: "score-final",
+        authority: "official", checkedAt: "2026-12-08T20:00:00Z",
+      },
+    });
+    const result = settleMarketCoupon({
+      mode: "single", stakePerColumn: 10,
+      legs: [{ id: "match-result-leg", odds: 1.8, settlement: marketResult }],
+    });
+    expect(marketResult.status).toBe("won");
+    expect(result).toMatchObject({ status: "settled", outcome: "won", totalStake: 10, totalReturn: 18, netProfit: 8 });
+  });
+
 });
