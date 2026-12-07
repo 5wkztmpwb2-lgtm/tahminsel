@@ -3,7 +3,7 @@ import {describeFirstHalfResultAndBttsSelection} from "../src/domain/bets/first-
 import {FIRST_HALF_RESULT_AND_BTTS,HALF_TIME_FULL_TIME_MARKET,INITIAL_MARKET_CATALOG,auditCanonicalMarketCatalog,hasVerifiedCatalogEvidence,normalizeMatchResultSelection,normalizeFirstHalfResultSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
 describe("canonical betting vocabulary",()=>{
  it("verifies only the three Nesine player-goalscorer markets with dynamic player identities",()=>{
-  for(const id of ["player-to-score","player-first-goalscorer","player-last-goalscorer","player-next-goalscorer","player-next-goalscorer"]) {
+  for(const id of ["player-to-score","player-first-goalscorer","player-last-goalscorer","player-next-goalscorer"]) {
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market).toMatchObject({verification:"verified",selectionModel:"player_selection",timeScope:"regulation_90_plus_stoppage",selections:[]});
    expect(market.selectionTemplates).toEqual([expect.objectContaining({id:"player",verification:"verified"})]);
