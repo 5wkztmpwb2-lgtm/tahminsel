@@ -282,7 +282,9 @@ describe("production bookmaker mapping registry", () => {
       selectionId: "2",
       line: 2,
     });
-    for (const line of [-4, 3]) {
+    // Every handicap line actually present in the 2026-12-07 live bulletin.
+    // The handicap sign is part of the settlement meaning and must be preserved.
+    for (const line of [-4, -3, -2, -1, 1, 2, 3]) {
       for (const [selection, canonical] of [["HMS 1", "1"], ["HMS X", "X"], ["HMS 2", "2"]] as const) {
         expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", selection, line)).toMatchObject({
           status: "matched", marketId: "handicap-match-result", selectionId: canonical, line,
