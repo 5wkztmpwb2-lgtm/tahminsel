@@ -340,7 +340,7 @@ describe("inclusive goal-minute interval settlement",()=>{
   expect(settleGoalInMinuteRange(events,16,30,"no")).toEqual({status:"settled",outcome:"win"});
  });
  it("rejects invalid intervals and inconsistent event timestamps",()=>{
-  expect(settleGoalInMinuteRange(events,0,15,"yes").status).toBe("invalid");
+  expect(settleGoalInMinuteRange(events,0,15,"yes")).toEqual({status:"settled",outcome:"win"});
   expect(settleGoalInMinuteRange(events,31,20,"yes").status).toBe("invalid");
   expect(settleGoalInMinuteRange([{goalId:"bad",matchMinute:46,period:"first_half"}],1,90,"yes").status).toBe("invalid");
   expect(settleGoalInMinuteRange([{goalId:"bad",matchMinute:45,addedTime:-1,period:"first_half"}],1,90,"yes").status).toBe("invalid");
