@@ -125,6 +125,31 @@ for (const event of events) {
       rawSelectionName: clean(selection?.ON ?? maskMap.get(String(selection?.N))?.title ?? selection?.N ?? "")
     })).filter(item => item.providerSelectionId || item.rawSelectionName);
 
+    if (/^İki Yarı da 1,5 (Alt|Üst)$/.test(rawMarketName)) {
+      const safeSelectionFields = selections.map(selection => ({
+        keys: Object.keys(selection ?? {}),
+        identifiers: Object.fromEntries(["N", "ID", "OID", "ON", "NAME", "TITLE", "LABEL", "VALUE", "OUTCOMEID", "OUTCOMENAME", "DESCRIPTION"]
+          .filter(key => selection?.[key] !== undefined && selection?.[key] !== null)
+          .map(key => [key, selection[key]]))
+      }));
+      console.log("NESINE_TWO_HALVES_RAW=" + JSON.stringify({
+        providerMarketId,
+        providerMarketTypeId: positiveText(market?.MST),
+        providerMarketNo: positiveText(market?.NO),
+        providerMarketRecordId: positiveText(market?.ID),
+        rawMarketName,
+        line: lineText,
+        marketKeys: Object.keys(market ?? {}).filter(key => key !== "OCA"),
+        group: group ? {
+          keys: Object.keys(group),
+          title: marketGroupName(group),
+          category: positiveText(group.ctitle),
+          outcomeMasks: Array.isArray(group.outcomeMasks) ? group.outcomeMasks : []
+        } : null,
+        selections: safeSelectionFields
+      }));
+    }
+
     if (!rawMarketName || outcomes.length === 0) continue;
     eventMarketRows++;
     const key = [providerMarketId, rawMarketName, lineText ?? "", period ?? ""].join("|");
