@@ -1,0 +1,315 @@
+import {
+  settleAwayTeamScoresBothHalves, settleAwayTeamWinsAtLeastOneHalf, settleAwayTeamWinsBothHalves,
+  settleDrawNoBet, settleDoubleChance, settleFirstAndSecondHalfBtts, settleFirstHalfBtts, settleFirstHalfDoubleChance,
+  settleFirstHalfGoalsOverUnder, settleFirstHalfResult, settleFirstHalfResultAndBtts,
+  settleFullTimeBtts, settleFullTimeGoalsOverUnder, settleHalfTimeFullTime, settleHomeTeamScoresBothHalves,
+  settleHomeTeamWinsAtLeastOneHalf, settleHomeTeamWinsBothHalves, settleMatchResult,
+  settleMatchResultAndBtts, settleMatchResultAndTotalGoals, settleMostGoalsHalf, settleSecondHalfBtts,
+  settleSecondHalfDoubleChance, settleSecondHalfGoalsOverUnder, settleSecondHalfResult,
+  settleTeamGoalsAndMatchResult, settleTeamMostGoalsHalf, settleTeamWinToNil, settleTotalGoalsOverUnderAndBtts,
+  settleWinningMargin, type FootballScoreSnapshot
+} from "./settlement.js";
+import {
+  calculateCardPointsForPeriod, IDDAA_CARD_COUNT_POLICY, settleEuropeanHandicapResult,
+  settleRedCardOccurs, settleTotalGoalsRange
+} from "./numeric-settlement.js";
+import type { TeamGoalCountPeriod } from "./numeric-settlement.js";
+import { settleVerifiedStatOverUnder } from "./verified-stat-settlement.js";
+import type { StatCountReconciliation, ReconciledStatMetric } from "./stat-count-reconciliation.js";
+import type { CardEventReconciliation } from "./card-event-reconciliation.js";
+import type { GoalEventReconciliation } from "./goal-event-reconciliation.js";
+import { settlePlayerMarket, type PlayerMarketSettlementInput } from "./player-market-settlement.js";
+import { settleVerifiedFirstOrLastGoalTeam, settleVerifiedTeamGoalsOverUnder, settleVerifiedTeamToScore } from "./verified-goal-settlement.js";
+import { settleEuropeanOverUnder } from "./numeric-settlement.js";
+import type { OverUnderSide, CardMarketPeriod } from "./numeric-settlement.js";
+
+export type MarketSettlementStatus = "won" | "lost" | "void" | "pending" | "unsupported";
+export interface MarketSettlementRequest {
+  marketId: string;
+  matchId?: string;
+  scoreEvidence?: { matchId: string; sourceId: string; evidenceId: string; authority: "official"; checkedAt: string };
+  selectionId: string;
+  line?: number;
+  handicap?: number;
+  threshold?: number;
+  team?: "home" | "away";
+  score?: FootballScoreSnapshot;
+  statistics?: StatCountReconciliation;
+  statisticPeriod?: "first_half" | "second_half" | "full_time";
+  cards?: CardEventReconciliation;
+  cardPeriod?: CardMarketPeriod;
+  goals?: GoalEventReconciliation;
+  player?: PlayerMarketSettlementInput;
+}
+export interface MarketSettlementResult {
+  status: MarketSettlementStatus;
+  marketId: string;
+  selectionId: string;
+  reason: string;
+  sourceIds?: string[];
+  observedValue?: number | string;
+}
+
+type CanonicalResult =
+  | { status: "settled"; winningSelectionId: string }
+  | { status: "settled"; winningSelectionIds: string[] }
+  | { status: "settled"; outcome: "win" | "loss" }
+  | { status: "void"; reason: string }
+  | { status: "invalid"; reason: string };
+
+function finish(request: MarketSettlementRequest, value: CanonicalResult, sourceIds?: string[]): MarketSettlementResult {
+  if (value.status === "void") return { status: "void", marketId: request.marketId, selectionId: request.selectionId, reason: value.reason, ...(sourceIds ? { sourceIds } : {}) };
+  if (value.status === "invalid") return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: value.reason, sourceIds };
+  const won = "outcome" in value ? value.outcome === "win"
+    : "winningSelectionIds" in value ? value.winningSelectionIds.includes(request.selectionId)
+    : value.winningSelectionId === request.selectionId;
+  return { status: won ? "won" : "lost", marketId: request.marketId, selectionId: request.selectionId,
+    reason: "official_settlement_rule_evaluated", ...(sourceIds ? { sourceIds } : {}) };
+}
+
+function needScore(request: MarketSettlementRequest): FootballScoreSnapshot | null {
+  return request.score ?? null;
+}
+
+function statMetricForMarket(marketId: string): ReconciledStatMetric | null {
+  const supported: Readonly<Record<string, ReconciledStatMetric>> = {
+    "total-corners-over-under": "corners",
+    "first-half-corners-over-under": "corners",
+    "total-shots-over-under": "shots",
+    "first-half-shots-over-under": "shots",
+    "total-shots-on-target-over-under": "shots_on_target",
+    "first-half-shots-on-target-over-under": "shots_on_target",
+    "total-offsides-over-under": "offsides",
+    "total-fouls": "fouls",
+  };
+  return supported[marketId] ?? null;
+}
+
+/**
+ * Single public dispatcher for match, statistical, card, goal-event and player markets.
+ * It accepts only already-reconciled official facts. Missing or disputed facts stay pending;
+ * unsupported market contracts are never guessed.
+ */
+export function settleCanonicalMarketSelection(request: MarketSettlementRequest): MarketSettlementResult {
+  if (!request || !request.marketId?.trim() || !request.selectionId?.trim()) {
+    return { status: "unsupported", marketId: request?.marketId ?? "", selectionId: request?.selectionId ?? "", reason: "market_and_selection_identity_required" };
+  }
+  if (request.player) {
+    if (request.player.marketId !== request.marketId || request.player.playerId !== request.selectionId) {
+      return { status: "unsupported", marketId: request.marketId, selectionId: request.selectionId, reason: "player_selection_identity_mismatch" };
+    }
+    const playerResult = settlePlayerMarket(request.player);
+    return { status: playerResult.status, marketId: request.marketId, selectionId: request.selectionId,
+      reason: playerResult.reason, ...(playerResult.evidence ? { sourceIds: [playerResult.evidence.sourceId] } : {}),
+      ...(playerResult.observedValue === undefined ? {} : { observedValue: playerResult.observedValue }) };
+  }
+
+  const score = needScore(request);
+  if (score) {
+    const scoreValues = [score.halfTimeHome, score.halfTimeAway, score.fullTimeHome, score.fullTimeAway];
+    if (!scoreValues.every(value => Number.isInteger(value) && value >= 0) ||
+      score.fullTimeHome < score.halfTimeHome || score.fullTimeAway < score.halfTimeAway) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "invalid_or_inconsistent_official_score" };
+    }
+    const evidence = request.scoreEvidence;
+    if (!request.matchId?.trim() || !evidence || evidence.matchId !== request.matchId ||
+      evidence.authority !== "official" || !evidence.sourceId?.trim() ||
+      !evidence.evidenceId?.trim() || !Number.isFinite(Date.parse(evidence.checkedAt))) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: "official_match_score_evidence_missing_or_wrong_match" };
+    }
+  }
+  let value: CanonicalResult | undefined;
+
+  if (score) {
+    switch (request.marketId) {
+      case "match-result": value = settleMatchResult(score); break;
+      case "first-half-result": value = settleFirstHalfResult(score); break;
+      case "second-half-result": value = settleSecondHalfResult(score); break;
+      case "double-chance": value = settleDoubleChance(score); break;
+      case "first-half-double-chance": value = settleFirstHalfDoubleChance(score); break;
+      case "second-half-double-chance": value = settleSecondHalfDoubleChance(score); break;
+      case "draw-no-bet": value = settleDrawNoBet(score); break;
+      case "winning-margin": value = settleWinningMargin(score); break;
+      case "half-time-full-time": value = settleHalfTimeFullTime(score); break;
+      case "match-result-and-total-goals":
+        if (request.line !== undefined) value = settleMatchResultAndTotalGoals(score, request.line);
+        break;
+      case "first-half-result-and-total-goals": {
+        if (request.line === undefined) break;
+        const firstHalfResult = score.halfTimeHome > score.halfTimeAway ? "1"
+          : score.halfTimeHome < score.halfTimeAway ? "2" : "X";
+        const firstHalfGoals = score.halfTimeHome + score.halfTimeAway;
+        const side = firstHalfGoals > request.line ? "over" : "under";
+        value = { status: "settled", winningSelectionId: firstHalfResult + "-" + side };
+        break;
+      }
+      case "home-team-goals-and-match-result":
+        value = settleTeamGoalsAndMatchResult(score, "home");
+        break;
+      case "away-team-goals-and-match-result":
+        value = settleTeamGoalsAndMatchResult(score, "away");
+        break;
+      case "match-result-and-btts": value = settleMatchResultAndBtts(score); break;
+      case "total-goals-over-under":
+        if (request.line !== undefined) value = settleFullTimeGoalsOverUnder(score, request.line, request.selectionId as OverUnderSide);
+        break;
+      case "first-half-goals-over-under":
+        if (request.line !== undefined) value = settleFirstHalfGoalsOverUnder(score, request.line, request.selectionId as OverUnderSide);
+        break;
+      case "second-half-goals-over-under":
+        if (request.line !== undefined) value = settleSecondHalfGoalsOverUnder(score, request.line, request.selectionId as OverUnderSide);
+        break;
+      case "total-goals-range": value = settleTotalGoalsRange(score.fullTimeHome, score.fullTimeAway); break;
+      case "both-teams-to-score": value = settleFullTimeBtts(score); break;
+      case "first-half-btts": value = settleFirstHalfBtts(score); break;
+      case "second-half-btts": value = settleSecondHalfBtts(score); break;
+      case "first-half-result-and-btts": value = settleFirstHalfResultAndBtts(score); break;
+      case "total-goals-over-under-and-btts":
+        if (request.line !== undefined) value = settleTotalGoalsOverUnderAndBtts(score, request.line);
+        break;
+      case "home-full_time-clean-sheet":
+        value = settleTeamCleanSheetFromScore(score, "home", request.selectionId);
+        break;
+      case "away-full_time-clean-sheet":
+        value = settleTeamCleanSheetFromScore(score, "away", request.selectionId);
+        break;
+      case "home-team-scores-both-halves": value = settleHomeTeamScoresBothHalves(score); break;
+      case "away-team-scores-both-halves": value = settleAwayTeamScoresBothHalves(score); break;
+      case "home-team-wins-both-halves": value = settleHomeTeamWinsBothHalves(score); break;
+      case "away-team-wins-both-halves": value = settleAwayTeamWinsBothHalves(score); break;
+      case "home-team-wins-a-half": value = settleHomeTeamWinsAtLeastOneHalf(score); break;
+      case "away-team-wins-a-half": value = settleAwayTeamWinsAtLeastOneHalf(score); break;
+      case "home-team-win-to-nil": value = settleTeamWinToNil(score, "home"); break;
+      case "away-team-win-to-nil": value = settleTeamWinToNil(score, "away"); break;
+      case "most-goals-half": value = settleMostGoalsHalf(score); break;
+      case "home-team-most-goals-half": value = settleTeamMostGoalsHalf(score, "home"); break;
+      case "away-team-most-goals-half": value = settleTeamMostGoalsHalf(score, "away"); break;
+      case "first-second-half-btts-combination":
+      case "both-halves-btts": value = settleFirstAndSecondHalfBtts(score); break;
+      case "total-goals-odd-even":
+        value = { status: "settled", winningSelectionId: (score.fullTimeHome + score.fullTimeAway) % 2 === 0 ? "even" : "odd" };
+        break;
+      case "second-half-goals-odd-even":
+        value = { status: "settled", winningSelectionId: ((score.fullTimeHome - score.halfTimeHome) +
+          (score.fullTimeAway - score.halfTimeAway)) % 2 === 0 ? "even" : "odd" };
+        break;
+      case "home-team-goals-odd-even":
+        value = { status: "settled", winningSelectionId: score.fullTimeHome % 2 === 0 ? "even" : "odd" };
+        break;
+      case "away-team-goals-odd-even":
+        value = { status: "settled", winningSelectionId: score.fullTimeAway % 2 === 0 ? "even" : "odd" };
+        break;
+      case "first-half-score-odd-even":
+        value = { status: "settled", winningSelectionId: (score.halfTimeHome + score.halfTimeAway) % 2 === 0 ? "even" : "odd" };
+        break;
+      case "handicap-match-result":
+        if (request.handicap !== undefined) value = settleEuropeanHandicapResult(score.fullTimeHome, score.fullTimeAway, request.handicap);
+        break;
+    }
+  }
+
+  if (value) return finish(request, value, request.scoreEvidence ? [request.scoreEvidence.sourceId] : undefined);
+  if (request.marketId === "red-card-occurs" && request.cards?.status === "accepted") {
+    const result = settleRedCardOccurs(request.cards.events);
+    return finish(request, result, request.cards.sourceIds);
+  }
+  if (request.marketId === "first-goal-team" || request.marketId === "last-goal-team") {
+    if (!request.goals) return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "official_goal_event_reconciliation_missing" };
+    if (!["1", "2", "none"].includes(request.selectionId)) {
+      return { status: "unsupported", marketId: request.marketId, selectionId: request.selectionId, reason: "unknown_first_or_last_goal_selection" };
+    }
+    const result = settleVerifiedFirstOrLastGoalTeam(request.goals, request.marketId === "first-goal-team" ? "first" : "last",
+      request.selectionId === "1" ? "home" : request.selectionId === "2" ? "away" : "no_goal");
+    if (result.status === "blocked") return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: result.reason, ...(result.sourceIds ? { sourceIds: result.sourceIds } : {}) };
+    return finish(request, { status: "settled", outcome: result.outcome }, result.sourceIds);
+  }
+  if (["home-team-total-goals-over-under", "away-team-total-goals-over-under",
+    "home-team-first-half-goals-over-under", "away-team-first-half-goals-over-under"].includes(request.marketId)) {
+    if (!request.goals || request.line === undefined) return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "official_goal_events_or_published_line_missing" };
+    const team = request.marketId.startsWith("home-") ? "home" : "away";
+    const period: TeamGoalCountPeriod = request.marketId.includes("first-half") ? "first_half" : "full_time";
+    const result = settleVerifiedTeamGoalsOverUnder(request.goals, team, period, request.line, request.selectionId as OverUnderSide);
+    if (result.status === "blocked") return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: result.reason, sourceIds: result.sourceIds };
+    return finish(request, { status: "settled", outcome: result.outcome }, result.sourceIds);
+  }
+  if (["home-full_time-clean-sheet", "away-full_time-clean-sheet"].includes(request.marketId)) {
+    if (!request.goals) return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "official_goal_events_missing" };
+    const team = request.marketId.startsWith("home-") ? "home" : "away";
+    const opponent = team === "home" ? "away" : "home";
+    const result = settleVerifiedTeamToScore(request.goals, opponent, "full_time", request.selectionId === "yes" ? "no" : "yes");
+    if (result.status === "blocked") return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: result.reason, sourceIds: result.sourceIds };
+    return finish(request, { status: "settled", outcome: result.outcome }, result.sourceIds);
+  }
+
+  if (["total-corners-range", "first-half-corners-range", "corner-odd-even", "first-half-corners-odd-even"].includes(request.marketId) &&
+    request.statistics?.status === "accepted" && request.statistics.metric === "corners") {
+    const firstHalf = request.marketId.startsWith("first-half");
+    const value = firstHalf ? request.statistics.firstHalf : request.statistics.fullTime;
+    if (request.marketId.includes("range")) {
+      const winner = firstHalf ? value <= 4 ? "0-4" : value <= 6 ? "5-6" : "7-plus"
+        : value <= 8 ? "0-8" : value <= 11 ? "9-11" : "12-plus";
+      return { status: winner === request.selectionId ? "won" : "lost", marketId: request.marketId,
+        selectionId: request.selectionId, reason: "official_corner_range_evaluated", sourceIds: request.statistics.sourceIds,
+        observedValue: value };
+    }
+    if (request.selectionId !== "odd" && request.selectionId !== "even") {
+      return { status: "unsupported", marketId: request.marketId, selectionId: request.selectionId, reason: "unknown_odd_even_selection" };
+    }
+    const winner = value % 2 === 0 ? "even" : "odd";
+    return { status: winner === request.selectionId ? "won" : "lost", marketId: request.marketId,
+      selectionId: request.selectionId, reason: "official_corner_parity_evaluated", sourceIds: request.statistics.sourceIds,
+      observedValue: value };
+  }
+
+  const expectedMetric = statMetricForMarket(request.marketId);
+  if (expectedMetric && request.statistics) {
+    const expectedPeriod = request.marketId.includes("first-half") ? "first_half"
+      : request.marketId.includes("second-half") ? "second_half" : "full_time";
+    if (request.statistics.metric !== expectedMetric || request.line === undefined ||
+      request.statisticPeriod !== expectedPeriod) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "statistic_definition_period_or_line_mismatch" };
+    }
+    const result = settleVerifiedStatOverUnder(request.statistics, request.statisticPeriod, request.line, request.selectionId as OverUnderSide);
+    if (result.status === "blocked") return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: result.reason, sourceIds: result.sourceIds };
+    return finish(request, { status: "settled", outcome: result.outcome }, result.sourceIds);
+  }
+
+  const supportedCardMarkets = ["total-cards-over-under", "first-half-total-cards-over-under",
+    "second-half-total-cards-over-under", "home-team-cards-over-under", "away-team-cards-over-under"];
+  if (supportedCardMarkets.includes(request.marketId) && request.cards?.status === "accepted" &&
+    request.line !== undefined && request.cardPeriod) {
+    const expectedPeriod: CardMarketPeriod = request.marketId.includes("first-half") ? "first_half"
+      : request.marketId.includes("second-half") ? "second_half" : "full_time";
+    if (request.cardPeriod !== expectedPeriod) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "card_period_does_not_match_market_definition", sourceIds: request.cards.sourceIds };
+    }
+    const side = request.selectionId as OverUnderSide;
+    const teamSide = request.marketId.startsWith("home-team-") ? "home"
+      : request.marketId.startsWith("away-team-") ? "away" : undefined;
+    if (teamSide && request.cards.events.some(event => event.teamSide === undefined)) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "team_scoped_card_events_missing_team_identity", sourceIds: request.cards.sourceIds };
+    }
+    const events = teamSide ? request.cards.events.filter(event => event.teamSide === teamSide) : request.cards.events;
+    const count = calculateCardPointsForPeriod(events, IDDAA_CARD_COUNT_POLICY, request.cardPeriod);
+    if (!Number.isInteger(count) || count < 0) return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "invalid_reconciled_card_count", sourceIds: request.cards.sourceIds };
+    const settled = settleEuropeanOverUnder(count, request.line, side);
+    if (settled.status === "invalid") return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: settled.reason, sourceIds: request.cards.sourceIds };
+    return finish(request, { status: "settled", outcome: settled.outcome }, request.cards.sourceIds);
+  }
+
+  if (request.statistics?.status === "unknown" || request.cards?.status === "unknown" || request.goals?.status === "unknown") {
+    return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "official_settlement_data_not_available" };
+  }
+  if (request.statistics?.status === "conflicted" || request.cards?.status === "conflicted" || request.goals?.status === "conflicted") {
+    return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "official_sources_conflict" };
+  }
+  return { status: "unsupported", marketId: request.marketId, selectionId: request.selectionId, reason: "no_verified_settlement_contract_for_market" };
+}
+
+function settleTeamCleanSheetFromScore(score: FootballScoreSnapshot, team: "home" | "away", selectionId: string): CanonicalResult {
+  if (selectionId !== "yes" && selectionId !== "no") return { status: "invalid", reason: "Unknown yes/no selection" };
+  const conceded = team === "home" ? score.fullTimeAway : score.fullTimeHome;
+  const clean = conceded === 0;
+  return { status: "settled", outcome: (clean === (selectionId === "yes")) ? "win" : "loss" };
+}
