@@ -4,12 +4,99 @@ import { buildMarketMappingReadiness } from "./mapping-readiness.js";
 import type { Bookmaker, SourceMarketLabel } from "./types.js";
 
 /**
- * Production-only source mappings.
- * Intentionally empty until exact operator-native labels are captured and
- * verified against official, bookmaker-specific evidence. Test fixtures must
- * never be imported into this production registry.
+ * Production-only mappings promoted from the 2026-12-07 live Nesine football
+ * bulletin capture. Only exact raw market/selection labels observed in the
+ * official feed are included. Test fixtures are never imported here.
+ *
+ * The mapping gate still requires verified bookmaker-specific catalog and
+ * outcome evidence; unsupported markets and unobserved labels remain closed.
  */
-export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [];
+const nesineLiveFeedEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: "https://www.nesine.com/iddaa/futbol",
+  checkedAt: "2026-12-07T01:39:07Z",
+  notes: "Exact raw market and selection labels captured from the official live Nesine football bulletin and resolved with its official outcome-group filters; no BSD or Supabase data was used for this mapping capture."
+}];
+
+function nesineMapping(
+  rawMarketName: string,
+  rawSelectionName: string,
+  marketId: string,
+  selectionId: string,
+  line?: number,
+): SourceMarketLabel {
+  return {
+    bookmaker: "nesine",
+    rawMarketName,
+    rawSelectionName,
+    marketId,
+    selectionId,
+    verification: "verified",
+    evidence: nesineLiveFeedEvidence,
+    ...(line !== undefined ? { line } : {}),
+  };
+}
+
+export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
+  // Match result
+  nesineMapping("Maç Sonucu", "MS 1", "match-result", "1"),
+  nesineMapping("Maç Sonucu", "MS X", "match-result", "X"),
+  nesineMapping("Maç Sonucu", "MS 2", "match-result", "2"),
+
+  // Double chance
+  nesineMapping("Çifte Şans", "ÇŞ 1-X", "double-chance", "1x"),
+  nesineMapping("Çifte Şans", "ÇŞ 1-2", "double-chance", "12"),
+  nesineMapping("Çifte Şans", "ÇŞ X-2", "double-chance", "x2"),
+
+  // Both teams to score
+  nesineMapping("Karşılıklı Gol", "KG Var", "both-teams-to-score", "yes"),
+  nesineMapping("Karşılıklı Gol", "KG Yok", "both-teams-to-score", "no"),
+
+  // First-half and second-half results
+  nesineMapping("1. Yarı Sonucu", "1.Y 1", "first-half-result", "1"),
+  nesineMapping("1. Yarı Sonucu", "1.Y X", "first-half-result", "X"),
+  nesineMapping("1. Yarı Sonucu", "1.Y 2", "first-half-result", "2"),
+  nesineMapping("2. Yarı Sonucu", "2.Y 1", "second-half-result", "1"),
+  nesineMapping("2. Yarı Sonucu", "2.Y X", "second-half-result", "X"),
+  nesineMapping("2. Yarı Sonucu", "2.Y 2", "second-half-result", "2"),
+
+  // First-half / full-time result: X is the feed's draw alias.
+  nesineMapping("İlk Yarı/Maç Sonucu", "1/1", "half-time-full-time", "1-1"),
+  nesineMapping("İlk Yarı/Maç Sonucu", "1/X", "half-time-full-time", "1-X"),
+  nesineMapping("İlk Yarı/Maç Sonucu", "1/2", "half-time-full-time", "1-2"),
+  nesineMapping("İlk Yarı/Maç Sonucu", "X/1", "half-time-full-time", "X-1"),
+  nesineMapping("İlk Yarı/Maç Sonucu", "X/X", "half-time-full-time", "X-X"),
+  nesineMapping("İlk Yarı/Maç Sonucu", "X/2", "half-time-full-time", "X-2"),
+  nesineMapping("İlk Yarı/Maç Sonucu", "2/1", "half-time-full-time", "2-1"),
+  nesineMapping("İlk Yarı/Maç Sonucu", "2/X", "half-time-full-time", "2-X"),
+  nesineMapping("İlk Yarı/Maç Sonucu", "2/2", "half-time-full-time", "2-2"),
+
+  // European total-goal lines observed in the live bulletin.
+  nesineMapping("1,5 Gol Alt/Üst", "1,5 Alt", "total-goals-over-under", "under", 1.5),
+  nesineMapping("1,5 Gol Alt/Üst", "1,5 Üst", "total-goals-over-under", "over", 1.5),
+  nesineMapping("2,5 Gol Alt/Üst", "2,5 Alt", "total-goals-over-under", "under", 2.5),
+  nesineMapping("2,5 Gol Alt/Üst", "2,5 Üst", "total-goals-over-under", "over", 2.5),
+  nesineMapping("3,5 Gol Alt/Üst", "3,5 Alt", "total-goals-over-under", "under", 3.5),
+  nesineMapping("3,5 Gol Alt/Üst", "3,5 Üst", "total-goals-over-under", "over", 3.5),
+
+  // Total goals range
+  nesineMapping("Toplam Gol Aralığı", "0-1 Gol", "total-goals-range", "0-1"),
+  nesineMapping("Toplam Gol Aralığı", "2-3 Gol", "total-goals-range", "2-3"),
+  nesineMapping("Toplam Gol Aralığı", "4-5 Gol", "total-goals-range", "4-5"),
+  nesineMapping("Toplam Gol Aralığı", "6+ Gol", "total-goals-range", "6-plus"),
+
+  // Total goals odd/even
+  nesineMapping("Tek/Çift", "Tek", "total-goals-odd-even", "odd"),
+  nesineMapping("Tek/Çift", "Çift", "total-goals-odd-even", "even"),
+
+  // First goal and half with most goals
+  nesineMapping("İlk Gol", "1", "first-goal-team", "1"),
+  nesineMapping("İlk Gol", "Olmaz", "first-goal-team", "none"),
+  nesineMapping("İlk Gol", "2", "first-goal-team", "2"),
+  nesineMapping("En Çok Gol Olacak Yarı", "1.Y", "most-goals-half", "first_half"),
+  nesineMapping("En Çok Gol Olacak Yarı", "Eşit", "most-goals-half", "equal"),
+  nesineMapping("En Çok Gol Olacak Yarı", "2.Y", "most-goals-half", "second_half"),
+];
 
 export function createProductionBettingMappingRegistry(): BettingMappingRegistry {
   return new BettingMappingRegistry(PRODUCTION_SOURCE_MARKET_MAPPINGS, INITIAL_MARKET_CATALOG);
