@@ -75,10 +75,6 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Hayır", "first-second-half-btts-combination", "yes-no"),
   nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Evet", "first-second-half-btts-combination", "no-yes"),
   nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Hayır", "first-second-half-btts-combination", "no-no"),
-  nesineMapping("İki Yarı da 1,5 Alt", "1", "both-halves-under", "yes"),
-  nesineMapping("İki Yarı da 1,5 Alt", "2", "both-halves-under", "no"),
-  nesineMapping("İki Yarı da 1,5 Üst", "1", "both-halves-over", "yes"),
-  nesineMapping("İki Yarı da 1,5 Üst", "2", "both-halves-over", "no"),
 
   // Each team to score in both halves.
   nesineMapping("Ev Sahibi İki Yarıda da Gol", "Atar", "home-team-scores-both-halves", "yes"),
