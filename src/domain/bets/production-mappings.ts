@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 104 exact source mappings across 23 canonical markets (pending CI re-audit).
+ * Live reference set: 175 exact source mappings across 23 canonical markets (CI-audited).
  * The mapping gate still requires verified bookmaker-specific catalog and
  * outcome evidence; unsupported markets and unobserved labels remain closed.
  */
@@ -234,9 +234,6 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("İlk Yarı Sonucu", "X", "first-half-result", "X"),
   nesineMapping("İlk Yarı Sonucu", "2", "first-half-result", "2"),
   nesineMapping("2. Yarı Sonucu", "2.Y 0", "second-half-result", "X"),
-  nesineMapping("2. Yarı Sonucu", "2.Y 1", "second-half-result", "1"),
-  nesineMapping("2. Yarı Sonucu", "2.Y X", "second-half-result", "X"),
-  nesineMapping("2. Yarı Sonucu", "2.Y 2", "second-half-result", "2"),
   nesineMapping("Çifte Şans", "1-0", "double-chance", "1x"),
   nesineMapping("Çifte Şans", "0-2", "double-chance", "x2"),
   nesineMapping("İlk Yarı / Maç Sonucu", "1/0", "half-time-full-time", "1-X"),
