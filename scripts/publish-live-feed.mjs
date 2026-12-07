@@ -1,9 +1,10 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
-const ALLOWED_LIVE_STATUSES = new Set(["LIVE", "IN", "HT", "1H", "2H", "ET", "PEN", "BREAK", "PLAYING"]);
-const FINISHED_STATUSES = new Set(["FT", "AET", "PEN", "FINAL", "ENDED"]);
-const NOT_STARTED_STATUSES = new Set(["NS", "NOT STARTED", "SCHEDULED"]);
+const ALLOWED_LIVE_STATUSES = new Set(["LIVE", "IN", "HT", "1H", "2H", "ET", "PEN", "BREAK", "PLAYING", "IN PROGRESS", "FIRST HALF", "HALF TIME", "SECOND HALF", "EXTRA TIME"]);
+const FINISHED_STATUSES = new Set(["FT", "AET", "FINAL", "ENDED", "FULL TIME", "AFTER EXTRA TIME", "AFTER PENALTIES"]);
+const NOT_STARTED_STATUSES = new Set(["NS", "NOT STARTED", "SCHEDULED", "UPCOMING"]);
+const EXCLUDED_STATUSES = new Set(["POSTPONED", "CANCELLED", "CANCELED", "ABANDONED", "SUSPENDED"]);
 
 export function normalizeTeam(value) {
   return String(value ?? "")
@@ -136,6 +137,7 @@ export function buildLiveFeed(latest, oddsDocument, options = {}) {
     const kickoff = Date.parse(match.date || match.kickoff || "");
     if (!Number.isFinite(kickoff)) continue;
     const status = String(match.status || "").trim().toUpperCase();
+    if (EXCLUDED_STATUSES.has(status)) continue;
     const completed = match.completed === true || FINISHED_STATUSES.has(status);
     const explicitLive = ALLOWED_LIVE_STATUSES.has(status);
     const fallbackLive = !status && kickoff <= nowMs && kickoff >= nowMs - liveGraceHours * 60 * 60 * 1000;
