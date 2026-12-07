@@ -283,7 +283,7 @@ export function runGoalsAndResultBot(
         ...(selection.threshold !== undefined ? { threshold: selection.threshold } : {}),
         ...(selection.firstHalfLine !== undefined ? { firstHalfLine: selection.firstHalfLine } : {}),
         ...(selection.secondHalfLine !== undefined ? { secondHalfLine: selection.secondHalfLine } : {}),
-        ...(goalTimeRange !== null ? { goalMinuteRange } : {}),
+        ...(goalTimeRange !== null ? { goalMinuteRange: goalTimeRange } : {}),
       });
     } catch {
       forecasts.push(blockedForecast(
