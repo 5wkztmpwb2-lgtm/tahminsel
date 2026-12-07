@@ -13,6 +13,8 @@ describe("market UI categories",()=>{
   ["both-halves-under","over_under"],
   ["first-half-result-and-btts","goals"],
   ["corner-odd-even","corners_cards"],
+  ["corner-time","corners_cards"],
+  ["card-time","corners_cards"],
   ["match-score","score"],
   ["team-shots","team"],
   ["home-team-goals-odd-even","team"],
