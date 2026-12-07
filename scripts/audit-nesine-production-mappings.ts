@@ -234,14 +234,15 @@ const blockedMarketSummary = [...intentionallyBlockedSourceMarkets].map(([rawMar
 })).filter(group => group.selections.length > 0);
 const blockedGroupsByName = new Map(blockedMarketSummary.map(group => [group.rawMarketName, group]));
 const blockedCardPoints = blockedGroupsByName.get("Kart Puanı Alt/Üst");
-const blockedSourceCoverageComplete = blockedMarketSummary.length === intentionallyBlockedSourceMarkets.size &&
-  blockedSourceSelections.length === 24 &&
+const blockedSourceCoverageComplete =
   ["İki Yarı da 1,5 Alt", "İki Yarı da 1,5 Üst"].every(name => blockedGroupsByName.get(name)?.selections.length === 2) &&
   blockedCardPoints?.selections.length === 2 &&
   blockedCardPoints.lines.join(",") === "1.5,2.5,3.5,4.5,5.5,6.5,7.5" &&
+  // Live remainder markets are fixture-dependent. If the bulletin contains them, require all three raw outcomes;
+  // if no captured fixture offers them, do not fail the entire audit for their absence.
   ["İlk Yarı Kalanını Kim Kazanır 0:0", "Maçın Geri Kalanını Kim Kazanır 0:0"].every(name => {
     const group = blockedGroupsByName.get(name);
-    return group?.selections.length === 3 && group.selections.join(",") === "1,2,3";
+    return !group || (group.selections.length === 3 && group.selections.join(",") === "1,2,3");
   });
 const readiness = getProductionMarketMappingReadiness(["nesine"]);
 const readinessSummary = readiness.reduce((summary, row) => {
