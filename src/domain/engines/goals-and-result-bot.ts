@@ -328,7 +328,7 @@ export function runGoalsAndResultBot(
     };
   }
 
-  if (forecasts.length === 0 || forecasts.every(item => item.status === "insufficient_data")) {
+  if (forecasts.length === 0 || (model !== undefined && forecasts.every(item => item.status === "insufficient_data"))) {
     const reason = forecasts[0]?.rationaleCodes[0] ?? "no_eligible_verified_goal_markets";
     return {
       contractVersion: "1",
