@@ -148,6 +148,14 @@ describe("production bookmaker mapping registry", () => {
     }
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "first-half-result-and-btts"))
       .toMatchObject({ catalogVerified: false, status: "catalog_unverified", mappedSelectionIds: [] });
+    for (const marketId of [
+      "second-half-goals-over-under",
+      "home-team-first-half-goals-over-under",
+      "away-team-first-half-goals-over-under",
+    ]) {
+      expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
+        .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
+    }
   });
 
   it("keeps dynamic line markets closed for unobserved raw labels and lines", () => {
