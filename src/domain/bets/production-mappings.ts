@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 254 exact source mappings across 50 canonical markets (Nesine live-capture labels reconciled; CI validation pending).
+ * Live reference set: 258 exact source mappings across 52 canonical markets (Nesine live-capture labels reconciled; CI validation pending).
  * The mapping gate still requires verified bookmaker-specific catalog and
  * outcome evidence; unsupported markets and unobserved labels remain closed.
  * Goller readiness tests require every source-backed canonical outcome to map.
@@ -75,6 +75,10 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Hayır", "first-second-half-btts-combination", "yes-no"),
   nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Evet", "first-second-half-btts-combination", "no-yes"),
   nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Hayır", "first-second-half-btts-combination", "no-no"),
+  nesineMapping("İki Yarı da 1,5 Alt", "1", "both-halves-under", "yes"),
+  nesineMapping("İki Yarı da 1,5 Alt", "2", "both-halves-under", "no"),
+  nesineMapping("İki Yarı da 1,5 Üst", "1", "both-halves-over", "yes"),
+  nesineMapping("İki Yarı da 1,5 Üst", "2", "both-halves-over", "no"),
 
   // Each team to score in both halves.
   nesineMapping("Ev Sahibi İki Yarıda da Gol", "Atar", "home-team-scores-both-halves", "yes"),
