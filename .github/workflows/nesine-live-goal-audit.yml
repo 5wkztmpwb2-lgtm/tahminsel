@@ -1,0 +1,25 @@
+name: Nesine live goal market audit
+
+on:
+  push:
+    branches: ["fix/goal-european-lines-only"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nesine-goal-feed-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: Read-only Nesine bulletin audit (BSD/Supabase are not called)
+        continue-on-error: true
+        run: npx tsx scripts/audit-nesine-production-mappings.ts
