@@ -38,10 +38,10 @@ describe("PostgreSQL coupon ledger persistence", () => {
         { id: "b", marketId: "total-goals-over-under", selectionId: "over-2.5", odds: 2, status: "pending" },
       ],
     });
-    expect(fake.statements).toHaveLength(4);
+    expect(fake.statements).toHaveLength(5);
     expect(fake.statements[0]!.sql).toContain("INSERT INTO tahminsel_coupons");
     expect(fake.statements[1]!.sql).toContain("INSERT INTO tahminsel_coupon_legs");
-    expect(fake.statements[3]!.sql).toContain("DELETE FROM tahminsel_coupon_legs");
+    expect(fake.statements[4]!.sql).toContain("DELETE FROM tahminsel_coupon_legs");
   });
 
   it("rejects invalid coupon identity and dangling banker IDs before writing", async () => {
