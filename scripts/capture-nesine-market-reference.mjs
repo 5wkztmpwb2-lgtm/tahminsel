@@ -55,7 +55,7 @@ function resolveMarketGroup(market, groups) {
   // before MST, which is a different market-type identifier and can collide.
   const ids = [
     market?.MTID, market?.MSTID, market?.GROUPID, market?.GROUP_ID,
-    market?.MKTID, market?.OUTCOME_GROUP_ID, market?.OUTCOME_GROUP_ID,
+    market?.MKTID, market?.OUTCOME_GROUP_ID, market?.OUTCOMEGROUPID,
     market?.MST, market?.MT, market?.NO, market?.ID,
     market?.MARKETID, market?.MARKET_ID, market?.OGID, market?.OUTCOMEGROUPID
   ];
