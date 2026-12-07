@@ -128,6 +128,22 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", "HMS 1", -1.25).status).toBe("unknown");
   });
 
+  it("maps exact Nesine clean-sheet and red-card outcomes", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "Ev Sahibi Gol Yemez", "Evet"))
+      .toMatchObject({ status: "matched", marketId: "home-full_time-clean-sheet", selectionId: "yes" });
+    expect(registry.resolve("nesine", "Ev Sahibi Gol Yemez", "Hayır"))
+      .toMatchObject({ status: "matched", marketId: "home-full_time-clean-sheet", selectionId: "no" });
+    expect(registry.resolve("nesine", "Deplasman Gol Yemez", "Evet"))
+      .toMatchObject({ status: "matched", marketId: "away-full_time-clean-sheet", selectionId: "yes" });
+    expect(registry.resolve("nesine", "Deplasman Gol Yemez", "Hayır"))
+      .toMatchObject({ status: "matched", marketId: "away-full_time-clean-sheet", selectionId: "no" });
+    expect(registry.resolve("nesine", "Kırmızı Kart", "Var"))
+      .toMatchObject({ status: "matched", marketId: "red-card-occurs", selectionId: "yes" });
+    expect(registry.resolve("nesine", "Kırmızı Kart", "Yok"))
+      .toMatchObject({ status: "matched", marketId: "red-card-occurs", selectionId: "no" });
+  });
+
   it("reports only independently verified exact outcomes as ready", () => {
     const readiness = getProductionMarketMappingReadiness(["nesine", "iddaa"]);
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "match-result"))
@@ -146,6 +162,9 @@ describe("production bookmaker mapping registry", () => {
       "handicap-match-result",
       "home-team-total-goals-over-under",
       "away-team-total-goals-over-under",
+      "home-full_time-clean-sheet",
+      "away-full_time-clean-sheet",
+      "red-card-occurs",
     ]) {
       expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
         .toMatchObject({ catalogVerified: true, status: "ready" });
