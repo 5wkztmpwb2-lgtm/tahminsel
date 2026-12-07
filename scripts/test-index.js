@@ -264,11 +264,16 @@ const liveWorkflowSource = fs.readFileSync(".github/workflows/mackolik-live.yml"
 assert.ok(liveWorkflowSource.includes('cron: "1,6,11,16,21,26,31,36,41,46,51,56 * * * *"'), "Maçkolik canlı verileri beş dakikada bir güncellenmeli.");
 const updateWorkflowSource = fs.readFileSync(".github/workflows/update-data.yml", "utf8");
 assert.ok(updateWorkflowSource.includes('cron: "7,22,37,52 * * * *"'), "Ana veri hattı 15 dakikada bir, yoğun dakikalardan uzakta çalışmalı.");
-const dataWriterWorkflows = ["bot-performance.yml", "discover-markets.yml", "mackolik-live.yml", "market-odds.yml", "restore-data-backup.yml", "system-status.yml", "test-bsd-api.yml", "update-data.yml"];
+const dataWriterWorkflows = ["bot-performance.yml", "discover-markets.yml", "mackolik-live.yml", "market-odds.yml", "restore-data-backup.yml", "system-status.yml", "update-data.yml"];
 for (const workflow of dataWriterWorkflows) {
   const source = fs.readFileSync(".github/workflows/" + workflow, "utf8");
   assert.ok(source.includes("group: tahminsel-data-write-pipeline"), workflow + " ortak veri yazma kilidini kullanmalı.");
   assert.ok(source.includes("queue: max"), workflow + " bekleyen veri güncellemelerini düşürmemeli.");
+}
+for (const workflow of ["test-bsd-api.yml", "bsd-ten-league-backfill.yml"]) {
+  const source = fs.readFileSync(".github/workflows/" + workflow, "utf8");
+  assert.match(source, /disabled by quota policy/i, workflow + " BSD kota politikası nedeniyle devre dışı olmalı.");
+  assert.doesNotMatch(source, /BSD_API_KEY|sports\.bzzoiro|schedule:/i, workflow + " BSD API isteği veya zamanlanmış tetikleyici içermemeli.");
 }
 const watchdogWorkflow = fs.readFileSync(".github/workflows/data-watchdog.yml", "utf8");
 const watchdogSource = fs.readFileSync("scripts/data-watchdog.js", "utf8");
