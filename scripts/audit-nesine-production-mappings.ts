@@ -43,11 +43,11 @@ function buildMarketGroupIndex(value: unknown): Map<string, Record<string, unkno
 }
 
 function resolveMarketGroup(market: Record<string, unknown>, groups: Map<string, Record<string, unknown>>) {
+  // Never fall back to MST/MT/NO/ID: those are market-type or record
+  // identifiers and can resolve to an unrelated outcome group.
   const identifiers = [
-    market.MTID, market.MSTID, market.GROUPID, market.GROUP_ID,
-    market.MKTID, market.OUTCOME_GROUP_ID, market.MST, market.MT,
-    market.NO, market.ID, market.MARKETID, market.MARKET_ID,
-    market.OGID, market.OUTCOMEGROUPID,
+    market.MTID, market.GROUPID, market.GROUP_ID,
+    market.MKTID, market.OUTCOME_GROUP_ID, market.OUTCOMEGROUPID,
   ];
   for (const id of identifiers) {
     if (id !== undefined && id !== null && groups.has(String(id))) return groups.get(String(id))!;
@@ -102,7 +102,7 @@ for (const eventValue of events) {
     if (!marketValue || typeof marketValue !== "object") continue;
     const market = marketValue as Record<string, unknown>;
     const group = resolveMarketGroup(market, groups);
-    const rawMarketName = clean(market.MN) || groupTitle(group);
+    const rawMarketName = groupTitle(group) || clean(market.MN);
     if (!rawMarketName) continue;
 
     const lineValue = market.SOV;
