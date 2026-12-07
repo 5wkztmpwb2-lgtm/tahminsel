@@ -237,6 +237,24 @@ describe("production bookmaker mapping registry", () => {
     });
   });
 
+  it("does not infer absent goal markets from similarly named Nesine filter groups", () => {
+    const registry = createProductionBettingMappingRegistry();
+
+    // The 2026-12-07 live event feed contains no second-half goal totals,
+    // both-halves BTTS, goal-method, or last-goal market rows. Filter labels
+    // alone are not event-market evidence.
+    for (const [market, selection] of [
+      ["2. Yarı Gol Alt/Üst", "Üst"],
+      ["İkinci Yarı Gol Alt/Üst", "Alt"],
+      ["İki Yarıda Karşılıklı Gol", "Evet/Evet"],
+      ["İlk Yarıda / İkinci Yarıda Karşılıklı Gol", "Evet/Evet"],
+      ["Golün Atılış Şekli", "Penaltı"],
+      ["Son Gol", "1"],
+    ] as const) {
+      expect(registry.resolve("nesine", market, selection).status).toBe("unknown");
+    }
+  });
+
   it("keeps corner-handicap variants blocked until exact Nesine bulletin outcomes are captured", () => {
     const registry = createProductionBettingMappingRegistry();
 
