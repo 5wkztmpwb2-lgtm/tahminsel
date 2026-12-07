@@ -74,9 +74,19 @@ function positiveText(value) {
 }
 
 async function getJson(url) {
-  const response = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(45000) });
-  if (!response.ok) throw new Error("Nesine endpoint HTTP " + response.status + " for " + url);
-  return response.json();
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const response = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(45000) });
+      if (!response.ok) throw new Error("Nesine endpoint HTTP " + response.status + " for " + url);
+      return await response.json();
+    } catch (error) {
+      lastError = error;
+      if (attempt === 3) throw error;
+      await new Promise(resolve => setTimeout(resolve, 1200 * attempt));
+    }
+  }
+  throw lastError;
 }
 
 const [feed, filterData] = await Promise.all([
