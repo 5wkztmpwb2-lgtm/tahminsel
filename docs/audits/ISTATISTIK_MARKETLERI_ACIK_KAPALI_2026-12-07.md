@@ -35,7 +35,7 @@ Dal: `v2-clean-start`
 Resmî oyun planındaki kart sayımı: sarı=1, kırmızı veya çift sarıdan kırmızı=2; ikinci sarı ayrıca sayılmaz. Bu, kart sayısı kuralıdır; **Kart Puanı Alt/Üst** için puanlama formülü değildir.
 
 ### Ayrı karantina
-- Kart Puanı Alt/Üst: production mapping yok; kart puanı hesaplama/sonuçlandırma kuralı doğrulanmamış. Katalog/kanıt satırı kart sayısı kuralıyla karıştırılmamalı; tamamen kapalı.
+- `total-cards-points` / Kart Ceza Puanı: katalogda `unverified`, seçim yok; production mapping yok. Kart puanı hesaplama/sonuçlandırma kuralı doğrulanmamış. Kart sayımı (sarı=1, kırmızı=2) kanıtı kart puanı formülü değildir; tamamen kapalı.
 
 ### Eşleştirmesi bulunan
 - Kırmızı kart olur mu: Var/Yok production mapping mevcut. Diğer kart marketlerine bu eşleşme emsal sayılamaz.
