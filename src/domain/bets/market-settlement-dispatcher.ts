@@ -1,3 +1,4 @@
+import { INITIAL_MARKET_CATALOG } from "./catalog.js";
 import {
   settleAwayTeamScoresBothHalves, settleAwayTeamWinsAtLeastOneHalf, settleAwayTeamWinsBothHalves,
   settleDrawNoBet, settleDoubleChance, settleFirstAndSecondHalfBtts, settleFirstHalfBtts, settleFirstHalfDoubleChance,
@@ -67,6 +68,13 @@ function finish(request: MarketSettlementRequest, value: CanonicalResult, source
     reason: "official_settlement_rule_evaluated", ...(sourceIds ? { sourceIds } : {}) };
 }
 
+function knownCanonicalSelection(request: MarketSettlementRequest): boolean {
+  const market = INITIAL_MARKET_CATALOG.find(item => item.id === request.marketId);
+  if (!market) return true;
+  const options = market.selectionModel !== undefined ? (market.selectionTemplates ?? []) : market.selections;
+  return options.length === 0 || options.some(option => option.id === request.selectionId);
+}
+
 function needScore(request: MarketSettlementRequest): FootballScoreSnapshot | null {
   return request.score ?? null;
 }
@@ -105,6 +113,10 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
       ...(playerResult.observedValue === undefined ? {} : { observedValue: playerResult.observedValue }) };
   }
 
+  if (!knownCanonicalSelection(request)) {
+    return { status: "unsupported", marketId: request.marketId, selectionId: request.selectionId, reason: "selection_id_not_in_canonical_market_contract" };
+  }
+
   const score = needScore(request);
   if (score) {
     const scoreValues = [score.halfTimeHome, score.halfTimeAway, score.fullTimeHome, score.fullTimeAway];
@@ -138,11 +150,14 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
         break;
       case "first-half-result-and-total-goals": {
         if (request.line === undefined) break;
+        const selection = /^(1|X|2)-(over|under)$/.exec(request.selectionId);
+        if (!selection) break;
         const firstHalfResult = score.halfTimeHome > score.halfTimeAway ? "1"
           : score.halfTimeHome < score.halfTimeAway ? "2" : "X";
         const firstHalfGoals = score.halfTimeHome + score.halfTimeAway;
-        const side = firstHalfGoals > request.line ? "over" : "under";
-        value = { status: "settled", winningSelectionId: firstHalfResult + "-" + side };
+        const total = settleEuropeanOverUnder(firstHalfGoals, request.line, "over");
+        if (total.status === "invalid") value = total;
+        else value = { status: "settled", winningSelectionId: firstHalfResult + "-" + (total.outcome === "win" ? "over" : "under") };
         break;
       }
       case "home-team-goals-and-match-result":
