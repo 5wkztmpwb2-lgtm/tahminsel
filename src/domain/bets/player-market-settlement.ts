@@ -22,6 +22,16 @@ export interface PlayerParticipation {
   substitutedOffSequence?: number;
 }
 
+export interface PlayerSubstitutionEvent {
+  id: string;
+  teamId: string;
+  minute: number;
+  sequence: number;
+  phase: "during_play" | "half_time";
+  playerOffIds: readonly string[];
+  playerOnIds: readonly string[];
+}
+
 export interface PlayerGoalEvent {
   id: string;
   playerId: string;
@@ -109,6 +119,8 @@ export interface PlayerMarketSettlementInput {
   penaltiesComplete?: boolean;
   touches?: readonly PlayerTouchEvent[];
   touchesComplete?: boolean;
+  substitutions?: readonly PlayerSubstitutionEvent[];
+  substitutionsComplete?: boolean;
   playerRole?: "goalkeeper" | "outfield";
   secondaryPlayerId?: string;
   playerOfMatchId?: string;
@@ -134,6 +146,10 @@ export interface PlayerMarketSettlement {
   observedValue?: number | string;
   evidence?: PlayerSettlementEvidence;
 }
+
+const MATCH_LEVEL_PLAYER_MARKETS = new Set([
+  "three-substitutions-same-time", "halftime-substitution", "any-player-two-plus-assists",
+]);
 
 const FIRST_XI_REQUIRED = new Set([
   "player-scores-both-halves", "player-hat-trick", "player-to-score-and-team-win",
@@ -207,6 +223,26 @@ function validCards(cards: readonly PlayerCardEvent[]): boolean {
   });
 }
 
+function eligibleSubstitutions(input: PlayerMarketSettlementInput): PlayerSubstitutionEvent[] | null {
+  if (!input.substitutions || input.substitutionsComplete !== true || !Array.isArray(input.substitutions)) return null;
+  const ids = new Set<string>();
+  const valid = input.substitutions.every(event => {
+    if (!event || !event.id?.trim() || ids.has(event.id) ||
+      ![input.homeTeamId, input.awayTeamId].includes(event.teamId) ||
+      !Number.isInteger(event.minute) || event.minute < 0 ||
+      !Number.isInteger(event.sequence) || event.sequence < 0 ||
+      !["during_play", "half_time"].includes(event.phase) ||
+      !Array.isArray(event.playerOffIds) || !Array.isArray(event.playerOnIds) ||
+      event.playerOffIds.length < 1 || event.playerOffIds.length !== event.playerOnIds.length ||
+      event.playerOffIds.some(id => !id?.trim()) || event.playerOnIds.some(id => !id?.trim()) ||
+      new Set(event.playerOffIds).size !== event.playerOffIds.length ||
+      new Set(event.playerOnIds).size !== event.playerOnIds.length) return false;
+    ids.add(event.id);
+    return true;
+  });
+  return valid ? [...input.substitutions] : null;
+}
+
 function eligibleGoals(input: PlayerMarketSettlementInput, includeExtraTime: boolean): PlayerGoalEvent[] | null {
   if (!input.goals || input.goalsComplete !== true || !validGoals(input.goals)) return null;
   return input.goals.filter(goal => !goal.ownGoal && (includeExtraTime || goal.period !== "extra_time"));
@@ -262,15 +298,17 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
   }
   if (input.matchStatus !== "finished") return output(input, "pending", "match_not_final");
   if (!validEvidence(input)) return output(input, "pending", "official_player_settlement_evidence_missing");
-  if (!input.participation || input.participation.playerId !== input.playerId ||
-    typeof input.participation.appeared !== "boolean" || typeof input.participation.started !== "boolean" ||
-    !Number.isInteger(input.participation.minutesPlayed) || input.participation.minutesPlayed < 0) {
-    return output(input, "pending", "official_player_participation_missing_or_invalid");
+  if (!MATCH_LEVEL_PLAYER_MARKETS.has(input.marketId)) {
+    if (!input.participation || input.participation.playerId !== input.playerId ||
+      typeof input.participation.appeared !== "boolean" || typeof input.participation.started !== "boolean" ||
+      !Number.isInteger(input.participation.minutesPlayed) || input.participation.minutesPlayed < 0) {
+      return output(input, "pending", "official_player_participation_missing_or_invalid");
+    }
+    if (!input.participation.appeared || input.participation.minutesPlayed === 0) {
+      return output(input, "void", "selected_player_did_not_participate");
+    }
   }
-  if (!input.participation.appeared || input.participation.minutesPlayed === 0) {
-    return output(input, "void", "selected_player_did_not_participate");
-  }
-  if (FIRST_XI_REQUIRED.has(input.marketId) && !input.participation.started) {
+  if (FIRST_XI_REQUIRED.has(input.marketId) && !input.participation?.started) {
     return output(input, "void", "market_requires_starting_xi_player");
   }
 
@@ -418,6 +456,29 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
     if (!input.playerOfMatchId) return output(input, "pending", "official_player_of_match_award_missing");
     return settle(input.playerOfMatchId === input.playerId, "official_player_of_match_award_checked", input.playerOfMatchId);
   }
+  if (input.marketId === "three-substitutions-same-time" || input.marketId === "halftime-substitution") {
+    const events = eligibleSubstitutions(input);
+    if (!events) return output(input, "pending", "complete_official_substitution_events_missing");
+    const winningEvent = input.marketId === "halftime-substitution"
+      ? events.find(event => event.phase === "half_time" && event.playerOnIds.length > 0)
+      : events.find(event => event.playerOnIds.length >= 3);
+    return settle(Boolean(winningEvent), input.marketId === "halftime-substitution"
+      ? "official_half_time_substitution_checked" : "official_three_simultaneous_substitutions_checked",
+      winningEvent?.playerOnIds.length ?? 0);
+  }
+
+  if (input.marketId === "any-player-two-plus-assists") {
+    const goals = eligibleGoals(input, true);
+    if (!goals) return output(input, "pending", "complete_official_goal_assist_events_missing");
+    const assistsByPlayer = new Map<string, number>();
+    for (const goal of goals) {
+      if (goal.assistedByPlayerId) assistsByPlayer.set(goal.assistedByPlayerId,
+        (assistsByPlayer.get(goal.assistedByPlayerId) ?? 0) + 1);
+    }
+    const maximum = Math.max(0, ...assistsByPlayer.values());
+    return settle(maximum >= 2, "official_any_player_two_assists_checked", maximum);
+  }
+
   if (input.marketId === "goalkeeper-opponent-half-touch") {
     if (input.playerRole !== "goalkeeper") return output(input, "pending", "official_goalkeeper_role_missing_or_mismatched");
     if (!input.touches || input.touchesComplete !== true) return output(input, "pending", "complete_official_player_touch_events_missing");
@@ -561,5 +622,6 @@ export const PLAYER_MARKETS_WITH_SETTLEMENT = [
   "player-shots-and-goals-combo", "player-shots-shots-on-target-goals-combo",
   "player-shots-on-target-and-goals-combo", "player-shots-on-target-and-team-win-combo",
   "player-goals-and-team-win-combo", "player-goals-team-win-and-match-over-combo",
-  "goalkeeper-opponent-half-touch",
+  "goalkeeper-opponent-half-touch", "three-substitutions-same-time", "halftime-substitution",
+  "any-player-two-plus-assists",
 ] as const;
