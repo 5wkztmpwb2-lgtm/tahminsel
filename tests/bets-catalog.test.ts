@@ -116,7 +116,7 @@ describe("canonical betting vocabulary",()=>{
   for(const id of ["extra-time-corners-over-under","extra-time-most-corners-team"]){
    const extra=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(extra.timeScope).toBe("extra_time_only");
-   expect(extra.verification).toBe("verified");
+   expect(extra.verification).toBe("unverified");
    expect(extra.selections).toEqual([]);
    expect(extra.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf#page=14") && (e.notes ?? "").includes("eşitse beraberlik"))).toBe(true);
   }
@@ -135,7 +135,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market.evidence?.some(e=>(e.notes ?? "").includes("korner handikapı ilk yarı, ikinci yarı"))).toBe(true);
   }
  });
- it("keeps unverified period cards and penalties hidden until bulletin options are verified",()=>{
+ it("keeps unverified period cards, penalties and extra-time corners hidden until their runtime contracts are supported",()=>{
   for(const id of ["second-half-total-cards-over-under","first-half-most-cards-team","second-half-most-cards-team","first-half-penalties-over-under","second-half-penalties-over-under","total-penalties-over-under",]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
