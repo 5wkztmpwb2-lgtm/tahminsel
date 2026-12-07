@@ -20,7 +20,7 @@ export interface CanonicalMarket {
   /** Reusable semantic outcomes for dynamic thresholds or player-name selections; numeric thresholds arrive separately only for threshold models. */
   selectionTemplates?: CanonicalSelection[];
   /** Dynamic operator choices: reusable over/under line outcomes, numeric threshold models, or player-name selections. */
-  selectionModel?: "team_or_total_threshold" | "team_threshold" | "match_threshold" | "percentage_threshold" | "player_threshold" | "player_selection" | "over_under_line" | "handicap_result";
+  selectionModel?: "team_or_total_threshold" | "team_threshold" | "match_threshold" | "percentage_threshold" | "player_threshold" | "player_selection" | "over_under_line" | "handicap_result" | "both_halves_over_under";
   thresholdPolicy?: "integer_at_least" | "percentage_point";
   /** Official settlement clock; the provider may expose a different period only with separate evidence. */
   timeScope?: "regulation_90_plus_stoppage" | "first_half_plus_stoppage" | "second_half_plus_stoppage" | "first_half_added_time_only" | "second_half_added_time_only" | "half_time_interval_only" | "remaining_match_only" | "pre_match_only" | "regulation_plus_extra_time" | "extra_time_only" | "regulation_plus_extra_time_and_shootout";
@@ -32,7 +32,10 @@ export interface SourceMarketLabel {
   line?: number;
   /** Dynamic numeric threshold for threshold-model markets; never treated as an Asian/European line. */
   threshold?: number;
+  /** Separate European half-goal lines; never collapsed into one match line. */
+  firstHalfLine?: number;
+  secondHalfLine?: number;
 }
 export interface MarketMappingResult {
-  status: "matched" | "unknown" | "conflicted"; marketId?: string; selectionId?: string; line?: number; threshold?: number; reason?: string;
+  status: "matched" | "unknown" | "conflicted"; marketId?: string; selectionId?: string; line?: number; threshold?: number; firstHalfLine?: number; secondHalfLine?: number; reason?: string;
 }
