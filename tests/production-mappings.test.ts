@@ -32,6 +32,15 @@ describe("production bookmaker mapping registry", () => {
     }
   });
 
+  it("resolves dynamic player identities only for the three verified Nesine scorer markets",()=>{
+    const registry=createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine","Gol Atan Oyuncu","Arda Güler")).toMatchObject({status:"matched",marketId:"player-to-score",selectionId:"player"});
+    expect(registry.resolve("nesine","İlk Golü Atan Oyuncu","Kylian Mbappé")).toMatchObject({status:"matched",marketId:"player-first-goalscorer",selectionId:"player"});
+    expect(registry.resolve("nesine","Son Golü Atan Oyuncu","Erling Haaland")).toMatchObject({status:"matched",marketId:"player-last-goalscorer",selectionId:"player"});
+    expect(registry.resolve("nesine","Maç Sonucu","Arda Güler").status).toBe("unknown");
+    expect(registry.resolve("iddaa","Gol Atan Oyuncu","Arda Güler").status).toBe("unknown");
+  });
+
   it("blocks the entire first-half result + BTTS market while one outcome has conflicting official meaning", () => {
     const row = getProductionMarketMappingReadiness(["iddaa"]).find(
       item => item.marketId === "first-half-result-and-btts",
