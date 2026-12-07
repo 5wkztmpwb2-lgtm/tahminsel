@@ -45,7 +45,7 @@ const input: SharedExpertBotInput = {
   sources: [{ sourceId: "official-feed", status: "available", checkedAt: "2026-12-04T11:00:00.000Z" }],
 };
 
-const output: ExpertBotOutput = {
+const output: Extract<ExpertBotOutput, { status: "complete" }> = {
   contractVersion: "1",
   botId: "goals-and-result",
   matchId: "match-1",
@@ -367,7 +367,7 @@ describe("expert bot contracts", () => {
 
   it("rejects unknown runtime bot and forecast statuses and confidence values", () => {
     const invalidBot = validateExpertBotOutput(input, {
-      ...output, status: "ready" as unknown as ExpertBotOutput["status"],
+      ...output, status: "ready" as unknown as "complete",
     });
     expect(invalidBot.valid).toBe(false);
     if (!invalidBot.valid) expect(invalidBot.errors).toContain("invalid_bot_status");
