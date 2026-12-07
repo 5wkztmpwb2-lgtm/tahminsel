@@ -41,6 +41,22 @@ const CARD_MARKET_RULES = {
     metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
     unit: "iddaa_card_points", scope: "paired",
   },
+  "second-half-total-cards-over-under": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
+  "most-cards-team": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
+  "first-half-most-cards-team": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
+  "second-half-most-cards-team": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
   "home-team-cards-over-under": {
     metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
     unit: "iddaa_card_points", scope: "team", teamId: "home",
