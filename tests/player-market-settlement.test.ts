@@ -147,4 +147,13 @@ describe("official player market settlement", () => {
     expect(result.status).toBe("won");
   });
 
+
+  it("does not reuse player evidence from another match", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      evidence: { ...base.evidence!, matchId: "different-match" },
+    });
+    expect(result).toMatchObject({ status: "pending", reason: "official_player_settlement_evidence_missing" });
+  });
+
 });
