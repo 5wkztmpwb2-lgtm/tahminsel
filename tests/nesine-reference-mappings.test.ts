@@ -245,9 +245,8 @@ describe("Nesine official UI reference mappings",()=>{
    expect(productionRegistry.resolve("nesine",market,selection).status).toBe("unknown");
    expect(productionRegistry.resolve("nesine",market,selection,undefined,undefined,{firstHalf:0.5,secondHalf:1.5})).toMatchObject({status:"matched",marketId,selectionId,firstHalfLine:0.5,secondHalfLine:1.5});
   }
-  expect(productionRegistry.resolve("nesine","İki Yarı da Üst","Evet",undefined,undefined,{firstHalf:0.5,secondHalf:undefined as unknown as number}).status).toBe("unknown");
+  expect(productionRegistry.resolve("nesine","İki Yarı da Üst","Evet",undefined,undefined,{firstHalf:0.5} as {firstHalf:number;secondHalf:number}).status).toBe("unknown");
   expect(productionRegistry.resolve("nesine","İki Yarı da Üst","Evet",undefined,undefined,{firstHalf:0.25,secondHalf:1.5}).status).toBe("unknown");
-  expect(productionRegistry.resolve("nesine","İki Yarı da Üst","Evet",undefined,undefined,{firstHalf:0.5,secondHalf:1.5},).status).toBe("matched");
   expect(getProductionMarketMappingReadiness(["nesine"]).filter(row=>["both-halves-over","both-halves-under"].includes(row.marketId)).every(row=>row.status==="ready")).toBe(true);
  });
 
