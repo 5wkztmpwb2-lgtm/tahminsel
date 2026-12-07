@@ -165,7 +165,7 @@ export interface PlayerMarketSettlement {
   evidence?: PlayerSettlementEvidence;
 }
 
-const MATCH_LEVEL_PLAYER_MARKETS = new Set([
+export const MATCH_LEVEL_PLAYER_MARKETS: ReadonlySet<string> = new Set([
   "three-substitutions-same-time", "halftime-substitution", "any-player-two-plus-assists", "goalkeepers-face-penalty",
 ]);
 
