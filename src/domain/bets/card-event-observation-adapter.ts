@@ -25,7 +25,6 @@ function sameReconciliation(a: CardEventReconciliation, b: CardEventReconciliati
       a.definitionId !== b.definitionId ||
       a.homeTeamId !== b.homeTeamId || a.awayTeamId !== b.awayTeamId) return false;
   const left = a.events.map(eventFactKey), right = b.events.map(eventFactKey);
-  if (new Set(left).size !== left.length || new Set(right).size !== right.length) return false;
   left.sort(); right.sort();
   const leftSources = [...a.sourceIds].sort(), rightSources = [...b.sourceIds].sort();
   return left.length === right.length && left.every((key, index) => key === right[index]) &&
