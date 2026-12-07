@@ -59,21 +59,36 @@ try {
   const metrics = new Map<string, number>();
   const periods = new Map<string, number>();
   const leagues = new Map<string, number>();
-  let offset = 0;
+  const scopes = await pool.query<{ league_id: number | string; season_id: number | string }>(
+    `SELECT DISTINCT league_id, season_id
+     FROM bsd_archive_events
+     WHERE source_id = 'bsd' AND match_status = 'finished'
+       AND season_id IS NOT NULL
+       AND present_sections @> ARRAY['stats']::text[]
+     ORDER BY league_id, season_id`
+  );
   let scannedRecords = 0;
   let mappedRecords = 0;
   let observationCount = 0;
-  for (;;) {
-    const page = await readBsdArchiveObservationPage(archiveExecutor, { limit: 1000, offset });
-    scannedRecords += page.scannedRecords;
-    mappedRecords += page.mappedRecords;
-    observationCount += page.observations.length;
-    for (const item of page.observations) {
-      metrics.set(item.metric, (metrics.get(item.metric) ?? 0) + 1);
-      periods.set(item.period, (periods.get(item.period) ?? 0) + 1);
+  for (const scope of scopes.rows) {
+    let offset = 0;
+    for (;;) {
+      const page = await readBsdArchiveObservationPage(archiveExecutor, {
+        leagueId: String(scope.league_id),
+        seasonId: String(scope.season_id),
+        limit: 1000,
+        offset
+      });
+      scannedRecords += page.scannedRecords;
+      mappedRecords += page.mappedRecords;
+      observationCount += page.observations.length;
+      for (const item of page.observations) {
+        metrics.set(item.metric, (metrics.get(item.metric) ?? 0) + 1);
+        periods.set(item.period, (periods.get(item.period) ?? 0) + 1);
+      }
+      if (page.nextOffset === null) break;
+      offset = page.nextOffset;
     }
-    offset = page.nextOffset ?? 0;
-    if (page.nextOffset === null) break;
   }
 
   const totals = await pool.query(
