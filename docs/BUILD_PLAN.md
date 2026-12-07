@@ -2,14 +2,15 @@
 
 ## Fixed product scope
 
-Only two specialist bots are in scope:
+Exactly three isolated specialist bots are in scope:
 
 - Goals and match result
 - Match statistics
+- Player performance
 
-Both feed the central decision and coupon engine. Betting-market semantics, bookmaker mapping and settlement verification are shared infrastructure; they are not a third bot.
+All three feed the shared Bahis Anlamlandırma Motoru and then the central decision and coupon engine. Betting-market semantics, bookmaker mapping and settlement verification are shared infrastructure, not specialist bots.
 
-Completely excluded: player betting, player statistics, player-performance analysis, player-specific settlement and any player bot. Do not restore these features without a new explicit product decision.
+The player bot may analyze only player-identified observations with explicit metric mappings. Team-level statistics must never substitute for player-level evidence.
 
 ## Implemented foundations
 
@@ -23,18 +24,19 @@ Completely excluded: player betting, player statistics, player-performance analy
 - BSD archive ingestion with availability-gated sections, durable checkpoints and quota guards.
 - PostgreSQL persistence, idempotent event writes, checkpoint compare-and-swap and shared quota ledger.
 - Bounded archive repair for failed sections.
-- Two specialist bot contracts and central decision integration.
-- Four-tab dashboard shell and archive-count publishing workflow.
+- Three isolated specialist bot contracts (goals/result, match statistics, player performance) and central decision integration.
+- Four-tab dashboard with live archive counts, per-market readiness by Nesine-style category, and fail-closed prediction/coupon states.
 
 ## Remaining work — priority order
 
-1. Finish and verify the historical backfill across the approved leagues and seasons. Preserve resumability and do not impose an arbitrary match cap.
+1. Finish and verify the historical backfill across the approved leagues and seasons. Preserve resumability and do not impose an arbitrary match cap. The daily BSD API quota is reserved exclusively for this data-pool growth; never consume it for development, testing, mapping audits or prediction checks.
 2. Verify production Supabase connectivity and reconcile archived counts against checkpoints and league-season coverage.
 3. Complete match-statistics model validation using metric-specific, complete and source-backed history.
 4. Calibrate the goals/result model and validate probabilities out of sample.
-5. Finish operator-specific market labels, settlement evidence and void/interruption rules before enabling affected markets.
-6. Build coupon generation only from eligible, meaning-verified markets and validated forecasts.
-7. Bind live archive, bot and coupon data to the existing approved dashboard without redesigning it.
+5. Validate the player-performance model only where player identities and metric-level historical evidence are complete.
+6. Finish operator-specific market labels, settlement evidence and void/interruption rules before enabling affected markets.
+7. Build coupon generation only from eligible, meaning-verified markets and validated forecasts.
+8. Bind live archive, all three bot statuses, and eligible coupon data to the existing approved dashboard without redesigning it.
 
 ## Release gates
 
