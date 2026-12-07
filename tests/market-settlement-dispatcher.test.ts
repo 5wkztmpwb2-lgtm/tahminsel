@@ -145,4 +145,21 @@ describe("canonical market settlement dispatcher", () => {
     expect(result).toMatchObject({ status: "unsupported", reason: "player_selection_identity_mismatch" });
   });
 
+
+  it("dispatches penalty-occurs yes/no using regulation-time penalty events only", () => {
+    const player: PlayerMarketSettlementInput = {
+      matchId: "match-player-1", marketId: "penalty-occurs", playerId: "__match__",
+      homeTeamId: "home", awayTeamId: "away", playerTeamId: "home", matchStatus: "finished",
+      penaltiesComplete: true,
+      penalties: [{
+        id: "penalty-reg", awardedToPlayerId: "attacker-away", goalkeeperId: "keeper-home",
+        takenByPlayerId: "attacker-away", minute: 77, sequence: 1, period: "second_half", converted: true,
+      }],
+      evidence: { matchId: "match-player-1", authority: "official", sourceId: "official-player-feed",
+        evidenceId: "penalty-event-proof", checkedAt: "2026-12-08T20:00:00Z" },
+    };
+    expect(settleCanonicalMarketSelection({ marketId: "penalty-occurs", selectionId: "yes", player }).status).toBe("won");
+    expect(settleCanonicalMarketSelection({ marketId: "penalty-occurs", selectionId: "no", player }).status).toBe("lost");
+  });
+
 });
