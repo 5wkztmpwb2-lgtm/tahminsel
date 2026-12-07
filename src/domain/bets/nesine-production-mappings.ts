@@ -405,5 +405,13 @@ export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
   row("Ev Sahibi 0,5 Gol Alt/Üst","Üst","home-full_time-goals-over-under","over",0.5,nesineTeamGoalEvidence),
   row("Ev Sahibi 0,5 Gol Alt/Üst","Alt","home-full_time-goals-over-under","under",0.5,nesineTeamGoalEvidence),
   row("Deplasman 0,5 Gol Alt/Üst","Üst","away-full_time-goals-over-under","over",0.5,nesineTeamGoalEvidence),
-  row("Deplasman 0,5 Gol Alt/Üst","Alt","away-full_time-goals-over-under","under",0.5,nesineTeamGoalEvidence)
+  row("Deplasman 0,5 Gol Alt/Üst","Alt","away-full_time-goals-over-under","under",0.5,nesineTeamGoalEvidence),
+  row("Ev Sahibi 1,5 Gol Alt/Üst","Üst","home-full_time-goals-over-under","over",1.5,nesineTeamGoalEvidence),
+  row("Ev Sahibi 1,5 Gol Alt/Üst","Alt","home-full_time-goals-over-under","under",1.5,nesineTeamGoalEvidence),
+  row("Ev Sahibi 2,5 Gol Alt/Üst","Üst","home-full_time-goals-over-under","over",2.5,nesineTeamGoalEvidence),
+  row("Ev Sahibi 2,5 Gol Alt/Üst","Alt","home-full_time-goals-over-under","under",2.5,nesineTeamGoalEvidence),
+  row("Deplasman 1,5 Gol Alt/Üst","Üst","away-full_time-goals-over-under","over",1.5,nesineTeamGoalEvidence),
+  row("Deplasman 1,5 Gol Alt/Üst","Alt","away-full_time-goals-over-under","under",1.5,nesineTeamGoalEvidence),
+  row("Deplasman 2,5 Gol Alt/Üst","Üst","away-full_time-goals-over-under","over",2.5,nesineTeamGoalEvidence),
+  row("Deplasman 2,5 Gol Alt/Üst","Alt","away-full_time-goals-over-under","under",2.5,nesineTeamGoalEvidence)
 ];
