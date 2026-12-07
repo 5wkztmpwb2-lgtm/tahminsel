@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { INITIAL_MARKET_CATALOG } from "../src/domain/bets/catalog.js";
+import { getMarketUiCategory } from "../src/domain/bets/market-ui-category.js";
 import {
   createProductionBettingMappingRegistry,
   getProductionMarketMappingReadiness,
@@ -22,6 +24,18 @@ describe("production bookmaker mapping registry", () => {
       acc[row.status] = (acc[row.status] ?? 0) + 1;
       return acc;
     }, {} as Record<string, number>)));
+    const grouped = rows.reduce((acc, row) => {
+      const market = INITIAL_MARKET_CATALOG.find(item => item.id === row.marketId)!;
+      const category = getMarketUiCategory(market);
+      const group = acc[category] ??= { ready: 0, catalog_unverified: 0, missing: 0, partial: 0, unverified: 0, conflicted: 0 };
+      group[row.status] += 1;
+      return acc;
+    }, {} as Record<string, Record<string, number>>);
+    console.log("NESINE_READINESS_BY_CATEGORY", JSON.stringify(grouped));
+    console.log("NESINE_GOLLER_GAPS", JSON.stringify(rows.filter(row => {
+      const market = INITIAL_MARKET_CATALOG.find(item => item.id === row.marketId)!;
+      return getMarketUiCategory(market) === "goals" && row.status !== "ready";
+    }).map(row => ({ marketId: row.marketId, status: row.status, missing: row.missingSelectionIds }))));
     expect(rows.length).toBeGreaterThan(0);
   });
 
