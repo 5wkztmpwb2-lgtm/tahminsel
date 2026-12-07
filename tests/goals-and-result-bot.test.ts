@@ -125,8 +125,8 @@ describe("goals and result bot", () => {
 
   it("does not activate unverified team-goal markets from the catalog",()=>{
     const selection={
-      marketId:"home-second_half-to-score",selectionId:"yes",
-      marketLabelTr:"Ev Sahibi İkinci Yarı Gol Atar",selectionLabelTr:"Evet",
+      marketId:"home-second_half-goals-over-under",selectionId:"over",line:0.5,
+      marketLabelTr:"Ev Sahibi İkinci Yarı Gol Alt/Üst",selectionLabelTr:"Üst 0.5",
       semanticVersion:"1",period:"second_half" as const,
     };
     issueTestSelections([selection]);
