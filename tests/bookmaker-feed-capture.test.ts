@@ -27,6 +27,23 @@ describe("raw bookmaker snapshot capture",()=>{
   expect(result.accepted).toHaveLength(0);
   expect(result.quarantined[0]).toMatchObject({rawSelectionName:"1",rawOdds:"suspended",reason:"Aggregator-normalized labels are not operator-native evidence"});
  });
+
+ it("preserves a listed selection with '-' as an unopened price, not an invalid or missing market",()=>{
+  const result=captureBookmakerSnapshot({...snapshot,labelProvenance:"aggregator_normalized",markets:[{name:"0,5 Gol Alt/Üst",selections:[{name:"Üst",odds:"-"}]}]},registry);
+  expect(result.status).toBe("captured");
+  if(result.status!=="captured")return;
+  expect(result.accepted).toHaveLength(0);
+  expect(result.quarantined).toHaveLength(1);
+  expect(result.quarantined[0]).toMatchObject({
+   rawMarketName:"0,5 Gol Alt/Üst",
+   rawSelectionName:"Üst",
+   rawOdds:"-",
+   oddsAvailability:"not_opened",
+   mappingStatus:"unknown",
+   reason:"Aggregator-normalized labels are not operator-native evidence"
+  });
+ });
+
  it("rejects malformed snapshot identity before processing selections",()=>{
   const result=captureBookmakerSnapshot({...snapshot,sourceEventId:" "},registry);
   expect(result).toMatchObject({status:"invalid_snapshot",accepted:[],quarantined:[]});
