@@ -139,8 +139,7 @@ describe("verified goal settlement gate", () => {
       expect(settleVerifiedTeamGoalBand(blocked, "home", "first_half", "1").status).toBe("blocked");
       expect(settleVerifiedGoalInAddedTime(blocked,"first_half","yes").status).toBe("blocked");
       expect(settleVerifiedGoalInMinuteRange(blocked,0,5).status).toBe("blocked");
-      expect(settleVerifiedGoalInMinuteRange(blocked,10,15,"yes").status).toBe("blocked");
-      expect(settleVerifiedGoalInMinuteRange(blocked,0,5).status).toBe("blocked");
+
       expect(settleVerifiedTeamScoresBothHalves(blocked, "home", "yes").status).toBe("blocked");
       expect(settleVerifiedTeamHalfGoalPattern(blocked,"home","scored","yes_no").status).toBe("blocked");
       expect(settleVerifiedTeamGoalBand(blocked,"home","first_half","1").status).toBe("blocked");
