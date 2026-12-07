@@ -1,5 +1,6 @@
 import type { ExpertDataObservation, ExpertMatchIdentity, MeaningVerifiedSelection } from "./bot-contracts.js";
 import { createExperimentalStatisticsModel } from "./experimental-statistics-model.js";
+import { isRuntimeIssuedMeaningSelection } from "./meaning-verified-selection.js";
 
 export interface BsdArchiveStatisticsPreview {
   marketId: string;
@@ -24,9 +25,10 @@ export function previewBsdArchiveStatistics(
   observations: readonly ExpertDataObservation[],
 ): BsdArchiveStatisticsPreview[] {
   const model = createExperimentalStatisticsModel();
-  return selections.filter(selection => model.supportedMarketIds.includes(selection.marketId))
+  const archiveObservations = observations.filter(row => row.sourceId === "bsd-archive" && row.authority === "secondary");
+  return selections.filter(selection => isRuntimeIssuedMeaningSelection(selection) && model.supportedMarketIds.includes(selection.marketId))
     .map(selection => {
-      const prediction = model.predict({ match: match as ExpertMatchIdentity, selection, observations });
+      const prediction = model.predict({ match: match as ExpertMatchIdentity, selection, observations: archiveObservations });
       if (!prediction) {
         return {
           marketId: selection.marketId, selectionId: selection.selectionId,
