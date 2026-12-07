@@ -201,7 +201,9 @@ export function runGoalsAndResultBot(
     const eligibleObservations = input.observations.filter((observation) => {
       const observedAtMs = Date.parse(observation.observedAt);
       const goalMetric = selection.marketId === "goal-time"
-        ? observation.metric === "goal_minute"
+        ? observation.metric === "goal_minute" ||
+          observation.metric === "team_goals_scored" ||
+          observation.metric === "team_goals_conceded"
         : observation.metric === "goals" ||
           observation.metric === "team_goals_scored" ||
           observation.metric === "team_goals_conceded";
@@ -211,10 +213,12 @@ export function runGoalsAndResultBot(
         observation.subjectId === input.match.awayTeamId;
       const requiresBothHalves = requiresBothHalvesEvidence(selection.marketId);
       const periodMatches = selection.marketId === "goal-time"
-        ? goalTimeRange !== null &&
-          observation.value >= goalTimeRange.startMinute &&
-          observation.value <= goalTimeRange.endMinute &&
-          goalMinutePeriodMatches(observation.period,goalTimeRange)
+        ? observation.metric === "goal_minute"
+          ? goalTimeRange !== null &&
+            observation.value >= goalTimeRange.startMinute &&
+            observation.value <= goalTimeRange.endMinute &&
+            goalMinutePeriodMatches(observation.period,goalTimeRange)
+          : observation.period === "first_half"
         : requiresBothHalves
           ? observation.period === "first_half" || observation.period === "second_half"
           : selection.period === "first_half"
