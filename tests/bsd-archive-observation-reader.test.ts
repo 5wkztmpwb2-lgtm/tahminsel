@@ -53,6 +53,21 @@ describe("read-only BSD archive observation reader", () => {
     expect(result.observations.every(row => row.authority === "secondary")).toBe(true);
   });
 
+  it("maps score-only archived events without requiring a stats section", async () => {
+    const record = archivedRecord(79);
+    delete record.sections.stats;
+    record.presentSections = ["event"];
+    delete record.sectionFetchStatus.stats;
+    const result = await readBsdArchiveObservationPage({
+      async query() {
+        return { rows: [{ record_key: record.recordKey, source_id: "bsd", source_event_id: record.sourceEventId, league_id: 4, season_id: 2026, match_status: "finished", present_sections: record.presentSections, raw_record: record }] };
+      }
+    }, { leagueId: "4", seasonId: "2026", limit: 20, offset: 0 });
+    expect(result).toMatchObject({ scannedRecords: 1, mappedRecords: 1, rejectedRecords: 0 });
+    expect(result.observations).toHaveLength(4);
+    expect(result.observations.every(row => row.metric.startsWith("team_goals_"))).toBe(true);
+  });
+
   it("supports bounded paging and rejects unsafe limits", async () => {
     const offsets: unknown[] = [];
     const executor = {
