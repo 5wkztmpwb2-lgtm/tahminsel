@@ -108,15 +108,18 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","İkinci Yarı Çifte Şans","1 veya 2")).toMatchObject({status:"matched",marketId:"second-half-double-chance",selectionId:"12"});
   expect(production.resolve("nesine","Beraberlikte İade","Ev Sahibi")).toMatchObject({status:"matched",marketId:"draw-no-bet",selectionId:"1"});
   expect(production.resolve("nesine","Maç Sonucu ve Karşılıklı Gol","0 & Yok")).toMatchObject({status:"matched",marketId:"match-result-and-btts",selectionId:"X-no"});
-  expect(production.resolve("nesine","Toplam Gol Alt/Üst","Alt",2.5)).toMatchObject({status:"matched",marketId:"total-goals-over-under",selectionId:"under",line:2.5});
-  expect(production.resolve("nesine","Toplam Gol Alt/Üst","Üst",1.5)).toMatchObject({status:"matched",marketId:"total-goals-over-under",selectionId:"over",line:1.5});
-  expect(production.resolve("nesine","Toplam Gol Alt/Üst","Alt").status).toBe("unknown");
-  expect(production.resolve("nesine","Toplam Gol Alt/Üst","Alt",1.75).status).toBe("unknown");
-  expect(production.resolve("nesine","Toplam Gol Alt/Üst","Üst",2.25).status).toBe("unknown");
+  expect(production.resolve("nesine","2.5 Gol Alt / Üst","Alt",2.5)).toMatchObject({status:"matched",marketId:"total-goals-over-under",selectionId:"under",line:2.5});
+  expect(production.resolve("nesine","3.5 Gol Alt / Üst","Üst",3.5)).toMatchObject({status:"matched",marketId:"total-goals-over-under",selectionId:"over",line:1.5});
+  expect(production.resolve("nesine","2.5 Gol Alt / Üst","Alt").status).toBe("unknown");
+  expect(production.resolve("nesine","2.5 Gol Alt / Üst","Alt",1.75).status).toBe("unknown");
+  expect(production.resolve("nesine","2.5 Gol Alt / Üst","Üst",2.25).status).toBe("unknown");
 
   expect(production.resolve("nesine","Toplam Gol Sayısı","2–3 Gol")).toMatchObject({status:"matched",marketId:"total-goals-range",selectionId:"2-3"});
   expect(production.resolve("nesine","Toplam Korner Aralığı","9–11")).toMatchObject({status:"matched",marketId:"total-corners-range",selectionId:"9-11"});
   expect(production.resolve("nesine","İlk Yarı Korner Aralığı","7+")).toMatchObject({status:"matched",marketId:"first-half-corners-range",selectionId:"7-plus"});
+  expect(production.resolve("nesine","Korner Sayısı Alt / Üst","Alt",9.5)).toMatchObject({status:"matched",marketId:"total-corners-over-under",selectionId:"under",line:9.5});
+  expect(production.resolve("nesine","İlk Yarı Korner Sayısı Alt / Üst","Üst",4.5)).toMatchObject({status:"matched",marketId:"first-half-corners-over-under",selectionId:"over",line:4.5});
+
   expect(production.resolve("nesine","İkinci Yarı Karşılıklı Gol","Var")).toMatchObject({status:"matched",marketId:"second-half-btts",selectionId:"yes"});
   expect(production.resolve("nesine","İkinci Yarı Toplam Gol Tek/Çift","Çift")).toMatchObject({status:"matched",marketId:"second-half-goals-odd-even",selectionId:"even"});
   expect(production.resolve("nesine","Deplasman Korner Tek/Çift","Tek")).toMatchObject({status:"matched",marketId:"away-team-corners-odd-even",selectionId:"odd"});
