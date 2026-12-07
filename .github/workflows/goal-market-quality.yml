@@ -24,6 +24,3 @@ jobs:
       - run: npm install
       - run: npm run typecheck
       - run: npm test
-      - name: Read-only Nesine bulletin audit (BSD/Supabase are not called)
-        continue-on-error: true
-        run: npx tsx scripts/audit-nesine-production-mappings.ts
