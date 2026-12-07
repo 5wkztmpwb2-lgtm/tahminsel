@@ -5,7 +5,9 @@ import {
   settleVerifiedFirstOrLastGoalTeamAndPeriod,
   settleVerifiedTeamGoalsOverUnder,
   settleVerifiedTeamToScore,
-  settleVerifiedTeamCleanSheet
+  settleVerifiedTeamCleanSheet,
+  settleVerifiedTeamHalfGoalPattern,
+  settleVerifiedTeamGoalBand
 } from "../src/domain/bets/index.js";
 import type { GoalEventFeed } from "../src/domain/bets/index.js";
 
@@ -39,6 +41,18 @@ describe("verified goal settlement gate", () => {
     expect(settleVerifiedTeamCleanSheet(accepted,"away","full_time","yes").outcome).toBe("loss");
   });
 
+
+  it("settles team scored/conceded half patterns and exact goal bands from accepted official events", () => {
+    expect(settleVerifiedTeamHalfGoalPattern(accepted,"home","scored","yes_no")).toMatchObject({status:"settled",outcome:"win"});
+    expect(settleVerifiedTeamHalfGoalPattern(accepted,"away","scored","no_yes")).toMatchObject({status:"settled",outcome:"win"});
+    expect(settleVerifiedTeamHalfGoalPattern(accepted,"home","conceded","no_yes")).toMatchObject({status:"settled",outcome:"win"});
+    expect(settleVerifiedTeamHalfGoalPattern(accepted,"away","conceded","yes_no")).toMatchObject({status:"settled",outcome:"win"});
+    expect(settleVerifiedTeamGoalBand(accepted,"home","first_half","1")).toMatchObject({status:"settled",outcome:"win"});
+    expect(settleVerifiedTeamGoalBand(accepted,"away","first_half","0")).toMatchObject({status:"settled",outcome:"win"});
+    expect(settleVerifiedTeamGoalBand(accepted,"home","full_time","1")).toMatchObject({status:"settled",outcome:"win"});
+    expect(settleVerifiedTeamGoalBand(accepted,"away","full_time","1")).toMatchObject({status:"settled",outcome:"win"});
+  });
+
   it("blocks unknown, conflicted and invalid source results before settlement", () => {
     const unknown = reconcileGoalEventFeeds("m-1", []);
     const conflicted = reconcileGoalEventFeeds("m-1", [official, {
@@ -51,6 +65,8 @@ describe("verified goal settlement gate", () => {
       expect(settleVerifiedTeamGoalsOverUnder(blocked, "home", "full_time", 0.5, "over").status).toBe("blocked");
       expect(settleVerifiedTeamToScore(blocked, "away", "full_time", "yes").status).toBe("blocked");
       expect(settleVerifiedTeamCleanSheet(blocked, "home", "full_time", "yes").status).toBe("blocked");
+      expect(settleVerifiedTeamHalfGoalPattern(blocked,"home","scored","yes_no").status).toBe("blocked");
+      expect(settleVerifiedTeamGoalBand(blocked,"home","first_half","1").status).toBe("blocked");
     }
   });
 
