@@ -14,6 +14,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * outcome evidence; unsupported markets and unobserved labels remain closed.
  * Goller readiness tests require every source-backed canonical outcome to map.
  * CI also emits per-category readiness gaps so unobserved options stay hidden.
+ * Runtime resolution remains exact-label and line-specific; no fuzzy fallback is used.
  */
 const nesineLiveFeedEvidence = [{
   bookmaker: "nesine" as const,
