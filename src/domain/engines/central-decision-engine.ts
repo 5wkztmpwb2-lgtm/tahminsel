@@ -53,6 +53,22 @@ const CARD_EVIDENCE_RULES: Readonly<Record<string, CardEvidenceRule>> = {
     metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
     unit: "iddaa_card_points", scope: "paired",
   },
+  "second-half-total-cards-over-under": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
+  "most-cards-team": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
+  "first-half-most-cards-team": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
+  "second-half-most-cards-team": {
+    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
+    unit: "iddaa_card_points", scope: "paired",
+  },
   "home-team-cards-over-under": {
     metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
     unit: "iddaa_card_points", scope: "team", teamSide: "home",
@@ -168,6 +184,8 @@ const OWNED_MARKETS: Record<ExpertBotId, ReadonlySet<string>> = {
     "total-fouls", "first-half-fouls-committed", "second-half-fouls-committed",
     "total-cards-over-under", "first-half-total-cards-over-under",
     "home-team-cards-over-under", "away-team-cards-over-under", "red-card-occurs",
+    "second-half-total-cards-over-under", "most-cards-team",
+    "first-half-most-cards-team", "second-half-most-cards-team",
   ]),
   "player-performance": new Set([
     ...Object.keys(PLAYER_MARKET_METRICS),
