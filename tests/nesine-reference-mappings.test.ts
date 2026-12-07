@@ -78,4 +78,31 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet",2.5).status).toBe("unknown");
  });
 
+
+ it("fails closed for live remaining-time results until exact Nesine bulletin identities are captured",()=>{
+  const production=createProductionBettingMappingRegistry();
+  for(const [market,selection] of [
+   ["Maçın Kalanını Hangi Takım Kazanır","1"],
+   ["Maçın Kalanını Hangi Takım Kazanır","X"],
+   ["Maçın Kalanını Hangi Takım Kazanır","2"],
+   ["İlk Yarı Kalanını Kim Kazanır","1"],
+   ["İlk Yarı Kalanını Kim Kazanır","X"],
+   ["İlk Yarı Kalanını Kim Kazanır","2"],
+  ] as const){
+   expect(production.resolve("nesine",market,selection).status).toBe("unknown");
+  }
+ });
+ it("rejects wrong, incomplete, and unknown canonical outcome codes without fuzzy fallback",()=>{
+  const production=createProductionBettingMappingRegistry();
+  // Correct source labels resolve; wrong or incomplete aliases do not.
+  expect(production.resolve("nesine","Maç Sonucu","1")).toMatchObject({status:"matched",marketId:"match-result",selectionId:"1"});
+  expect(production.resolve("nesine","Maç Sonucu","X")).toMatchObject({status:"matched",marketId:"match-result",selectionId:"X"});
+  expect(production.resolve("nesine","Maç Sonucu","2")).toMatchObject({status:"matched",marketId:"match-result",selectionId:"2"});
+  for(const invalid of ["","3","1X","draw","HOME","unknown","0-0","1/1"]){
+   expect(production.resolve("nesine","Maç Sonucu",invalid).status).toBe("unknown");
+  }
+  expect(production.resolve("nesine","Maç Sonucu","1",1.5).status).toBe("unknown");
+  expect(production.resolve("nesine","Maç Sonucu","1",undefined).status).toBe("matched");
+ });
+
 });
