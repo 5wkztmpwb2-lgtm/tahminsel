@@ -104,7 +104,7 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","Golün Atılış Şekli","Penaltı")).toMatchObject({status:"matched",marketId:"goal-method",selectionId:"penalty"});
   expect(production.resolve("nesine","İlk Golü Atan Takım","Olmaz (Gol Yok)")).toMatchObject({status:"matched",marketId:"first-goal-team",selectionId:"none"});
   const readiness=getProductionMarketMappingReadiness(["nesine"]);
-  for(const marketId of ["match-result","double-chance","first-half-result","second-half-result","half-time-full-time","first-half-result-and-btts","both-teams-to-score","first-half-btts","second-half-btts","home-team-scores-both-halves","away-team-scores-both-halves","first-second-half-btts-combination"]) {
+  for(const marketId of ["match-result","double-chance","first-half-result","second-half-result","half-time-full-time","first-half-result-and-btts","both-teams-to-score","first-half-btts","second-half-btts","home-team-scores-both-halves","away-team-scores-both-halves","first-second-half-btts-combination","total-goals-odd-even","first-half-score-odd-even","corner-odd-even","goal-method","first-goal-team"]) {
    expect(readiness.find(row=>row.marketId===marketId)?.status).toBe("ready");
   }
  });
