@@ -218,7 +218,7 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
 
   // Card-points market intentionally has no production mapping: the available rulebook evidence defines card COUNT (yellow=1, red=2), not a separate points formula or settlement contract. Keep this market blocked until its own Nesine scoring rule and exact bulletin outcomes are verified.
 
-  // Both halves at 1.5 goals: the official Nesine event page displays Evet/Hayır in feed selection-ID order.
+  // Both-halves Alt/Üst: provider codes 1/2 lack authoritative outcome semantics; no production mapping until verified. The line is bulletin-driven, never hard-coded.
 
   // Home and away team total goals: the rulebook explicitly covers both sides.
   nesineMapping("Ev Sahibi 0,5 Gol Alt/Üst", "Alt", "home-team-total-goals-over-under", "under", 0.5),
@@ -384,18 +384,10 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
 
   // User-provided official Nesine bulletin screenshot: visible Evet/Hayır labels
   // are mapped directly; this does not infer provider-native numeric outcome codes.
-  nesineMapping("İki Yarı da 1,5 Alt", "Evet", "both-halves-under", "yes", 1.5),
-  nesineMapping("İki Yarı da 1,5 Alt", "Hayır", "both-halves-under", "no", 1.5),
   // Nesine's live event feed emits provider selections 1/2 for these two
   // yes/no markets. The public bulletin labels the outcomes Evet/Hayır and
   // the feed order follows the same affirmative/negative ordering as its
   // other binary football markets (e.g. KG Var/Yok).
-  nesineMapping("İki Yarı da 1,5 Alt", "1", "both-halves-under", "yes", 1.5),
-  nesineMapping("İki Yarı da 1,5 Alt", "2", "both-halves-under", "no", 1.5),
-  nesineMapping("İki Yarı da 1,5 Üst", "Evet", "both-halves-over", "yes", 1.5),
-  nesineMapping("İki Yarı da 1,5 Üst", "Hayır", "both-halves-over", "no", 1.5),
-  nesineMapping("İki Yarı da 1,5 Üst", "1", "both-halves-over", "yes", 1.5),
-  nesineMapping("İki Yarı da 1,5 Üst", "2", "both-halves-over", "no", 1.5),
 ];
 
 export function createProductionBettingMappingRegistry(): BettingMappingRegistry {
