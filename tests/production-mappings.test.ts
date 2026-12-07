@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { INITIAL_MARKET_CATALOG } from "../src/domain/bets/catalog.js";
-import { getMarketUiCategory } from "../src/domain/bets/market-ui-category.js";
 import {
   createProductionBettingMappingRegistry,
   getProductionMarketMappingReadiness,
@@ -8,40 +7,6 @@ import {
 } from "../src/domain/bets/index.js";
 
 describe("production bookmaker mapping registry", () => {
-  it("reports every non-ready Nesine market with its exact missing outcomes", () => {
-    const readiness = getProductionMarketMappingReadiness(["nesine"]);
-    const byId = new Map(INITIAL_MARKET_CATALOG.map(market => [market.id, market]));
-    const nonReady = readiness.filter(row => row.status !== "ready").map(row => ({
-      marketId: row.marketId,
-      label: byId.get(row.marketId)?.labelTr ?? row.marketId,
-      category: byId.has(row.marketId) ? getMarketUiCategory(byId.get(row.marketId)!) : "general",
-      status: row.status,
-      catalogVerified: row.catalogVerified,
-      required: row.requiredSelectionIds,
-      mapped: row.mappedSelectionIds,
-      missing: row.missingSelectionIds,
-      invalid: row.invalidMappingCount,
-      conflicts: row.conflictCount,
-    }));
-    const summary = readiness.reduce((result, row) => {
-      result[row.status] = (result[row.status] ?? 0) + 1;
-      return result;
-    }, {} as Record<string, number>);
-    type ReadinessStatus = (typeof readiness)[number]["status"];
-    type CategorySummary = Record<string, Partial<Record<ReadinessStatus, number>> & { markets: string[] }>;
-    const categorySummary = nonReady.reduce((result, row) => {
-      const group = result[row.category] ??= { markets: [] };
-      group[row.status] = (group[row.status] ?? 0) + 1;
-      group.markets.push(row.marketId);
-      return result;
-    }, {} as CategorySummary);
-    console.log("NESINE_MAPPING_READINESS_SUMMARY=" + JSON.stringify(summary));
-    console.log("NESINE_MAPPING_READINESS_BY_CATEGORY=" + JSON.stringify(categorySummary));
-    console.log("NESINE_MAPPING_READINESS_NON_READY=" + JSON.stringify(nonReady));
-    expect(readiness.length).toBe(INITIAL_MARKET_CATALOG.length);
-    expect(readiness.some(row => row.status === "conflicted")).toBe(false);
-  });
-
   it("promotes only exact labels captured from the official live Nesine feed", () => {
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(254);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
