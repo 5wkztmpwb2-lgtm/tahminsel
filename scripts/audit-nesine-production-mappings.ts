@@ -119,10 +119,13 @@ for (const eventValue of events) {
     const hasExplicitCombinedGoalLine = rawMarketName.startsWith("Maç Sonucu ve ") &&
       /\d+[,.]\d+\s*Alt\/Üst$/.test(rawMarketName);
     const hasExplicitFirstHalfGoalLine = /^1\.Y\s+\d+[,.]\d+\s+Alt\s*\/\s*Üst$/.test(rawMarketName);
-    const labelLineMatch = /(?:^|\s)(\d+[,.]\d+)\s*(?:Gol Alt\/Üst|Alt\s*\/\s*Üst)$/.exec(rawMarketName);
+    const hasFirstHalfResultTotalLine = /^1\.Y Sonucu ve 1\.Y \d+[,.]\d+\s*Alt\/Üst$/.test(rawMarketName);
+    const hasTotalGoalsBttsLine = /^\d+[,.]\d+\s*Alt\/Üst ve Karşılıklı Gol$/.test(rawMarketName);
+    const labelLineMatch = /(?:^|\s)(\d+[,.]\d+)\s*(?:Gol Alt\/Üst|Alt\s*\/\s*Üst(?:\s+ve\s+Karşılıklı\s+Gol)?)$/.exec(rawMarketName);
     const labelLine = labelLineMatch ? Number(labelLineMatch[1].replace(",", ".")) : undefined;
     const line = (hasExplicitGoalLine || hasTeamGoalLine || hasExplicitCornerLine || hasExplicitCardLine ||
-      hasExplicitHandicapLine || hasExplicitCombinedGoalLine || hasExplicitFirstHalfGoalLine) &&
+      hasExplicitHandicapLine || hasExplicitCombinedGoalLine || hasExplicitFirstHalfGoalLine ||
+      hasFirstHalfResultTotalLine || hasTotalGoalsBttsLine) &&
       ((parsedLine !== null && Number.isFinite(parsedLine) &&
         (hasExplicitHandicapLine || parsedLine > 0)) ||
         (labelLine !== undefined && Number.isFinite(labelLine) && labelLine > 0))
@@ -190,14 +193,15 @@ const expectedMarketIds = [
   "first-half-corners-over-under", "most-corners-team",
   "first-half-most-corners-team",
   "handicap-match-result", "home-team-total-goals-over-under",
-  "away-team-total-goals-over-under", "home-full_time-clean-sheet",
+  "away-team-total-goals-over-under", "first-half-result-and-total-goals",
+  "total-goals-over-under-and-btts", "home-full_time-clean-sheet",
   "away-full_time-clean-sheet", "red-card-occurs",
-  // Both-halves and card-points markets remain blocked until their exact source outcome contracts are verified.
+  // Both-halves raw provider outcome codes and card-points remain blocked until their exact source contracts are verified.
 ];
 const intentionallyBlockedSourceMarkets = new Map<string, { marketId: string; reason: string }>([
   ["İki Yarı da 1,5 Alt", {
     marketId: "both-halves-under",
-    reason: "Provider selection IDs 1/2 have no verified Evet/Hayır meaning in the official outcome-group dictionary; keep both outcomes blocked.",
+    reason: "The official bulletin confirms Evet/Hayır labels, but raw provider IDs 1/2 have no authoritative code-to-label link; keep both raw outcomes blocked.",
   }],
   ["İki Yarı da 1,5 Üst", {
     marketId: "both-halves-over",
