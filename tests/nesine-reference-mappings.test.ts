@@ -82,4 +82,12 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","İki Yarı da 1,5 Üst","2",undefined,undefined,{firstHalf:0.5,secondHalf:1.5}).status).toBe("unknown");
  });
 
+
+ it("maps all three exact Nesine -5 handicap outcomes from the live bulletin",()=>{
+  const production=createProductionBettingMappingRegistry();
+  expect(production.resolve("nesine","Handikaplı Maç Sonucu","HMS 1",-5)).toMatchObject({status:"matched",marketId:"handicap-match-result",selectionId:"1",line:-5});
+  expect(production.resolve("nesine","Handikaplı Maç Sonucu","HMS X",-5)).toMatchObject({status:"matched",marketId:"handicap-match-result",selectionId:"X",line:-5});
+  expect(production.resolve("nesine","Handikaplı Maç Sonucu","HMS 2",-5)).toMatchObject({status:"matched",marketId:"handicap-match-result",selectionId:"2",line:-5});
+ });
+
 });
