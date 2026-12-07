@@ -35,6 +35,9 @@ describe("first-half result + first-half BTTS exact meanings", () => {
   it("does not guess unknown or malformed canonical selections", () => {
     expect(describeFirstHalfResultAndBttsSelection("1-X")).toBeNull();
     expect(describeFirstHalfResultAndBttsSelection("")).toBeNull();
+    expect(describeFirstHalfResultAndBttsSelection(null as unknown as string)).toBeNull();
+    expect(describeFirstHalfResultAndBttsSelection(undefined as unknown as string)).toBeNull();
+    expect(describeFirstHalfResultAndBttsSelection(42 as unknown as string)).toBeNull();
   });
   it.each([
     [2, 1, "1-yes"], [3, 1, "1-yes"], [1, 0, "1-no"], [2, 0, "1-no"],
