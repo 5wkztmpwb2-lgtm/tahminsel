@@ -134,7 +134,7 @@ function output(input: PlayerMarketSettlementInput, status: PlayerSettlementStat
   return {
     status, marketId: input.marketId, playerId: input.playerId, reason,
     ...(observedValue === undefined ? {} : { observedValue }),
-    ...(status === "won" || status === "lost" || status === "void" ? { evidence: input.evidence } : {}),
+    ...(status === "won" || status === "lost" || status === "void" ? (input.evidence ? { evidence: input.evidence } : {}) : {}),
   };
 }
 
