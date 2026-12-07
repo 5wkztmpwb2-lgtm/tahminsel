@@ -27,6 +27,7 @@ The player bot may analyze only player-identified observations with explicit met
 - Three isolated specialist bot contracts (goals/result, match statistics, player performance) and central decision integration.
 - Four-tab dashboard with live archive counts, per-market readiness by Nesine-style category, all three specialist bots represented, and separate coupon-settlement readiness vs coupon-generation gating.
 - Fixed-odds coupon settlement domain engine for singles, system combinations, banker selections, misli, void legs at 1.00, pending/unsupported legs, total return and net profit/loss; bridged directly from canonical market settlement results.
+- Durable PostgreSQL coupon ledger migration and transaction-safe persistence adapter for coupon headers, legs, official evidence references, immutable settlement revisions, columns, returns and net profit/loss. This is separate from the BSD archive and does not call the BSD API.
 
 ## Remaining work — priority order
 
@@ -36,10 +37,11 @@ The player bot may analyze only player-identified observations with explicit met
 4. Calibrate the goals/result model and validate probabilities out of sample.
 5. Validate the player-performance model only where player identities and metric-level historical evidence are complete.
 6. Finish operator-specific market labels, settlement evidence and void/interruption rules before enabling affected markets.
-7. Add durable coupon, leg and column settlement persistence, with transaction-safe writes and idempotent re-settlement.
-8. Connect official result/lineup/stat provider adapters to settlement contracts; unsupported or incomplete evidence must remain pending.
-9. Build coupon generation only from eligible, meaning-verified markets, verified current odds and validated forecasts.
-10. Bind live archive, all three bot statuses, and eligible coupon data to the existing approved dashboard without redesigning it.
+7. Review and apply `docs/storage/005_tahminsel_coupon_ledger.sql` through the approved Supabase migration process; do not apply schema changes through the read-only audit workflow.
+8. Connect the coupon ledger adapter to the actual bot-generated coupon lifecycle and expose prepared/completed coupon history and P/L in the dashboard.
+9. Connect official result/lineup/stat provider adapters to settlement contracts; unsupported or incomplete evidence must remain pending.
+10. Build coupon generation only from eligible, meaning-verified markets, verified current odds and validated forecasts.
+11. Bind live archive, all three bot statuses, and eligible coupon data to the existing approved dashboard without redesigning it.
 
 ## Release gates
 
