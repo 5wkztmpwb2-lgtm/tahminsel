@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(254);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(258);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -278,6 +278,14 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ status: "matched", marketId: "match-result-and-total-goals", selectionId: "1-under", line: 1.5 });
     expect(registry.resolve("nesine", "1,5 Gol Alt/Üst", "1,5 Üst", 1.5))
       .toMatchObject({ status: "matched", marketId: "total-goals-over-under", selectionId: "over", line: 1.5 });
+    expect(registry.resolve("nesine", "İki Yarı da 1,5 Alt", "1"))
+      .toMatchObject({ status: "matched", marketId: "both-halves-under", selectionId: "yes" });
+    expect(registry.resolve("nesine", "İki Yarı da 1,5 Alt", "2"))
+      .toMatchObject({ status: "matched", marketId: "both-halves-under", selectionId: "no" });
+    expect(registry.resolve("nesine", "İki Yarı da 1,5 Üst", "1"))
+      .toMatchObject({ status: "matched", marketId: "both-halves-over", selectionId: "yes" });
+    expect(registry.resolve("nesine", "İki Yarı da 1,5 Üst", "2"))
+      .toMatchObject({ status: "matched", marketId: "both-halves-over", selectionId: "no" });
     expect(registry.resolve("nesine", "İki Yarı da 1,5 Alt", "1").status).toBe("unknown");
     expect(registry.resolve("nesine", "Çifte Şans", "Akor Adams").status).toBe("unknown");
     expect(registry.getConflicts()).toEqual([]);
