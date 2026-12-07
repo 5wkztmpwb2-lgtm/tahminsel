@@ -84,6 +84,7 @@ const MATCH_STAT_MARKETS = new Set([
   "team-shots", "team-shots-on-target",
   "total-offsides-over-under", "first-half-offsides-over-under",
   "total-fouls", "first-half-fouls-committed", "second-half-fouls-committed",
+  "total-goalkeeper-saves", "total-throw-ins", "total-passes-completed",
   ...CARD_MARKET_IDS,
 ]);
 
@@ -114,6 +115,9 @@ const STAT_METRIC_BY_MARKET: Readonly<Record<string, string>> = {
   "total-fouls": "fouls",
   "first-half-fouls-committed": "fouls",
   "second-half-fouls-committed": "fouls",
+  "total-goalkeeper-saves": "goalkeeper_saves",
+  "total-throw-ins": "throw_ins",
+  "total-passes-completed": "passes_completed",
 };
 function periodMatches(selectionPeriod: string, observationPeriod: string): boolean {
   if (selectionPeriod === "first_half") return observationPeriod === "first_half";
