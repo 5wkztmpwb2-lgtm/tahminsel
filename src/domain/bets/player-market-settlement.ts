@@ -119,6 +119,7 @@ export interface PlayerMarketSettlementInput {
   awayTeamId: string;
   playerTeamId: string;
   matchStatus: "scheduled" | "live" | "finished" | "postponed" | "abandoned" | "cancelled";
+  marketPhase?: "pre_match" | "live";
   participation?: PlayerParticipation;
   goals?: readonly PlayerGoalEvent[];
   goalsComplete?: boolean;
