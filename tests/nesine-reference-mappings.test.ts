@@ -33,7 +33,7 @@ describe("Nesine official UI reference mappings",()=>{
   const cases:readonly [string,string,string,string][]=[
    ["Maç Sonucu ve Karşılıklı Gol","MS1 & Var","match-result-and-btts","1-yes"],
    ["Maç Sonucu ve Karşılıklı Gol","MSX & Yok","match-result-and-btts","X-no"],
-   ["1. Yarı / 2. Yarı Karşılıklı Gol","Evet/Hayır","first-second-half-btts-combination","total-goals-odd-even","first-half-score-odd-even","corner-odd-even","goal-method","first-goal-team","first-half-double-chance","second-half-double-chance","draw-no-bet","match-result-and-btts","yes-no"],
+   ["İlk Yarıda / İkinci Yarıda Karşılıklı Gol Olur","Evet / Hayır","first-second-half-btts-combination","yes-no"],
    ["1. Yarı Çifte Şans","1.Y X-2","first-half-double-chance","x2"],
    ["1. Yarı Sonucu","1.Y X","first-half-result","X"],
    ["2. Yarı Sonucu","2.Y 2","second-half-result","2"],
@@ -144,7 +144,7 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","İlk Golü Hangi Takım Atar","Olmaz (Gol Yok)")).toMatchObject({status:"matched",marketId:"first-goal-team",selectionId:"none"});
   expect(production.resolve("nesine","Golün Türü","Serbest Vuruş")).toMatchObject({status:"matched",marketId:"goal-method",selectionId:"free-kick"});
   expect(production.resolve("nesine","Ev Sahibi Takım Maçı Gol Yemeden Bitirir mi","Evet")).toMatchObject({status:"matched",marketId:"home-full_time-clean-sheet",selectionId:"yes"});
-  expect(production.resolve("nesine","Deplasman Takımı Her İki Yarıyı da Kazanır mı","Hayır")).toMatchObject({status:"matched",marketId:"away-team-wins-both-halves",selectionId:"no"});
+  expect(production.resolve("nesine","Deplasman Takım Her İki Yarıyı da Kazanır mı","Hayır")).toMatchObject({status:"matched",marketId:"away-team-wins-both-halves",selectionId:"no"});
   expect(production.resolve("nesine","Çifte Şans","0 veya 2")).toMatchObject({status:"matched",marketId:"double-chance",selectionId:"x2"});
   expect(production.resolve("nesine","İlk Yarı / Maç Sonucu","1/X")).toMatchObject({status:"matched",marketId:"half-time-full-time",selectionId:"1-X"});
   expect(production.resolve("nesine","İlk Yarı / Maç Sonucu","0/0")).toMatchObject({status:"matched",marketId:"half-time-full-time",selectionId:"X-X"});
