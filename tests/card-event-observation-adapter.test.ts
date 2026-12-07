@@ -36,7 +36,7 @@ const context = {
 describe("reconciled card event observation adapter", () => {
   it("creates team-scoped count and red-event observations for all periods", () => {
     const rows = mapReconciledCardEventsToObservations(accepted, [feed], context);
-    expect(rows).toHaveLength(11);
+    expect(rows).toHaveLength(17);
     expect(rows.find(row => row.metric === "iddaa_card_count" && row.period === "first_half" && row.teamSide === "home"))
       .toMatchObject({ subjectId: "team-a", value: 1, unit: "iddaa_card_points", authority: "official", completeness: "complete" });
     expect(rows.find(row => row.metric === "iddaa_card_count" && row.period === "full_time" && row.teamSide === "away"))
@@ -46,6 +46,9 @@ describe("reconciled card event observation adapter", () => {
     expect(rows.find(row => row.metric === "iddaa_card_count" && row.period === "full_time" && row.teamSide === "home")).toBeUndefined();
     expect(rows.find(row => row.metric === "iddaa_card_count" && row.period === "second_half" && row.teamSide === "home")?.value).toBe(2);
     expect(rows.find(row => row.metric === "red_card_events" && row.period === "full_time" && row.teamSide === "home")?.value).toBe(1);
+    expect(rows.find(row => row.metric === "direct_red_card_events" && row.period === "full_time" && row.teamSide === "away"))
+      .toMatchObject({ subjectId: "a", value: 1 });
+    expect(rows.find(row => row.metric === "direct_red_card_events" && row.period === "full_time" && row.teamSide === "home")?.value).toBe(0);
   });
 
   it("fails closed when team identities are missing or contradictory", () => {
@@ -77,9 +80,9 @@ describe("reconciled card event observation adapter", () => {
     const result = reconcileCardEventFeeds("historical-1", "card-events-v1", [olderOfficial, newerOfficial]);
     expect(result.status).toBe("accepted");
     const rows = mapReconciledCardEventsToObservations(result, [olderOfficial, newerOfficial], context);
-    expect(rows).toHaveLength(11);
+    expect(rows).toHaveLength(17);
     expect(rows.every(row => row.sourceId === "official-newer")).toBe(true);
-    expect(new Set(rows.map(row => row.observationId)).size).toBe(11);
+    expect(new Set(rows.map(row => row.observationId)).size).toBe(17);
   });
 
   it("rejects stale or forged reconciliation objects before emitting observations", () => {
