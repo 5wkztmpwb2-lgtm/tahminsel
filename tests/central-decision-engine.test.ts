@@ -35,7 +35,7 @@ const input: SharedExpertBotInput = {
 };
 issueTestSelections(input.selections);
 
-function output(botId: ExpertBotOutput["botId"], marketId: string, selectionId: string): ExpertBotOutput {
+function output(botId: ExpertBotOutput["botId"], marketId: string, selectionId: string): Extract<ExpertBotOutput, { status: "complete" }> {
   return {
     contractVersion: "1", botId, matchId: "m1",
     generatedAt: "2026-12-04T12:00:00Z", status: "complete",
