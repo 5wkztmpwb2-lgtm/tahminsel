@@ -49,6 +49,23 @@ describe("Nesine official UI reference mappings",()=>{
   expect(registry.resolve("nesine","1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol","1.Y X & Var").status).toBe("unknown");
   expect(registry.resolve("nesine","Hangi Takım Kaç Farkla Kazanır?","Dep. 3+").status).toBe("unknown");
  });
+ it("normalizes source draw token 0 to canonical X without changing home/away identities",()=>{
+  const cases:readonly [string,string,string,string][]=[
+   ["Maç Sonucu","0","match-result","X"],
+   ["Çifte Şans","1-0","double-chance","1x"],
+   ["Çifte Şans","0-2","double-chance","x2"],
+   ["1. Yarı Sonucu","1.Y 0","first-half-result","X"],
+   ["2. Yarı Sonucu","2.Y 0","second-half-result","X"],
+   ["İlk Yarı/Maç Sonucu","1/0","half-time-full-time","1-X"],
+   ["İlk Yarı/Maç Sonucu","0/1","half-time-full-time","X-1"],
+   ["İlk Yarı/Maç Sonucu","0/0","half-time-full-time","X-X"],
+   ["İlk Yarı/Maç Sonucu","0/2","half-time-full-time","X-2"],
+   ["İlk Yarı/Maç Sonucu","2/0","half-time-full-time","2-X"]
+  ];
+  for(const [market,selection,marketId,selectionId] of cases) {
+   expect(registry.resolve("nesine",market,selection)).toMatchObject({status:"matched",marketId,selectionId});
+  }
+ });
  it("does not fuzzy-match altered operator labels or invented outcomes",()=>{
   expect(registry.resolve("nesine","İlk Yarı / Maç Sonucu","1/X").status).toBe("unknown");
   expect(registry.resolve("nesine","Çifte Şans","1/0").status).toBe("unknown");
