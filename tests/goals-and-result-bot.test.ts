@@ -370,11 +370,13 @@ describe("goals and result bot", () => {
     const minuteThree={...baseInput.observations[0]!,observationId:"goal-minute-3",metric:"goal_minute",value:3,period:"first_half" as const,subjectId:baseInput.match.homeTeamId,evidenceId:"goal-minute-3-evidence"};
     const minuteTwelve={...baseInput.observations[0]!,observationId:"goal-minute-12",metric:"goal_minute",value:12,period:"first_half" as const,subjectId:baseInput.match.awayTeamId,evidenceId:"goal-minute-12-evidence"};
     const secondHalfMinute={...baseInput.observations[0]!,observationId:"goal-minute-55",metric:"goal_minute",value:55,period:"second_half" as const,evidenceId:"goal-minute-55-evidence"};
+    const invalidMinute={...baseInput.observations[0]!,observationId:"goal-minute-invalid",metric:"goal_minute",value:120,period:"first_half" as const,evidenceId:"goal-minute-invalid-evidence"};
+    const aggregateGoals={...baseInput.observations[0]!,observationId:"aggregate-goals",metric:"goals",value:4,period:"first_half" as const,evidenceId:"aggregate-goals-evidence"};
     const predict=vi.fn((context:GoalResultModelContext)=>({
       probability:0.31,confidence:"medium" as const,rationaleCodes:["goal_minute_interval"],
       evidenceIds:context.observations.map(item=>item.evidenceId),
     }));
-    const result=runGoalsAndResultBot({...baseInput,selections:[selection],observations:[minuteThree,minuteTwelve,secondHalfMinute]},{
+    const result=runGoalsAndResultBot({...baseInput,selections:[selection],observations:[minuteThree,minuteTwelve,secondHalfMinute,invalidMinute,aggregateGoals]},{
       generatedAt:"2026-12-04T12:00:00.000Z",
       model:{...model,supportedMarketIds:["goal-time"],predict},
     });
