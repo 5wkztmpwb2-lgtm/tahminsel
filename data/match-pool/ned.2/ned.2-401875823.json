@@ -20,12 +20,12 @@
   "archivedAt": "2026-12-06T16:11:47.575Z",
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-12-06T16:11:49.208Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-12-07T00:13:19.422Z",
     "available": true,
     "teamStatistics": [
       {
-        "teamId": "3732",
+        "teamId": 3204,
         "team": "FC Eindhoven",
         "statistics": [
           {
@@ -280,11 +280,67 @@
               "displayValue": "27",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 18,
+            "displayValue": "18",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 8,
+            "displayValue": "8",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 17,
+            "displayValue": "17",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 60,
+            "displayValue": "60",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 1.81,
+            "displayValue": "1.81",
+            "sourceProvider": "BSD"
           }
         ]
       },
       {
-        "teamId": "149",
+        "teamId": 2051,
         "team": "Roda JC Kerkrade",
         "statistics": [
           {
@@ -539,6 +595,62 @@
               "displayValue": "26",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 7,
+            "displayValue": "7",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 15,
+            "displayValue": "15",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 1,
+            "displayValue": "1",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 40,
+            "displayValue": "40",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 0.63,
+            "displayValue": "0.63",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -3900,10 +4012,18 @@
       }
     ],
     "playerDataStatus": "available",
-    "statisticsStatus": "available"
+    "statisticsStatus": "available",
+    "sourceProviders": [
+      "BSD"
+    ]
   },
   "firstSeenAt": "2026-12-06T16:11:47.575Z",
   "lastUpdatedAt": "2026-12-06T16:11:49.462Z",
   "lastStatisticsAttemptAt": "2026-12-06T16:11:49.208Z",
-  "lastPlayerStatisticsAttemptAt": "2026-12-06T16:11:49.208Z"
+  "lastPlayerStatisticsAttemptAt": "2026-12-06T16:11:49.208Z",
+  "bsdEventId": "649546",
+  "lastBsdStatisticsAttemptAt": "2026-12-07T00:13:19.422Z",
+  "ht_home": 0,
+  "ht_away": 0,
+  "halfTimeScoreSource": "BSD"
 }

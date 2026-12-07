@@ -20,12 +20,12 @@
   "archivedAt": "2026-12-06T18:05:24.607Z",
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-12-06T23:20:26.515Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-12-07T00:13:01.710Z",
     "available": true,
     "teamStatistics": [
       {
-        "teamId": "22165",
+        "teamId": 2082,
         "team": "KFUM Oslo",
         "statistics": [
           {
@@ -280,6 +280,62 @@
               "displayValue": "44",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 15,
+            "displayValue": "15",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 6,
+            "displayValue": "6",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 1,
+            "displayValue": "1",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 29,
+            "displayValue": "29",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 1.83,
+            "displayValue": "1.83",
+            "sourceProvider": "BSD"
           }
         ]
       },
@@ -539,6 +595,68 @@
               "displayValue": "23",
               "label": "Clearances"
             }
+          }
+        ]
+      },
+      {
+        "teamId": 410,
+        "team": "Fredrikstad FK",
+        "statistics": [
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 6,
+            "displayValue": "6",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 12,
+            "displayValue": "12",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 71,
+            "displayValue": "71",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 0.86,
+            "displayValue": "0.86",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -3492,7 +3610,10 @@
       }
     ],
     "playerDataStatus": "available",
-    "statisticsStatus": "available"
+    "statisticsStatus": "available",
+    "sourceProviders": [
+      "BSD"
+    ]
   },
   "firstSeenAt": "2026-12-06T18:05:24.607Z",
   "lastUpdatedAt": "2026-12-06T18:05:26.032Z",
@@ -3510,5 +3631,10 @@
     "away": 0,
     "source": "Maçkolik"
   },
-  "statisticsError": "HTTP 403"
+  "statisticsError": "HTTP 403",
+  "bsdEventId": "207134",
+  "lastBsdStatisticsAttemptAt": "2026-12-07T00:13:01.710Z",
+  "ht_home": 0,
+  "ht_away": 0,
+  "halfTimeScoreSource": "BSD"
 }

@@ -20,12 +20,12 @@
   "archivedAt": "2026-12-06T17:12:07.834Z",
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-12-06T17:12:08.974Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-12-07T00:12:57.752Z",
     "available": true,
     "teamStatistics": [
       {
-        "teamId": "575",
+        "teamId": 1375,
         "team": "Brøndby IF",
         "statistics": [
           {
@@ -280,11 +280,67 @@
               "displayValue": "25",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 21,
+            "displayValue": "21",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 6,
+            "displayValue": "6",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 11,
+            "displayValue": "11",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 11,
+            "displayValue": "11",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 64,
+            "displayValue": "64",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 2.2,
+            "displayValue": "2.2",
+            "sourceProvider": "BSD"
           }
         ]
       },
       {
-        "teamId": "11550",
+        "teamId": 3120,
         "team": "Odense Boldklub",
         "statistics": [
           {
@@ -539,6 +595,62 @@
               "displayValue": "44",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 9,
+            "displayValue": "9",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 12,
+            "displayValue": "12",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 4,
+            "displayValue": "4",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 2,
+            "displayValue": "2",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 36,
+            "displayValue": "36",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 0.78,
+            "displayValue": "0.78",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -3534,10 +3646,18 @@
       }
     ],
     "playerDataStatus": "available",
-    "statisticsStatus": "available"
+    "statisticsStatus": "available",
+    "sourceProviders": [
+      "BSD"
+    ]
   },
   "firstSeenAt": "2026-12-06T17:12:07.834Z",
   "lastUpdatedAt": "2026-12-06T17:12:08.994Z",
   "lastStatisticsAttemptAt": "2026-12-06T17:12:08.974Z",
-  "lastPlayerStatisticsAttemptAt": "2026-12-06T17:12:08.974Z"
+  "lastPlayerStatisticsAttemptAt": "2026-12-06T17:12:08.974Z",
+  "bsdEventId": "221572",
+  "lastBsdStatisticsAttemptAt": "2026-12-07T00:12:57.752Z",
+  "ht_home": 0,
+  "ht_away": 0,
+  "halfTimeScoreSource": "BSD"
 }

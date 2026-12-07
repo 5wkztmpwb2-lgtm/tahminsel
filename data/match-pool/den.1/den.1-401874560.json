@@ -20,12 +20,12 @@
   "archivedAt": "2026-12-06T19:55:32.424Z",
   "archived": true,
   "statistics": {
-    "source": "ESPN public soccer summary API",
-    "fetchedAt": "2026-12-06T19:55:36.453Z",
+    "source": "ESPN public soccer summary API + BSD",
+    "fetchedAt": "2026-12-07T00:12:57.752Z",
     "available": true,
     "teamStatistics": [
       {
-        "teamId": "3585",
+        "teamId": 3444,
         "team": "AC Horsens",
         "statistics": [
           {
@@ -280,12 +280,68 @@
               "displayValue": "36",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 11,
+            "displayValue": "11",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 16,
+            "displayValue": "16",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 3,
+            "displayValue": "3",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 2,
+            "displayValue": "2",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 0,
+            "displayValue": "0",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 43,
+            "displayValue": "43",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 1.78,
+            "displayValue": "1.78",
+            "sourceProvider": "BSD"
           }
         ]
       },
       {
-        "teamId": "909",
-        "team": "F.C. København",
+        "teamId": 124,
+        "team": "FC København",
         "statistics": [
           {
             "name": "foulsCommitted",
@@ -539,6 +595,62 @@
               "displayValue": "21",
               "label": "Clearances"
             }
+          },
+          {
+            "name": "total_shots",
+            "abbreviation": "S",
+            "value": 21,
+            "displayValue": "21",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "shots_on_target",
+            "abbreviation": "SOT",
+            "value": 7,
+            "displayValue": "7",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "fouls",
+            "abbreviation": "F",
+            "value": 10,
+            "displayValue": "10",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "corner_kicks",
+            "abbreviation": "COR",
+            "value": 5,
+            "displayValue": "5",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "yellow_cards",
+            "abbreviation": "YC",
+            "value": 1,
+            "displayValue": "1",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "red_cards",
+            "abbreviation": "RC",
+            "value": 1,
+            "displayValue": "1",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "ball_possession",
+            "abbreviation": "POS",
+            "value": 57,
+            "displayValue": "57",
+            "sourceProvider": "BSD"
+          },
+          {
+            "name": "xg.actual",
+            "abbreviation": "xG",
+            "value": 2.44,
+            "displayValue": "2.44",
+            "sourceProvider": "BSD"
           }
         ]
       }
@@ -3478,10 +3590,18 @@
       }
     ],
     "playerDataStatus": "available",
-    "statisticsStatus": "available"
+    "statisticsStatus": "available",
+    "sourceProviders": [
+      "BSD"
+    ]
   },
   "firstSeenAt": "2026-12-06T19:55:32.424Z",
   "lastUpdatedAt": "2026-12-06T19:55:36.803Z",
   "lastStatisticsAttemptAt": "2026-12-06T19:55:36.453Z",
-  "lastPlayerStatisticsAttemptAt": "2026-12-06T19:55:36.453Z"
+  "lastPlayerStatisticsAttemptAt": "2026-12-06T19:55:36.453Z",
+  "bsdEventId": "221570",
+  "lastBsdStatisticsAttemptAt": "2026-12-07T00:12:57.752Z",
+  "ht_home": 1,
+  "ht_away": 1,
+  "halfTimeScoreSource": "BSD"
 }
