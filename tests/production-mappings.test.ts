@@ -321,7 +321,7 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "total-cards-over-under"))
       .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
-    for (const marketId of [
+    const readinessTargets = [
       "first-half-goals-over-under",
       "total-corners-over-under",
       "first-half-corners-over-under",
@@ -333,7 +333,12 @@ describe("production bookmaker mapping registry", () => {
       "home-full_time-clean-sheet",
       "away-full_time-clean-sheet",
       "red-card-occurs",
-    ]) {
+    ];
+    console.log("NESINE_READINESS_TARGETS", JSON.stringify(readinessTargets.map(marketId => ({
+      marketId,
+      row: readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId),
+    }))));
+    for (const marketId of readinessTargets) {
       expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
         .toMatchObject({ catalogVerified: true, status: "ready" });
     }
