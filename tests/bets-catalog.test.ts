@@ -34,7 +34,7 @@ describe("canonical betting vocabulary",()=>{
    if(market.selectionModel!==undefined){
     expect(market.selections).toEqual([]);
     expect(market.selectionTemplates?.length).toBeGreaterThan(0);
-    if(market.selectionModel==="player_selection" || market.selectionModel==="over_under_line" || market.selectionModel==="handicap_result") expect(market.thresholdPolicy).toBeUndefined();
+    if(market.selectionModel==="player_selection" || market.selectionModel==="over_under_line" || market.selectionModel==="handicap_result" || market.selectionModel==="both_halves_over_under") expect(market.thresholdPolicy).toBeUndefined();
     else expect(market.thresholdPolicy).toBeDefined();
     if(market.selectionModel==="over_under_line") expect(market.linePolicy).toBe("european_half");
    }
