@@ -257,7 +257,8 @@ describe("canonical betting vocabulary",()=>{
   expect(FIRST_HALF_RESULT_AND_BTTS.selections.find(selection=>selection.id==="2-no")?.verification).toBe("conflicted");
   expect(FIRST_HALF_RESULT_AND_BTTS.selections.filter(selection=>selection.id!=="2-no").every(selection=>selection.evidence.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes("ilk-yari-sonucu-ve-karsilikli-gol")))).toBe(true);
    expect(FIRST_HALF_RESULT_AND_BTTS.selections.every(selection=>selection.evidence.some(e=>e.bookmaker==="nesine"))).toBe(true);
-  expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"nesine")).toBe(true);
+  expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"nesine")).toBe(false);
+  expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"nesine","1-yes")).toBe(true);
    expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"nesine","2-no")).toBe(false);
   expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"iddaa","1-yes")).toBe(true);
   expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"iddaa","2-no")).toBe(false);
