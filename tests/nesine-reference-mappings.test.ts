@@ -194,16 +194,18 @@ describe("Nesine official UI reference mappings",()=>{
   expect(registry.resolve("iddaa","Maç Sonucu","1").status).toBe("unknown");
  });
  it("maps Nesine total-card, home/away-card and most-cards markets exactly",()=>{
-  const cases:readonly [string,string,string,string][]=[
-   ["Toplam Kart Sayısı Alt / Üst","Alt","total-cards-over-under","under",4.5],
-   ["Toplam Kart Sayısı Alt / Üst","Üst","total-cards-over-under","over",4.5],
+  const lineCases:readonly [string,string,string,string,number][]=[
+   ["Toplam Kart Sayısı Alt / Üst","Alt","total-cards-over-under","under",2.5],
+   ["Toplam Kart Sayısı Alt / Üst","Üst","total-cards-over-under","over",2.5],
    ["Ev Sahibi Takımı Toplam Kart Sayısı Alt / Üst","Üst","home-team-cards-over-under","over",2.5],
-   ["Deplasman Takımı Toplam Kart Sayısı Alt / Üst","Alt","away-team-cards-over-under","under",2.5],
-   ["Hangi Takım Daha Fazla Kart Görür","1 (Ev Sahibi)","most-cards-team","1",undefined],
-   ["Hangi Takım Daha Fazla Kart Görür","0 (Beraberlik)","most-cards-team","X",undefined],
-   ["Hangi Takım Daha Fazla Kart Görür","2 (Deplasman)","most-cards-team","2",undefined]
+   ["Deplasman Takımı Toplam Kart Sayısı Alt / Üst","Alt","away-team-cards-over-under","under",2.5]
   ];
-  for(const [market,selection,marketId,selectionId,line] of cases) expect(productionRegistry.resolve("nesine",market,selection,line)).toMatchObject({status:"matched",marketId,selectionId});
+  for(const [market,selection,marketId,selectionId,line] of lineCases){
+   const result=productionRegistry.resolve("nesine",market,selection,line);
+   expect(result,market+" / "+selection+" => "+JSON.stringify(result)).toMatchObject({status:"matched",marketId,selectionId,line});
+  }
+  const winnerCases:readonly [string,string][]=[["1 (Ev Sahibi)","1"],["0 (Beraberlik)","X"],["2 (Deplasman)","2"]];
+  for(const [selection,selectionId] of winnerCases) expect(productionRegistry.resolve("nesine","Hangi Takım Daha Fazla Kart Görür",selection)).toMatchObject({status:"matched",marketId:"most-cards-team",selectionId});
   expect(getProductionMarketMappingReadiness(["nesine"]).filter(row=>["total-cards-over-under","home-team-cards-over-under","away-team-cards-over-under","most-cards-team"].includes(row.marketId)).every(row=>row.status==="ready")).toBe(true);
  });
 
