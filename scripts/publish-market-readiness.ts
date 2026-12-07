@@ -12,11 +12,11 @@ const rows = buildMarketMappingReadiness(
 const readinessByMarket = new Map(rows.map((row) => [row.marketId, row]));
 const blockedMarkets = new Map([
   ["both-halves-under", {
-    reason: "Nesine feed selection codes 1/2 have no verified Evet/Hayır meaning; both outcomes stay hidden.",
+    reason: "Nesine akışında 1/2 seçim kodlarının Evet/Hayır anlamı resmî sözlükte doğrulanmadı; iki seçenek de gizli tutuluyor.",
     selectionCount: 2,
   }],
   ["both-halves-over", {
-    reason: "Nesine feed selection codes 1/2 have no verified Evet/Hayır meaning; both outcomes stay hidden.",
+    reason: "Nesine akışında 1/2 seçim kodlarının Evet/Hayır anlamı resmî sözlükte doğrulanmadı; iki seçenek de gizli tutuluyor.",
     selectionCount: 2,
   }],
 ]);
