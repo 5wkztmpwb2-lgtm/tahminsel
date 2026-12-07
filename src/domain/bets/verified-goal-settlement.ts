@@ -113,3 +113,21 @@ export function settleVerifiedTeamGoalBand(
   if (!checked.ok) return checked.result;
   return finish(settleTeamGoalBand(checked.events.events, team, period, selection), checked.events);
 }
+
+
+/** Yes means the selected team scores in both halves; no means at least one half is scoreless for that team. */
+export function settleVerifiedTeamScoresBothHalves(
+  reconciliation: GoalEventReconciliation, team: GoalScoringSide, selection: YesNoSelection
+): VerifiedGoalSettlement {
+  const checked = verifiedEvents(reconciliation);
+  if (!checked.ok) return checked.result;
+  if (selection !== "yes" && selection !== "no") {
+    return { status: "blocked", cause: "invalid", reason: "Unknown yes/no selection", sourceIds: checked.events.sourceIds };
+  }
+  const bothHalves = settleTeamHalfGoalPattern(checked.events.events, team, "scored", "yes_yes");
+  if (bothHalves.status === "invalid") return finish(bothHalves, checked.events);
+  const result = selection === "yes"
+    ? bothHalves
+    : { status: "settled" as const, outcome: bothHalves.outcome === "win" ? "loss" as const : "win" as const };
+  return finish(result, checked.events);
+}
