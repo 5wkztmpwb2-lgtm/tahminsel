@@ -117,7 +117,7 @@ export function reconcileCardEventFeeds(
 
   const completeFeeds = feeds.filter(feed => feed.completeness === "complete");
   const baselineFeed = completeOfficial[0]!;
-  const baseline = canonicalEvents(baselineFeed.events);
+  const baseline = baselineFeed.events.map(event => ({ ...event }));
   for (const feed of completeFeeds) {
     const sameTeams = feed.homeTeamId === baselineFeed.homeTeamId &&
       feed.awayTeamId === baselineFeed.awayTeamId;
