@@ -162,7 +162,7 @@ describe("market mapping readiness audit", () => {
   });
   it("marks exact Nesine team first-half and full-time goal lines ready",()=>{
     const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG,PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
-    for(const marketId of ["home-first_half-goals-over-under","home-full_time-goals-over-under"]){
+    for(const marketId of ["home-first_half-goals-over-under","away-first_half-goals-over-under","home-full_time-goals-over-under","away-full_time-goals-over-under"]){
       const row=report.find(item=>item.marketId===marketId);
       expect(row).toMatchObject({
         bookmaker:"nesine",marketId,status:"ready",catalogVerified:true,
