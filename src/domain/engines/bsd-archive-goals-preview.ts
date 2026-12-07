@@ -26,13 +26,14 @@ export function previewBsdArchiveGoals(
   observations: readonly ExpertDataObservation[],
 ): BsdArchiveGoalsPreview[] {
   const model = createExperimentalPoissonGoalsModel({ allowedAuthorities: ["secondary"] });
+  const archiveObservations = observations.filter(row => row.sourceId === "bsd-archive" && row.authority === "secondary");
   return selections
     .filter(selection => isRuntimeIssuedMeaningSelection(selection) &&
       model.supportedMarketIds.includes(selection.marketId))
     .map(selection => {
       const prediction = model.predict({
         match: match as ExpertMatchIdentity,
-        observations,
+        observations: archiveObservations,
         marketId: selection.marketId,
         selectionId: selection.selectionId,
       });
