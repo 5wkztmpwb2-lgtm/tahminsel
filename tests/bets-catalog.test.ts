@@ -42,7 +42,7 @@ describe("canonical betting vocabulary",()=>{
    if(market.selectionModel!==undefined){
     expect(market.selections).toEqual([]);
     expect(market.selectionTemplates?.length).toBeGreaterThan(0);
-    if(market.selectionModel==="player_selection" || market.selectionModel==="over_under_line" || market.selectionModel==="handicap_result") expect(market.thresholdPolicy).toBeUndefined();
+    if(market.selectionModel==="player_selection" || market.selectionModel==="over_under_line" || market.selectionModel==="handicap_result" || market.selectionModel==="both_halves_over_under") expect(market.thresholdPolicy).toBeUndefined();
     else expect(market.thresholdPolicy).toBeDefined();
     if(market.selectionModel==="over_under_line") expect(market.linePolicy).toBe("european_half");
    }
@@ -51,6 +51,19 @@ describe("canonical betting vocabulary",()=>{
  });
 
 
+ it("models both-halves goal markets with separate bulletin lines and explicit meanings",()=>{
+  const over=INITIAL_MARKET_CATALOG.find(x=>x.id==="both-halves-over")!;
+  const under=INITIAL_MARKET_CATALOG.find(x=>x.id==="both-halves-under")!;
+  expect(over).toMatchObject({labelTr:"İki Yarı da Üst (iki yarı için çizgi bültenden alınır)",verification:"verified",selectionModel:"both_halves_over_under",timeScope:"regulation_90_plus_stoppage",selections:[]});
+  expect(under).toMatchObject({labelTr:"İki Yarı da Alt (iki yarı için çizgi bültenden alınır)",verification:"verified",selectionModel:"both_halves_over_under",timeScope:"regulation_90_plus_stoppage",selections:[]});
+  expect(over.selectionTemplates?.map(x=>x.id)).toEqual(["yes","no"]);
+  expect(under.selectionTemplates?.map(x=>x.id)).toEqual(["yes","no"]);
+  expect(over.selectionTemplates?.[0]?.labelTr).toContain("ilk ve ikinci yarı");
+  expect(under.selectionTemplates?.[0]?.labelTr).toContain("ilk ve ikinci yarı");
+  expect(hasVerifiedCatalogEvidence(over,"nesine","yes")).toBe(true);
+  expect(hasVerifiedCatalogEvidence(under,"nesine","yes")).toBe(true);
+  expect(auditCanonicalMarketCatalog([over,under])).toEqual([]);
+ });
  it("uses at-least templates for official team event-count markets",()=>{
   for(const id of ["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","total-throw-ins"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
