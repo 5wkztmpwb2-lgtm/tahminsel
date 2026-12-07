@@ -282,8 +282,10 @@ describe("canonical betting vocabulary",()=>{
   for(const id of ["both-halves-over","both-halves-under"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("verified");
-   expect(market.selections.map(x=>x.id)).toEqual(["yes","no"]);
-   expect(market.selections.map(x=>x.labelTr)).toEqual(["Evet","Hayır"]);
+   expect(market.selectionModel).toBe("both_halves_over_under");
+    expect(market.linePolicy).toBeUndefined();
+    expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["yes","no"]);
+   expect(market.selectionTemplates?.map(x=>x.labelTr)).toEqual(["Evet","Hayır"]);
    expect(market.evidence?.some(e=>e.bookmaker==="nesine" && e.notes?.includes("provider seçim kodları 1/2")===true)).toBe(true);
    expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
   }
