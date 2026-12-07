@@ -25,8 +25,14 @@ describe("canonical betting vocabulary",()=>{
   expect(fullTime.labelTr).toContain("uzatma ve penaltılar hariç");
   expect(fullTime.evidence?.some(e=>e.sourceUrl.endsWith("/mac-skoru-274"))).toBe(true);
  });
- it("limits event-time markets to regulation and stoppage while keeping intervals bulletin-driven",()=>{
-  for(const id of ["goal-time","corner-time","card-time"]){
+ it("verifies sourced goal-time intervals while keeping unsourced corner/card time markets blocked",()=>{
+  const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
+  expect(goalTime.verification).toBe("verified");
+  expect(goalTime.timeScope).toBe("regulation_90_plus_stoppage");
+  expect(goalTime.selections.map(selection=>selection.id)).toEqual(["minute_00_05","minute_00_10","minute_00_15","minute_00_20","minute_00_25","minute_00_30"]);
+  expect(goalTime.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
+  expect(goalTime.evidence?.some(e=>e.bookmaker==="nesine")).toBe(true);
+  for(const id of ["corner-time","card-time"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.timeScope).toBe("regulation_90_plus_stoppage");
