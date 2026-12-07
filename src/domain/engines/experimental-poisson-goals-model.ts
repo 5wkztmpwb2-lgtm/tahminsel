@@ -14,6 +14,7 @@ interface GoalRates {
   homeExpected: number;
   awayExpected: number;
   evidenceIds: readonly string[];
+  sampleSize: number;
 }
 
 function isEligibleGoalObservation(
@@ -95,6 +96,7 @@ function deriveGoalRates(context: GoalResultModelContext, allowedAuthorities: Re
     homeExpected: Math.max(0.05, (homeAttack + awayDefence) / 2),
     awayExpected: Math.max(0.05, (awayAttack + homeDefence) / 2),
     evidenceIds: [...new Set(evidenceIds)],
+    sampleSize: Math.min(homeScored.length, homeConceded.length, awayScored.length, awayConceded.length),
   };
 }
 
@@ -202,6 +204,7 @@ export function createExperimentalPoissonGoalsModel(
         rationaleCodes: [
           "independent_poisson_baseline",
           `last_five_to_ten_complete_${[...allowedAuthorities].join("_and_")}_team_goal_samples`,
+          `sample_size_${rates.sampleSize}`,
         ],
         evidenceIds: rates.evidenceIds,
       };
