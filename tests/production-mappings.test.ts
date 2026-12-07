@@ -385,7 +385,7 @@ describe("production bookmaker mapping registry", () => {
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "goal-method"))
       .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "total-cards-over-under"))
-      .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
+      .toMatchObject({ catalogVerified: true, status: "ready", mappedSelectionIds: ["over", "under"] });
     const readinessTargets = [
       "first-half-goals-over-under",
       "total-corners-over-under",
