@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 98 exact source mappings across 20 canonical markets (pending CI re-audit).
+ * Live reference set: 104 exact source mappings across 23 canonical markets (pending CI re-audit).
  * The mapping gate still requires verified bookmaker-specific catalog and
  * outcome evidence; unsupported markets and unobserved labels remain closed.
  */
@@ -159,6 +159,14 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Ev Sahibi 1,5 Gol Alt/Üst", "Üst", "home-team-total-goals-over-under", "over", 1.5),
   nesineMapping("Deplasman 1,5 Gol Alt/Üst", "Alt", "away-team-total-goals-over-under", "under", 1.5),
   nesineMapping("Deplasman 1,5 Gol Alt/Üst", "Üst", "away-team-total-goals-over-under", "over", 1.5),
+
+  // Binary special markets whose exact Nesine labels and outcomes are present in the official outcome-group dictionary.
+  nesineMapping("Ev Sahibi Gol Yemez", "Evet", "home-full_time-clean-sheet", "yes"),
+  nesineMapping("Ev Sahibi Gol Yemez", "Hayır", "home-full_time-clean-sheet", "no"),
+  nesineMapping("Deplasman Gol Yemez", "Evet", "away-full_time-clean-sheet", "yes"),
+  nesineMapping("Deplasman Gol Yemez", "Hayır", "away-full_time-clean-sheet", "no"),
+  nesineMapping("Kırmızı Kart", "Var", "red-card-occurs", "yes"),
+  nesineMapping("Kırmızı Kart", "Yok", "red-card-occurs", "no"),
 
   // European three-way handicap result; all observed lines are whole numbers.
   nesineMapping("Handikaplı Maç Sonucu", "HMS 1", "handicap-match-result", "1", -1),
