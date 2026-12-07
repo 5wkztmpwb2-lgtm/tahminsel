@@ -104,4 +104,19 @@ describe("official player market settlement", () => {
     const result = settlePlayerMarket({ ...base, evidence: undefined });
     expect(result).toMatchObject({ status: "pending", reason: "official_player_settlement_evidence_missing" });
   });
+
+  it("settles a player two-plus-goals threshold from that player's goal events only", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-two-plus-goals",
+      threshold: 2,
+      goals: [
+        { id: "g1", playerId: "player-7", ownGoal: false, minute: 12, period: "first_half", sequence: 1 },
+        { id: "g2", playerId: "player-7", ownGoal: false, minute: 77, period: "second_half", sequence: 2 },
+        { id: "g3", playerId: "player-8", ownGoal: false, minute: 88, period: "second_half", sequence: 3 },
+      ],
+    });
+    expect(result).toMatchObject({ status: "won", observedValue: 2 });
+  });
+
 });
