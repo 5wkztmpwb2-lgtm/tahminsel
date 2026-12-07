@@ -48,7 +48,7 @@ describe("Nesine official UI reference mappings",()=>{
   ];
   for(const [rawMarket,rawSelection,marketId,selectionId] of cases) expect(registry.resolve("nesine",rawMarket,rawSelection)).toMatchObject({status:"matched",marketId,selectionId});
   expect(registry.resolve("nesine","1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol","1.Y X & Belki").status).toBe("unknown");
-  expect(registry.resolve("nesine","Hangi Takım Kaç Farkla Kazanır?","Dep. 3+").status).toBe("unknown");
+  expect(registry.resolve("nesine","Hangi Takım Kaç Farkla Kazanır?","Deplasman 3+").status).toBe("unknown");
  });
  it("normalizes source draw token 0 to canonical X without changing home/away identities",()=>{
   const cases:readonly [string,string,string,string][]=[
