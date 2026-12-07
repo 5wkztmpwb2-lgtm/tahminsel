@@ -775,6 +775,19 @@ describe("canonical betting vocabulary",()=>{
   expect(playerOffside.evidence?.some(e=>(e.notes ?? "").includes("en aktif pozisyona dahil olan oyuncu"))).toBe(true);
   expect(INITIAL_MARKET_CATALOG.filter(x=>x.family==="player_stats").length).toBeGreaterThanOrEqual(ids.length);
  });
+ it("enforces bulletin-supplied European goal lines and keeps unsupported goal variants closed",()=>{
+  const production=createProductionBettingMappingRegistry();
+  for(const line of [1.5,2.5,3.5]){
+   const label=line.toString().replace(".",",");
+   expect(production.resolve("nesine",`${label} Gol Alt/Üst`,`${label} Üst`,line)).toMatchObject({status:"matched",marketId:"total-goals-over-under",selectionId:"over",line});
+  }
+  expect(production.resolve("nesine","1,5 Gol Alt/Üst","1,5 Üst",1.75)).toMatchObject({status:"unknown"});
+  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet",1.5)).toMatchObject({status:"matched",marketId:"both-halves-over",selectionId:"yes",line:1.5});
+  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet")).toMatchObject({status:"unknown"});
+  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet",1.75)).toMatchObject({status:"unknown"});
+  // No exact Nesine source label has been established for the second-half total-goals line.
+  expect(production.resolve("nesine","2.Y 1,5 Gol Alt/Üst","2.Y 1,5 Üst",1.5)).toMatchObject({status:"unknown"});
+ });
  it("rejects goal lines above the supported 3.5 European ceiling while preserving 3.5",()=>{
   const production=createProductionBettingMappingRegistry();
   expect(production.resolve("nesine","Maç Sonucu ve 3,5 Alt/Üst","MS1 & 3,5 Alt",3.5)).toMatchObject({status:"matched",marketId:"match-result-and-total-goals",line:3.5});
