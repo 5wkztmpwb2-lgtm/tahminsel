@@ -9,7 +9,7 @@ const base: PlayerMarketSettlementInput = {
   awayTeamId: "away",
   playerTeamId: "home",
   matchStatus: "finished",
-  participation: { playerId: "player-7", appeared: true, minutesPlayed: 90 },
+  participation: { playerId: "player-7", appeared: true, started: true, minutesPlayed: 90 },
   goals: [],
   goalsComplete: true,
   evidence: {
@@ -25,7 +25,7 @@ describe("official player market settlement", () => {
   it("voids a player selection when the selected player did not participate", () => {
     const result = settlePlayerMarket({
       ...base,
-      participation: { playerId: "player-7", appeared: false, minutesPlayed: 0 },
+      participation: { playerId: "player-7", appeared: false, started: false, minutesPlayed: 0 },
     });
     expect(result).toMatchObject({ status: "void", reason: "selected_player_did_not_participate" });
   });
@@ -58,7 +58,7 @@ describe("official player market settlement", () => {
     const result = settlePlayerMarket({
       ...base,
       marketId: "player-last-goalscorer",
-      participation: { playerId: "player-7", appeared: true, minutesPlayed: 55, substitutedOffMinute: 55 },
+      participation: { playerId: "player-7", appeared: true, started: true, minutesPlayed: 55, substitutedOffMinute: 55 },
       goals: [
         { id: "goal-1", playerId: "player-7", ownGoal: false, minute: 20, period: "first_half", sequence: 1 },
         { id: "goal-2", playerId: "player-8", ownGoal: false, minute: 78, period: "second_half", sequence: 2 },
