@@ -109,6 +109,15 @@ export function createPostgresCouponLedger(executor: CouponLedgerExecutor): Coup
           [input.couponId, input.mode, input.stakePerColumn, input.multiplier ?? 1,
             JSON.stringify(systemSizes), JSON.stringify(bankerIds)]
         );
+        const finalized = rowsFrom<{ settlement_id: number | string }>(await tx.query(
+          `SELECT settlement_id FROM tahminsel_coupon_settlements
+           WHERE coupon_id = $1 AND status = 'settled'
+           LIMIT 1`,
+          [input.couponId]
+        ));
+        if (finalized.length > 0) {
+          throw new Error("A finalized coupon cannot have its stake, odds or selections edited");
+        }
         for (const leg of input.legs) {
           await tx.query(
             `INSERT INTO tahminsel_coupon_legs
@@ -160,6 +169,11 @@ export function createPostgresCouponLedger(executor: CouponLedgerExecutor): Coup
         settledAt: new Date(input.settledAt).toISOString()
       };
       return executor.transaction(async tx => {
+        const coupon = rowsFrom<{ coupon_id: string }>(await tx.query(
+          "SELECT coupon_id FROM tahminsel_coupons WHERE coupon_id = $1 FOR UPDATE",
+          [input.couponId]
+        ));
+        if (coupon.length !== 1) throw new Error("Coupon must be persisted before its settlement");
         const inserted = await tx.query(
           `INSERT INTO tahminsel_coupon_settlements
             (coupon_id, settlement_revision, status, outcome, total_columns, winning_columns,
