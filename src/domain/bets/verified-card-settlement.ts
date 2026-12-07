@@ -144,3 +144,21 @@ export function settleVerifiedIddaaCardCountOverUnder(
 export function settleVerifiedNesineCardCountOverUnder(reconciliation:CardEventReconciliation,period:CardMarketPeriod,line:number,side:OverUnderSide):VerifiedCardSettlement {
  return settleVerifiedCardPointsOverUnder(reconciliation,period,NESINE_CARD_COUNT_POLICY,line,side);
 }
+
+/** Settles a Nesine home/away team-card line; team identity must be present on every reconciled event. */
+export function settleVerifiedNesineTeamCardCountOverUnder(reconciliation:CardEventReconciliation,period:CardMarketPeriod,teamSide:"home"|"away",line:number,side:OverUnderSide):VerifiedCardSettlement {
+ if(reconciliation.status!=="accepted") return settleVerifiedNesineCardCountOverUnder(reconciliation,period,line,side);
+ if((teamSide!=="home"&&teamSide!=="away")||!reconciliation.homeTeamId||!reconciliation.awayTeamId||reconciliation.events.some(event=>!event.teamSide||!event.teamId)) return {status:"blocked",cause:"invalid",reason:"Team-scoped card evidence with home/away identity is required",sourceIds:reconciliation.sourceIds};
+ const teamEvents=reconciliation.events.filter(event=>event.teamSide===teamSide);
+ return settleVerifiedCardPointsOverUnder({...reconciliation,events:teamEvents},period,NESINE_CARD_COUNT_POLICY,line,side);
+}
+
+/** The official Nesine most-cards market resolves to 1 / X / 2; equal card points resolve to X. */
+export function settleVerifiedNesineMostCardsTeam(reconciliation:CardEventReconciliation,period:CardMarketPeriod):SettlementResult {
+ if(reconciliation.status!=="accepted") return {status:"invalid",reason:reconciliation.reason};
+ if(!reconciliation.homeTeamId||!reconciliation.awayTeamId||reconciliation.events.some(event=>!event.teamSide||!event.teamId)) return {status:"invalid",reason:"Team-scoped card evidence with home/away identity is required"};
+ const home=calculateCardPointsForPeriod(reconciliation.events.filter(event=>event.teamSide==="home"),NESINE_CARD_COUNT_POLICY,period);
+ const away=calculateCardPointsForPeriod(reconciliation.events.filter(event=>event.teamSide==="away"),NESINE_CARD_COUNT_POLICY,period);
+ if(!Number.isInteger(home)||!Number.isInteger(away)||home<0||away<0)return {status:"invalid",reason:"Invalid reconciled team card totals"};
+ return {status:"settled",winningSelectionId:home>away?"1":away>home?"2":"X"};
+}
