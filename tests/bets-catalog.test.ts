@@ -550,6 +550,7 @@ describe("canonical betting vocabulary",()=>{
   expect(market).toMatchObject({labelTr:"İkinci Yarı Gol Alt/Üst (çizgi bültenden alınır)",verification:"verified",timeScope:"second_half_plus_stoppage",linePolicy:"european_half",selectionModel:"over_under_line",selections:[]});
   expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["under","over"]);
   expect(market.selectionTemplates?.every(x=>x.verification==="verified" && x.evidence.some(e=>e.bookmaker==="iddaa"))).toBe(true);
+  expect(market.evidence?.some(e=>e.notes?.includes("madde 22"))).toBe(true);
   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(false);
  });
