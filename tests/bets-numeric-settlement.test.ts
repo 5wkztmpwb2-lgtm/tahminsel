@@ -1,7 +1,7 @@
 import {describe,expect,it} from "vitest";
 import type {CardEvent} from "../src/domain/bets/numeric-settlement.js";
 import {arePassCountsConsistent,settlePassesOverUnder,settlePossessionOverUnder,settleThrowInsOverUnder,calculateGoalMethodCount,settleOddEven,settleVarEventOccurred,settleGoalInMinuteRange,settleFirstOrLastGoalTeam,settleFirstOrLastGoalTeamAndPeriod,settleFirstGoalTeam,settleLastGoalTeam,settlePenaltyOccurs,settleTeamGoalsOverUnder,settleTeamGoalBand,settleTeamToScore,settleTeamCleanSheet,settleTeamHalfGoalPattern} from "../src/domain/bets/index.js";
-import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,settleEuropeanOverUnder,settleEuropeanHandicapResult,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalCornersRange,settleFirstHalfCornersRange,settleMostCornersTeam,settleFirstCornerTeam,settleRedCardOccurs,settleTotalGoalsRange} from "../src/domain/bets/index.js";
+import {calculateCardCount,calculateCardCountForPeriod,calculateCardPoints,calculateCardPointsForPeriod,isValidCardPointPolicy,NESINE_CARD_COUNT_POLICY,settleEuropeanOverUnder,settleEuropeanHandicapResult,settleFirstHalfFoulsCommittedOverUnder,settleSecondHalfFoulsCommittedOverUnder,settleFullTimeFoulsCommittedOverUnder,settleFirstHalfFoulsWonOverUnder,settleSecondHalfFoulsWonOverUnder,settleFullTimeFoulsWonOverUnder,settleFirstHalfShotsOverUnder,settleSecondHalfShotsOverUnder,settleFullTimeShotsOverUnder,settleFirstHalfShotsOnTargetOverUnder,settleSecondHalfShotsOnTargetOverUnder,settleFullTimeShotsOnTargetOverUnder,settleFirstHalfOffsidesOverUnder,settleFullTimeOffsidesOverUnder,settleSecondHalfOffsidesOverUnder,settleFirstHalfCornersOverUnder,settleFullTimeCornersOverUnder,settleSecondHalfCornersOverUnder,settleTotalCornersRange,settleFirstHalfCornersRange,settleMostCornersTeam,settleFirstCornerTeam,settleRedCardOccurs,settleTotalGoalsRange,settleVerifiedNesineCardCountOverUnder,reconcileCardEventFeeds} from "../src/domain/bets/index.js";
 describe("European over/under settlement",()=>{
  it("settles half-point lines without push",()=>{expect(settleEuropeanOverUnder(3,2.5,"over")).toEqual({status:"settled",outcome:"win"});expect(settleEuropeanOverUnder(2,2.5,"over")).toEqual({status:"settled",outcome:"loss"});expect(settleEuropeanOverUnder(2,2.5,"under")).toEqual({status:"settled",outcome:"win"});});
  it("rejects quarter, integer, negative lines and invalid totals",()=>{expect(settleEuropeanOverUnder(3,2.25,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,2,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(3,-0.5,"over").status).toBe("invalid");expect(settleEuropeanOverUnder(-1,2.5,"over").status).toBe("invalid");});
@@ -577,5 +577,24 @@ describe("card event schema validation",()=>{
 describe("pass settlement period validation",()=>{
  it("rejects an unknown runtime period instead of treating it as full time",()=>{
   expect(settlePassesOverUnder({metric:"passes_attempted",firstHalf:10,fullTime:20},"extra" as any,5,"over").status).toBe("invalid");
+ });
+});
+
+describe("Nesine source-specific card settlement",()=>{
+ const events:CardEvent[]=[
+  {id:"ny",type:"yellow",period:"first_half",isPlayingParticipant:true,occurredDuringMarketPeriod:true,afterFinalWhistle:false},
+  {id:"nr",type:"direct_red",period:"second_half",isPlayingParticipant:true,occurredDuringMarketPeriod:true,afterFinalWhistle:false},
+  {id:"ns",type:"second_yellow_red",period:"second_half",isPlayingParticipant:true,occurredDuringMarketPeriod:true,afterFinalWhistle:false},
+ ];
+ const reconciliation=reconcileCardEventFeeds("m1","nesine-card-v1",[{sourceId:"official-nesine",matchId:"m1",authority:"official",completeness:"complete",fetchedAt:"2026-12-07T00:00:00Z",definitionId:"nesine-card-v1",events}]);
+ it("uses its own policy and separates half/full-time scoring",()=>{
+  expect(NESINE_CARD_COUNT_POLICY).toEqual({yellow:1,directRed:2,secondYellowRed:2});
+  expect(settleVerifiedNesineCardCountOverUnder(reconciliation,"first_half",0.5,"over")).toMatchObject({status:"settled",outcome:"win",period:"first_half"});
+  expect(settleVerifiedNesineCardCountOverUnder(reconciliation,"second_half",3.5,"over")).toMatchObject({status:"settled",outcome:"win",period:"second_half"});
+  expect(settleVerifiedNesineCardCountOverUnder(reconciliation,"full_time",4.5,"over")).toMatchObject({status:"settled",outcome:"loss",period:"full_time"});
+ });
+ it("blocks unknown evidence and invalid European lines",()=>{
+  expect(settleVerifiedNesineCardCountOverUnder({status:"unknown",reason:"no official feed"},"full_time",2.5,"over")).toMatchObject({status:"blocked",cause:"unknown"});
+  expect(settleVerifiedNesineCardCountOverUnder(reconciliation,"full_time",2.25,"over")).toMatchObject({status:"blocked",cause:"invalid"});
  });
 });
