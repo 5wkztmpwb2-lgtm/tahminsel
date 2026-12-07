@@ -244,4 +244,12 @@ describe("Nesine official UI reference mappings",()=>{
   expect(getProductionMarketMappingReadiness(["nesine"]).filter(row=>["both-halves-over","both-halves-under"].includes(row.marketId)).every(row=>row.status==="ready")).toBe(true);
  });
 
+ it("maps all published Nesine first-half and full-time score options exactly",()=>{
+  const first:readonly [string,string][]=[["1:0","score-1-0"],["2:0","score-2-0"],["2:1","score-2-1"],["0:0","score-0-0"],["1:1","score-1-1"],["2:2","score-2-2"],["0:1","score-0-1"],["0:2","score-0-2"],["1:2","score-1-2"],["Diğer","other"]];
+  const full:readonly [string,string][]=[["1:0","score-1-0"],["2:0","score-2-0"],["2:1","score-2-1"],["3:0","score-3-0"],["3:1","score-3-1"],["3:2","score-3-2"],["4:0","score-4-0"],["4:1","score-4-1"],["4:2","score-4-2"],["5:0","score-5-0"],["5:1","score-5-1"],["6:0","score-6-0"],["0:0","score-0-0"],["1:1","score-1-1"],["2:2","score-2-2"],["3:3","score-3-3"],["0:1","score-0-1"],["0:2","score-0-2"],["1:2","score-1-2"],["0:3","score-0-3"],["1:3","score-1-3"],["2:3","score-2-3"],["0:4","score-0-4"],["1:4","score-1-4"],["2:4","score-2-4"],["0:5","score-0-5"],["1:5","score-1-5"],["0:6","score-0-6"],["Diğer","other"]];
+  for(const [label,id] of first) expect(productionRegistry.resolve("nesine","1. Yarı Skoru",label)).toMatchObject({status:"matched",marketId:"first-half-score",selectionId:id});
+  for(const [label,id] of full) expect(productionRegistry.resolve("nesine","Maç Skoru",label)).toMatchObject({status:"matched",marketId:"match-score",selectionId:id});
+  expect(getProductionMarketMappingReadiness(["nesine"]).filter(row=>["first-half-score","match-score"].includes(row.marketId)).every(row=>row.status==="ready")).toBe(true);
+ });
+
 });
