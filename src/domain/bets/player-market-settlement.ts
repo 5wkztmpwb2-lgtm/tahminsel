@@ -12,9 +12,14 @@ export interface PlayerSettlementEvidence {
 export interface PlayerParticipation {
   playerId: string;
   appeared: boolean;
+  started: boolean;
   minutesPlayed: number;
+  /** Match minute at which the player entered, when used as a substitute. */
+  substitutedOnMinute?: number;
+  substitutedOnSequence?: number;
   /** Match minute at which the player left the pitch, when substituted. */
   substitutedOffMinute?: number;
+  substitutedOffSequence?: number;
 }
 
 export interface PlayerGoalEvent {
@@ -117,6 +122,25 @@ export interface PlayerMarketSettlement {
   observedValue?: number | string;
   evidence?: PlayerSettlementEvidence;
 }
+
+const FIRST_XI_REQUIRED = new Set([
+  "player-scores-both-halves", "player-hat-trick", "player-to-score-and-team-win",
+  "player-header-goal", "player-outside-box-goal", "player-free-kick-goal",
+  "player-to-be-carded", "player-to-score-and-carded", "player-to-assist",
+  "player-to-score-or-assist", "player-shots", "player-shots-on-target",
+  "player-goalkeeper-saves", "player-passes", "player-passes-completed",
+  "player-tackles", "player-fouls-committed", "player-fouls-won", "player-offside",
+  "player-two-plus-goals", "player-right-foot-goal", "player-left-foot-goal",
+  "player-right-foot-shot-on-target", "player-left-foot-shot-on-target",
+  "player-header-shot-on-target", "player-outside-box-shot-on-target",
+  "player-shot-on-target-both-halves", "player-perfect-hat-trick-shots",
+  "player-perfect-hat-trick-shots-on-target", "player-assist-to-player-goal",
+  "either-player-assists", "player-commits-and-wins-foul", "player-man-of-the-match",
+  "player-wins-penalty", "player-substituted-off", "player-score-and-correct-match-score",
+  "player-shots-and-goals-combo", "player-shots-shots-on-target-goals-combo",
+  "player-shots-on-target-and-goals-combo", "player-shots-on-target-and-team-win-combo",
+  "player-goals-and-team-win-combo", "player-goals-team-win-and-match-over-combo",
+]);
 
 const METRIC_BY_MARKET: Readonly<Record<string, keyof PlayerMatchStatistics>> = {
   "player-shots": "shots",
@@ -225,12 +249,15 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
   if (input.matchStatus !== "finished") return output(input, "pending", "match_not_final");
   if (!validEvidence(input)) return output(input, "pending", "official_player_settlement_evidence_missing");
   if (!input.participation || input.participation.playerId !== input.playerId ||
-    typeof input.participation.appeared !== "boolean" ||
+    typeof input.participation.appeared !== "boolean" || typeof input.participation.started !== "boolean" ||
     !Number.isInteger(input.participation.minutesPlayed) || input.participation.minutesPlayed < 0) {
     return output(input, "pending", "official_player_participation_missing_or_invalid");
   }
   if (!input.participation.appeared || input.participation.minutesPlayed === 0) {
     return output(input, "void", "selected_player_did_not_participate");
+  }
+  if (FIRST_XI_REQUIRED.has(input.marketId) && !input.participation.started) {
+    return output(input, "void", "market_requires_starting_xi_player");
   }
 
   const settle = (won: boolean, reason: string, value?: number | string) =>
@@ -255,10 +282,32 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
         const ordered = [...goals].sort((a, b) => a.minute - b.minute || a.sequence - b.sequence);
         const selected = input.marketId === "player-first-goalscorer" ? ordered[0] : ordered[ordered.length - 1];
         if (!selected) return settle(false, "no_qualifying_goal_in_market_period");
-        if (input.marketId === "player-last-goalscorer" &&
-          input.participation.substitutedOffMinute !== undefined &&
-          selected && selected.minute > input.participation.substitutedOffMinute) {
-          return output(input, "void", "selected_player_substituted_before_last_goal");
+        if (selected && input.participation.substitutedOnMinute !== undefined) {
+          if (selected.minute < input.participation.substitutedOnMinute) {
+            return output(input, "void", "selected_player_entered_after_scoring_event");
+          }
+          if (selected.minute === input.participation.substitutedOnMinute &&
+            input.participation.substitutedOnSequence === undefined) {
+            return output(input, "pending", "same_minute_substitution_order_unverified");
+          }
+          if (selected.minute === input.participation.substitutedOnMinute &&
+            input.participation.substitutedOnSequence! > selected.sequence) {
+            return output(input, "void", "selected_player_entered_after_scoring_event");
+          }
+        }
+        if (input.marketId === "player-last-goalscorer" && selected &&
+          input.participation.substitutedOffMinute !== undefined) {
+          if (selected.minute > input.participation.substitutedOffMinute) {
+            return output(input, "void", "selected_player_substituted_before_last_goal");
+          }
+          if (selected.minute === input.participation.substitutedOffMinute &&
+            input.participation.substitutedOffSequence === undefined) {
+            return output(input, "pending", "same_minute_substitution_order_unverified");
+          }
+          if (selected.minute === input.participation.substitutedOffMinute &&
+            input.participation.substitutedOffSequence! < selected.sequence) {
+            return output(input, "void", "selected_player_substituted_before_last_goal");
+          }
         }
         return settle(selected.playerId === input.playerId, "first_or_last_player_goal_checked", selected.playerId);
       }
