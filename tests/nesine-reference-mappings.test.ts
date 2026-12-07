@@ -83,6 +83,18 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","Maç Sonucu","3").status).toBe("unknown");
   expect(production.resolve("nesine","1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol","1.Y 2 & Yok")).toMatchObject({status:"matched",marketId:"first-half-result-and-btts",selectionId:"2-no"});
  });
+ it("does not transfer Nesine's resolved 2-and-no meaning into the conflicting Iddaa source",()=>{
+  const iddaaRegistry=new BettingMappingRegistry([{
+   bookmaker:"iddaa",
+   rawMarketName:"İlk Yarı Sonucu ve Karşılıklı Gol",
+   rawSelectionName:"2 ve Yok",
+   marketId:"first-half-result-and-btts",
+   selectionId:"2-no",
+   verification:"verified",
+   evidence:[{bookmaker:"iddaa",sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/ilk-yari-sonucu-ve-karsilikli-gol-7449",checkedAt:"2026-12-05T19:40:00+03:00"}]
+  }],INITIAL_MARKET_CATALOG);
+  expect(iddaaRegistry.resolve("iddaa","İlk Yarı Sonucu ve Karşılıklı Gol","2 ve Yok").status).toBe("unknown");
+ });
  it("keeps reference mappings outside the production registry",()=>{
   expect(registry.resolve("iddaa","Maç Sonucu","1").status).toBe("unknown");
  });
