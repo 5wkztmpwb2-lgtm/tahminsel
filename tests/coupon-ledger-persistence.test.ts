@@ -76,6 +76,28 @@ describe("PostgreSQL coupon ledger persistence", () => {
     expect(fake.getSavedPayload()).toBeDefined();
   });
 
+  it("treats an identical settlement revision as idempotent", async () => {
+    const executor: CouponLedgerExecutor = {
+      async query(sql) {
+        if (sql.includes("INSERT INTO tahminsel_coupon_settlements")) return { rows: [] };
+        if (sql.includes("SELECT jsonb_build_object")) return { rows: [{ matches: true }] };
+        return { rows: [] };
+      },
+      async transaction(work) { return work(executor); },
+    };
+    const ledger = createPostgresCouponLedger(executor);
+    await expect(ledger.saveSettlement({
+      couponId, settlementRevision: "stable-revision",
+      settledAt: "2026-12-08T20:00:00.000Z", evidenceIds: ["final-score-source"],
+      result: {
+        status: "settled", outcome: "refunded", totalColumns: 1, winningColumns: 1,
+        losingColumns: 0, totalStake: 10, totalReturn: 10, netProfit: 0,
+        isProfitable: false, columns: [{ legIds: ["a"], outcome: "won", returnAmount: 10 }],
+        reason: "official_leg_results_and_fixed_odds_coupon_rules_evaluated",
+      },
+    })).resolves.toBe("already-recorded");
+  });
+
   it("allows pending snapshots without pretending they are final", async () => {
     const fake = fakeExecutor();
     const ledger = createPostgresCouponLedger(fake.executor);
