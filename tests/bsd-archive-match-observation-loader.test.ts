@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { attachBsdArchiveObservations } from "../src/domain/bets/bsd-archive-match-observation-loader.js";
+import { runBsdBackedExpertPredictionPipeline } from "../src/domain/engines/bsd-backed-expert-prediction-pipeline.js";
 import { createBsdArchivedEventRecord } from "../src/domain/bets/bsd-archive-record.js";
 import { createBsdEventCoverageSnapshot } from "../src/domain/bets/bsd-data-coverage.js";
 import type { SharedExpertBotInput } from "../src/domain/engines/bot-contracts.js";
@@ -182,4 +183,48 @@ describe("attachBsdArchiveObservations", () => {
     }, input, { maxPages: 26 })).rejects.toThrow();
     expect(queried).toBe(false);
   });
+
+  it("filters player markets before archive loading while preserving archive observations for the goals preview", async () => {
+    const selections = [
+      { marketId: "both-teams-to-score", selectionId: "yes", marketLabelTr: "Karşılıklı Gol", selectionLabelTr: "Var", semanticVersion: "1", period: "full_time" as const },
+      { marketId: "player-to-score", selectionId: "777", marketLabelTr: "Oyuncu Gol Atar", selectionLabelTr: "Oyuncu 777", semanticVersion: "1", period: "match" as const },
+    ];
+    issueTestSelections(selections);
+    let queryCount = 0;
+    const result = await runBsdBackedExpertPredictionPipeline({
+      executor: {
+        async query(_sql, values) {
+          queryCount += 1;
+          expect(values).toEqual([39, 2026, 1000, 0]);
+          return { rows: [{
+            record_key: archived.recordKey, source_id: "bsd", source_event_id: archived.sourceEventId,
+            league_id: 39, season_id: 2026, match_status: "finished",
+            present_sections: archived.presentSections, raw_record: archived,
+          }] };
+        },
+      },
+      input: { ...input, selections },
+      predictionOptions: {
+        goalsAndResult: { generatedAt: "2026-12-06T10:00:00Z" },
+        matchStatistics: { generatedAt: "2026-12-06T10:00:00Z" },
+      },
+      archiveOptions: { checkedAt: "2026-12-06T10:00:00Z" },
+    });
+
+    expect(queryCount).toBe(1);
+    expect(result.classification.accepted.goals_and_result).toHaveLength(1);
+    expect(result.classification.accepted.player_performance).toHaveLength(1);
+    expect(result.archive.input.selections).toEqual([selections[0]]);
+    expect(result.archive.input.observations.length).toBeGreaterThan(0);
+    expect(result.archive.input.observations.every(row => row.authority === "secondary")).toBe(true);
+    expect(result.goalsPreview).toHaveLength(1);
+    expect(result.goalsPreview[0]).toMatchObject({
+      marketId: "both-teams-to-score",
+      selectionId: "yes",
+      sourceId: "bsd-archive",
+      authority: "secondary",
+      calibrationStatus: "experimental",
+    });
+  });
+
 });
