@@ -554,7 +554,7 @@ describe("canonical betting vocabulary",()=>{
   for(const [id,urlPart] of cases){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes(urlPart))).toBe(true);
-   expect(market.verification).toBe("unverified");
+   expect(market.verification).toBe("verified");
   }
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="next-goal-team")?.evidence?.some(e=>e.sourceUrl.endsWith("siradaki-golu-kim-atar-278"))).toBe(true);
   const remaining=INITIAL_MARKET_CATALOG.find(x=>x.id==="remaining-match-result")!;
