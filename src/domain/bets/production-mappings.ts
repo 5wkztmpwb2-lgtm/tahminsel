@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 247 exact source mappings across 49 canonical markets (Nesine range and odd/even labels added; CI validation pending).
+ * Live reference set: 252 exact source mappings across 50 canonical markets (Nesine live-capture labels reconciled; CI validation pending).
  * The mapping gate still requires verified bookmaker-specific catalog and
  * outcome evidence; unsupported markets and unobserved labels remain closed.
  * Goller readiness tests require every source-backed canonical outcome to map.
@@ -99,30 +99,30 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Maç Sonucu ve Karşılıklı Gol", "MS2 & Yok", "match-result-and-btts", "2-no"),
 
   // Full-time result plus total-goals line: only the observed European half-goal lines.
-  nesineMapping("Maç Sonucu ve 1,5 Alt/Üst", "MS1 & Alt", "match-result-and-total-goals", "1-under", 1.5),
-  nesineMapping("Maç Sonucu ve 1,5 Alt/Üst", "MSX & Alt", "match-result-and-total-goals", "X-under", 1.5),
-  nesineMapping("Maç Sonucu ve 1,5 Alt/Üst", "MS2 & Alt", "match-result-and-total-goals", "2-under", 1.5),
-  nesineMapping("Maç Sonucu ve 1,5 Alt/Üst", "MS1 & Üst", "match-result-and-total-goals", "1-over", 1.5),
-  nesineMapping("Maç Sonucu ve 1,5 Alt/Üst", "MSX & Üst", "match-result-and-total-goals", "X-over", 1.5),
-  nesineMapping("Maç Sonucu ve 1,5 Alt/Üst", "MS2 & Üst", "match-result-and-total-goals", "2-over", 1.5),
-  nesineMapping("Maç Sonucu ve 2,5 Alt/Üst", "MS1 & Alt", "match-result-and-total-goals", "1-under", 2.5),
-  nesineMapping("Maç Sonucu ve 2,5 Alt/Üst", "MSX & Alt", "match-result-and-total-goals", "X-under", 2.5),
-  nesineMapping("Maç Sonucu ve 2,5 Alt/Üst", "MS2 & Alt", "match-result-and-total-goals", "2-under", 2.5),
-  nesineMapping("Maç Sonucu ve 2,5 Alt/Üst", "MS1 & Üst", "match-result-and-total-goals", "1-over", 2.5),
-  nesineMapping("Maç Sonucu ve 2,5 Alt/Üst", "MSX & Üst", "match-result-and-total-goals", "X-over", 2.5),
-  nesineMapping("Maç Sonucu ve 2,5 Alt/Üst", "MS2 & Üst", "match-result-and-total-goals", "2-over", 2.5),
-  nesineMapping("Maç Sonucu ve 3,5 Alt/Üst", "MS1 & Alt", "match-result-and-total-goals", "1-under", 3.5),
-  nesineMapping("Maç Sonucu ve 3,5 Alt/Üst", "MSX & Alt", "match-result-and-total-goals", "X-under", 3.5),
-  nesineMapping("Maç Sonucu ve 3,5 Alt/Üst", "MS2 & Alt", "match-result-and-total-goals", "2-under", 3.5),
-  nesineMapping("Maç Sonucu ve 3,5 Alt/Üst", "MS1 & Üst", "match-result-and-total-goals", "1-over", 3.5),
-  nesineMapping("Maç Sonucu ve 3,5 Alt/Üst", "MSX & Üst", "match-result-and-total-goals", "X-over", 3.5),
-  nesineMapping("Maç Sonucu ve 3,5 Alt/Üst", "MS2 & Üst", "match-result-and-total-goals", "2-over", 3.5),
-  nesineMapping("Maç Sonucu ve 4,5 Alt/Üst", "MS1 & Alt", "match-result-and-total-goals", "1-under", 4.5),
-  nesineMapping("Maç Sonucu ve 4,5 Alt/Üst", "MSX & Alt", "match-result-and-total-goals", "X-under", 4.5),
-  nesineMapping("Maç Sonucu ve 4,5 Alt/Üst", "MS2 & Alt", "match-result-and-total-goals", "2-under", 4.5),
-  nesineMapping("Maç Sonucu ve 4,5 Alt/Üst", "MS1 & Üst", "match-result-and-total-goals", "1-over", 4.5),
-  nesineMapping("Maç Sonucu ve 4,5 Alt/Üst", "MSX & Üst", "match-result-and-total-goals", "X-over", 4.5),
-  nesineMapping("Maç Sonucu ve 4,5 Alt/Üst", "MS2 & Üst", "match-result-and-total-goals", "2-over", 4.5),
+  nesineMapping("Maç Sonucu ve 1,5 Alt/Üst", "MS1 & 1,5 Alt", "match-result-and-total-goals", "1-under", 1.5),
+  nesineMapping("Maç Sonucu ve 1,5 Alt/Üst", "MSX & 1,5 Alt", "match-result-and-total-goals", "X-under", 1.5),
+  nesineMapping("Maç Sonucu ve 1,5 Alt/Üst", "MS2 & 1,5 Alt", "match-result-and-total-goals", "2-under", 1.5),
+  nesineMapping("Maç Sonucu ve 1,5 Alt/Üst", "MS1 & 1,5 Üst", "match-result-and-total-goals", "1-over", 1.5),
+  nesineMapping("Maç Sonucu ve 1,5 Alt/Üst", "MSX & 1,5 Üst", "match-result-and-total-goals", "X-over", 1.5),
+  nesineMapping("Maç Sonucu ve 1,5 Alt/Üst", "MS2 & 1,5 Üst", "match-result-and-total-goals", "2-over", 1.5),
+  nesineMapping("Maç Sonucu ve 2,5 Alt/Üst", "MS1 & 2,5 Alt", "match-result-and-total-goals", "1-under", 2.5),
+  nesineMapping("Maç Sonucu ve 2,5 Alt/Üst", "MSX & 2,5 Alt", "match-result-and-total-goals", "X-under", 2.5),
+  nesineMapping("Maç Sonucu ve 2,5 Alt/Üst", "MS2 & 2,5 Alt", "match-result-and-total-goals", "2-under", 2.5),
+  nesineMapping("Maç Sonucu ve 2,5 Alt/Üst", "MS1 & 2,5 Üst", "match-result-and-total-goals", "1-over", 2.5),
+  nesineMapping("Maç Sonucu ve 2,5 Alt/Üst", "MSX & 2,5 Üst", "match-result-and-total-goals", "X-over", 2.5),
+  nesineMapping("Maç Sonucu ve 2,5 Alt/Üst", "MS2 & 2,5 Üst", "match-result-and-total-goals", "2-over", 2.5),
+  nesineMapping("Maç Sonucu ve 3,5 Alt/Üst", "MS1 & 3,5 Alt", "match-result-and-total-goals", "1-under", 3.5),
+  nesineMapping("Maç Sonucu ve 3,5 Alt/Üst", "MSX & 3,5 Alt", "match-result-and-total-goals", "X-under", 3.5),
+  nesineMapping("Maç Sonucu ve 3,5 Alt/Üst", "MS2 & 3,5 Alt", "match-result-and-total-goals", "2-under", 3.5),
+  nesineMapping("Maç Sonucu ve 3,5 Alt/Üst", "MS1 & 3,5 Üst", "match-result-and-total-goals", "1-over", 3.5),
+  nesineMapping("Maç Sonucu ve 3,5 Alt/Üst", "MSX & 3,5 Üst", "match-result-and-total-goals", "X-over", 3.5),
+  nesineMapping("Maç Sonucu ve 3,5 Alt/Üst", "MS2 & 3,5 Üst", "match-result-and-total-goals", "2-over", 3.5),
+  nesineMapping("Maç Sonucu ve 4,5 Alt/Üst", "MS1 & 4,5 Alt", "match-result-and-total-goals", "1-under", 4.5),
+  nesineMapping("Maç Sonucu ve 4,5 Alt/Üst", "MSX & 4,5 Alt", "match-result-and-total-goals", "X-under", 4.5),
+  nesineMapping("Maç Sonucu ve 4,5 Alt/Üst", "MS2 & 4,5 Alt", "match-result-and-total-goals", "2-under", 4.5),
+  nesineMapping("Maç Sonucu ve 4,5 Alt/Üst", "MS1 & 4,5 Üst", "match-result-and-total-goals", "1-over", 4.5),
+  nesineMapping("Maç Sonucu ve 4,5 Alt/Üst", "MSX & 4,5 Üst", "match-result-and-total-goals", "X-over", 4.5),
+  nesineMapping("Maç Sonucu ve 4,5 Alt/Üst", "MS2 & 4,5 Üst", "match-result-and-total-goals", "2-over", 4.5),
 
   // First-goal market's full visible Nesine label.
   nesineMapping("İlk Golü Hangi Takım Atar?", "1", "first-goal-team", "1"),
@@ -175,6 +175,8 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("En Çok Gol Olacak Yarı", "2.Y", "most-goals-half", "second_half"),
 
   // First-half total goals, verified against the official first-half rule.
+  nesineMapping("1.Y 0,5 Alt / Üst", "1.Y 0,5 Alt", "first-half-goals-over-under", "under", 0.5),
+  nesineMapping("1.Y 0,5 Alt / Üst", "1.Y 0,5 Üst", "first-half-goals-over-under", "over", 0.5),
   nesineMapping("1. Yarı 1,5 Gol Alt/Üst", "1.Y 1,5 Alt", "first-half-goals-over-under", "under", 1.5),
   nesineMapping("1. Yarı 1,5 Gol Alt/Üst", "1.Y 1,5 Üst", "first-half-goals-over-under", "over", 1.5),
 
@@ -207,6 +209,9 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("1. Yarı En Çok Korner", "Ev.", "first-half-most-corners-team", "1"),
   nesineMapping("1. Yarı En Çok Korner", "X", "first-half-most-corners-team", "X"),
   nesineMapping("1. Yarı En Çok Korner", "Dep.", "first-half-most-corners-team", "2"),
+  nesineMapping("İlk Korner", "1", "first-corner-team", "1"),
+  nesineMapping("İlk Korner", "Olmaz", "first-corner-team", "none"),
+  nesineMapping("İlk Korner", "2", "first-corner-team", "2"),
 
   // Total card points: the rulebook counts yellow=1 and red=2.
   nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-cards-over-under", "under", 1.5),
