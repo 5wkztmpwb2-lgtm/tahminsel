@@ -1,0 +1,28 @@
+name: Nesine-only market reference capture
+
+on:
+  push:
+    branches: ["v2-clean-start"]
+    paths:
+      - "scripts/capture-nesine-market-reference.mjs"
+      - ".github/workflows/nesine-market-reference-capture.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout V2 branch
+        uses: actions/checkout@v4
+        with:
+          ref: v2-clean-start
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Capture exact Nesine market and selection labels
+        run: node scripts/capture-nesine-market-reference.mjs
