@@ -3,7 +3,8 @@ import {
   settleFirstOrLastGoalTeam,
   settleFirstOrLastGoalTeamAndPeriod,
   settleTeamGoalsOverUnder,
-  settleTeamToScore
+  settleTeamToScore,
+  settleTeamCleanSheet
 } from "./numeric-settlement.js";
 import type {
   FirstLastGoalKind,
@@ -75,4 +76,14 @@ export function settleVerifiedTeamToScore(
   const checked = verifiedEvents(reconciliation);
   if (!checked.ok) return checked.result;
   return finish(settleTeamToScore(checked.events.events, team, period, selection), checked.events);
+}
+
+/** A clean-sheet result is accepted only from reconciled official goal events. */
+export function settleVerifiedTeamCleanSheet(
+  reconciliation: GoalEventReconciliation, team: GoalScoringSide, period: TeamGoalCountPeriod,
+  selection: YesNoSelection
+): VerifiedGoalSettlement {
+  const checked = verifiedEvents(reconciliation);
+  if (!checked.ok) return checked.result;
+  return finish(settleTeamCleanSheet(checked.events.events, team, period, selection), checked.events);
 }
