@@ -372,20 +372,22 @@ describe("goals and result bot", () => {
     const secondHalfMinute={...baseInput.observations[0]!,observationId:"goal-minute-55",metric:"goal_minute",value:55,period:"second_half" as const,evidenceId:"goal-minute-55-evidence"};
     const invalidMinute={...baseInput.observations[0]!,observationId:"goal-minute-invalid",metric:"goal_minute",value:120,period:"first_half" as const,evidenceId:"goal-minute-invalid-evidence"};
     const aggregateGoals={...baseInput.observations[0]!,observationId:"aggregate-goals",metric:"goals",value:4,period:"first_half" as const,evidenceId:"aggregate-goals-evidence"};
+    const teamGoalCount={...baseInput.observations[0]!,observationId:"first-half-team-goals",metric:"team_goals_scored",value:1,period:"first_half" as const,subjectId:baseInput.match.homeTeamId,evidenceId:"first-half-team-goals-evidence"};
     const predict=vi.fn((context:GoalResultModelContext)=>({
       probability:0.31,confidence:"medium" as const,rationaleCodes:["goal_minute_interval"],
       evidenceIds:context.observations.map(item=>item.evidenceId),
     }));
-    const result=runGoalsAndResultBot({...baseInput,selections:[selection],observations:[minuteThree,minuteTwelve,secondHalfMinute,invalidMinute,aggregateGoals]},{
+    const result=runGoalsAndResultBot({...baseInput,selections:[selection],observations:[minuteThree,minuteTwelve,secondHalfMinute,invalidMinute,aggregateGoals,teamGoalCount]},{
       generatedAt:"2026-12-04T12:00:00.000Z",
       model:{...model,supportedMarketIds:["goal-time"],predict},
     });
     expect(predict).toHaveBeenCalledTimes(1);
-    expect(predict.mock.calls[0]?.[0].observations.map(item=>item.value)).toEqual([3]);
+    expect(predict.mock.calls[0]?.[0].observations.map(item=>item.value)).toEqual([3,1]);
+    expect(predict.mock.calls[0]?.[0].observations.map(item=>item.metric)).toEqual(["goal_minute","team_goals_scored"]);
     expect(predict.mock.calls[0]?.[0].goalMinuteRange).toEqual({startMinute:0,endMinute:5});
     expect(result.forecasts[0]).toMatchObject({
       status:"priced",marketId:"goal-time",selectionId:"minute_00_05",
-      evidenceIds:["goal-minute-3-evidence"],
+      evidenceIds:["goal-minute-3-evidence","first-half-team-goals-evidence"],
     });
   });
 
