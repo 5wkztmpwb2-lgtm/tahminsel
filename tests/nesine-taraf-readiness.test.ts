@@ -32,9 +32,15 @@ describe("Nesine Taraf market readiness", () => {
 
   it("normalizes 0 and X draw aliases to the same canonical X outcome", () => {
     const registry = createProductionBettingMappingRegistry();
-    for (const market of ["Maç Sonucu", "İlk Yarı Sonucu", "İkinci Yarı Sonucu", "Uzatma Devrelerinin Sonucu"]) {
-      const zero = registry.resolve("nesine", market, market === "Maç Sonucu" ? "0" : market === "İlk Yarı Sonucu" ? "0" : market === "İkinci Yarı Sonucu" ? "2.Y 0" : "0");
-      expect(zero).toMatchObject({ status: "matched", selectionId: "X" });
+    const aliases: readonly [string, string][] = [
+      ["Maç Sonucu", "0"], ["Maç Sonucu", "X"],
+      ["İlk Yarı Sonucu", "0"], ["İlk Yarı Sonucu", "X"],
+      ["1. Yarı Sonucu", "1.Y 0"], ["1. Yarı Sonucu", "1.Y X"],
+      ["2. Yarı Sonucu", "2.Y 0"], ["2. Yarı Sonucu", "2.Y X"],
+      ["Uzatma Devrelerinin Sonucu", "0"], ["Uzatma Devrelerinin Sonucu", "X"],
+    ];
+    for (const [market, selection] of aliases) {
+      expect(registry.resolve("nesine", market, selection)).toMatchObject({ status: "matched", selectionId: "X" });
     }
   });
 
