@@ -166,7 +166,7 @@ export interface PlayerMarketSettlement {
 }
 
 export const MATCH_LEVEL_PLAYER_MARKETS: ReadonlySet<string> = new Set([
-  "three-substitutions-same-time", "halftime-substitution", "any-player-two-plus-assists", "goalkeepers-face-penalty",
+  "three-substitutions-same-time", "halftime-substitution", "any-player-two-plus-assists", "goalkeepers-face-penalty", "direct-red-card",
 ]);
 
 const FIRST_XI_REQUIRED = new Set([
@@ -532,7 +532,15 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
     return settle(action.count >= input.threshold!, "official_player_special_action_threshold_checked", action.count);
   }
 
+  if (input.marketId === "direct-red-card") {
+    const cards = eligibleCards(input);
+    if (!cards) return output(input, "pending", "complete_official_player_card_events_missing");
+    const directReds = cards.filter(card => card.kind === "direct_red");
+    return settle(directReds.length > 0, "official_direct_red_card_without_prior_yellow_checked", directReds.length);
+  }
+
   if (input.marketId === "goalkeeper-opponent-half-touch") {
+    if (input.playerRole === "outfield") return output(input, "void", "selected_player_is_not_a_goalkeeper");
     if (input.playerRole !== "goalkeeper") return output(input, "pending", "official_goalkeeper_role_missing_or_mismatched");
     if (!input.touches || input.touchesComplete !== true) return output(input, "pending", "complete_official_player_touch_events_missing");
     const ids = new Set<string>();
@@ -654,6 +662,11 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
     return settle(goals.some(goal => goal.assistedByPlayerId === input.playerId), "official_goal_assist_event_checked");
   }
 
+  if (input.marketId === "player-goalkeeper-saves") {
+    if (input.playerRole === "outfield") return output(input, "void", "selected_player_is_not_a_goalkeeper");
+    if (input.playerRole !== "goalkeeper") return output(input, "pending", "official_goalkeeper_role_missing_or_mismatched");
+  }
+
   const metric = METRIC_BY_MARKET[input.marketId];
   if (metric) {
     if (!input.statisticsComplete || input.statistics?.[metric] === undefined) {
@@ -689,5 +702,5 @@ export const PLAYER_MARKETS_WITH_SETTLEMENT = [
   "player-shots-on-target-and-goals-combo", "player-shots-on-target-and-team-win-combo",
   "player-goals-and-team-win-combo", "player-goals-team-win-and-match-over-combo",
   "goalkeeper-opponent-half-touch", "three-substitutions-same-time", "halftime-substitution",
-  "any-player-two-plus-assists", "player-combo", "player-special-action", "goalkeepers-face-penalty",
+  "any-player-two-plus-assists", "player-combo", "player-special-action", "goalkeepers-face-penalty", "direct-red-card",
 ] as const;
