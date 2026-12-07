@@ -375,4 +375,36 @@ describe("official player market settlement", () => {
     expect(result).toMatchObject({ status: "lost", observedValue: 1 });
   });
 
+
+  it("settles only a direct red card, not a second-yellow dismissal, for the match-level event market", () => {
+    const direct = settlePlayerMarket({
+      ...base,
+      marketId: "direct-red-card",
+      playerId: "__match__",
+      cardsComplete: true,
+      cards: [{ id: "red-1", playerId: "player-9", kind: "direct_red", minute: 55, period: "second_half", afterFinalWhistle: false }],
+    });
+    const secondYellow = settlePlayerMarket({
+      ...base,
+      marketId: "direct-red-card",
+      playerId: "__match__",
+      cardsComplete: true,
+      cards: [{ id: "red-2", playerId: "player-9", kind: "second_yellow_red", minute: 55, period: "second_half", afterFinalWhistle: false }],
+    });
+    expect(direct.status).toBe("won");
+    expect(secondYellow.status).toBe("lost");
+  });
+
+  it("does not settle goalkeeper saves for a confirmed outfield player", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-goalkeeper-saves",
+      playerRole: "outfield",
+      statisticsComplete: true,
+      statistics: { goalkeeper_saves: 3 },
+      threshold: 2,
+    });
+    expect(result).toMatchObject({ status: "void", reason: "selected_player_is_not_a_goalkeeper" });
+  });
+
 });
