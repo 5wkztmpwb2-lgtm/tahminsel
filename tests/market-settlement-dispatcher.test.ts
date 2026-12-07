@@ -78,6 +78,7 @@ describe("canonical market settlement dispatcher", () => {
 
   it("rejects a player selection identity that does not match the requested selection", () => {
     const player: PlayerMarketSettlementInput = {
+      matchId: "match-player-1",
       marketId: "player-to-score", playerId: "player-7", homeTeamId: "home", awayTeamId: "away",
       playerTeamId: "home", matchStatus: "finished",
       participation: { playerId: "player-7", appeared: true, started: true, minutesPlayed: 90 },
