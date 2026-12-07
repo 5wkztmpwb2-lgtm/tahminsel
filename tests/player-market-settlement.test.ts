@@ -432,4 +432,41 @@ describe("official player market settlement", () => {
     expect(result).toMatchObject({ status: "void", reason: "market_requires_starting_xi_player" });
   });
 
+
+  it("settles penalty-occurs only for penalties taken in regulation time", () => {
+    const regulation = settlePlayerMarket({
+      ...base,
+      marketId: "penalty-occurs",
+      playerId: "__match__",
+      penaltiesComplete: true,
+      penalties: [{
+        id: "reg-penalty", awardedToPlayerId: "attacker-1", goalkeeperId: "keeper-1",
+        takenByPlayerId: "attacker-1", minute: 42, sequence: 1, period: "first_half", converted: false,
+      }],
+    });
+    const extraTimeOnly = settlePlayerMarket({
+      ...base,
+      marketId: "penalty-occurs",
+      playerId: "__match__",
+      penaltiesComplete: true,
+      penalties: [{
+        id: "extra-penalty", awardedToPlayerId: "attacker-1", goalkeeperId: "keeper-1",
+        takenByPlayerId: "attacker-1", minute: 105, sequence: 1, period: "extra_time", converted: true,
+      }],
+    });
+    expect(regulation).toMatchObject({ status: "won", observedValue: 1 });
+    expect(extraTimeOnly).toMatchObject({ status: "lost", observedValue: 0 });
+  });
+
+  it("keeps penalty-occurs pending when the official penalty feed is incomplete", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "penalty-occurs",
+      playerId: "__match__",
+      penalties: [],
+      penaltiesComplete: false,
+    });
+    expect(result).toMatchObject({ status: "pending", reason: "complete_official_penalty_events_missing" });
+  });
+
 });
