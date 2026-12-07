@@ -34,10 +34,12 @@ export async function runBsdBackedExpertPredictionPipeline(params: {
     },
   );
   const classification = classifyMeaningVerifiedMarkets(archive.input.selections);
+  // Player markets are intentionally out of the active product scope.
+  // Keep their classification visible for audit, but never send them to the
+  // production prediction/coupon decision path.
   const botSelections = [
     ...classification.accepted.goals_and_result,
     ...classification.accepted.match_statistics,
-    ...classification.accepted.player_performance,
   ];
   const routedInput = { ...archive.input, selections: botSelections };
   const decision = runExpertPredictionPipeline(
