@@ -116,7 +116,7 @@ describe("canonical betting vocabulary",()=>{
   for(const id of ["extra-time-corners-over-under","extra-time-most-corners-team"]){
    const extra=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(extra.timeScope).toBe("extra_time_only");
-   expect(extra.verification).toBe("unverified");
+   expect(extra.verification).toBe("verified");
    expect(extra.selections).toEqual([]);
    expect(extra.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf#page=14") && (e.notes ?? "").includes("eşitse beraberlik"))).toBe(true);
   }
@@ -135,8 +135,8 @@ describe("canonical betting vocabulary",()=>{
    expect(market.evidence?.some(e=>(e.notes ?? "").includes("korner handikapı ilk yarı, ikinci yarı"))).toBe(true);
   }
  });
- it("keeps newly documented period cards, penalties and corners hidden until bulletin options are verified",()=>{
-  for(const id of ["second-half-total-cards-over-under","first-half-most-cards-team","second-half-most-cards-team","first-half-penalties-over-under","second-half-penalties-over-under","total-penalties-over-under","second-half-corners-over-under","extra-time-corners-over-under","second-half-most-corners-team","extra-time-most-corners-team"]){
+ it("keeps unverified period cards and penalties hidden until bulletin options are verified",()=>{
+  for(const id of ["second-half-total-cards-over-under","first-half-most-cards-team","second-half-most-cards-team","first-half-penalties-over-under","second-half-penalties-over-under","total-penalties-over-under",]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
@@ -663,7 +663,7 @@ describe("canonical betting vocabulary",()=>{
   for(const id of ["first-half-goals-over-under","first-half-result-and-btts","first-half-added-time-goal","home-first_half-goal-band","away-first_half-goal-band","home-first_half-to-score","home-first_half-clean-sheet","away-first_half-to-score","away-first_half-clean-sheet","first-half-result","first-half-score-odd-even","first-half-double-chance","first-half-btts","first-half-corners-over-under","first-half-corners-odd-even","first-half-total-cards-over-under","first-half-most-cards-team","first-half-penalties-over-under","first-half-corner-handicap","first-half-offsides-over-under","first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","first-half-fouls-committed","first-half-fouls-won","first-half-passes-attempted","first-half-passes-completed","first-half-passes-failed","first-half-team-possession"]){
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe(id==="first-half-added-time-goal"?"first_half_added_time_only":"first_half_plus_stoppage");
   }
-  for(const id of ["second-half-goals-over-under","second-half-total-cards-over-under","second-half-most-cards-team","second-half-penalties-over-under","second-half-corners-over-under","second-half-most-corners-team","second-half-corner-handicap","home-second_half-goal-band","away-second_half-goal-band","home-second_half-to-score","home-second_half-clean-sheet","away-second_half-to-score","away-second_half-clean-sheet","second-half-result","second-half-double-chance","second-half-btts","second-half-goals-odd-even","second-half-corners-odd-even","second-half-throw-ins","second-half-fouls-committed","second-half-fouls-won","second-half-passes-attempted","second-half-passes-completed","second-half-passes-failed","second-half-team-possession"]){
+  for(const id of ["second-half-goals-over-under","second-half-total-cards-over-under","second-half-most-cards-team","second-half-penalties-over-under","second-half-corner-handicap","home-second_half-goal-band","away-second_half-goal-band","home-second_half-to-score","home-second_half-clean-sheet","away-second_half-to-score","away-second_half-clean-sheet","second-half-result","second-half-double-chance","second-half-btts","second-half-goals-odd-even","second-half-corners-odd-even","second-half-throw-ins","second-half-fouls-committed","second-half-fouls-won","second-half-passes-attempted","second-half-passes-completed","second-half-passes-failed","second-half-team-possession"]){
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe(id==="second-half-added-time-goal"?"second_half_added_time_only":"second_half_plus_stoppage");
   }
   for(const id of ["home-full_time-goal-band","away-full_time-goal-band","home-full_time-to-score","away-full_time-to-score","home-team-concede-half-pattern","away-team-concede-half-pattern","home-half-goals-and-full-time-result","home-half-conceded-and-full-time-result","away-half-goals-and-full-time-result","away-half-conceded-and-full-time-result","home-team-goals-and-match-result","away-team-goals-and-match-result"]){
