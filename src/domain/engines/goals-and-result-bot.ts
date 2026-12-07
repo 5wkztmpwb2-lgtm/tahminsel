@@ -43,6 +43,7 @@ export interface GoalsAndResultBotOptions {
   model?: GoalResultModel;
 }
 
+// first_last_goal remains excluded until ordered goal-event observations are part of the bot data contract.
 const SUPPORTED_GOAL_RESULT_FAMILIES: ReadonlySet<string> = new Set([
   "match_result", "double_chance", "half_time_full_time", "half_result_and_btts",
   "both_teams_to_score", "goals", "half_goals", "other_score", "team_goals", "goal_time",
