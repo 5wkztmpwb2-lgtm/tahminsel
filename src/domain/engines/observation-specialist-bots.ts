@@ -69,6 +69,10 @@ const CARD_MARKET_RULES = {
     metric: "red_card_events", metricDefinitionId: "red_card_events_v1",
     unit: "events", scope: "paired",
   },
+  "direct-red-card": {
+    metric: "direct_red_card_events", metricDefinitionId: "direct_red_card_events_v1",
+    unit: "events", scope: "paired",
+  },
 } as const;
 
 const CARD_MARKET_IDS = Object.keys(CARD_MARKET_RULES);
