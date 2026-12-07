@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(252);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(240);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -215,12 +215,10 @@ describe("production bookmaker mapping registry", () => {
       selectionId: "under",
       line: 4.5,
     });
-    expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Üst", 3.5)).toMatchObject({
-      status: "matched",
-      marketId: "total-cards-over-under",
-      selectionId: "over",
-      line: 3.5,
-    });
+    // Card-points is not interchangeable with total-card-count; keep it closed
+    // until Nesine's point-settlement contract is explicitly verified.
+    expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Alt", 1.5).status).toBe("unknown");
+    expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Üst", 6.5).status).toBe("unknown");
     expect(registry.resolve("nesine", "En Çok Korner", "X")).toMatchObject({
       status: "matched",
       marketId: "most-corners-team",
