@@ -523,8 +523,7 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
     if (!input.expectedSpecialActionCode?.trim() || !action ||
       action.matchId !== input.matchId || action.playerId !== input.playerId ||
       action.actionCode !== input.expectedSpecialActionCode || !action.sourceId?.trim() ||
-      !action.evidenceId?.trim() || action.sourceId !== input.evidence?.sourceId ||
-      action.evidenceId !== input.evidence?.evidenceId || !Number.isInteger(action.count) || action.count < 0) {
+      !action.evidenceId?.trim() || action.sourceId !== input.evidence?.sourceId || !Number.isInteger(action.count) || action.count < 0) {
       return output(input, "pending", "official_player_special_action_code_or_observation_missing");
     }
     if (!Number.isInteger(input.threshold) || input.threshold! < 0) {
