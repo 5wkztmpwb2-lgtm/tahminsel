@@ -1,0 +1,283 @@
+import type { OverUnderSide } from "./numeric-settlement.js";
+
+export type PlayerSettlementStatus = "won" | "lost" | "void" | "pending" | "unsupported";
+export type PlayerMarketEventPeriod = "first_half" | "second_half" | "extra_time";
+
+export interface PlayerSettlementEvidence {
+  authority: "official";
+  sourceId: string;
+  evidenceId: string;
+  checkedAt: string;
+}
+
+export interface PlayerParticipation {
+  playerId: string;
+  appeared: boolean;
+  minutesPlayed: number;
+}
+
+export interface PlayerGoalEvent {
+  id: string;
+  playerId: string;
+  ownGoal: boolean;
+  minute: number;
+  period: PlayerMarketEventPeriod;
+  sequence: number;
+  method?: "header" | "right_foot" | "left_foot" | "other";
+  outsidePenaltyArea?: boolean;
+  directFreeKick?: boolean;
+  assistedByPlayerId?: string;
+}
+
+export interface PlayerCardEvent {
+  id: string;
+  playerId: string;
+  kind: "yellow" | "direct_red" | "second_yellow_red";
+  minute: number;
+  period: PlayerMarketEventPeriod;
+  afterFinalWhistle: boolean;
+}
+
+export interface PlayerMatchStatistics {
+  shots?: number;
+  shots_on_target?: number;
+  goalkeeper_saves?: number;
+  passes?: number;
+  passes_completed?: number;
+  tackles?: number;
+  fouls_committed?: number;
+  fouls_won?: number;
+  offsides?: number;
+  assists?: number;
+  right_foot_shots_on_target?: number;
+  left_foot_shots_on_target?: number;
+  header_shots_on_target?: number;
+  outside_box_shots_on_target?: number;
+}
+
+export interface PlayerMarketSettlementInput {
+  marketId: string;
+  /** Canonical player ID from the exact match-specific player selection. */
+  playerId: string;
+  homeTeamId: string;
+  awayTeamId: string;
+  playerTeamId: string;
+  matchStatus: "scheduled" | "live" | "finished" | "postponed" | "abandoned" | "cancelled";
+  participation?: PlayerParticipation;
+  goals?: readonly PlayerGoalEvent[];
+  goalsComplete?: boolean;
+  cards?: readonly PlayerCardEvent[];
+  cardsComplete?: boolean;
+  statistics?: PlayerMatchStatistics;
+  statisticsComplete?: boolean;
+  /** Required for player-and-team-win combo markets. */
+  homeGoals?: number;
+  awayGoals?: number;
+  /** Dynamic threshold shown in the actual bulletin; never guessed. */
+  threshold?: number;
+  /** Required for player score/assist/shot combo markets when the market specifies a line. */
+  secondaryThreshold?: number;
+  evidence?: PlayerSettlementEvidence;
+}
+
+export interface PlayerMarketSettlement {
+  status: PlayerSettlementStatus;
+  marketId: string;
+  playerId: string;
+  reason: string;
+  observedValue?: number | string;
+  evidence?: PlayerSettlementEvidence;
+}
+
+const METRIC_BY_MARKET: Readonly<Record<string, keyof PlayerMatchStatistics>> = {
+  "player-shots": "shots",
+  "player-shots-on-target": "shots_on_target",
+  "player-goalkeeper-saves": "goalkeeper_saves",
+  "player-passes": "passes",
+  "player-passes-completed": "passes_completed",
+  "player-tackles": "tackles",
+  "player-fouls-committed": "fouls_committed",
+  "player-fouls-won": "fouls_won",
+  "player-offside": "offsides",
+};
+
+function output(input: PlayerMarketSettlementInput, status: PlayerSettlementStatus, reason: string, observedValue?: number | string): PlayerMarketSettlement {
+  return {
+    status, marketId: input.marketId, playerId: input.playerId, reason,
+    ...(observedValue === undefined ? {} : { observedValue }),
+    ...(status === "won" || status === "lost" || status === "void" ? { evidence: input.evidence } : {}),
+  };
+}
+
+function validEvidence(input: PlayerMarketSettlementInput): boolean {
+  const e = input.evidence;
+  return e?.authority === "official" && Boolean(e.sourceId?.trim()) &&
+    Boolean(e.evidenceId?.trim()) && Number.isFinite(Date.parse(e.checkedAt ?? ""));
+}
+
+function validGoals(goals: readonly PlayerGoalEvent[]): boolean {
+  const ids = new Set<string>(), sequences = new Set<number>();
+  return Array.isArray(goals) && goals.every(goal => {
+    if (!goal || !goal.id?.trim() || ids.has(goal.id) || !goal.playerId?.trim() ||
+      !Number.isInteger(goal.minute) || goal.minute < 1 ||
+      !["first_half", "second_half", "extra_time"].includes(goal.period) ||
+      !Number.isInteger(goal.sequence) || goal.sequence < 0 || sequences.has(goal.sequence) ||
+      typeof goal.ownGoal !== "boolean") return false;
+    ids.add(goal.id); sequences.add(goal.sequence);
+    return true;
+  });
+}
+
+function validCards(cards: readonly PlayerCardEvent[]): boolean {
+  const ids = new Set<string>();
+  return Array.isArray(cards) && cards.every(card => {
+    if (!card || !card.id?.trim() || ids.has(card.id) || !card.playerId?.trim() ||
+      !["yellow", "direct_red", "second_yellow_red"].includes(card.kind) ||
+      !Number.isInteger(card.minute) || card.minute < 1 ||
+      !["first_half", "second_half", "extra_time"].includes(card.period) ||
+      typeof card.afterFinalWhistle !== "boolean") return false;
+    ids.add(card.id);
+    return true;
+  });
+}
+
+function eligibleGoals(input: PlayerMarketSettlementInput, includeExtraTime: boolean): PlayerGoalEvent[] | null {
+  if (!input.goals || input.goalsComplete !== true || !validGoals(input.goals)) return null;
+  return input.goals.filter(goal => !goal.ownGoal && (includeExtraTime || goal.period !== "extra_time"));
+}
+
+function eligibleCards(input: PlayerMarketSettlementInput): PlayerCardEvent[] | null {
+  if (!input.cards || input.cardsComplete !== true || !validCards(input.cards)) return null;
+  return input.cards.filter(card => !card.afterFinalWhistle && card.period !== "extra_time");
+}
+
+/**
+ * Applies official player-market settlement to one named player in one match.
+ * A non-participant is void (1.00); a participant with no qualifying event loses.
+ * This is settlement logic only: it does not verify or promote the bookmaker mapping.
+ */
+export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMarketSettlement {
+  if (!input || !input.marketId?.trim() || !input.playerId?.trim() ||
+    !input.homeTeamId?.trim() || !input.awayTeamId?.trim() ||
+    input.homeTeamId === input.awayTeamId ||
+    ![input.homeTeamId, input.awayTeamId].includes(input.playerTeamId)) {
+    return output(input, "unsupported", "invalid_match_or_player_identity");
+  }
+  if (input.matchStatus === "cancelled" || input.matchStatus === "postponed" || input.matchStatus === "abandoned") {
+    return output(input, "void", "match_status_voids_player_selection");
+  }
+  if (input.matchStatus !== "finished") return output(input, "pending", "match_not_final");
+  if (!validEvidence(input)) return output(input, "pending", "official_player_settlement_evidence_missing");
+  if (!input.participation || input.participation.playerId !== input.playerId ||
+    typeof input.participation.appeared !== "boolean" ||
+    !Number.isInteger(input.participation.minutesPlayed) || input.participation.minutesPlayed < 0) {
+    return output(input, "pending", "official_player_participation_missing_or_invalid");
+  }
+  if (!input.participation.appeared || input.participation.minutesPlayed === 0) {
+    return output(input, "void", "selected_player_did_not_participate");
+  }
+
+  const settle = (won: boolean, reason: string, value?: number | string) =>
+    output(input, won ? "won" : "lost", reason, value);
+
+  if (["player-to-score", "player-first-goalscorer", "player-last-goalscorer",
+    "player-scores-both-halves", "player-hat-trick", "player-to-score-and-team-win",
+    "player-header-goal", "player-outside-box-goal", "player-free-kick-goal",
+    "player-to-score-and-carded", "player-to-score-or-assist", "player-two-plus-goals",
+    "player-right-foot-goal", "player-left-foot-goal"].includes(input.marketId)) {
+    const includeExtra = ["player-scores-both-halves", "player-hat-trick", "player-to-score-and-team-win",
+      "player-header-goal", "player-outside-box-goal", "player-free-kick-goal", "player-to-score-and-carded",
+      "player-two-plus-goals", "player-right-foot-goal", "player-left-foot-goal"].includes(input.marketId);
+    const goals = eligibleGoals(input, includeExtra);
+    if (!goals) return output(input, "pending", "complete_official_player_goal_events_missing");
+    const playerGoals = goals.filter(goal => goal.playerId === input.playerId);
+    switch (input.marketId) {
+      case "player-to-score":
+        return settle(playerGoals.length > 0, "player_goal_event_checked", playerGoals.length);
+      case "player-first-goalscorer":
+      case "player-last-goalscorer": {
+        const ordered = [...goals].sort((a, b) => a.minute - b.minute || a.sequence - b.sequence);
+        const selected = input.marketId === "player-first-goalscorer" ? ordered[0] : ordered[ordered.length - 1];
+        if (!selected) return settle(false, "no_qualifying_goal_in_market_period");
+        if (input.marketId === "player-last-goalscorer" && input.participation.minutesPlayed === 0) {
+          return output(input, "void", "player_did_not_participate_before_last_goal");
+        }
+        return settle(selected.playerId === input.playerId, "first_or_last_player_goal_checked", selected.playerId);
+      }
+      case "player-scores-both-halves": {
+        const first = playerGoals.some(goal => goal.period === "first_half");
+        const second = playerGoals.some(goal => goal.period === "second_half");
+        return settle(first && second, "player_scored_in_each_half_checked", first && second ? "yes" : "no");
+      }
+      case "player-hat-trick":
+      case "player-two-plus-goals": {
+        const required = input.marketId === "player-hat-trick" ? 3 : (input.threshold ?? 2);
+        if (!Number.isInteger(required) || required < 1) return output(input, "pending", "valid_player_goal_threshold_missing");
+        return settle(playerGoals.length >= required, "player_goal_threshold_checked", playerGoals.length);
+      }
+      case "player-to-score-and-team-win": {
+        if (!Number.isInteger(input.homeGoals) || !Number.isInteger(input.awayGoals)) return output(input, "pending", "official_final_score_missing");
+        const won = input.playerTeamId === input.homeTeamId ? input.homeGoals! > input.awayGoals! : input.awayGoals! > input.homeGoals!;
+        return settle(playerGoals.length > 0 && won, "player_goal_and_team_result_checked");
+      }
+      case "player-header-goal":
+        return settle(playerGoals.some(goal => goal.method === "header"), "player_header_goal_checked");
+      case "player-outside-box-goal":
+        return settle(playerGoals.some(goal => goal.outsidePenaltyArea === true), "player_outside_box_goal_checked");
+      case "player-free-kick-goal":
+        return settle(playerGoals.some(goal => goal.directFreeKick === true), "player_direct_free_kick_goal_checked");
+      case "player-to-score-and-carded": {
+        const cards = eligibleCards(input);
+        if (!cards) return output(input, "pending", "complete_official_player_card_events_missing");
+        return settle(playerGoals.length > 0 && cards.some(card => card.playerId === input.playerId), "player_goal_and_card_checked");
+      }
+      case "player-to-score-or-assist": {
+        const stats = input.statistics;
+        if (stats?.assists === undefined || !input.statisticsComplete) return output(input, "pending", "complete_official_player_assist_stat_missing");
+        return settle(playerGoals.length > 0 || stats.assists > 0, "player_goal_or_assist_checked");
+      }
+      case "player-right-foot-goal":
+        return settle(playerGoals.some(goal => goal.method === "right_foot"), "player_right_foot_goal_checked");
+      case "player-left-foot-goal":
+        return settle(playerGoals.some(goal => goal.method === "left_foot"), "player_left_foot_goal_checked");
+    }
+  }
+
+  if (input.marketId === "player-to-be-carded") {
+    const cards = eligibleCards(input);
+    if (!cards) return output(input, "pending", "complete_official_player_card_events_missing");
+    return settle(cards.some(card => card.playerId === input.playerId), "player_card_event_checked");
+  }
+
+  if (input.marketId === "player-to-assist") {
+    const goals = eligibleGoals(input, true);
+    if (!goals) return output(input, "pending", "complete_official_goal_assist_events_missing");
+    return settle(goals.some(goal => goal.assistedByPlayerId === input.playerId), "official_goal_assist_event_checked");
+  }
+
+  const metric = METRIC_BY_MARKET[input.marketId];
+  if (metric) {
+    if (!input.statisticsComplete || input.statistics?.[metric] === undefined) {
+      return output(input, "pending", "complete_official_selected_player_stat_missing");
+    }
+    const value = input.statistics[metric]!;
+    if (!Number.isFinite(value) || value < 0) return output(input, "pending", "invalid_official_player_statistic");
+    const threshold = input.threshold;
+    if (!Number.isInteger(threshold) || threshold! < 1) return output(input, "pending", "published_integer_player_threshold_missing");
+    return settle(value >= threshold!, "player_statistic_at_least_published_threshold", value);
+  }
+
+  return output(input, "unsupported", "market_requires_a_distinct_official_event_contract");
+}
+
+/** Helper for UI/runtime: only these player market IDs have a settlement rule in this module. */
+export const PLAYER_MARKETS_WITH_SETTLEMENT = [
+  "player-to-score", "player-first-goalscorer", "player-last-goalscorer",
+  "player-scores-both-halves", "player-hat-trick", "player-to-score-and-team-win",
+  "player-header-goal", "player-outside-box-goal", "player-free-kick-goal",
+  "player-to-be-carded", "player-to-score-and-carded", "player-to-assist",
+  "player-to-score-or-assist", "player-shots", "player-shots-on-target",
+  "player-goalkeeper-saves", "player-passes", "player-passes-completed",
+  "player-tackles", "player-fouls-committed", "player-fouls-won", "player-offside",
+  "player-two-plus-goals", "player-right-foot-goal", "player-left-foot-goal",
+] as const;
