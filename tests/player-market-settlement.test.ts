@@ -191,4 +191,23 @@ describe("official player market settlement", () => {
     expect(result).toMatchObject({ status: "void", reason: "market_requires_starting_xi_player" });
   });
 
+
+  it("settles a player scoring after missing their own penalty", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-scores-after-missing-penalty",
+      penaltiesComplete: true,
+      penalties: [{
+        id: "penalty-1", awardedToPlayerId: "player-7", goalkeeperId: "keeper-1",
+        takenByPlayerId: "player-7", minute: 30, sequence: 1,
+        period: "first_half", converted: false,
+      }],
+      goals: [{
+        id: "goal-after-miss", playerId: "player-7", ownGoal: false,
+        minute: 76, sequence: 2, period: "second_half",
+      }],
+    });
+    expect(result).toMatchObject({ status: "won", reason: "player_scored_after_missing_penalty_checked" });
+  });
+
 });
