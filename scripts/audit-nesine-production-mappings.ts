@@ -216,6 +216,9 @@ const blockedMarketSummary = [...intentionallyBlockedSourceMarkets].map(([rawMar
   reason: detail.reason,
   selections: [...new Set(blockedSourceSelections.filter(row => row.rawMarketName === rawMarketName).map(row => row.rawSelectionName))].sort(),
 })).filter(group => group.selections.length > 0);
+const blockedSourceCoverageComplete = blockedMarketSummary.length === intentionallyBlockedSourceMarkets.size &&
+  blockedSourceSelections.length === 4 &&
+  blockedMarketSummary.every(group => group.selections.length === 2);
 const readiness = getProductionMarketMappingReadiness(["nesine"]);
 const readinessSummary = readiness.reduce((summary, row) => {
   summary[row.status] = (summary[row.status] ?? 0) + 1;
@@ -256,7 +259,7 @@ const unknownMarketSummary = [...unknownMarketGroups.values()].map(group => ({
   lines: [...group.lines].sort(),
 })).sort((a, b) => a.rawMarketName.localeCompare(b.rawMarketName, "tr"));
 const report = {
-  status: missingExpectedMarketIds.length === 0 && unexpectedUnknownSelections.length === 0 && conflicted.size === 0 ? "success" : "review_required",
+  status: missingExpectedMarketIds.length === 0 && unexpectedUnknownSelections.length === 0 && conflicted.size === 0 && blockedSourceCoverageComplete ? "success" : "review_required",
   source: "Nesine public football bulletin and official outcome-group filters",
   mappingReadinessSummary: readinessSummary,
   catalogUnverifiedMarketCount: readinessSummary.catalog_unverified ?? 0,
@@ -268,6 +271,7 @@ const report = {
   blockedMarketCount: blockedMarketSummary.length,
   blockedMarketSummary,
   blockedSourceSelectionCount: blockedSourceSelections.length,
+  blockedSourceCoverageComplete,
   capturedAt: new Date().toISOString(),
   bsdApiCalls: 0,
   supabaseCalls: 0,
