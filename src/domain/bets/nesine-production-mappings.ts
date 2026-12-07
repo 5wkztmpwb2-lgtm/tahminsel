@@ -41,6 +41,12 @@ export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
   row("İlk Yarıda / İkinci Yarıda Karşılıklı Gol Olur", "Evet / Hayır", "first-second-half-btts-combination", "yes-no"),
   row("İlk Yarıda / İkinci Yarıda Karşılıklı Gol Olur", "Evet / Evet", "first-second-half-btts-combination", "yes-yes"),
   row("İlk Yarıda / İkinci Yarıda Karşılıklı Gol Olur", "Hayır / Evet", "first-second-half-btts-combination", "no-yes"),
+  row("Maç Geneli Toplam Gol Tek/Çift", "Tek", "total-goals-odd-even", "odd"),
+  row("Maç Geneli Toplam Gol Tek/Çift", "Çift", "total-goals-odd-even", "even"),
+  row("İlk Yarı Toplam Gol Tek/Çift", "Tek", "first-half-score-odd-even", "odd"),
+  row("İlk Yarı Toplam Gol Tek/Çift", "Çift", "first-half-score-odd-even", "even"),
+  row("Korner Tek/Çift", "Tek", "corner-odd-even", "odd"),
+  row("Korner Tek/Çift", "Çift", "corner-odd-even", "even"),
 
   row("Çifte Şans", "1-X", "double-chance", "1x"),
   row("Çifte Şans", "1-0", "double-chance", "1x"),
