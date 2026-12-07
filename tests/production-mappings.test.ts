@@ -347,37 +347,28 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ status: "matched", marketId: "red-card-occurs", selectionId: "no" });
   });
 
-  it("maps the screenshot-confirmed both-halves goal lines while quarantining provider numeric codes", () => {
+  it("quarantines Nesine both-halves goals while raw provider IDs 1/2 remain unresolved", () => {
     const registry = createProductionBettingMappingRegistry();
-    const cases = [
-      ["İki Yarı da 1,5 Alt", "Evet", "both-halves-under", "yes"],
-      ["İki Yarı da 1,5 Alt", "Hayır", "both-halves-under", "no"],
-      ["İki Yarı da 1,5 Üst", "Evet", "both-halves-over", "yes"],
-      ["İki Yarı da 1,5 Üst", "Hayır", "both-halves-over", "no"],
-    ] as const;
-    for (const [market, selection, marketId, selectionId] of cases) {
-      expect(registry.resolve("nesine", market, selection, 1.5))
-        .toEqual({ status: "matched", marketId, selectionId, line: 1.5 });
-    }
-
-    for (const [market, selection, line] of [
-      ["İki Yarı da 1,5 Alt", "1", 1.5],
-      ["İki Yarı da 1,5 Alt", "2", 1.5],
-      ["İki Yarı da 1,5 Alt", "0/2", 1.5],
-      ["İki Yarı da 1,5 Üst", "1", 1.5],
-      ["İki Yarı da 1,5 Üst", "2", 1.5],
-      ["İki Yarı da 1,5 Üst", "0/2", 1.5],
-      ["İki Yarı da 1,5 Üst", "Evet", 1.75],
-      ["İki Yarı da 1,5 Üst", "Evet", 4.5],
-    ] as const) {
-      expect(registry.resolve("nesine", market, selection, line).status).toBe("unknown");
+    for (const market of ["İki Yarı da 1,5 Alt", "İki Yarı da 1,5 Üst"]) {
+      for (const selection of ["Evet", "Hayır", "1", "2", "0/2"]) {
+        const result = registry.resolve("nesine", market, selection, 1.5);
+        expect(result.status).toBe("unknown");
+        expect(result.reason).toContain("raw provider selection IDs 1/2 are unresolved");
+      }
     }
     expect(registry.resolve("nesine", "İki Yarı da 1,5 Üst", "Evet").status).toBe("unknown");
+    expect(registry.resolve("nesine", "İki Yarı da 1,5 Üst", "Evet", 1.75).status).toBe("unknown");
+    expect(registry.resolve("nesine", "İki Yarı da 1,5 Üst", "Evet", 4.5).status).toBe("unknown");
 
     const readiness = getProductionMarketMappingReadiness(["nesine"]);
     for (const marketId of ["both-halves-over", "both-halves-under"]) {
       expect(readiness.find(row => row.marketId === marketId))
-        .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
+        .toMatchObject({
+          status: "unverified",
+          catalogVerified: true,
+          mappedSelectionIds: [],
+          invalidMappingCount: 2,
+        });
     }
     expect(registry.getConflicts()).toEqual([]);
   });
