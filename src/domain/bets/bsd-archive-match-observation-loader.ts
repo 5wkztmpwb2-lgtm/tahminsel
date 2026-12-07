@@ -1,5 +1,6 @@
 import type { SharedExpertBotInput, ExpertDataObservation } from "../engines/bot-contracts.js";
 import { INITIAL_MARKET_CATALOG } from "./catalog.js";
+import { isRuntimeIssuedMeaningSelection } from "../engines/meaning-verified-selection.js";
 import { readBsdArchiveObservationPage } from "./bsd-archive-observation-reader.js";
 import type { BsdPostgresExecutor } from "./bsd-postgres-archive-persistence.js";
 
@@ -29,7 +30,7 @@ export async function attachBsdArchiveObservations(
   const homeTeamId = input.match.homeTeamId, awayTeamId = input.match.awayTeamId;
   const playerMarketIds = new Set(INITIAL_MARKET_CATALOG.filter(market => market.family === "player_stats").map(market => market.id));
   const selectedPlayerIds = new Set(input.selections
-    .filter(selection => playerMarketIds.has(selection.marketId))
+    .filter(selection => isRuntimeIssuedMeaningSelection(selection) && playerMarketIds.has(selection.marketId))
     .map(selection => selection.selectionId));
   if (!/^\d+$/.test(homeTeamId) || !Number.isSafeInteger(Number(homeTeamId)) || Number(homeTeamId) <= 0 ||
       !/^\d+$/.test(awayTeamId) || !Number.isSafeInteger(Number(awayTeamId)) || Number(awayTeamId) <= 0 ||
