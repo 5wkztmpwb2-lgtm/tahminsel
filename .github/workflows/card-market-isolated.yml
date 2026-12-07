@@ -1,4 +1,4 @@
-name: Card Market Isolated Verification
+name: Tahminsel Full Verification
 
 on:
   push:
@@ -10,9 +10,9 @@ permissions:
   contents: read
 
 jobs:
-  card-market-tests:
+  full-verification:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,6 +20,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
-      - run: npx vitest run tests/card-event-observation-adapter.test.ts tests/card-event-reconciliation.test.ts tests/observation-specialist-bots.test.ts tests/central-decision-engine.test.ts tests/bets-catalog.test.ts
-      - run: npm run typecheck
+          cache: npm
+      - run: npm install --ignore-scripts
+      - name: Run complete test suite
+        run: npx vitest run
+      - name: TypeScript typecheck
+        run: npm run typecheck
