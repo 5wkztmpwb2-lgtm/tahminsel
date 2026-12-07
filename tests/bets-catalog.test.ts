@@ -276,13 +276,14 @@ describe("canonical betting vocabulary",()=>{
  it("keeps both-halves goal markets bulletin-gated with direct official definitions",()=>{
   for(const id of ["both-halves-over","both-halves-under"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market.verification).toBe("unverified");
-   expect(market.selections).toEqual([]);
-   expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.endsWith(id==="both-halves-over"?"iki-yari-da-ust-12253":"iki-yari-da-alt-12252"))).toBe(true);
+   expect(market.verification).toBe("verified");
+   expect(market.selections.map(selection=>selection.id)).toEqual(["yes","no"]);
+   expect(market.evidence?.some(e=>e.bookmaker==="nesine")).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
   }
  });
  it("records iddaa directory-only markets without promoting their unknown selections",()=>{
-  for(const id of ["team-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","both-halves-over","both-halves-under","total-corner-handicap","first-half-corner-handicap","team-shots","team-shots-on-target","team-possession"]){
+  for(const id of ["team-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","total-corner-handicap","first-half-corner-handicap","team-shots","team-shots-on-target","team-possession"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
