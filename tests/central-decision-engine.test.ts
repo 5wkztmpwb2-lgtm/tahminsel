@@ -297,7 +297,7 @@ describe("central decision engine", () => {
     expect(result.warnings).toContain("match-statistics:missing_bot_output");
   });
 
-  it("routes all five card markets through the match-statistics owner with separated card evidence", () => {
+  it("routes card markets across full-time and both halves through paired official evidence", () => {
     const selections = [
       { marketId: "total-cards-over-under", selectionId: "over:3.5",
         marketLabelTr: "Toplam kart", selectionLabelTr: "Üst 3.5", semanticVersion: "1", period: "match" as const },
@@ -309,6 +309,14 @@ describe("central decision engine", () => {
         marketLabelTr: "Deplasman kart", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "match" as const },
       { marketId: "red-card-occurs", selectionId: "yes",
         marketLabelTr: "Kırmızı kart", selectionLabelTr: "Evet", semanticVersion: "1", period: "match" as const },
+      { marketId: "second-half-total-cards-over-under", selectionId: "over:1.5",
+        marketLabelTr: "İkinci yarı toplam kart", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "second_half" as const },
+      { marketId: "most-cards-team", selectionId: "test-option",
+        marketLabelTr: "En fazla kart gören takım", selectionLabelTr: "Test seçeneği", semanticVersion: "1", period: "match" as const },
+      { marketId: "first-half-most-cards-team", selectionId: "test-option-h1",
+        marketLabelTr: "İlk yarı en fazla kart", selectionLabelTr: "Test seçeneği", semanticVersion: "1", period: "first_half" as const },
+      { marketId: "second-half-most-cards-team", selectionId: "test-option-h2",
+        marketLabelTr: "İkinci yarı en fazla kart", selectionLabelTr: "Test seçeneği", semanticVersion: "1", period: "second_half" as const },
     ];
     issueTestSelections(selections);
     const cardRows = [
@@ -344,6 +352,14 @@ describe("central decision engine", () => {
         metricDefinitionId: "iddaa_card_count_v1", metric: "iddaa_card_count", value: 1, unit: "iddaa_card_points",
         period: "first_half" as const, authority: "official" as const, completeness: "complete" as const,
         sourceId: "source-match-statistics", evidenceId: "card-h1-a-opponent-evidence", observedAt: "2026-12-04T10:00:00Z" },
+      { observationId: "card-h2-h", matchId: "past-h2", subjectId: "h", teamSide: "home" as const,
+        metricDefinitionId: "iddaa_card_count_v1", metric: "iddaa_card_count", value: 2, unit: "iddaa_card_points",
+        period: "second_half" as const, authority: "official" as const, completeness: "complete" as const,
+        sourceId: "source-match-statistics", evidenceId: "card-h2-h-evidence", observedAt: "2026-12-04T10:00:00Z" },
+      { observationId: "card-h2-a", matchId: "past-h2", subjectId: "a", teamSide: "away" as const,
+        metricDefinitionId: "iddaa_card_count_v1", metric: "iddaa_card_count", value: 1, unit: "iddaa_card_points",
+        period: "second_half" as const, authority: "official" as const, completeness: "complete" as const,
+        sourceId: "source-match-statistics", evidenceId: "card-h2-a-evidence", observedAt: "2026-12-04T10:00:00Z" },
       { observationId: "red-h", matchId: "past-red-home", subjectId: "h", teamSide: "home" as const,
         metricDefinitionId: "red_card_events_v1", metric: "red_card_events", value: 1, unit: "events",
         period: "full_time" as const, authority: "official" as const, completeness: "complete" as const,
