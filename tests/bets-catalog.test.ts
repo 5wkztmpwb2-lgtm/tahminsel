@@ -258,15 +258,21 @@ describe("canonical betting vocabulary",()=>{
  });
  it("keeps composite line markets complete instead of flattening their outcomes",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="match-result-and-total-goals")?.selections.map(x=>x.id)).toEqual(["1-under","X-under","2-under","1-over","X-over","2-over"]);
-  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under-and-btts")).toMatchObject({verification:"unverified",selections:[]});
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under-and-btts")).toMatchObject({
+    verification:"verified",
+    timeScope:"regulation_90_plus_stoppage",
+    selections:[{id:"under-yes",labelTr:"Alt & Var"},{id:"over-yes",labelTr:"Üst & Var"},{id:"under-no",labelTr:"Alt & Yok"},{id:"over-no",labelTr:"Üst & Yok"}]
+   });
+   expect(hasVerifiedCatalogEvidence(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under-and-btts")!,"nesine")).toBe(true);
  });
- it("keeps both-halves 1.5 markets blocked while Nesine provider codes 1/2 lack verified outcome labels",()=>{
+ it("verifies both-halves 1.5 meanings but keeps raw provider codes 1/2 blocked",()=>{
   for(const id of ["both-halves-over","both-halves-under"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market.verification).toBe("unverified");
-   expect(market.selections).toEqual([]);
-   expect(market.evidence?.some(e=>e.bookmaker==="nesine" && e.notes?.includes("seçim kodu 1 ve 2")===true)).toBe(true);
-   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(false);
+   expect(market.verification).toBe("verified");
+   expect(market.selections.map(x=>x.id)).toEqual(["yes","no"]);
+   expect(market.selections.map(x=>x.labelTr)).toEqual(["Evet","Hayır"]);
+   expect(market.evidence?.some(e=>e.bookmaker==="nesine" && e.notes?.includes("provider seçim kodları 1/2")===true)).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
   }
  });
  it("records iddaa directory-only markets without promoting their unknown selections",()=>{
