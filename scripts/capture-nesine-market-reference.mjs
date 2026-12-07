@@ -98,6 +98,7 @@ if (events.length === 0) throw new Error("Nesine football bulletin returned no e
 
 const groups = buildMarketGroupIndex(filterData);
 const collected = new Map();
+const diagnosedTwoHalvesMarkets = new Set();
 let eventMarketRows = 0;
 
 for (const event of events) {
@@ -125,14 +126,21 @@ for (const event of events) {
       rawSelectionName: clean(selection?.ON ?? maskMap.get(String(selection?.N))?.title ?? selection?.N ?? "")
     })).filter(item => item.providerSelectionId || item.rawSelectionName);
 
-    if (/^İki Yarı da 1,5 (Alt|Üst)$/.test(rawMarketName)) {
+    if (/^İki Yarı da 1,5 (Alt|Üst)$/.test(rawMarketName) && !diagnosedTwoHalvesMarkets.has(rawMarketName)) {
+      diagnosedTwoHalvesMarkets.add(rawMarketName);
       const safeSelectionFields = selections.map(selection => ({
         keys: Object.keys(selection ?? {}),
-        identifiers: Object.fromEntries(["N", "ID", "OID", "ON", "NAME", "TITLE", "LABEL", "VALUE", "OUTCOMEID", "OUTCOMENAME", "DESCRIPTION"]
+        identifiers: Object.fromEntries(["N", "ID", "OID", "ON", "NAME", "TITLE", "LABEL", "VALUE", "OUTCOMEID", "OUTCOMENAME", "DESCRIPTION", "O"]
           .filter(key => selection?.[key] !== undefined && selection?.[key] !== null)
           .map(key => [key, selection[key]]))
       }));
       console.log("NESINE_TWO_HALVES_RAW=" + JSON.stringify({
+        event: {
+          id: positiveText(event?.ID),
+          eventId: positiveText(event?.EID ?? event?.EVENTID ?? event?.NO),
+          home: positiveText(event?.HN),
+          away: positiveText(event?.AN)
+        },
         providerMarketId,
         providerMarketTypeId: positiveText(market?.MST),
         providerMarketNo: positiveText(market?.NO),
