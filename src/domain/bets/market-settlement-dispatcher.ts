@@ -58,13 +58,13 @@ type CanonicalResult =
   | { status: "invalid"; reason: string };
 
 function finish(request: MarketSettlementRequest, value: CanonicalResult, sourceIds?: string[]): MarketSettlementResult {
-  if (value.status === "void") return { status: "void", marketId: request.marketId, selectionId: request.selectionId, reason: value.reason, sourceIds };
+  if (value.status === "void") return { status: "void", marketId: request.marketId, selectionId: request.selectionId, reason: value.reason, ...(sourceIds ? { sourceIds } : {}) };
   if (value.status === "invalid") return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: value.reason, sourceIds };
   const won = "outcome" in value ? value.outcome === "win"
     : "winningSelectionIds" in value ? value.winningSelectionIds.includes(request.selectionId)
     : value.winningSelectionId === request.selectionId;
   return { status: won ? "won" : "lost", marketId: request.marketId, selectionId: request.selectionId,
-    reason: "official_settlement_rule_evaluated", sourceIds };
+    reason: "official_settlement_rule_evaluated", ...(sourceIds ? { sourceIds } : {}) };
 }
 
 function needScore(request: MarketSettlementRequest): FootballScoreSnapshot | null {
@@ -221,7 +221,7 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
     }
     const result = settleVerifiedFirstOrLastGoalTeam(request.goals, request.marketId === "first-goal-team" ? "first" : "last",
       request.selectionId === "1" ? "home" : request.selectionId === "2" ? "away" : "no_goal");
-    if (result.status === "blocked") return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: result.reason, sourceIds: result.sourceIds };
+    if (result.status === "blocked") return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: result.reason, ...(result.sourceIds ? { sourceIds: result.sourceIds } : {}) };
     return finish(request, { status: "settled", outcome: result.outcome }, result.sourceIds);
   }
   if (["home-team-total-goals-over-under", "away-team-total-goals-over-under",
