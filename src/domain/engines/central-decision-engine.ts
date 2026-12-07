@@ -89,13 +89,12 @@ const CARD_EVIDENCE_RULES: Readonly<Record<string, CardEvidenceRule>> = {
 
 function cardSubjectMatches(
   item: ExpertDataObservation,
-  input: SharedExpertBotInput,
   side: "home" | "away",
 ): boolean {
-  const subjectIds = side === "home"
-    ? new Set(["h", input.match.homeTeamId])
-    : new Set(["a", input.match.awayTeamId]);
-  return item.teamSide === side && subjectIds.has(item.subjectId);
+  if (item.teamSide !== side || !item.subjectId.trim()) return false;
+  if (item.subjectId === "h") return side === "home";
+  if (item.subjectId === "a") return side === "away";
+  return true;
 }
 
 function cardForecastEvidenceFailure(
@@ -155,12 +154,15 @@ function cardForecastEvidenceFailure(
   }
   for (const rows of byMatch.values()) {
     if (rule.scope === "team") {
-      if (rows.length !== 1 || !cardSubjectMatches(rows[0]!, input, rule.teamSide!)) {
+      const expectedTeamId = rule.teamSide === "home"
+        ? input.match.homeTeamId : input.match.awayTeamId;
+      if (rows.length !== 1 || rows[0]!.subjectId !== expectedTeamId ||
+          (rows[0]!.teamSide !== "home" && rows[0]!.teamSide !== "away")) {
         return "card_team_observation_identity_failed";
       }
     } else {
-      const homeRows = rows.filter(item => cardSubjectMatches(item, input, "home"));
-      const awayRows = rows.filter(item => cardSubjectMatches(item, input, "away"));
+      const homeRows = rows.filter(item => cardSubjectMatches(item, "home"));
+      const awayRows = rows.filter(item => cardSubjectMatches(item, "away"));
       if (rows.length !== 2 || homeRows.length !== 1 || awayRows.length !== 1 ||
           homeRows[0]!.sourceId !== awayRows[0]!.sourceId ||
           homeRows[0]!.observedAt !== awayRows[0]!.observedAt) {
