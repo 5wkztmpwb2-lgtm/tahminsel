@@ -365,6 +365,13 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("2,5 Alt/Üst ve Karşılıklı Gol", "Üst & Var", "total-goals-over-under-and-btts", "over-yes", 2.5),
   nesineMapping("2,5 Alt/Üst ve Karşılıklı Gol", "Alt & Yok", "total-goals-over-under-and-btts", "under-no", 2.5),
   nesineMapping("2,5 Alt/Üst ve Karşılıklı Gol", "Üst & Yok", "total-goals-over-under-and-btts", "over-no", 2.5),
+
+  // User-provided official Nesine bulletin screenshot: visible Evet/Hayır labels
+  // are mapped directly; this does not infer provider-native numeric outcome codes.
+  nesineMapping("İki Yarı da 1,5 Alt", "Evet", "both-halves-under", "yes", 1.5),
+  nesineMapping("İki Yarı da 1,5 Alt", "Hayır", "both-halves-under", "no", 1.5),
+  nesineMapping("İki Yarı da 1,5 Üst", "Evet", "both-halves-over", "yes", 1.5),
+  nesineMapping("İki Yarı da 1,5 Üst", "Hayır", "both-halves-over", "no", 1.5),
 ];
 
 export function createProductionBettingMappingRegistry(): BettingMappingRegistry {
