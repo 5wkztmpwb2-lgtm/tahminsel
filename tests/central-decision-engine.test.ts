@@ -46,9 +46,14 @@ type PricedTestForecast = {
   evidenceIds: readonly string[];
 };
 
-type CompleteTestBotOutput = Omit<ExpertBotOutput, "status" | "reason" | "forecasts"> & {
+type CompleteTestBotOutput = {
+  contractVersion: "1";
+  botId: ExpertBotOutput["botId"];
+  matchId: string;
+  generatedAt: string;
   status: "complete";
   forecasts: PricedTestForecast[];
+  warnings: readonly string[];
 };
 
 function output(botId: ExpertBotOutput["botId"], marketId: string, selectionId: string): CompleteTestBotOutput {
