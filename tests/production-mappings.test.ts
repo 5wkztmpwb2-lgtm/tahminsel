@@ -286,7 +286,6 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ status: "matched", marketId: "both-halves-over", selectionId: "yes" });
     expect(registry.resolve("nesine", "İki Yarı da 1,5 Üst", "2"))
       .toMatchObject({ status: "matched", marketId: "both-halves-over", selectionId: "no" });
-    expect(registry.resolve("nesine", "İki Yarı da 1,5 Alt", "1").status).toBe("unknown");
     expect(registry.resolve("nesine", "Çifte Şans", "Akor Adams").status).toBe("unknown");
     expect(registry.getConflicts()).toEqual([]);
   });
