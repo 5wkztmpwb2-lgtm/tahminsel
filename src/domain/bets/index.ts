@@ -3,6 +3,7 @@ export * from "./catalog.js";
 export * from "./normalize.js";
 export * from "./settlement.js";
 export * from "./player-market-settlement.js";
+export * from "./market-settlement-dispatcher.js";
 export * from "./validation.js";
 export * from "./numeric-settlement.js";
 export * from "./mapping-registry.js";
