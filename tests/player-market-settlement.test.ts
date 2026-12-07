@@ -338,4 +338,41 @@ describe("official player market settlement", () => {
     expect(result).toMatchObject({ status: "pending", reason: "official_player_special_action_code_or_observation_missing" });
   });
 
+
+  it("settles when both opposing goalkeepers face penalties, including shootout kicks", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "goalkeepers-face-penalty",
+      homeGoalkeeperId: "keeper-home",
+      awayGoalkeeperId: "keeper-away",
+      penaltiesComplete: true,
+      penalties: [
+        {
+          id: "penalty-home", awardedToPlayerId: "attacker-away", goalkeeperId: "keeper-home",
+          takenByPlayerId: "attacker-away", minute: 90, sequence: 1, period: "second_half", converted: true,
+        },
+        {
+          id: "penalty-shootout-away", awardedToPlayerId: "attacker-home", goalkeeperId: "keeper-away",
+          takenByPlayerId: "attacker-home", minute: 120, sequence: 2, period: "penalty_shootout", converted: false,
+        },
+      ],
+    });
+    expect(result).toMatchObject({ status: "won", observedValue: 2 });
+  });
+
+  it("does not settle goalkeeper penalty market from only one goalkeeper facing a kick", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "goalkeepers-face-penalty",
+      homeGoalkeeperId: "keeper-home",
+      awayGoalkeeperId: "keeper-away",
+      penaltiesComplete: true,
+      penalties: [{
+        id: "penalty-home", awardedToPlayerId: "attacker-away", goalkeeperId: "keeper-home",
+        takenByPlayerId: "attacker-away", minute: 90, sequence: 1, period: "second_half", converted: true,
+      }],
+    });
+    expect(result).toMatchObject({ status: "lost", observedValue: 1 });
+  });
+
 });
