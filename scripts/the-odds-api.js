@@ -91,8 +91,8 @@ async function main() {
   const state = read(STATE, { leagues: {} });
   const now = Date.now();
   let calls = 0, matched = 0, markets = 0, outcomes = 0;
-  let results = [...(odds.results || [])];
-  const failures = (odds.failures || []).filter(row => row.sourceProvider !== "TheOddsAPI");
+  let results = (odds.results || []).filter(row => String(row.sourceProvider || "").toLowerCase() !== "bsd");
+  const failures = (odds.failures || []).filter(row => !["TheOddsAPI", "BSD"].includes(String(row.sourceProvider || "")));
 
   for (const target of TARGETS) {
     const lastFetched = Date.parse(state.leagues?.[target.league]?.fetchedAt || "");
@@ -152,7 +152,7 @@ async function main() {
   odds.results = results;
   odds.failures = failures;
   odds.updatedAt = new Date().toISOString();
-  odds.source = "BSD + Nesine + iddaa.com + The Odds API";
+  odds.source = "Nesine + iddaa.com + The Odds API";
   fs.writeFileSync(ODDS, JSON.stringify(odds, null, 2) + "\n");
   fs.writeFileSync(STATE, JSON.stringify(state, null, 2) + "\n");
   console.log("THE ODDS API: istek", calls, "| eşleşen maç", matched, "| pazar", markets, "| seçenek", outcomes);

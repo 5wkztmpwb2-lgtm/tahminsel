@@ -175,6 +175,8 @@ async function main() {
   // A successful run replaces stale IDDAA failures; fresh per-event failures are re-added below.
   clearProviderFailures(odds, "iddaa");
   const matches = Array.isArray(latest.matches) ? latest.matches : [];
+  odds.results = (odds.results || []).filter(row => String(row.sourceProvider || "").toLowerCase() !== "bsd");
+  odds.failures = (odds.failures || []).filter(row => String(row.sourceProvider || "").toLowerCase() !== "bsd");
   const resultMap = new Map((odds.results || []).map(row => [row.sourceProvider + "|" + row.eventId, row]));
   const now = Date.now();
   const cutoff = now + 7 * 24 * 60 * 60 * 1000;
@@ -314,7 +316,7 @@ async function main() {
   latest.matches = matches;
   latest.updatedAt = latest.updatedAt || new Date().toISOString();
   odds.updatedAt = new Date().toISOString();
-  odds.source = "Nesine + BSD + iddaa.com";
+  odds.source = "Nesine + iddaa.com + The Odds API";
   odds.results = [...resultMap.values()];
   odds.iddaa = { fetchedAt: new Date().toISOString(), footballEvents, matchedEvents, addedFixtures, markets: marketCount, outcomes: outcomeCount };
   fs.writeFileSync(LATEST_PATH, JSON.stringify(latest, null, 2) + "\n");

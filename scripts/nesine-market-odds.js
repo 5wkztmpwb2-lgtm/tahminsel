@@ -475,7 +475,7 @@ async function main() {
     console.log("Kayıt pazar kimliği örnekleri:", JSON.stringify(storedNesineMarketIds.slice(0, 40)));
     console.log("Eşleşen pazar kimlikleri:", JSON.stringify(matchedNesineMarketIds));
   }
-  const results = (odds.results || []).filter(row => row.sourceProvider !== "Nesine");
+  const results = (odds.results || []).filter(row => !["Nesine", "BSD"].includes(String(row.sourceProvider || "")));
   const existingNesineIds = new Set(existingNesine.map(row => String(row.eventId || "")));
   const now = Date.now();
   const matched = [];
@@ -616,7 +616,7 @@ async function main() {
   latest.matches = matches;
   latest.updatedAt = latest.updatedAt || new Date().toISOString();
   odds.updatedAt = new Date().toISOString();
-  odds.source = "BSD + iddaa.com + Nesine";
+  odds.source = "Nesine + iddaa.com + The Odds API";
   odds.results = [...existingNesine, ...results];
   const genericNesineMarketNamesRemaining = existingNesine.reduce((total, row) =>
     total + (row.bookmakers || []).reduce((bookTotal, book) =>

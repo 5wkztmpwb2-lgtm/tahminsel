@@ -140,6 +140,8 @@ async function fetchBilyoner() {
 async function main() {
   const latest = read(LATEST, { matches: [] });
   const odds = read(ODDS, { results: [], failures: [] });
+  odds.results = (odds.results || []).filter(row => String(row.sourceProvider || "").toLowerCase() !== "bsd");
+  odds.failures = (odds.failures || []).filter(row => String(row.sourceProvider || "").toLowerCase() !== "bsd");
   const now = Date.now();
   const fixtures = (latest.matches || []).filter(match => {
     const kickoff = Date.parse(match.date || "");
@@ -150,7 +152,7 @@ async function main() {
     const collected = collectRows(payload, fixtures);
     const fetchedAt = new Date().toISOString();
     if (collected.rows.length) {
-      odds.results = (odds.results || []).filter(row => row.sourceProvider !== "Bilyoner").concat(collected.rows);
+      odds.results = (odds.results || []).filter(row => !["Bilyoner", "BSD"].includes(String(row.sourceProvider || ""))).concat(collected.rows);
     }
     odds.failures = (odds.failures || []).filter(row => row.sourceProvider !== "Bilyoner");
     odds.bilyoner = {
@@ -162,7 +164,7 @@ async function main() {
         (row.bookmakers || []).reduce((bookSum, book) => bookSum + (book.markets || []).length, 0), 0)
     };
     odds.updatedAt = fetchedAt;
-    odds.source = "BSD + Nesine + iddaa.com + Bilyoner + The Odds API";
+    odds.source = "Nesine + iddaa.com + Bilyoner + The Odds API";
     fs.writeFileSync(ODDS, JSON.stringify(odds, null, 2) + "\n");
     console.log("BILYONER: bültendeki maç", collected.eventsSeen, "| Tahminsel fikstürüyle eşleşen maç", collected.matchedFixtures, "| gerçek pazar satırı", collected.rows.length);
     if (!collected.rows.length) console.log("Bilyoner yeni eşleşen oran döndürmedi; önceki Bilyoner kayıtları korunuyor.");
