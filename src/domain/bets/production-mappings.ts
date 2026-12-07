@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Latest live audit: 79 exact source mappings across 17 canonical markets.
+ * Live reference set: 98 exact source mappings across 20 canonical markets (pending CI re-audit).
  * The mapping gate still requires verified bookmaker-specific catalog and
  * outcome evidence; unsupported markets and unobserved labels remain closed.
  */
@@ -153,6 +153,29 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-cards-over-under", "over", 5.5),
   nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-cards-over-under", "under", 6.5),
   nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-cards-over-under", "over", 6.5),
+
+  // Home and away team total goals: the rulebook explicitly covers both sides.
+  nesineMapping("Ev Sahibi 1,5 Gol Alt/Üst", "Alt", "home-team-total-goals-over-under", "under", 1.5),
+  nesineMapping("Ev Sahibi 1,5 Gol Alt/Üst", "Üst", "home-team-total-goals-over-under", "over", 1.5),
+  nesineMapping("Deplasman 1,5 Gol Alt/Üst", "Alt", "away-team-total-goals-over-under", "under", 1.5),
+  nesineMapping("Deplasman 1,5 Gol Alt/Üst", "Üst", "away-team-total-goals-over-under", "over", 1.5),
+
+  // European three-way handicap result; all observed lines are whole numbers.
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 1", "handicap-match-result", "1", -1),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS X", "handicap-match-result", "X", -1),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 2", "handicap-match-result", "2", -1),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 1", "handicap-match-result", "1", -2),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS X", "handicap-match-result", "X", -2),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 2", "handicap-match-result", "2", -2),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 1", "handicap-match-result", "1", -3),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS X", "handicap-match-result", "X", -3),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 2", "handicap-match-result", "2", -3),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 1", "handicap-match-result", "1", 1),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS X", "handicap-match-result", "X", 1),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 2", "handicap-match-result", "2", 1),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 1", "handicap-match-result", "1", 2),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS X", "handicap-match-result", "X", 2),
+  nesineMapping("Handikaplı Maç Sonucu", "HMS 2", "handicap-match-result", "2", 2),
 ];
 
 export function createProductionBettingMappingRegistry(): BettingMappingRegistry {
