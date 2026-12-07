@@ -293,10 +293,31 @@ export function runGoalsAndResultBot(
     });
   }
 
-  if (forecasts.length === 0 || forecasts.every(item => item.status === "insufficient_data")) {
+  const safeSkipReasons = new Set([
+    "no_complete_official_observations",
+    "both_halves_evidence_required",
+  ]);
+  const allForecastsInsufficient = forecasts.length > 0 &&
+    forecasts.every(item => item.status === "insufficient_data");
+  const evidenceOnlySkip = allForecastsInsufficient &&
+    forecasts.every(item => item.rationaleCodes.some(code => safeSkipReasons.has(code)));
+
+  if (forecasts.length === 0 || evidenceOnlySkip) {
     const reason = forecasts[0]?.rationaleCodes[0] ?? "no_eligible_verified_goal_markets";
-    return { contractVersion: "1", botId: "goals-and-result", matchId: input.match.matchId,
-      generatedAt: options.generatedAt, status: "skipped", reason, forecasts: [], warnings: ["goal_data_not_prediction_ready"] };
+    const skipped: ExpertBotOutput = {
+      contractVersion: "1", botId: "goals-and-result", matchId: input.match.matchId,
+      generatedAt: options.generatedAt, status: "skipped", reason, forecasts: [], warnings: ["goal_data_not_prediction_ready"],
+    };
+    const skipValidation = validateExpertBotOutput(input, skipped);
+    if (skipValidation.valid) return skipped;
+    return {
+      contractVersion: "1", botId: "goals-and-result", matchId: input.match.matchId,
+      generatedAt: options.generatedAt, status: "blocked",
+      forecasts: forecasts.map(forecast => blockedForecast(
+        forecast.marketId, forecast.selectionId, skipValidation.errors.join(","),
+      )),
+      warnings: ["engine_output_validation_failed"],
+    };
   }
 
   const status = forecasts.length === 0
