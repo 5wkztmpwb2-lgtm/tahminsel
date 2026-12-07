@@ -471,6 +471,19 @@ function validTeamGoalEvents(events:readonly TeamGoalEvent[]):boolean {
  }
  return true;
 }
+export type GoalAddedTimePeriod="first_half"|"second_half";
+/** A stoppage-time goal must be explicitly timestamped as 45+N or 90+N by the verified event feed. */
+export function settleGoalInAddedTime(
+ events:readonly TeamGoalEvent[],period:GoalAddedTimePeriod,selection:YesNoSelection
+):BinarySettlement {
+ if(period!=="first_half"&&period!=="second_half")return {status:"invalid",reason:"Unknown added-time period"};
+ if(selection!=="yes"&&selection!=="no")return {status:"invalid",reason:"Unknown yes/no selection"};
+ if(!validTeamGoalEvents(events))return {status:"invalid",reason:"Invalid or inconsistent goal event data"};
+ const targetMinute=period==="first_half"?45:90;
+ const found=events.some(event=>event.matchMinute===targetMinute&&(event.addedTime??0)>0);
+ return {status:"settled",outcome:(selection==="yes")===found?"win":"loss"};
+}
+
 /** Team goals are credited to the scoringSide supplied by the official event feed, including own goals. */
 export type TeamGoalCountPeriod="first_half"|"second_half"|"full_time";
 export function settleTeamGoalsOverUnder(events:readonly TeamGoalEvent[],team:GoalScoringSide,period:TeamGoalCountPeriod,line:number,side:OverUnderSide):BinarySettlement {
