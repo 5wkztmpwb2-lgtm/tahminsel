@@ -52,3 +52,4 @@ export * from "./bsd-archive-observation-reader.js";
 export * from "./bsd-odds-key-adapter.js";
 export * from "./imported-archive-observation-adapter.js";
 export * from "./legacy-archive-import-adapter.js";
+export * from "./coupon-ledger-persistence.js";
