@@ -3,6 +3,7 @@ import {
   settleFirstOrLastGoalTeam,
   settleFirstOrLastGoalTeamAndPeriod,
   settleTeamGoalsOverUnder,
+  settleTotalGoalsOverUnder,
   settleTeamToScore,
   settleTeamCleanSheet,
   settleTeamHalfGoalPattern,
@@ -74,6 +75,30 @@ export function settleVerifiedTeamGoalsOverUnder(
   const checked = verifiedEvents(reconciliation);
   if (!checked.ok) return checked.result;
   return finish(settleTeamGoalsOverUnder(checked.events.events, team, period, line, side), checked.events);
+}
+
+/** Both-halves total goals require each half to clear its own official European line. */
+export function settleVerifiedBothHalvesGoalsOverUnder(
+  reconciliation: GoalEventReconciliation,
+  firstHalfLine: number,
+  secondHalfLine: number,
+  side: OverUnderSide,
+  selection: YesNoSelection
+): VerifiedGoalSettlement {
+  const checked = verifiedEvents(reconciliation);
+  if (!checked.ok) return checked.result;
+  if (selection !== "yes" && selection !== "no") {
+    return { status: "blocked", cause: "invalid", reason: "Unknown yes/no selection", sourceIds: checked.events.sourceIds };
+  }
+  const first = settleTotalGoalsOverUnder(checked.events.events, "first_half", firstHalfLine, side);
+  const second = settleTotalGoalsOverUnder(checked.events.events, "second_half", secondHalfLine, side);
+  if (first.status === "invalid") return finish(first, checked.events);
+  if (second.status === "invalid") return finish(second, checked.events);
+  const bothHalvesWin = first.outcome === "win" && second.outcome === "win";
+  const outcome = selection === "yes"
+    ? (bothHalvesWin ? "win" : "loss")
+    : (bothHalvesWin ? "loss" : "win");
+  return finish({ status: "settled", outcome }, checked.events);
 }
 
 export function settleVerifiedTeamToScore(
