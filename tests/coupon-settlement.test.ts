@@ -111,6 +111,41 @@ describe("Nesine fixed-odds coupon settlement", () => {
     expect(settleCoupon({ mode: "system", systemSizes: [4], stakePerColumn: 1, legs: [{ id: "a", odds: 2, status: "won" }] }).status).toBe("invalid");
   });
 
+  it("applies misli to each column stake before calculating total return", () => {
+    const result = settleCoupon({
+      mode: "single", stakePerColumn: 2, multiplier: 3,
+      legs: [
+        { id: "a", odds: 2, status: "won" },
+        { id: "b", odds: 1.5, status: "won" },
+      ],
+    });
+    expect(result).toMatchObject({
+      status: "settled", totalStake: 6, totalReturn: 18, netProfit: 12,
+    });
+  });
+
+  it("rejects system coupons whose generated column count exceeds the safety bound", () => {
+    const legs = Array.from({ length: 30 }, (_, index) => ({
+      id: `leg-${index}`, odds: 1.5, status: "won" as const,
+    }));
+    expect(settleCoupon({
+      mode: "system", systemSizes: [15], stakePerColumn: 1, legs,
+    })).toMatchObject({ status: "invalid", reason: "coupon_system_or_banker_configuration_invalid" });
+  });
+
+  it("rejects calculations that overflow the safe numeric range", () => {
+    const result = settleCoupon({
+      mode: "single", stakePerColumn: 1,
+      legs: [
+        { id: "a", odds: 1e308, status: "won" },
+        { id: "b", odds: 1e308, status: "won" },
+      ],
+    });
+    expect(result).toMatchObject({
+      status: "invalid", reason: "coupon_calculation_exceeds_safe_numeric_range",
+    });
+  });
+
   it("consumes canonical market settlement results directly for coupon settlement", () => {
     const marketResult = settleCanonicalMarketSelection({
       marketId: "match-result",
