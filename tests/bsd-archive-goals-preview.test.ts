@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { previewBsdArchiveGoals } from "../src/domain/engines/bsd-archive-goals-preview.js";
+import { createExperimentalPoissonGoalsModel } from "../src/domain/engines/experimental-poisson-goals-model.js";
 import type { ExpertDataObservation, MeaningVerifiedSelection } from "../src/domain/engines/bot-contracts.js";
 import { issueTestSelections } from "./helpers/meaning-selection-fixtures.js";
 
@@ -51,6 +52,20 @@ describe("BSD archive goals preview", () => {
     expect(result[0]?.probability).toBeLessThan(1);
     expect(result[0]?.evidenceIds).toHaveLength(20);
     expect(result[0]).not.toHaveProperty("status", "priced");
+  });
+
+  it("keeps the default experimental model official-only", () => {
+    const model = createExperimentalPoissonGoalsModel();
+    const rows = history();
+    const prediction = model.predict({
+      match: {
+        matchId: "upcoming", competitionId: "1", competitionName: "League",
+        homeTeamId: "101", homeTeamName: "Home", awayTeamId: "202", awayTeamName: "Away",
+        kickoffAt: "2026-12-10T18:00:00.000Z", timezone: "UTC",
+      },
+      observations: rows, marketId: "match-result", selectionId: "1",
+    });
+    expect(prediction).toBeNull();
   });
 
   it("keeps the preview insufficient when fewer than five prior samples exist", () => {
