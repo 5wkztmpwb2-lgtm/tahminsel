@@ -233,4 +233,15 @@ describe("Nesine official UI reference mappings",()=>{
   expect(getProductionMarketMappingReadiness(["nesine"]).filter(row=>["total-goals-odd-even","first-half-score-odd-even","corner-odd-even"].includes(row.marketId)).every(row=>row.status==="ready")).toBe(true);
  });
 
+ it("maps both-halves 1.5 goal markets with exact Nesine yes/no outcomes",()=>{
+  const cases:readonly [string,string,string,string][]=[
+   ["İki Yarı da 1,5 Üst","Evet","both-halves-over","yes"],
+   ["İki Yarı da 1,5 Üst","Hayır","both-halves-over","no"],
+   ["İki Yarı da 1,5 Alt","Evet","both-halves-under","yes"],
+   ["İki Yarı da 1,5 Alt","Hayır","both-halves-under","no"]
+  ];
+  for(const [market,selection,marketId,selectionId] of cases) expect(productionRegistry.resolve("nesine",market,selection)).toMatchObject({status:"matched",marketId,selectionId});
+  expect(getProductionMarketMappingReadiness(["nesine"]).filter(row=>["both-halves-over","both-halves-under"].includes(row.marketId)).every(row=>row.status==="ready")).toBe(true);
+ });
+
 });
