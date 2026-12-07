@@ -44,6 +44,13 @@ export interface PlayerShotEvent {
   bodyPart: "right_foot" | "left_foot" | "head" | "other";
   outsidePenaltyArea: boolean;
 }
+export interface PlayerTouchEvent {
+  id: string;
+  playerId: string;
+  minute: number;
+  period: PlayerMarketEventPeriod;
+  fieldZone: "own_half" | "opponent_half";
+}
 export interface PlayerPenaltyEvent {
   id: string;
   awardedToPlayerId: string;
@@ -100,6 +107,9 @@ export interface PlayerMarketSettlementInput {
   shotsComplete?: boolean;
   penalties?: readonly PlayerPenaltyEvent[];
   penaltiesComplete?: boolean;
+  touches?: readonly PlayerTouchEvent[];
+  touchesComplete?: boolean;
+  playerRole?: "goalkeeper" | "outfield";
   secondaryPlayerId?: string;
   playerOfMatchId?: string;
   expectedHomeGoals?: number;
@@ -142,6 +152,7 @@ const FIRST_XI_REQUIRED = new Set([
   "player-shots-and-goals-combo", "player-shots-shots-on-target-goals-combo",
   "player-shots-on-target-and-goals-combo", "player-shots-on-target-and-team-win-combo",
   "player-goals-and-team-win-combo", "player-goals-team-win-and-match-over-combo",
+  "goalkeeper-opponent-half-touch",
 ]);
 
 const METRIC_BY_MARKET: Readonly<Record<string, keyof PlayerMatchStatistics>> = {
@@ -407,6 +418,23 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
     if (!input.playerOfMatchId) return output(input, "pending", "official_player_of_match_award_missing");
     return settle(input.playerOfMatchId === input.playerId, "official_player_of_match_award_checked", input.playerOfMatchId);
   }
+  if (input.marketId === "goalkeeper-opponent-half-touch") {
+    if (input.playerRole !== "goalkeeper") return output(input, "pending", "official_goalkeeper_role_missing_or_mismatched");
+    if (!input.touches || input.touchesComplete !== true) return output(input, "pending", "complete_official_player_touch_events_missing");
+    const ids = new Set<string>();
+    const valid = input.touches.every(touch => {
+      if (!touch || !touch.id?.trim() || ids.has(touch.id) || !touch.playerId?.trim() ||
+        !Number.isInteger(touch.minute) || touch.minute < 1 ||
+        !["first_half", "second_half", "extra_time"].includes(touch.period) ||
+        !["own_half", "opponent_half"].includes(touch.fieldZone)) return false;
+      ids.add(touch.id);
+      return true;
+    });
+    if (!valid) return output(input, "pending", "invalid_official_player_touch_events");
+    return settle(input.touches.some(touch => touch.playerId === input.playerId && touch.fieldZone === "opponent_half"),
+      "goalkeeper_opponent_half_touch_checked");
+  }
+
   if (input.marketId === "player-scores-after-missing-penalty") {
     const penalties = eligiblePenalties(input);
     const goals = eligibleGoals(input, true);
@@ -533,4 +561,5 @@ export const PLAYER_MARKETS_WITH_SETTLEMENT = [
   "player-shots-and-goals-combo", "player-shots-shots-on-target-goals-combo",
   "player-shots-on-target-and-goals-combo", "player-shots-on-target-and-team-win-combo",
   "player-goals-and-team-win-combo", "player-goals-team-win-and-match-over-combo",
+  "goalkeeper-opponent-half-touch",
 ] as const;
