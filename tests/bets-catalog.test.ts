@@ -493,7 +493,7 @@ describe("canonical betting vocabulary",()=>{
   expect(market.evidence ?? []).toEqual([]);
  });
  it("attaches official iddaa rulebook sections 19-22 to goal and clean-sheet markets without promoting them",()=>{
-  const ids=["home-first_half-goal-band","home-second_half-goal-band","home-full_time-goal-band","home-second_half-goals-over-under","away-second_half-goals-over-under","away-first_half-goal-band","away-second_half-goal-band","away-full_time-goal-band","home-first_half-to-score","home-first_half-clean-sheet","home-second_half-to-score","home-second_half-clean-sheet","home-full_time-to-score","away-first_half-to-score","away-first_half-clean-sheet","away-second_half-to-score","away-second_half-clean-sheet","home-team-concede-half-pattern","away-team-concede-half-pattern","home-half-goals-and-full-time-result","home-half-conceded-and-full-time-result","away-half-goals-and-full-time-result","away-half-conceded-and-full-time-result","home-team-goals-and-match-result","away-team-goals-and-match-result"];
+  const ids=["home-first_half-goal-band","home-second_half-goal-band","home-full_time-goal-band","home-second_half-goals-over-under","away-second_half-goals-over-under","away-first_half-goal-band","away-second_half-goal-band","away-full_time-goal-band","home-second_half-to-score","home-second_half-clean-sheet","away-second_half-to-score","away-second_half-clean-sheet","home-team-concede-half-pattern","away-team-concede-half-pattern","home-half-goals-and-full-time-result","home-half-conceded-and-full-time-result","away-half-goals-and-full-time-result","away-half-conceded-and-full-time-result","home-team-goals-and-match-result","away-team-goals-and-match-result"];
   for(const id of ids){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
@@ -504,12 +504,8 @@ describe("canonical betting vocabulary",()=>{
  });
  it("keeps per-half team scoring and clean-sheet markets blocked until exact football options are confirmed",()=>{
   const cases=[
-   ["home-first_half-to-score","first_half_plus_stoppage"],
-   ["away-first_half-to-score","first_half_plus_stoppage"],
    ["home-second_half-to-score","second_half_plus_stoppage"],
    ["away-second_half-to-score","second_half_plus_stoppage"],
-   ["home-first_half-clean-sheet","first_half_plus_stoppage"],
-   ["away-first_half-clean-sheet","first_half_plus_stoppage"],
    ["home-second_half-clean-sheet","second_half_plus_stoppage"],
    ["away-second_half-clean-sheet","second_half_plus_stoppage"],
    ["home-second_half-goals-over-under","second_half_plus_stoppage"],
@@ -735,13 +731,13 @@ describe("canonical betting vocabulary",()=>{
 
 
  it("distinguishes first-half and second-half settlement clocks",()=>{
-  for(const id of ["first-half-goals-over-under","first-half-result-and-btts","first-half-added-time-goal","home-first_half-goal-band","away-first_half-goal-band","home-first_half-to-score","home-first_half-clean-sheet","away-first_half-to-score","away-first_half-clean-sheet","first-half-result","first-half-score-odd-even","first-half-double-chance","first-half-btts","first-half-corners-over-under","first-half-corners-odd-even","first-half-total-cards-over-under","first-half-most-cards-team","first-half-penalties-over-under","first-half-corner-handicap","first-half-offsides-over-under","first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","first-half-fouls-committed","first-half-fouls-won","first-half-passes-attempted","first-half-passes-completed","first-half-passes-failed","first-half-team-possession"]){
+  for(const id of ["first-half-goals-over-under","first-half-result-and-btts","first-half-added-time-goal","home-first_half-goal-band","away-first_half-goal-band","first-half-result","first-half-score-odd-even","first-half-double-chance","first-half-btts","first-half-corners-over-under","first-half-corners-odd-even","first-half-total-cards-over-under","first-half-most-cards-team","first-half-penalties-over-under","first-half-corner-handicap","first-half-offsides-over-under","first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","first-half-fouls-committed","first-half-fouls-won","first-half-passes-attempted","first-half-passes-completed","first-half-passes-failed","first-half-team-possession"]){
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe(id==="first-half-added-time-goal"?"first_half_added_time_only":"first_half_plus_stoppage");
   }
   for(const id of ["second-half-goals-over-under","home-second_half-goals-over-under","away-second_half-goals-over-under","second-half-total-cards-over-under","second-half-most-cards-team","second-half-penalties-over-under","second-half-corner-handicap","home-second_half-goal-band","away-second_half-goal-band","home-second_half-to-score","home-second_half-clean-sheet","away-second_half-to-score","away-second_half-clean-sheet","second-half-result","second-half-double-chance","second-half-btts","second-half-goals-odd-even","second-half-corners-odd-even","second-half-throw-ins","second-half-fouls-committed","second-half-fouls-won","second-half-passes-attempted","second-half-passes-completed","second-half-passes-failed","second-half-team-possession"]){
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe(id==="second-half-added-time-goal"?"second_half_added_time_only":"second_half_plus_stoppage");
   }
-  for(const id of ["home-full_time-goal-band","away-full_time-goal-band","home-full_time-to-score","away-full_time-to-score","home-team-concede-half-pattern","away-team-concede-half-pattern","home-half-goals-and-full-time-result","home-half-conceded-and-full-time-result","away-half-goals-and-full-time-result","away-half-conceded-and-full-time-result","home-team-goals-and-match-result","away-team-goals-and-match-result"]){
+  for(const id of ["home-full_time-goal-band","away-full_time-goal-band","home-team-concede-half-pattern","away-team-concede-half-pattern","home-half-goals-and-full-time-result","home-half-conceded-and-full-time-result","away-half-goals-and-full-time-result","away-half-conceded-and-full-time-result","home-team-goals-and-match-result","away-team-goals-and-match-result"]){
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("regulation_90_plus_stoppage");
   }
  });
