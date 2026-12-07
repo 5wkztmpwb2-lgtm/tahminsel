@@ -186,7 +186,7 @@ const FIRST_XI_REQUIRED = new Set([
   "player-shots-and-goals-combo", "player-shots-shots-on-target-goals-combo",
   "player-shots-on-target-and-goals-combo", "player-shots-on-target-and-team-win-combo",
   "player-goals-and-team-win-combo", "player-goals-team-win-and-match-over-combo",
-  "goalkeeper-opponent-half-touch",
+  "goalkeeper-opponent-half-touch", "player-combo", "player-special-action",
 ]);
 
 const METRIC_BY_MARKET: Readonly<Record<string, keyof PlayerMatchStatistics>> = {
