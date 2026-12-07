@@ -92,5 +92,16 @@ export const NESINE_REFERENCE_MAPPINGS:readonly SourceMarketLabel[]=[
  row("İlk Yarı/Maç Sonucu","X/2","half-time-full-time","X-2"),
  row("İlk Yarı/Maç Sonucu","2/1","half-time-full-time","2-1"),
  row("İlk Yarı/Maç Sonucu","2/X","half-time-full-time","2-X"),
- row("İlk Yarı/Maç Sonucu","2/2","half-time-full-time","2-2")
+ row("İlk Yarı/Maç Sonucu","2/2","half-time-full-time","2-2"),
+ // Nesine/Iddaa feeds may serialize the draw outcome as 0 while the UI uses X.
+ row("Maç Sonucu","0","match-result","X"),
+ row("Çifte Şans","1-0","double-chance","1x"),
+ row("Çifte Şans","0-2","double-chance","x2"),
+ row("1. Yarı Sonucu","1.Y 0","first-half-result","X"),
+ row("2. Yarı Sonucu","2.Y 0","second-half-result","X"),
+ row("İlk Yarı/Maç Sonucu","1/0","half-time-full-time","1-X"),
+ row("İlk Yarı/Maç Sonucu","0/1","half-time-full-time","X-1"),
+ row("İlk Yarı/Maç Sonucu","0/0","half-time-full-time","X-X"),
+ row("İlk Yarı/Maç Sonucu","0/2","half-time-full-time","X-2"),
+ row("İlk Yarı/Maç Sonucu","2/0","half-time-full-time","2-X")
 ];
