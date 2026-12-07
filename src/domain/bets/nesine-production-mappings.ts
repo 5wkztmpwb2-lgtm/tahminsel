@@ -6,6 +6,12 @@ const nesineEvidence = [{
   checkedAt: "2026-12-05T00:00:00Z",
   notes: "Nesine resmî futbol programındaki tam market ve seçim etiketleri; beraberlik 0/X kaynak gösterimleri aynı kanonik X kimliğine bağlanır."
 }];
+const nesineGoalTimeEvidence = [{
+  bookmaker:"nesine" as const,
+  sourceUrl:"https://www.nesine.com/iddaa/futbol",
+  checkedAt:"2026-12-07T08:50:00+03:00",
+  notes:"Nesine resmî futbol sayfasındaki Hızlı Oyunlar/Futbol bölümünde Gol Hangi Aralıkta Olur marketi ve altı dakika aralığı seçeneği tam etiketleriyle listelenir."
+}];
 const nesineTeamGoalEvidence = [{
   bookmaker:"nesine" as const,
   sourceUrl:"https://www.nesine.com/iddaa/futbol",
@@ -413,4 +419,10 @@ export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
   row("Deplasman 1,5 Gol Alt/Üst","Alt","away-full_time-goals-over-under","under",1.5,nesineTeamGoalEvidence),
   row("Deplasman 2,5 Gol Alt/Üst","Üst","away-full_time-goals-over-under","over",2.5,nesineTeamGoalEvidence),
   row("Deplasman 2,5 Gol Alt/Üst","Alt","away-full_time-goals-over-under","under",2.5,nesineTeamGoalEvidence),
+  row("Gol Hangi Aralıkta Olur","00:00-05:00 Dakika Aralığında Gol Olur","goal-time","minute_00_05",undefined,nesineGoalTimeEvidence),
+  row("Gol Hangi Aralıkta Olur","00:00-10:00 Dakika Aralığında Gol Olur","goal-time","minute_00_10",undefined,nesineGoalTimeEvidence),
+  row("Gol Hangi Aralıkta Olur","00:00-15:00 Dakika Aralığında Gol Olur","goal-time","minute_00_15",undefined,nesineGoalTimeEvidence),
+  row("Gol Hangi Aralıkta Olur","00:00-20:00 Dakika Aralığında Gol Olur","goal-time","minute_00_20",undefined,nesineGoalTimeEvidence),
+  row("Gol Hangi Aralıkta Gol Olur","00:00-25:00 Dakika Aralığında Gol Olur","goal-time","minute_00_25",undefined,nesineGoalTimeEvidence),
+  row("Gol Hangi Aralıkta Gol Olur","00:00-30:00 Dakika Aralığında Gol Olur","goal-time","minute_00_30",undefined,nesineGoalTimeEvidence)
 ];
