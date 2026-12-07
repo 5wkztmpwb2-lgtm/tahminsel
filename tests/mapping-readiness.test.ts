@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildMarketMappingReadiness, summarizeMarketMappingReadiness } from "../src/domain/bets/mapping-readiness.js";
 import { INITIAL_MARKET_CATALOG } from "../src/domain/bets/catalog.js";
+import { PRODUCTION_SOURCE_MARKET_MAPPINGS } from "../src/domain/bets/production-mappings.js";
 import type { Bookmaker, CanonicalMarket, SourceMarketLabel } from "../src/domain/bets/types.js";
 
 const evidence = {
@@ -158,6 +159,16 @@ describe("market mapping readiness audit", () => {
     const mappings:SourceMarketLabel[]=["under","over"].map(selectionId=>({bookmaker:"nesine",rawMarketName:"Toplam Gol Alt/Üst",rawSelectionName:selectionId==="under"?"Alt":"Üst",marketId:market.id,selectionId,verification:"verified",evidence:[nesineEvidence]}));
     const report=buildMarketMappingReadiness([market],mappings,["nesine"]);
     expect(report[0]).toMatchObject({status:"ready",catalogVerified:true,mappedSelectionIds:["over","under"],missingSelectionIds:[]});
+  });
+  it("keeps five verified first-half result/BTTS outcomes ready while excluding the conflicted 2-no outcome",()=>{
+    const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG,PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
+    const row=report.find(item=>item.marketId==="first-half-result-and-btts");
+    expect(row).toMatchObject({
+      bookmaker:"nesine",marketId:"first-half-result-and-btts",status:"partial",catalogVerified:true,
+      requiredSelectionIds:["1-no","1-yes","2-yes","X-no","X-yes"],
+      mappedSelectionIds:["1-no","1-yes","2-yes","X-no","X-yes"],
+      missingSelectionIds:[],invalidMappingCount:1,
+    });
   });
   it("keeps per-half scoring and clean-sheet markets catalog-unverified without exact football evidence",()=>{
     for(const marketId of ["home-first_half-to-score","away-first_half-to-score","home-second_half-to-score","away-second_half-to-score","home-first_half-clean-sheet","away-first_half-clean-sheet","home-second_half-clean-sheet","away-second_half-clean-sheet"]){
