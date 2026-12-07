@@ -32,6 +32,24 @@ export function settleFirstHalfGoalsOverUnder(s:FootballScoreSnapshot,line:numbe
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  return settleEuropeanOverUnder(s.halfTimeHome+s.halfTimeAway,line,side);
 }
+/**
+ * Both-halves Alt/Üst evaluates each half against its own bulletin line.
+ * The selected side must win in both periods for the combined "yes" outcome.
+ */
+export function settleBothHalvesGoalsOverUnder(
+ s:FootballScoreSnapshot,
+ firstHalfLine:number,
+ secondHalfLine:number,
+ side:OverUnderSide,
+):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ const first=settleEuropeanOverUnder(s.halfTimeHome+s.halfTimeAway,firstHalfLine,side);
+ const secondHalfGoals=(s.fullTimeHome-s.halfTimeHome)+(s.fullTimeAway-s.halfTimeAway);
+ const second=settleEuropeanOverUnder(secondHalfGoals,secondHalfLine,side);
+ if(first.status==="invalid")return {status:"invalid",reason:first.reason};
+ if(second.status==="invalid")return {status:"invalid",reason:second.reason};
+ return {status:"settled",winningSelectionId:first.outcome==="win"&&second.outcome==="win"?"yes":"no"};
+}
 /** Second-half goals exclude every goal scored before half-time. */
 export function settleSecondHalfGoalsOverUnder(s:FootballScoreSnapshot,line:number,side:OverUnderSide):BinarySettlement {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
