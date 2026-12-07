@@ -35,7 +35,22 @@ const input: SharedExpertBotInput = {
 };
 issueTestSelections(input.selections);
 
-function output(botId: ExpertBotOutput["botId"], marketId: string, selectionId: string): Extract<ExpertBotOutput, { status: "complete" }> {
+type PricedTestForecast = {
+  marketId: string;
+  selectionId: string;
+  status: "priced";
+  probability: number;
+  confidence: "medium";
+  rationaleCodes: readonly string[];
+  sourceIds: readonly string[];
+  evidenceIds: readonly string[];
+};
+
+type CompleteTestBotOutput = Extract<ExpertBotOutput, { status: "complete" }> & {
+  forecasts: PricedTestForecast[];
+};
+
+function output(botId: ExpertBotOutput["botId"], marketId: string, selectionId: string): CompleteTestBotOutput {
   return {
     contractVersion: "1", botId, matchId: "m1",
     generatedAt: "2026-12-04T12:00:00Z", status: "complete",
