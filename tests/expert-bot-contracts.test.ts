@@ -237,9 +237,11 @@ describe("expert bot contracts", () => {
       }],
     };
     expect(validateExpertBotOutput(validInput, validOutput).valid).toBe(true);
+    const { secondHalfLine: omittedSecondLine, ...forecastWithoutSecondHalfLine } = validOutput.forecasts[0]!;
+    expect(omittedSecondLine).toBe(1.5);
     expect(validateExpertBotOutput(validInput, {
       ...validOutput,
-      forecasts: [{ ...validOutput.forecasts[0]!, secondHalfLine: undefined }],
+      forecasts: [forecastWithoutSecondHalfLine],
     })).toMatchObject({ valid: false, errors: expect.arrayContaining(["invalid_forecast_half_lines"]) });
     const invalidSelection = issueMeaningSelectionForTests({
       ...selection, firstHalfLine: 1.75, secondHalfLine: 1.5,
