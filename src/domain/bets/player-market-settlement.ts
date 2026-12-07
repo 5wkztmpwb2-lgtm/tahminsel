@@ -48,7 +48,9 @@ export interface PlayerPenaltyEvent {
   id: string;
   awardedToPlayerId: string;
   goalkeeperId: string;
+  takenByPlayerId?: string;
   minute: number;
+  sequence: number;
   period: PlayerMarketEventPeriod;
   converted: boolean;
 }
@@ -136,7 +138,7 @@ const FIRST_XI_REQUIRED = new Set([
   "player-shot-on-target-both-halves", "player-perfect-hat-trick-shots",
   "player-perfect-hat-trick-shots-on-target", "player-assist-to-player-goal",
   "either-player-assists", "player-commits-and-wins-foul", "player-man-of-the-match",
-  "player-wins-penalty", "player-substituted-off", "player-score-and-correct-match-score",
+  "player-wins-penalty", "player-scores-after-missing-penalty", "player-substituted-off", "player-score-and-correct-match-score",
   "player-shots-and-goals-combo", "player-shots-shots-on-target-goals-combo",
   "player-shots-on-target-and-goals-combo", "player-shots-on-target-and-team-win-combo",
   "player-goals-and-team-win-combo", "player-goals-team-win-and-match-over-combo",
@@ -219,6 +221,7 @@ function eligiblePenalties(input: PlayerMarketSettlementInput): PlayerPenaltyEve
   const valid = input.penalties.every(event => {
     if (!event || !event.id?.trim() || ids.has(event.id) || !event.awardedToPlayerId?.trim() ||
       !event.goalkeeperId?.trim() || !Number.isInteger(event.minute) || event.minute < 1 ||
+      !Number.isInteger(event.sequence) || event.sequence < 0 ||
       !["first_half", "second_half", "extra_time"].includes(event.period) ||
       typeof event.converted !== "boolean") return false;
     ids.add(event.id);
@@ -404,6 +407,16 @@ export function settlePlayerMarket(input: PlayerMarketSettlementInput): PlayerMa
     if (!input.playerOfMatchId) return output(input, "pending", "official_player_of_match_award_missing");
     return settle(input.playerOfMatchId === input.playerId, "official_player_of_match_award_checked", input.playerOfMatchId);
   }
+  if (input.marketId === "player-scores-after-missing-penalty") {
+    const penalties = eligiblePenalties(input);
+    const goals = eligibleGoals(input, true);
+    if (!penalties || !goals) return output(input, "pending", "complete_official_player_penalty_and_goal_events_missing");
+    const missedBeforeGoal = penalties.some(penalty => penalty.takenByPlayerId === input.playerId && !penalty.converted &&
+      goals.some(goal => goal.playerId === input.playerId &&
+        (goal.minute > penalty.minute || (goal.minute === penalty.minute && goal.sequence > penalty.sequence)));
+    return settle(missedBeforeGoal, "player_scored_after_missing_penalty_checked");
+  }
+
   if (input.marketId === "player-wins-penalty") {
     const penalties = eligiblePenalties(input);
     if (!penalties) return output(input, "pending", "complete_official_penalty_events_missing");
@@ -516,7 +529,7 @@ export const PLAYER_MARKETS_WITH_SETTLEMENT = [
   "player-shot-on-target-both-halves", "player-perfect-hat-trick-shots",
   "player-perfect-hat-trick-shots-on-target", "player-assist-to-player-goal",
   "either-player-assists", "player-commits-and-wins-foul", "player-man-of-the-match",
-  "player-wins-penalty", "player-substituted-off", "player-score-and-correct-match-score",
+  "player-wins-penalty", "player-scores-after-missing-penalty", "player-substituted-off", "player-score-and-correct-match-score",
   "player-shots-and-goals-combo", "player-shots-shots-on-target-goals-combo",
   "player-shots-on-target-and-goals-combo", "player-shots-on-target-and-team-win-combo",
   "player-goals-and-team-win-combo", "player-goals-team-win-and-match-over-combo",
