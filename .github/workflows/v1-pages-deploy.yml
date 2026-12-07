@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' || github.event_name == 'push'
+    if: false # Retired: Tahminsel V2 owns the shared GitHub Pages site.
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
