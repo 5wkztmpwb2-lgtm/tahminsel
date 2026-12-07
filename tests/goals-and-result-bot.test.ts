@@ -360,7 +360,7 @@ describe("goals and result bot", () => {
     const options={generatedAt:"2026-12-04T12:00:00.000Z",model:{...model,supportedMarketIds:[selection.marketId],predict}};
     const incomplete=runGoalsAndResultBot({...baseInput,selections:[selection],observations:[firstHalf]},options);
     expect(predict).not.toHaveBeenCalled();
-    expect(incomplete.forecasts[0]).toMatchObject({status:"insufficient_data",rationaleCodes:["both_halves_evidence_required"]});
+    expect(incomplete).toMatchObject({status:"skipped",reason:"both_halves_evidence_required",forecasts:[]});
     const complete=runGoalsAndResultBot({...baseInput,selections:[selection],observations:[firstHalf,secondHalf]},options);
     expect(predict).toHaveBeenCalledTimes(1);
     expect(predict.mock.calls[0]?.[0].observations.map(item=>item.period).sort()).toEqual(["first_half","second_half"]);
