@@ -6,7 +6,8 @@ import {
   settleTeamToScore,
   settleTeamCleanSheet,
   settleTeamHalfGoalPattern,
-  settleTeamGoalBand
+  settleTeamGoalBand,
+  settleGoalInAddedTime
 } from "./numeric-settlement.js";
 import type {
   FirstLastGoalKind,
@@ -18,7 +19,8 @@ import type {
   YesNoSelection,
   TeamHalfGoalMetric,
   TeamHalfGoalPattern,
-  TeamGoalBand
+  TeamGoalBand,
+  GoalAddedTimePeriod
 } from "./numeric-settlement.js";
 
 export type VerifiedGoalSettlement =
@@ -130,4 +132,14 @@ export function settleVerifiedTeamScoresBothHalves(
     ? bothHalves
     : { status: "settled" as const, outcome: bothHalves.outcome === "win" ? "loss" as const : "win" as const };
   return finish(result, checked.events);
+}
+
+
+/** Added-time goals require an explicit 45+N or 90+N timestamp in accepted official events. */
+export function settleVerifiedGoalInAddedTime(
+  reconciliation: GoalEventReconciliation, period: GoalAddedTimePeriod, selection: YesNoSelection
+): VerifiedGoalSettlement {
+  const checked = verifiedEvents(reconciliation);
+  if (!checked.ok) return checked.result;
+  return finish(settleGoalInAddedTime(checked.events.events, period, selection), checked.events);
 }
