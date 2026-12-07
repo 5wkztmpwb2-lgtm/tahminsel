@@ -407,4 +407,29 @@ describe("official player market settlement", () => {
     expect(result).toMatchObject({ status: "void", reason: "selected_player_is_not_a_goalkeeper" });
   });
 
+
+  it("allows a confirmed substitute in a live player-card market", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-to-be-carded",
+      marketPhase: "live",
+      participation: { playerId: "player-7", appeared: true, started: false, minutesPlayed: 25, substitutedOnMinute: 65 },
+      cardsComplete: true,
+      cards: [{ id: "live-sub-card", playerId: "player-7", kind: "yellow", minute: 82, period: "second_half", afterFinalWhistle: false }],
+    });
+    expect(result.status).toBe("won");
+  });
+
+  it("voids a substitute in the same pre-match player-card market", () => {
+    const result = settlePlayerMarket({
+      ...base,
+      marketId: "player-to-be-carded",
+      marketPhase: "pre_match",
+      participation: { playerId: "player-7", appeared: true, started: false, minutesPlayed: 25, substitutedOnMinute: 65 },
+      cardsComplete: true,
+      cards: [{ id: "pre-match-sub-card", playerId: "player-7", kind: "yellow", minute: 82, period: "second_half", afterFinalWhistle: false }],
+    });
+    expect(result).toMatchObject({ status: "void", reason: "market_requires_starting_xi_player" });
+  });
+
 });
