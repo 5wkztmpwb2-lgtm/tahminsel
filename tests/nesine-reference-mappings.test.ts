@@ -33,7 +33,7 @@ describe("Nesine official UI reference mappings",()=>{
   const cases:readonly [string,string,string,string][]=[
    ["Maç Sonucu ve Karşılıklı Gol","MS1 & Var","match-result-and-btts","1-yes"],
    ["Maç Sonucu ve Karşılıklı Gol","MSX & Yok","match-result-and-btts","X-no"],
-   ["1. Yarı / 2. Yarı Karşılıklı Gol","Evet/Hayır","first-second-half-btts-combination","yes-no"],
+   ["1. Yarı / 2. Yarı Karşılıklı Gol","Evet/Hayır","first-second-half-btts-combination","total-goals-odd-even","first-half-score-odd-even","corner-odd-even","yes-no"],
    ["1. Yarı Çifte Şans","1.Y X-2","first-half-double-chance","x2"],
    ["1. Yarı Sonucu","1.Y X","first-half-result","X"],
    ["2. Yarı Sonucu","2.Y 2","second-half-result","2"],
@@ -98,6 +98,9 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","Deplasman Her İki Yarıda da Gol Atar mı?","Hayır")).toMatchObject({status:"matched",marketId:"away-team-scores-both-halves",selectionId:"no"});
   expect(production.resolve("nesine","İlk Yarıda / İkinci Yarıda Karşılıklı Gol Olur","Evet / Evet")).toMatchObject({status:"matched",marketId:"first-second-half-btts-combination",selectionId:"yes-yes"});
   expect(production.resolve("nesine","İlk Yarıda / İkinci Yarıda Karşılıklı Gol Olur","Hayır / Evet")).toMatchObject({status:"matched",marketId:"first-second-half-btts-combination",selectionId:"no-yes"});
+  expect(production.resolve("nesine","Maç Geneli Toplam Gol Tek/Çift","Tek")).toMatchObject({status:"matched",marketId:"total-goals-odd-even",selectionId:"odd"});
+  expect(production.resolve("nesine","İlk Yarı Toplam Gol Tek/Çift","Çift")).toMatchObject({status:"matched",marketId:"first-half-score-odd-even",selectionId:"even"});
+  expect(production.resolve("nesine","Korner Tek/Çift","Tek")).toMatchObject({status:"matched",marketId:"corner-odd-even",selectionId:"odd"});
   const readiness=getProductionMarketMappingReadiness(["nesine"]);
   for(const marketId of ["match-result","double-chance","first-half-result","second-half-result","half-time-full-time","first-half-result-and-btts","both-teams-to-score","first-half-btts","second-half-btts","home-team-scores-both-halves","away-team-scores-both-halves","first-second-half-btts-combination"]) {
    expect(readiness.find(row=>row.marketId===marketId)?.status).toBe("ready");
