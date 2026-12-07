@@ -159,6 +159,15 @@ describe("market mapping readiness audit", () => {
     const report=buildMarketMappingReadiness([market],mappings,["nesine"]);
     expect(report[0]).toMatchObject({status:"ready",catalogVerified:true,mappedSelectionIds:["over","under"],missingSelectionIds:[]});
   });
+  it("keeps verified per-half goal semantics separate from missing Nesine source labels",()=>{
+    for(const marketId of ["home-first_half-to-score","away-first_half-to-score","home-second_half-to-score","away-second_half-to-score","home-first_half-clean-sheet","away-first_half-clean-sheet","home-second_half-clean-sheet","away-second_half-clean-sheet"]){
+      const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id===marketId),[],["nesine"]);
+      expect(report[0]).toMatchObject({
+        bookmaker:"nesine",marketId,status:"missing",catalogVerified:true,
+        requiredSelectionIds:["no","yes"],mappedSelectionIds:[],missingSelectionIds:["no","yes"],
+      });
+    }
+  });
   it("reports absent operator mappings as missing", () => {
     const report = buildMarketMappingReadiness(catalog, [], ["iddaa"]);
     expect(report[0]).toMatchObject({
