@@ -123,6 +123,22 @@ describe("goals and result bot", () => {
     )).toBe(true);
   });
 
+  it("does not activate unverified team-goal markets from the catalog",()=>{
+    const selection={
+      marketId:"home-first_half-to-score",selectionId:"yes",
+      marketLabelTr:"Ev Sahibi İlk Yarı Gol Atar",selectionLabelTr:"Evet",
+      semanticVersion:"1",period:"first_half" as const,
+    };
+    issueTestSelections([selection]);
+    const predict=vi.fn();
+    const result=runGoalsAndResultBot({...baseInput,selections:[selection]},{
+      generatedAt:"2026-12-04T12:00:00.000Z",
+      model:{...model,supportedMarketIds:[selection.marketId],predict},
+    });
+    expect(predict).not.toHaveBeenCalled();
+    expect(result).toMatchObject({status:"skipped",reason:"no_supported_goal_markets",forecasts:[]});
+  });
+
   it("reports unsupported markets before model calibration status", () => {
     const unsupported = {
       ...model,
