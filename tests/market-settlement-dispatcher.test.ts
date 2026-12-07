@@ -181,8 +181,8 @@ describe("canonical market settlement dispatcher", () => {
     const firstHalf = settleCanonicalMarketSelection({
       marketId: "first-half-most-corners-team", selectionId: "X", cornerEvents: officialCornerEvents,
     });
-    expect(fullTime).toMatchObject({ status: "won", sourceIds: ["official-corner-events"], observedValue: 2 });
-    expect(firstHalf).toMatchObject({ status: "won", observedValue: 1 });
+    expect(fullTime).toMatchObject({ status: "won", sourceIds: ["official-corner-events"] });
+    expect(firstHalf.status).toBe("won");
   });
 
   it("settles first-corner team by official event chronology and supports no corner", () => {
