@@ -34,21 +34,21 @@ const nesineRulesEvidence = [{
 
 const nesineOfficialBothHalvesBttsPageEvidence = [{
   bookmaker: "nesine" as const,
-  sourceUrl: "https://www.nesine.com/iddaa/futbol?code=3356109",
+  sourceUrl: "https://www.nesine.com/iddaa/futbol",
   checkedAt: "2026-12-08T20:00:00Z",
-  notes: "Official Nesine football program displays the exact 1st-half/2nd-half BTTS market and the four Evet/Evet, Evet/Hayır, Hayır/Evet, Hayır/Hayır selections."
+  notes: "Official Nesine football program displays the exact 1st-half/2nd-half BTTS market and the four Evet/Evet, Evet/Hayır, Hayır/Evet, Hayır/Hayır selections (public page event code 3356109)."
 }];
 const nesineOfficialPenaltyPageEvidence = [{
   bookmaker: "nesine" as const,
-  sourceUrl: "https://www.nesine.com/iddaa/futbol?code=3356813",
+  sourceUrl: "https://www.nesine.com/iddaa/futbol",
   checkedAt: "2026-12-08T20:00:00Z",
-  notes: "Official Nesine football program displays Penaltı Olur Mu? with Evet and Hayır outcomes; official game plan Article 36 defines the settlement period and unused-penalty exclusion."
+  notes: "Official Nesine football program displays Penaltı Olur Mu? with Evet and Hayır outcomes (public page event code 3356813); official game plan Article 36 defines the settlement period and unused-penalty exclusion."
 }];
 const nesineOfficialTotalCardsPageEvidence = [{
   bookmaker: "nesine" as const,
-  sourceUrl: "https://www.nesine.com/iddaa/futbol?code=2180290",
+  sourceUrl: "https://www.nesine.com/iddaa/futbol",
   checkedAt: "2026-12-08T20:00:00Z",
-  notes: "Official Nesine football program lists Toplam Kart Sayısı Alt / Üst. Official game plan Article 34 defines yellow=1 and red/double-yellow red=2 card counting, excluding non-playing personnel and post-match cards."
+  notes: "Official Nesine football program lists Toplam Kart Sayısı Alt / Üst (public page event code 2180290). Official game plan Article 34 defines yellow=1 and red/double-yellow red=2 card counting, excluding non-playing personnel and post-match cards."
 }];
 
 function nesineMapping(
