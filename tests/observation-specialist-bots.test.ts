@@ -44,6 +44,35 @@ const model: ObservationBotModel = {
 };
 
 describe("match statistics bot", () => {
+  it("uses the exact source team name to filter dynamic team-stat observations", () => {
+    const selection = {
+      marketId: "team-shots", selectionId: "at-least", teamName: "Home", threshold: 10,
+      marketLabelTr: "Takım şut", selectionLabelTr: "Home 10+",
+      semanticVersion: "1", period: "match" as const,
+    };
+    issueTestSelections([selection]);
+    const observations = [
+      { ...base.observations[0]!, observationId: "home-shots", subjectId: "home",
+        metric: "shots", metricDefinitionId: "shots-v1", evidenceId: "home-shots-evidence" },
+      { ...base.observations[0]!, observationId: "away-shots", subjectId: "away",
+        metric: "shots", metricDefinitionId: "shots-v1", evidenceId: "away-shots-evidence" },
+    ];
+    const predict = vi.fn(({ observations: rows }: { observations: readonly ExpertDataObservation[] }) => {
+      expect(rows.map(row => row.subjectId)).toEqual(["home"]);
+      return { probability: 0.62, confidence: "medium" as const,
+        rationaleCodes: ["verified_team_shot_history"], evidenceIds: ["home-shots-evidence"] };
+    });
+    const result = runMatchStatisticsBot({ ...base, selections: [selection], observations }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      model: { ...model, supportedMarketIds: ["team-shots"], predict },
+    });
+    expect(result).toMatchObject({ status: "complete", botId: "match-statistics" });
+    expect(result.forecasts[0]).toMatchObject({
+      marketId: "team-shots", teamName: "Home", threshold: 10,
+      status: "priced", probability: 0.62, evidenceIds: ["home-shots-evidence"],
+    });
+  });
+
   it("does not call the model for a copied, unissued selection", () => {
     const predict = vi.fn(() => ({
       probability: 0.6, confidence: "medium" as const,
