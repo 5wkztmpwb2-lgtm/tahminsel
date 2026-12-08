@@ -37,7 +37,7 @@ describe("market mapping readiness audit", () => {
     expect(summary).toHaveLength(1);
     expect(summary[0]?.bookmaker).toBe("nesine");
     expect(summary[0]?.totalMarkets).toBe(rows.length);
-    expect(summary[0]?.ready).toBe(2);
+    expect(summary[0]?.ready).toBe(4);
     expect(rows.find(row => row.marketId === "goal-time")?.status).toBe("ready");
     expect(rows.find(row => row.marketId === "total-goalkeeper-saves")?.status).toBe("ready");
     expect(summary[0]?.productionReady).toBe(false);
