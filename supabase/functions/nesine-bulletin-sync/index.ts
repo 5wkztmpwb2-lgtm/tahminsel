@@ -201,8 +201,8 @@ function parseMarketTypeCategories(script: string) {
 async function fetchNesineOutcomeGroups() {
   const pageUrl = "https://www.nesine.com/iddaa/futbol";
   const html = await getText(pageUrl);
-  const ccMatch = html.match(/<script\\b[^>]*src=["']([^"']*CCAll\\.min\\.js[^"']*)["'][^>]*>/i);
-  const constantsMatch = html.match(/<script\\b[^>]*src=["']([^"']*BetListConstants\\.min\\.js[^"']*)["'][^>]*>/i);
+  const ccMatch = html.match(/<script\b[^>]*src=["']([^"']*CCAll\.min\.js[^"']*)["'][^>]*>/i);
+  const constantsMatch = html.match(/<script\b[^>]*src=["']([^"']*BetListConstants\.min\.js[^"']*)["'][^>]*>/i);
   if (!ccMatch?.[1]) throw new Error("Could not find official Nesine CCAll.min.js URL");
   if (!constantsMatch?.[1]) throw new Error("Could not find official Nesine BetListConstants.min.js URL");
   const scriptUrl = new URL(ccMatch[1], pageUrl).href;
