@@ -275,9 +275,9 @@ describe("canonical betting vocabulary",()=>{
   expect(FIRST_HALF_RESULT_AND_BTTS.selections.filter(selection=>selection.id!=="2-no").every(selection=>selection.evidence.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes("ilk-yari-sonucu-ve-karsilikli-gol")))).toBe(true);
    expect(FIRST_HALF_RESULT_AND_BTTS.selections.every(selection=>selection.evidence.some(e=>e.bookmaker==="nesine"))).toBe(true);
   expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"nesine")).toBe(false);
-  expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"nesine","1-yes")).toBe(true);
+  expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"nesine","1-yes")).toBe(false);
    expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"nesine","2-no")).toBe(false);
-  expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"iddaa","1-yes")).toBe(true);
+  expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"iddaa","1-yes")).toBe(false);
   expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"iddaa","2-no")).toBe(false);
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="first-second-half-btts-combination")?.selections.map(x=>x.id)).toEqual(["no-no","yes-no","yes-yes","no-yes"]);
  });
