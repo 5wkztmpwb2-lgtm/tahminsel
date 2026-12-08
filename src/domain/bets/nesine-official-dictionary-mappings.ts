@@ -75,6 +75,20 @@ const remainingMatchResultEvidence = [{
   sourceVersion:"Official CCAll.min.js OutcomeGroups[1][56,686]",
   notes:"Official Kalan Süreyi Kim Kazanır? outcomes are 1=home, X=draw, 2=away; settlement applies only to the remaining match time.",
 }];
+const firstLastGoalPeriodEvidence = [{
+  bookmaker:"nesine" as const,
+  sourceUrl:nesineMarketDictionaryUrl,
+  checkedAt,
+  sourceVersion:"Official CCAll.min.js OutcomeGroups[1][674,676] and BetListConstants.min.js MarketTypeInfo(674,676)",
+  notes:"Official first/last goal in a specified period markets. Period number is a dynamic market parameter; outcomes are 1=home, 2=does not happen, 3=away.",
+}];
+const secondHalfGoalsOddEvenEvidence = [{
+  bookmaker:"nesine" as const,
+  sourceUrl:nesineMarketDictionaryUrl,
+  checkedAt,
+  sourceVersion:"Official CCAll.min.js OutcomeGroups[1][677]",
+  notes:"Official {{handicap}}. Periyot Tek/Çift market; period number is dynamic, outcomes are 1=Tek and 2=Çift. The second-half mapping uses period 2.",
+}];
 const remainingFirstHalfResultEvidence = [{
   bookmaker:"nesine" as const,
   sourceUrl:nesineMarketDictionaryUrl,
@@ -235,6 +249,47 @@ export const NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS: readonly SourceMarke
     selectionId,
     verification:"verified" as const,
     evidence:remainingFirstHalfResultEvidence,
+  })),
+  ...([1,2] as const).flatMap(period=>{
+    const firstName=`${period}. Periyotta İlk Golü Hangi Takım Atar?`;
+    const lastName=`${period}. Periyotta Son Golü Hangi Takım Atar?`;
+    const periodOutcomes=[
+      ["1",`period-${period}-home`],
+      ["Olmaz",`period-${period}-none`],
+      ["2",`period-${period}-away`],
+    ] as const;
+    return [
+      ...periodOutcomes.map(([rawSelectionName,selectionId])=>({
+        bookmaker:"nesine" as const,
+        rawMarketName:firstName,
+        rawSelectionName,
+        marketId:"first-goal-team-and-period",
+        selectionId,
+        verification:"verified" as const,
+        evidence:firstLastGoalPeriodEvidence,
+      })),
+      ...periodOutcomes.map(([rawSelectionName,selectionId])=>({
+        bookmaker:"nesine" as const,
+        rawMarketName:lastName,
+        rawSelectionName,
+        marketId:"last-goal-team-and-period",
+        selectionId,
+        verification:"verified" as const,
+        evidence:firstLastGoalPeriodEvidence,
+      })),
+    ];
+  }),
+  ...([
+    ["Tek","odd"],
+    ["Çift","even"],
+  ] as const).map(([rawSelectionName,selectionId])=>({
+    bookmaker:"nesine" as const,
+    rawMarketName:"2. Periyot Tek/Çift",
+    rawSelectionName,
+    marketId:"second-half-goals-odd-even",
+    selectionId,
+    verification:"verified" as const,
+    evidence:secondHalfGoalsOddEvenEvidence,
   })),
   ...goalTimeSelections.map(([selectionId, rawSelectionName]) => ({
     bookmaker: "nesine" as const,
