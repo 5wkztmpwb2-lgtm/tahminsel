@@ -4,7 +4,8 @@ on:
   push:
     branches: ["v2-clean-start"]
     paths:
-      - "scripts/capture-nesine-market-reference.mjs"\n      - "scripts/capture-nesine-full-bulletin.mjs"
+      - "scripts/capture-nesine-market-reference.mjs"
+      - "scripts/capture-nesine-full-bulletin.mjs"
       - "scripts/audit-nesine-production-mappings.ts"
       - "src/domain/bets/production-mappings.ts"
       - "src/domain/bets/catalog.ts"
@@ -17,7 +18,7 @@ permissions:
 jobs:
   capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout V2 branch
         uses: actions/checkout@v4
@@ -27,7 +28,16 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Capture exact Nesine market and selection labels
+      - name: Capture complete Nesine football fixtures, markets, selections and odds
+        run: node scripts/capture-nesine-full-bulletin.mjs
+      - name: Capture exact market reference inventory
         run: node scripts/capture-nesine-market-reference.mjs
       - name: Audit exact live labels against the production mapping registry
         run: npx tsx scripts/audit-nesine-production-mappings.ts
+      - name: Publish complete bulletin snapshot artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nesine-football-bulletin
+          path: artifacts/nesine-football-bulletin.json
+          if-no-files-found: error
+          retention-days: 7
