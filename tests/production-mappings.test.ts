@@ -762,8 +762,9 @@ describe("production bookmaker mapping registry", () => {
 
   it("maps exact Nesine goal and corner time-window special selections", () => {
     const registry = createProductionBettingMappingRegistry();
-    expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "00:00-05:00 Dakika Aralığında Gol Olur"))
-      .toMatchObject({
+    const goalWindow = registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "00:00-05:00 Dakika Aralığında Gol Olur");
+    if (goalWindow.status !== "matched") throw new Error(JSON.stringify(goalWindow));
+    expect(goalWindow).toMatchObject({
         status: "matched", marketId: "goal-in-time-window", selectionId: "at-least", threshold: 1,
         timeWindow: { startMinute: 0, endMinute: 5 },
       });
