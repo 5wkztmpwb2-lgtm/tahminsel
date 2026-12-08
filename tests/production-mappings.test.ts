@@ -734,4 +734,28 @@ describe("production bookmaker mapping registry", () => {
       missingSelectionIds: [],
     });
   });
+  it("maps live Nesine match-combo selections and preserves every parsed condition", () => {
+    const registry = createProductionBettingMappingRegistry();
+    const teamCombo = registry.resolve("nesine", "Karşılaşma Kombo Bahisleri", "AEK Athens 1+Gol, 5+Korner");
+    expect(teamCombo).toMatchObject({
+      status: "matched", marketId: "match-combo", selectionId: "combo",
+      comboConditions: [
+        { metric: "goals", scope: "team", teamName: "AEK Athens", threshold: 1 },
+        { metric: "corners", scope: "match", threshold: 5 },
+      ],
+    });
+    const threeLegCombo = registry.resolve("nesine", "Karşılaşma Kombo Bahisleri", "4+Gol, 7+Korner, 12+Şut");
+    expect(threeLegCombo).toMatchObject({
+      status: "matched", marketId: "match-combo",
+      comboConditions: [{ metric: "goals" }, { metric: "corners" }, { metric: "shots" }],
+    });
+    const mixedStats = registry.resolve("nesine", "Karşılaşma Kombo Bahisleri", "3+Kale Vuruşu, 18+Taç, 28+Faul");
+    expect(mixedStats).toMatchObject({
+      status: "matched", marketId: "match-combo",
+      comboConditions: [{ metric: "goal_kicks" }, { metric: "throw_ins" }, { metric: "fouls" }],
+    });
+    expect(registry.resolve("nesine", "Karşılaşma Kombo Bahisleri", "4+Gol, 7+Bilinmeyen"))
+      .toMatchObject({ status: "unknown" });
+  });
+
 });
