@@ -5,7 +5,7 @@ const available = {
   event_id: 223510,
   status: "finished",
   available: { stats: true, shotmap: true },
-  stat_keys: ["corners", "total_shots", "shots_on_target", "fouls", "yellow_cards", "red_cards", "offsides", "goal_kicks"],
+  stat_keys: ["corners", "total_shots", "shots_on_target", "fouls", "yellow_cards", "red_cards", "offsides", "goal_kicks", "hit_woodwork"],
   odds_markets: ["1x2"]
 };
 
@@ -34,6 +34,9 @@ describe("BSD per-match statistic availability", () => {
     });
     expect(checkBsdStatAvailability(available, 223510, "goal_kicks")).toEqual({
       status: "available", statKey: "goal_kicks"
+    });
+    expect(checkBsdStatAvailability(available, 223510, "woodwork")).toEqual({
+      status: "available", statKey: "hit_woodwork"
     });
   });
 
