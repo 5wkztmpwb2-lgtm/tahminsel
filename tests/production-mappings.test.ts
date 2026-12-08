@@ -252,8 +252,9 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine", "Uzt. 1,5 Gol Alt/Üst", "Alt", 1.5)).toMatchObject({status:"matched",marketId:"extra-time-goals-over-under",selectionId:"under",line:1.5});
     expect(registry.resolve("nesine", "Uzt. 1,5 Gol Alt/Üst", "Üst", 1.5)).toMatchObject({status:"matched",marketId:"extra-time-goals-over-under",selectionId:"over",line:1.5});
     expect(registry.resolve("nesine", "2.Yarı 1,5 Gol Alt/Üst", "Üst", 1.75)).toMatchObject({status:"unknown"});
-    expect(registry.resolve("nesine", "2. Yarı 3,5 Alt/Üst", "Üst", 3.5)).toMatchObject({status:"matched",marketId:"second-half-goals-over-under",selectionId:"over",line:3.5});
-    expect(registry.resolve("nesine", "2. Yarı 3,5 Alt/Üst", "Üst")).toMatchObject({status:"unknown"});
+    expect(registry.resolve("nesine", "2. Yarı {{handicap}} Alt/Üst", "Üst", 3.5)).toMatchObject({status:"matched",marketId:"second-half-goals-over-under",selectionId:"over",line:3.5});
+    expect(registry.resolve("nesine", "2. Yarı {{handicap}} Alt/Üst", "Üst", 1.75)).toMatchObject({status:"unknown"});
+    expect(registry.resolve("nesine", "2. Yarı {{handicap}} Alt/Üst", "Üst")).toMatchObject({status:"unknown"});
   });
 
   it("requires exact integer goal ordinals for next-goal and goal-method markets", () => {
