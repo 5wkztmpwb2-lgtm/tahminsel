@@ -548,6 +548,37 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   // yes/no markets. The public bulletin labels the outcomes Evet/Hayır and
   // the feed order follows the same affirmative/negative ordering as its
   // other binary football markets (e.g. KG Var/Yok).
+  // Live Nesine player selections are source-listed names; thresholds remain separate numeric values.
+  nesineMapping("Oyuncu Gol Atar", "{{player}}", "player-to-score", "player"),
+  nesineMapping("Oyuncu İlk Golü Atar", "{{player}}", "player-first-goalscorer", "player"),
+  nesineMapping("Oyuncu Asist Yapar (Uzt. Dahil)", "{{player}} {{threshold}}+", "player-to-assist", "player"),
+  nesineMapping("Oyuncu Faul Yapar (Uzt. Dahil)", "{{player}} {{threshold}}+", "player-fouls-committed", "player"),
+  nesineMapping("Oyuncu Faul Alır (Uzt. Dahil)", "{{player}} {{threshold}}+", "player-fouls-won", "player"),
+  nesineMapping("Oyuncu Ofsayta Düşer (Uzt. Dahil)", "{{player}} {{threshold}}+", "player-offside", "player"),
+  nesineMapping("Oyuncu Kaleyi Bulan Şut Çeker (Uzt. Dahil)", "{{player}} {{threshold}}+", "player-shots-on-target", "player"),
+  nesineMapping("Oyuncu Şut Çeker (Uzt. Dahil)", "{{player}} {{threshold}}+", "player-shots", "player"),
+  nesineMapping("Oyuncu Top Çalar (Uzt. Dahil)", "{{player}} {{threshold}}+", "player-tackles", "player"),
+  nesineMapping("Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)", "{{player}} {{threshold}}+", "player-goalkeeper-saves", "player"),
+
+  // Team names and thresholds are taken verbatim from the live bulletin selection.
+  nesineMapping("Takım Faul", "{{team}} {{threshold}}+", "team-fouls", "at-least"),
+  nesineMapping("Takım İsabetli Şut", "{{team}} {{threshold}}+", "team-shots-on-target", "at-least"),
+  nesineMapping("Takım Ofsayt", "{{team}} {{threshold}}+", "team-offsides", "at-least"),
+  nesineMapping("Takım Şut", "{{team}} {{threshold}}+", "team-shots", "at-least"),
+  nesineMapping("Takım Taç Atışı", "{{team}} {{threshold}}+", "team-throw-ins", "at-least"),
+
+  // These provider market names carry the live line in the {{handicap}} token.
+  nesineMapping("Ev Sahibi {{handicap}} Korner Alt/Üst", "Alt", "home-team-corners-over-under", "under"),
+  nesineMapping("Ev Sahibi {{handicap}} Korner Alt/Üst", "Üst", "home-team-corners-over-under", "over"),
+  nesineMapping("Deplasman {{handicap}} Korner Alt/Üst", "Alt", "away-team-corners-over-under", "under"),
+  nesineMapping("Deplasman {{handicap}} Korner Alt/Üst", "Üst", "away-team-corners-over-under", "over"),
+  nesineMapping("Ev Sahibi 1.Y {{handicap}} Gol Alt/Üst", "Alt", "home-team-first-half-goals-over-under", "under"),
+  nesineMapping("Ev Sahibi 1.Y {{handicap}} Gol Alt/Üst", "Üst", "home-team-first-half-goals-over-under", "over"),
+  nesineMapping("Deplasman 1.Y {{handicap}} Gol Alt/Üst", "Alt", "away-team-first-half-goals-over-under", "under"),
+  nesineMapping("Deplasman 1.Y {{handicap}} Gol Alt/Üst", "Üst", "away-team-first-half-goals-over-under", "over"),
+
+  // Exact score is a dynamic scoreline, not a fixed list of players or a fallback score.
+  nesineMapping("Maç Skoru", "{{score}}", "match-score", "score"),
 ];
 
 export function createProductionBettingMappingRegistry(): BettingMappingRegistry {
