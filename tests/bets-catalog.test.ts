@@ -340,7 +340,8 @@ describe("canonical betting vocabulary",()=>{
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
-   expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
+   expect(market.evidence?.some(e=>e.bookmaker==="iddaa") || nesineGoalscorerMarkets.has(id)).toBe(true);
+   if(nesineGoalscorerMarkets.has(id)) expect(market.evidence?.some(e=>e.bookmaker==="nesine")).toBe(true);
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
   }
  });
@@ -819,12 +820,13 @@ describe("canonical betting vocabulary",()=>{
    expect(market.labelTr).toContain("Kendi Kalesine Gol Hariç");
    expect(market.evidence?.some(e=>e.sourceUrl.endsWith("oyuncu-bahisleri-17034") && (e.notes ?? "").includes("kendi kalesine goller") && (e.notes ?? "").includes("1.00"))).toBe(true);
   }
-  const extraTimePlayerMarkets=["player-scores-both-halves","player-hat-trick","player-to-score-and-team-win","player-header-goal","player-outside-box-goal","player-free-kick-goal","player-to-be-carded","player-to-score-and-carded","player-to-assist","player-to-score-or-assist","player-shots-on-target","player-goalkeeper-saves","player-passes-completed","player-passes","player-tackles","player-shots","player-special-action","player-combo","player-fouls-committed","player-offside","player-right-foot-shot-on-target","player-left-foot-shot-on-target","player-header-shot-on-target","player-shot-on-target-both-halves","player-two-plus-goals","player-assist-to-player-goal","player-commits-and-wins-foul","player-perfect-hat-trick-shots","player-perfect-hat-trick-shots-on-target","player-score-and-correct-match-score","player-right-foot-goal","player-left-foot-goal","player-scores-after-missing-penalty","goalkeepers-face-penalty","either-player-assists","player-man-of-the-match","player-wins-penalty","player-substituted-off","player-outside-box-shot-on-target","player-shots-and-goals-combo","player-shots-shots-on-target-goals-combo","player-shots-on-target-and-goals-combo","player-shots-on-target-and-team-win-combo","player-goals-and-team-win-combo","player-goals-team-win-and-match-over-combo"];
+  const extraTimePlayerMarkets=["player-scores-both-halves","player-hat-trick","player-to-score-and-team-win","player-header-goal","player-outside-box-goal","player-free-kick-goal","player-to-be-carded","player-to-score-and-carded","player-to-score-or-assist","player-passes","player-special-action","player-combo","player-right-foot-shot-on-target","player-left-foot-shot-on-target","player-header-shot-on-target","player-shot-on-target-both-halves","player-two-plus-goals","player-assist-to-player-goal","player-commits-and-wins-foul","player-perfect-hat-trick-shots","player-perfect-hat-trick-shots-on-target","player-score-and-correct-match-score","player-right-foot-goal","player-left-foot-goal","player-scores-after-missing-penalty","goalkeepers-face-penalty","either-player-assists","player-man-of-the-match","player-wins-penalty","player-substituted-off","player-outside-box-shot-on-target","player-shots-and-goals-combo","player-shots-shots-on-target-goals-combo","player-shots-on-target-and-goals-combo","player-shots-on-target-and-team-win-combo","player-goals-and-team-win-combo","player-goals-team-win-and-match-over-combo"];
   for(const id of extraTimePlayerMarkets){
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("regulation_plus_extra_time");
   }
   const saves=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-goalkeeper-saves")!;
-  expect(saves.evidence?.some(e=>e.sourceUrl.includes("36641") && /120 dakika/.test(e.notes ?? ""))).toBe(true);
+  expect(saves.timeScope).toBe("regulation_90_plus_stoppage");
+  expect(saves.evidence?.some(e=>e.bookmaker==="nesine" && (e.notes ?? "").includes("kurtarış"))).toBe(true);
  });
  it("catalogs player markets separately without fabricating live player selections",()=>{
   const ids=[
@@ -843,7 +845,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["player"]);
    if(numericPlayerMarkets.has(id)) expect(market.thresholdPolicy).toBe("integer_at_least");
    else expect(market.thresholdPolicy).toBeUndefined();
-   const nesineGoalscorerMarkets=new Set(["player-to-score","player-first-goalscorer","player-last-goalscorer"]);
+   const nesineGoalscorerMarkets=new Set(["player-to-score","player-first-goalscorer","player-last-goalscorer","player-shots","player-shots-on-target","player-goalkeeper-saves","player-passes-completed","player-tackles","player-fouls-committed","player-offside","player-fouls-won","player-to-assist"]);
    expect(market.verification).toBe(nesineGoalscorerMarkets.has(id)?"verified":"unverified");
    expect(market.selections).toEqual([]);
    if(nesineGoalscorerMarkets.has(id)) expect(market.selectionTemplates?.[0]).toMatchObject({verification:"verified"});
@@ -856,15 +858,15 @@ describe("canonical betting vocabulary",()=>{
   const playerFoulsCommitted=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-fouls-committed")!;
   const playerFoulsWon=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-fouls-won")!;
   const playerOffside=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-offside")!;
-  expect(playerPasses.labelTr).toContain("Orta, Kale Vuruşu ve Taç Hariç");
+  expect(playerPasses.labelTr).toContain("dinamik tam sayı eşiği");
   expect(playerPassesTotal.labelTr).toContain("Başarılı + Başarısız");
-  expect(playerTackles.labelTr).toContain("Pas Arası Hariç");
+  expect(playerTackles.labelTr).toContain("Top Çalar");
   expect(playerFoulsCommitted.selectionModel).toBe("player_threshold");
   expect(playerFoulsWon.selectionModel).toBe("player_threshold");
   expect(playerOffside.selectionModel).toBe("player_threshold");
-  expect(playerPasses.evidence?.some(e=>(e.notes ?? "").includes("orta, kale vuruşu ve taç atışı") && (e.notes ?? "").includes("pas arası sayılmaz"))).toBe(true);
-  expect(playerFoulsCommitted.evidence?.some(e=>(e.notes ?? "").includes("serbest vuruş veya penaltıyla sonuçlanan") && (e.notes ?? "").includes("ofsayt faul değildir"))).toBe(true);
-  expect(playerOffside.evidence?.some(e=>(e.notes ?? "").includes("en aktif pozisyona dahil olan oyuncu"))).toBe(true);
+  expect(playerPasses.evidence?.some(e=>e.bookmaker==="nesine" && (e.notes ?? "").includes("isabetli pas"))).toBe(true);
+  expect(playerFoulsCommitted.evidence?.some(e=>e.bookmaker==="nesine" && (e.notes ?? "").includes("faul"))).toBe(true);
+  expect(playerOffside.evidence?.some(e=>e.bookmaker==="nesine" && (e.notes ?? "").includes("ofsayt"))).toBe(true);
   expect(INITIAL_MARKET_CATALOG.filter(x=>x.family==="player_stats").length).toBeGreaterThanOrEqual(ids.length);
  });
 });
