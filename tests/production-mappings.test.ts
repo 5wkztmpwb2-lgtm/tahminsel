@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(379);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(394);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -36,6 +36,36 @@ describe("production bookmaker mapping registry", () => {
     const registry = createProductionBettingMappingRegistry();
     expect(registry.resolve("nesine", "Oyuncu Gol Atar", "Erling Haaland"))
       .toMatchObject({ status: "matched", marketId: "player-to-score", selectionId: "player" });
+    expect(registry.resolve("nesine", "Oyuncu 2+ Gol Atar (Uzt. Dahil)", "Aleksey Batrakov"))
+      .toMatchObject({ status: "matched", marketId: "player-two-plus-goals", selectionId: "player", participantName: "Aleksey Batrakov", threshold: 2 });
+    expect(registry.resolve("nesine", "Oyuncu Asist Yapar Çifte Şans (Uzt. Dahil)", "Anthony Gordon veya Raphinha"))
+      .toMatchObject({ status: "matched", marketId: "either-player-assists", selectionId: "player", participantName: "Anthony Gordon veya Raphinha" });
+    expect(registry.resolve("nesine", "Oyuncu Ceza Sahası Dışından Gol Atar (Uzt. Dahil)", "Aleksey Batrakov"))
+      .toMatchObject({ status: "matched", marketId: "player-outside-box-goal", selectionId: "player", participantName: "Aleksey Batrakov" });
+    expect(registry.resolve("nesine", "Oyuncu Frikikten Gol Atar (Uzt. Dahil)", "Arda Güler"))
+      .toMatchObject({ status: "matched", marketId: "player-free-kick-goal", selectionId: "player", participantName: "Arda Güler" });
+    expect(registry.resolve("nesine", "Oyuncu Gol Atar Çifte Şans (Uzt. Dahil)", "Erling Haaland veya Raphinha"))
+      .toMatchObject({ status: "matched", marketId: "either-player-scores", selectionId: "player", participantName: "Erling Haaland veya Raphinha" });
+    expect(registry.resolve("nesine", "Oyuncu Gol Atar ve Asist Yapar (Uzt. Dahil)", "Michael Olise"))
+      .toMatchObject({ status: "matched", marketId: "player-combo", selectionId: "player", participantName: "Michael Olise" });
+    expect(registry.resolve("nesine", "Oyuncu Gol Atar ve Takımı Kazanır (Uzt. Dahil)", "Erling Haaland"))
+      .toMatchObject({ status: "matched", marketId: "player-to-score-and-team-win", selectionId: "player", participantName: "Erling Haaland" });
+    expect(registry.resolve("nesine", "Oyuncu Gol Atar veya Asist Yapar (Uzt. Dahil)", "Achraf Hakimi"))
+      .toMatchObject({ status: "matched", marketId: "player-to-score-or-assist", selectionId: "player", participantName: "Achraf Hakimi" });
+    expect(registry.resolve("nesine", "Oyuncu Gol Atar veya Kart Görür (Uzt. Dahil)", "Anthony Gordon"))
+      .toMatchObject({ status: "matched", marketId: "player-to-score-or-carded", selectionId: "player", participantName: "Anthony Gordon" });
+    expect(registry.resolve("nesine", "Oyuncu Hat-trick Yapar (Uzt. Dahil)", "Arda Güler"))
+      .toMatchObject({ status: "matched", marketId: "player-hat-trick", selectionId: "player", participantName: "Arda Güler" });
+    expect(registry.resolve("nesine", "Oyuncu Her İki Yarıda da Gol Atar (Uzt. Dahil)", "Arda Güler"))
+      .toMatchObject({ status: "matched", marketId: "player-scores-both-halves", selectionId: "player", participantName: "Arda Güler" });
+    expect(registry.resolve("nesine", "Oyuncu Kafa ile Gol Atar (Uzt. Dahil)", "Abdulkerim Bardakcı"))
+      .toMatchObject({ status: "matched", marketId: "player-header-goal", selectionId: "player", participantName: "Abdulkerim Bardakcı" });
+    expect(registry.resolve("nesine", "Oyuncu Kart Görür (Uzt. Dahil)", "Akgun, Yunus 1+"))
+      .toMatchObject({ status: "matched", marketId: "player-to-be-carded", selectionId: "player", participantName: "Akgun, Yunus", threshold: 1 });
+    expect(registry.resolve("nesine", "Oyuncu Kart Görür Çifte Şans (Uzt. Dahil)", "Anthony Gordon veya Enzo Fernandez"))
+      .toMatchObject({ status: "matched", marketId: "either-player-carded", selectionId: "player", participantName: "Anthony Gordon veya Enzo Fernandez" });
+    expect(registry.resolve("nesine", "Oyuncu Kırmızı Kart Görür (Uzt. Dahil)", "Antonio Rüdiger"))
+      .toMatchObject({ status: "matched", marketId: "player-to-be-sent-off", selectionId: "player", participantName: "Antonio Rüdiger" });
     expect(registry.resolve("nesine", "Oyuncu Asist Yapar (Uzt. Dahil)", "Adeyemi, Karim 2+"))
       .toMatchObject({ status: "matched", marketId: "player-to-assist", selectionId: "player", threshold: 2 });
     expect(registry.resolve("nesine", "Oyuncu Asist Yapar (Uzt. Dahil)", "Adeyemi, Karim 1.5+").status).toBe("unknown");
