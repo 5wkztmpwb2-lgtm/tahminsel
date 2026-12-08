@@ -54,11 +54,11 @@ describe("BettingMappingRegistry market and selection evidence gates", () => {
     });
   });
 
-  it("allows a verified outcome inside a conflicted market", () => {
+  it("blocks every outcome when the canonical market is conflicted", () => {
     const conflicted = market({ verification: "conflicted" });
     const result = new BettingMappingRegistry([mapping], [conflicted])
       .resolve("iddaa", "Maç Sonucu", "1");
-    expect(result).toMatchObject({ status: "matched", marketId: "match-result", selectionId: "1" });
+    expect(result).toMatchObject({ status: "unknown", marketId: "match-result", selectionId: "1" });
   });
 
   it("rejects the conflicted outcome while keeping verified outcomes usable", () => {
