@@ -26,6 +26,18 @@ export const BSD_STAT_MAPPINGS: readonly StatProviderMapping[] = [
   },
   {
     providerId: "sports_bzzoiro",
+    metric: "goal_kicks",
+    definitionId: "bsd-goal-kicks-count-v2",
+    authority: "secondary",
+    verification: "verified",
+    fields: {
+      firstHalf: ["stats.first_half.home.goal_kicks", "stats.first_half.away.goal_kicks"],
+      fullTime: ["stats.home.goal_kicks", "stats.away.goal_kicks"]
+    },
+    evidence: bsdEvidence
+  },
+  {
+    providerId: "sports_bzzoiro",
     metric: "shots",
     definitionId: "bsd-total-shots-count-v2",
     authority: "secondary",
