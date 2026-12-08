@@ -32,6 +32,27 @@ const teamPossessionEvidence = teamStatisticsEvidence("809","Official MarketType
 const teamInterceptionsEvidence = teamStatisticsEvidence("874","Official MarketTypeInfo(874) defines each team's minimum interceptions or the match total interceptions; 90-minute regulation only, extra time excluded. OutcomeGroups[1][874] title is Takım Pas Arası.");
 const teamDribblesEvidence = teamStatisticsEvidence("888","Official MarketTypeInfo(888) defines the team and match-total successful dribbles market. OutcomeGroups[1][888] title is Takım Başarılı Dripling.");
 const teamAerialDuelsEvidence = teamStatisticsEvidence("889","Official MarketTypeInfo(889) defines the team and match-total won aerial duels market. OutcomeGroups[1][889] title is Takım Kazanılan Hava Topu Mücadelesi.");
+const whichTeamScoresEvidence = [{
+  bookmaker:"nesine" as const,
+  sourceUrl:nesineMarketDictionaryUrl,
+  checkedAt,
+  sourceVersion:"Official CCAll.min.js OutcomeGroups[1][41]",
+  notes:"Official Gol Atacak Takım outcomes are exact: 1=Yalnız 1, 2=Yalnız 2, 3=Her İkisi, 4=Hiçbiri.",
+}];
+const extraTimeOccursEvidence = [{
+  bookmaker:"nesine" as const,
+  sourceUrl:nesineMarketDictionaryUrl,
+  checkedAt,
+  sourceVersion:"Official CCAll.min.js OutcomeGroups[1][203,226,227]",
+  notes:"Official Uzatma Oynanır outcomes are 1=Evet and 2=Hayır. MarketTypeInfo(227) describes a tied match going to extra time; this is distinct from in-match penalties.",
+}];
+const penaltyShootoutEvidence = [{
+  bookmaker:"nesine" as const,
+  sourceUrl:nesineMarketDictionaryUrl,
+  checkedAt,
+  sourceVersion:"Official CCAll.min.js OutcomeGroups[1][274]",
+  notes:"Official Penaltılara Gider outcomes are 1=Evet and 2=Hayır; this is a penalty shootout, not whether an in-match penalty is awarded.",
+}];
 
 const goalTimeSelections = [
   ["1-10", "1-10"],
@@ -47,6 +68,43 @@ const goalTimeSelections = [
 ] as const;
 
 export const NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS: readonly SourceMarketLabel[] = [
+  ...([
+    ["Yalnız 1","home-only"],
+    ["Yalnız 2","away-only"],
+    ["Her İkisi","both"],
+    ["Hiçbiri","none"],
+  ] as const).map(([rawSelectionName,selectionId])=>({
+    bookmaker:"nesine" as const,
+    rawMarketName:"Gol Atacak Takım",
+    rawSelectionName,
+    marketId:"which-team-scores",
+    selectionId,
+    verification:"verified" as const,
+    evidence:whichTeamScoresEvidence,
+  })),
+  ...([
+    ["Evet","yes"],
+    ["Hayır","no"],
+  ] as const).flatMap(([rawSelectionName,selectionId])=>[
+    {
+      bookmaker:"nesine" as const,
+      rawMarketName:"Uzatma Oynanır",
+      rawSelectionName,
+      marketId:"extra-time-occurs",
+      selectionId,
+      verification:"verified" as const,
+      evidence:extraTimeOccursEvidence,
+    },
+    {
+      bookmaker:"nesine" as const,
+      rawMarketName:"Penaltılara Gider",
+      rawSelectionName,
+      marketId:"penalty-shootout-occurs",
+      selectionId,
+      verification:"verified" as const,
+      evidence:penaltyShootoutEvidence,
+    },
+  ]),
   ...goalTimeSelections.map(([selectionId, rawSelectionName]) => ({
     bookmaker: "nesine" as const,
     rawMarketName: "Gol Hangi Aralıkta Olur?",
