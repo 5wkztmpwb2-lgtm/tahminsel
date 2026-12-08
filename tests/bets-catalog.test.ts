@@ -57,6 +57,14 @@ describe("canonical betting vocabulary",()=>{
  });
 
 
+ it("does not expose duplicate canonical entries for qualification and home/away first-half goals",()=>{
+  for(const label of ["Hangi Takım Tur Atlar","Ev Sahibi İlk Yarı Gol Alt/Üst","Deplasman İlk Yarı Gol Alt/Üst"]){
+   expect(INITIAL_MARKET_CATALOG.filter(market=>market.labelTr===label)).toHaveLength(1);
+  }
+  expect(INITIAL_MARKET_CATALOG.some(market=>market.id==="team-to-qualify")).toBe(true);
+  expect(INITIAL_MARKET_CATALOG.some(market=>market.id==="home-team-first-half-goals-over-under")).toBe(true);
+  expect(INITIAL_MARKET_CATALOG.some(market=>market.id==="away-team-first-half-goals-over-under")).toBe(true);
+ });
  it("models both-halves goal markets with separate bulletin lines and explicit meanings",()=>{
   const over=INITIAL_MARKET_CATALOG.find(x=>x.id==="both-halves-over")!;
   const under=INITIAL_MARKET_CATALOG.find(x=>x.id==="both-halves-under")!;
