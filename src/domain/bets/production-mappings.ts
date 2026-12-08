@@ -482,8 +482,6 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   // Exact 2026-12-08 bulletin labels. The official feed uses compact BultenValue
   // selections (1/X/2, 1-X/1-2/X-2, Alt/Üst), not the longer coupon labels
   // used by the earlier capture. Keep these as exact aliases only.
-  nesineMapping("Maç Sonucu", "1", "match-result", "1"),
-  nesineMapping("Maç Sonucu", "X", "match-result", "X"),
   nesineMapping("Maç Sonucu", "2", "match-result", "2"),
   nesineMapping("Çifte Şans", "1-X", "double-chance", "1x"),
   nesineMapping("Çifte Şans", "1-2", "double-chance", "12"),
@@ -526,14 +524,6 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
     nesineMapping(`Ev Sahibi ${line.toLocaleString("tr-TR")} Gol Alt/Üst`, "Üst", "home-team-total-goals-over-under", "over", line),
     nesineMapping(`Deplasman ${line.toLocaleString("tr-TR")} Gol Alt/Üst`, "Alt", "away-team-total-goals-over-under", "under", line),
     nesineMapping(`Deplasman ${line.toLocaleString("tr-TR")} Gol Alt/Üst`, "Üst", "away-team-total-goals-over-under", "over", line),
-  ]),
-  ...([6.5, 12.5] as const).flatMap(line => [
-    nesineMapping("Korner Alt/Üst", "Alt", "total-corners-over-under", "under", line),
-    nesineMapping("Korner Alt/Üst", "Üst", "total-corners-over-under", "over", line),
-  ]),
-  ...([3.5, 4.5, 5.5, 6.5] as const).flatMap(line => [
-    nesineMapping("1. Yarı Korner Alt/Üst", "Alt", "first-half-corners-over-under", "under", line),
-    nesineMapping("1. Yarı Korner Alt/Üst", "Üst", "first-half-corners-over-under", "over", line),
   ]),
   ...([3.5] as const).flatMap(line => [
     nesineMapping("Maç Sonucu ve Alt/Üst", "MS1 & Alt", "match-result-and-total-goals", "1-under", line),
