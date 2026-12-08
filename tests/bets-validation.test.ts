@@ -18,6 +18,7 @@ describe("production mapping gate", () => {
   });
   it("blocks unverified mappings", () => {
     expect(validateProductionMapping({ ...mapping, verification: "unverified" }, catalog).ready).toBe(false);
+    expect(validateProductionMapping(mapping, catalog.map(item => ({ ...item, verification: "conflicted" }))).ready).toBe(false);
   });
   it("blocks missing canonical markets and selections", () => {
     expect(validateProductionMapping({ ...mapping, marketId: "missing" }, catalog).ready).toBe(false);
