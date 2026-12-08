@@ -335,16 +335,18 @@ describe("match statistics bot", () => {
       item.blockedReason === "market_not_supported_by_model")).toBe(true);
   });
 
-  it("routes all five card markets only to exact card metric, team pair and period evidence", () => {
+  it("routes Nesine card-points markets only to exact points, team pair and period evidence", () => {
     const selections = [
-      { marketId: "total-cards-over-under", selectionId: "over:3.5",
+      { marketId: "total-card-points-over-under", selectionId: "over:3.5",
         marketLabelTr: "Toplam kart", selectionLabelTr: "Üst 3.5", semanticVersion: "1", period: "match" as const },
-      { marketId: "first-half-total-cards-over-under", selectionId: "over:1.5",
+      { marketId: "first-half-total-card-points-over-under", selectionId: "over:1.5",
         marketLabelTr: "İlk yarı toplam kart", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "first_half" as const },
-      { marketId: "home-team-cards-over-under", selectionId: "over:1.5",
+      { marketId: "home-team-card-points-over-under", selectionId: "over:1.5",
         marketLabelTr: "Ev sahibi kart", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "match" as const },
-      { marketId: "away-team-cards-over-under", selectionId: "over:1.5",
-        marketLabelTr: "Deplasman kart", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "match" as const },
+      { marketId: "away-team-card-points-over-under", selectionId: "over:1.5",
+        marketLabelTr: "Deplasman kart puanı", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "match" as const },
+      { marketId: "team-most-card-points", selectionId: "1",
+        marketLabelTr: "Hangi takım daha çok kart puanı alır?", selectionLabelTr: "Ev Sahibi", semanticVersion: "1", period: "match" as const },
       { marketId: "red-card-occurs", selectionId: "yes",
         marketLabelTr: "Kırmızı kart", selectionLabelTr: "Evet", semanticVersion: "1", period: "match" as const },
     ];
@@ -359,14 +361,14 @@ describe("match statistics bot", () => {
       sourceId: "official-stats", evidenceId, observedAt: "2026-12-04T10:00:00Z",
     });
     const observations = [
-      cardObservation("cards-ft-home", "past-ft", "h", "home", "iddaa_card_count", "iddaa_card_count_v1", "iddaa_card_points", "full_time", "cards-ft-home-evidence"),
-      cardObservation("cards-ft-away", "past-ft", "a", "away", "iddaa_card_count", "iddaa_card_count_v1", "iddaa_card_points", "full_time", "cards-ft-away-evidence"),
-      cardObservation("cards-h1-home", "past-h1", "h", "home", "iddaa_card_count", "iddaa_card_count_v1", "iddaa_card_points", "first_half", "cards-h1-home-evidence"),
-      cardObservation("cards-h1-away", "past-h1", "a", "away", "iddaa_card_count", "iddaa_card_count_v1", "iddaa_card_points", "first_half", "cards-h1-away-evidence"),
+      cardObservation("cards-ft-home", "past-ft", "h", "home", "nesine_card_points", "nesine_card_points_v1", "points", "full_time", "cards-ft-home-evidence"),
+      cardObservation("cards-ft-away", "past-ft", "a", "away", "nesine_card_points", "nesine_card_points_v1", "points", "full_time", "cards-ft-away-evidence"),
+      cardObservation("cards-h1-home", "past-h1", "h", "home", "nesine_card_points", "nesine_card_points_v1", "points", "first_half", "cards-h1-home-evidence"),
+      cardObservation("cards-h1-away", "past-h1", "a", "away", "nesine_card_points", "nesine_card_points_v1", "points", "first_half", "cards-h1-away-evidence"),
       cardObservation("red-ft-home", "past-red", "h", "home", "red_card_events", "red_card_events_v1", "events", "full_time", "red-ft-home-evidence"),
       cardObservation("red-ft-away", "past-red", "a", "away", "red_card_events", "red_card_events_v1", "events", "full_time", "red-ft-away-evidence"),
-      cardObservation("home-team-cards-history", "past-home-team-cards", "home", "away", "iddaa_card_count", "iddaa_card_count_v1", "iddaa_card_points", "full_time", "home-team-cards-history-evidence"),
-      cardObservation("away-team-cards-history", "past-away-team-cards", "away", "home", "iddaa_card_count", "iddaa_card_count_v1", "iddaa_card_points", "full_time", "away-team-cards-history-evidence"),
+      cardObservation("home-team-cards-history", "past-home-team-cards", "h", "home", "nesine_card_points", "nesine_card_points_v1", "points", "full_time", "home-team-cards-history-evidence"),
+      cardObservation("away-team-cards-history", "past-away-team-cards", "a", "away", "nesine_card_points", "nesine_card_points_v1", "points", "full_time", "away-team-cards-history-evidence"),
     ];
     const predict = vi.fn(({ observations: rows }: {
       selection: SharedExpertBotInput["selections"][number];
@@ -380,18 +382,19 @@ describe("match statistics bot", () => {
       generatedAt: "2026-12-04T12:00:00Z",
       model: { ...model, supportedMarketIds: selections.map(item => item.marketId), predict },
     });
-    expect(result.forecasts).toHaveLength(5);
+    expect(result.forecasts).toHaveLength(6);
     expect(result.forecasts.every(item => item.status === "priced")).toBe(true);
-    expect(predict).toHaveBeenCalledTimes(5);
+    expect(predict).toHaveBeenCalledTimes(6);
     const byMarket = new Map(predict.mock.calls.map(call => [
       call[0].selection.marketId, call[0].observations,
     ]));
-    expect(byMarket.get("total-cards-over-under")?.map(item => item.period)).toEqual(["full_time", "full_time"]);
-    expect(byMarket.get("first-half-total-cards-over-under")?.map(item => item.period)).toEqual(["first_half", "first_half"]);
-    expect(byMarket.get("home-team-cards-over-under")?.map(item => item.subjectId)).toEqual(["home"]);
-    expect(byMarket.get("away-team-cards-over-under")?.map(item => item.subjectId)).toEqual(["away"]);
+    expect(byMarket.get("total-card-points-over-under")?.map(item => item.period)).toEqual(["full_time", "full_time"]);
+    expect(byMarket.get("first-half-total-card-points-over-under")?.map(item => item.period)).toEqual(["first_half", "first_half"]);
+    expect(byMarket.get("home-team-card-points-over-under")?.map(item => item.subjectId)).toEqual(["h"]);
+    expect(byMarket.get("away-team-card-points-over-under")?.map(item => item.subjectId)).toEqual(["a"]);
+    expect(byMarket.get("team-most-card-points")?.map(item => item.subjectId)).toEqual(["h", "a"]);
     expect(byMarket.get("red-card-occurs")?.every(item => item.metric === "red_card_events")).toBe(true);
-    expect(byMarket.get("red-card-occurs")?.every(item => item.metric !== "iddaa_card_count")).toBe(true);
+    expect(byMarket.get("red-card-occurs")?.every(item => item.metric !== "nesine_card_points")).toBe(true);
   });
 
   it("never derives red-card forecasts from total-card aggregates", () => {
@@ -405,8 +408,8 @@ describe("match statistics bot", () => {
       ...base.observations[0]!,
       observationId: `total-card-${index}`, matchId: "past-cards",
       subjectId, teamSide: (index === 0 ? "home" : "away") as "home" | "away",
-      metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-      unit: "iddaa_card_points", evidenceId: `total-card-evidence-${index}`,
+      metric: "nesine_card_points", metricDefinitionId: "nesine_card_points_v1",
+      unit: "points", evidenceId: `total-card-evidence-${index}`,
     }));
     const predict = vi.fn();
     const result = runMatchStatisticsBot({ ...base, selections: [selection], observations }, {
@@ -419,7 +422,7 @@ describe("match statistics bot", () => {
 
   it("rejects incomplete card team pairs and wrong card periods", () => {
     const selection = {
-      marketId: "first-half-total-cards-over-under", selectionId: "over:1.5",
+      marketId: "first-half-total-card-points-over-under", selectionId: "over:1.5",
       marketLabelTr: "İlk yarı toplam kart", selectionLabelTr: "Üst 1.5",
       semanticVersion: "1", period: "first_half" as const,
     };
@@ -427,8 +430,8 @@ describe("match statistics bot", () => {
     const onlyHome = {
       ...base.observations[0]!, observationId: "only-home-card",
       matchId: "past-incomplete", subjectId: "h", teamSide: "home" as const,
-      metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-      unit: "iddaa_card_points", period: "first_half" as const,
+      metric: "nesine_card_points", metricDefinitionId: "nesine_card_points_v1",
+      unit: "points", period: "first_half" as const,
     };
     const wrongPeriodAway = {
       ...onlyHome, observationId: "wrong-period-away", subjectId: "a",
@@ -446,19 +449,19 @@ describe("match statistics bot", () => {
 
   it("rejects card evidence when canonical subject identity conflicts with teamSide", () => {
     const selection = {
-      marketId: "total-cards-over-under", selectionId: "over:3.5",
+      marketId: "total-card-points-over-under", selectionId: "over:3.5",
       marketLabelTr: "Toplam kart", selectionLabelTr: "Üst 3.5",
       semanticVersion: "1", period: "match" as const,
     };
     issueTestSelections([selection]);
     const rows = [
       { ...base.observations[0]!, observationId: "wrong-home-subject", matchId: "past-identity",
-        subjectId: "a", teamSide: "home" as const, metric: "iddaa_card_count",
-        metricDefinitionId: "iddaa_card_count_v1", unit: "iddaa_card_points",
+        subjectId: "a", teamSide: "home" as const, metric: "nesine_card_points",
+        metricDefinitionId: "nesine_card_points_v1", unit: "points",
         evidenceId: "wrong-home-evidence", observedAt: "2026-12-04T10:00:00Z" },
       { ...base.observations[0]!, observationId: "valid-away-subject", matchId: "past-identity",
-        subjectId: "a", teamSide: "away" as const, metric: "iddaa_card_count",
-        metricDefinitionId: "iddaa_card_count_v1", unit: "iddaa_card_points",
+        subjectId: "a", teamSide: "away" as const, metric: "nesine_card_points",
+        metricDefinitionId: "nesine_card_points_v1", unit: "points",
         evidenceId: "valid-away-evidence", observedAt: "2026-12-04T10:00:00Z" },
     ];
     const predict = vi.fn();
@@ -472,19 +475,19 @@ describe("match statistics bot", () => {
 
   it("requires paired card observations to share one source snapshot timestamp", () => {
     const selection = {
-      marketId: "total-cards-over-under", selectionId: "over:3.5",
+      marketId: "total-card-points-over-under", selectionId: "over:3.5",
       marketLabelTr: "Toplam kart", selectionLabelTr: "Üst 3.5",
       semanticVersion: "1", period: "match" as const,
     };
     issueTestSelections([selection]);
     const rows = [
       { ...base.observations[0]!, observationId: "snapshot-home", matchId: "past-snapshot",
-        subjectId: "h", teamSide: "home" as const, metric: "iddaa_card_count",
-        metricDefinitionId: "iddaa_card_count_v1", unit: "iddaa_card_points",
+        subjectId: "h", teamSide: "home" as const, metric: "nesine_card_points",
+        metricDefinitionId: "nesine_card_points_v1", unit: "points",
         evidenceId: "snapshot-home-evidence", observedAt: "2026-12-04T10:00:00Z" },
       { ...base.observations[0]!, observationId: "snapshot-away", matchId: "past-snapshot",
-        subjectId: "a", teamSide: "away" as const, metric: "iddaa_card_count",
-        metricDefinitionId: "iddaa_card_count_v1", unit: "iddaa_card_points",
+        subjectId: "a", teamSide: "away" as const, metric: "nesine_card_points",
+        metricDefinitionId: "nesine_card_points_v1", unit: "points",
         evidenceId: "snapshot-away-evidence", observedAt: "2026-12-04T10:01:00Z" },
     ];
     const predict = vi.fn();
