@@ -248,7 +248,7 @@ describe("canonical betting vocabulary",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="home-team-scores-both-halves")?.selections.map(x=>x.id)).toEqual(["yes","no"]);
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="away-team-scores-both-halves")?.selections.map(x=>x.id)).toEqual(["yes","no"]);
  });
- it("preserves four distinct first-half and second-half BTTS outcomes",()=>expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="both-halves-btts")?.selections.map(x=>x.id)).toEqual(["no-no","yes-no","yes-yes","no-yes"]));
+ it("preserves four distinct first-half and second-half BTTS outcomes",()=>expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="both-halves-btts")?.selections.map(x=>x.id)).toEqual(["yes-yes","yes-no","no-no","no-yes"]));
  it("verifies only markets backed by official operator sources",()=>{
   expect(HALF_TIME_FULL_TIME_MARKET.verification).toBe("verified");
   expect(HALF_TIME_FULL_TIME_MARKET.selections.every(x=>x.verification==="verified" && x.evidence.length>=2)).toBe(true);
@@ -279,7 +279,7 @@ describe("canonical betting vocabulary",()=>{
    expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"nesine","2-no")).toBe(false);
   expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"iddaa","1-yes")).toBe(false);
   expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"iddaa","2-no")).toBe(false);
-  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="both-halves-btts")?.selections.map(x=>x.id)).toEqual(["no-no","yes-no","yes-yes","no-yes"]);
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="both-halves-btts")?.selections.map(x=>x.id)).toEqual(["yes-yes","yes-no","no-no","no-yes"]);
  });
  it("scopes evidence to official sources and supports multiple bookmakers",()=>{
   const match=INITIAL_MARKET_CATALOG.find(x=>x.id==="match-result")!;
