@@ -84,9 +84,9 @@ describe("Nesine official UI reference mappings",()=>{
 
  it("maps all three exact Nesine -5 handicap outcomes from the live bulletin",()=>{
   const production=createProductionBettingMappingRegistry();
-  expect(production.resolve("nesine","Handikaplı Maç Sonucu","HMS 1",-5)).toMatchObject({status:"matched",marketId:"handicap-match-result",selectionId:"1",line:-5});
-  expect(production.resolve("nesine","Handikaplı Maç Sonucu","HMS X",-5)).toMatchObject({status:"matched",marketId:"handicap-match-result",selectionId:"X",line:-5});
-  expect(production.resolve("nesine","Handikaplı Maç Sonucu","HMS 2",-5)).toMatchObject({status:"matched",marketId:"handicap-match-result",selectionId:"2",line:-5});
+  expect(production.resolve("nesine","Handikaplı Maç Sonucu","1",-5)).toMatchObject({status:"matched",marketId:"handicap-match-result",selectionId:"1",line:-5});
+  expect(production.resolve("nesine","Handikaplı Maç Sonucu","X",-5)).toMatchObject({status:"matched",marketId:"handicap-match-result",selectionId:"X",line:-5});
+  expect(production.resolve("nesine","Handikaplı Maç Sonucu","2",-5)).toMatchObject({status:"matched",marketId:"handicap-match-result",selectionId:"2",line:-5});
  });
 
 });
