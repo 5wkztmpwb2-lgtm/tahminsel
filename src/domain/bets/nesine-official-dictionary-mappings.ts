@@ -29,6 +29,9 @@ const teamStatisticsEvidence = (marketTypeId:string,notes:string) => [{
 
 const teamTacklesEvidence = teamStatisticsEvidence("873","Official MarketTypeInfo(873) states that each team's minimum tackles or the match total tackles are predicted; 90-minute regulation only, extra time excluded. OutcomeGroups[1][873] title is Takım Top Çalma.");
 const teamPossessionEvidence = teamStatisticsEvidence("809","Official MarketTypeInfo(809) states that the market predicts which team will have at least the stated possession percentage. OutcomeGroups[1][809] title is Takım Topa Sahip Olma Yüzdesi.");
+const teamInterceptionsEvidence = teamStatisticsEvidence("874","Official MarketTypeInfo(874) defines each team's minimum interceptions or the match total interceptions; 90-minute regulation only, extra time excluded. OutcomeGroups[1][874] title is Takım Pas Arası.");
+const teamDribblesEvidence = teamStatisticsEvidence("888","Official MarketTypeInfo(888) defines the team and match-total successful dribbles market. OutcomeGroups[1][888] title is Takım Başarılı Dripling.");
+const teamAerialDuelsEvidence = teamStatisticsEvidence("889","Official MarketTypeInfo(889) defines the team and match-total won aerial duels market. OutcomeGroups[1][889] title is Takım Kazanılan Hava Topu Mücadelesi.");
 
 const goalTimeSelections = [
   ["1-10", "1-10"],
@@ -53,6 +56,60 @@ export const NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS: readonly SourceMarke
     verification: "verified" as const,
     evidence: goalTimeEvidence,
   })),
+  {
+    bookmaker:"nesine",
+    rawMarketName:"Takım Pas Arası",
+    rawSelectionName:"{{team}} {{threshold}}+",
+    marketId:"team-interceptions",
+    selectionId:"at-least",
+    verification:"verified",
+    evidence:teamInterceptionsEvidence,
+  },
+  {
+    bookmaker:"nesine",
+    rawMarketName:"Takım Pas Arası",
+    rawSelectionName:"Toplam {{threshold}}+",
+    marketId:"team-interceptions",
+    selectionId:"at-least",
+    verification:"verified",
+    evidence:teamInterceptionsEvidence,
+  },
+  {
+    bookmaker:"nesine",
+    rawMarketName:"Takım Başarılı Dripling",
+    rawSelectionName:"{{team}} {{threshold}}+",
+    marketId:"team-successful-dribbles",
+    selectionId:"at-least",
+    verification:"verified",
+    evidence:teamDribblesEvidence,
+  },
+  {
+    bookmaker:"nesine",
+    rawMarketName:"Takım Başarılı Dripling",
+    rawSelectionName:"Toplam {{threshold}}+",
+    marketId:"team-successful-dribbles",
+    selectionId:"at-least",
+    verification:"verified",
+    evidence:teamDribblesEvidence,
+  },
+  {
+    bookmaker:"nesine",
+    rawMarketName:"Takım Kazanılan Hava Topu Mücadelesi",
+    rawSelectionName:"{{team}} {{threshold}}+",
+    marketId:"team-aerial-duels-won",
+    selectionId:"at-least",
+    verification:"verified",
+    evidence:teamAerialDuelsEvidence,
+  },
+  {
+    bookmaker:"nesine",
+    rawMarketName:"Takım Kazanılan Hava Topu Mücadelesi",
+    rawSelectionName:"Toplam {{threshold}}+",
+    marketId:"team-aerial-duels-won",
+    selectionId:"at-least",
+    verification:"verified",
+    evidence:teamAerialDuelsEvidence,
+  },
   {
     bookmaker:"nesine",
     rawMarketName:"Takım Top Çalma",
