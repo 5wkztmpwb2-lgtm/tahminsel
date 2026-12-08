@@ -70,6 +70,7 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine", "Oyuncu Asist Yapar (Uzt. Dahil)", "Adeyemi, Karim 2+"))
       .toMatchObject({ status: "matched", marketId: "player-to-assist", selectionId: "player", threshold: 2 });
     expect(registry.resolve("nesine", "Oyuncu Asist Yapar (Uzt. Dahil)", "Adeyemi, Karim 1.5+").status).toBe("unknown");
+    expect(registry.resolve("nesine", "Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)", "Toplam 6+").status).toBe("unknown");
     expect(registry.resolve("nesine", "Takım Şut", "Aston Villa 14+"))
       .toMatchObject({ status: "matched", marketId: "team-shots", selectionId: "at-least", teamName: "Aston Villa", threshold: 14 });
     expect(registry.resolve("nesine", "Takım Şut", "Toplam 29+"))
