@@ -242,6 +242,24 @@ describe("whole canonical market catalog audit", () => {
     expect(validateProductionMapping({...candidate,line:0}, INITIAL_MARKET_CATALOG).ready).toBe(false);
   });
 
+  it("accepts positive integer goal ordinals for goal-method markets", () => {
+    const market = INITIAL_MARKET_CATALOG.find(item => item.id === "goal-method")!;
+    const nesineEvidence = market.evidence.filter(item => item.bookmaker === "nesine");
+    const candidate: SourceMarketLabel = {
+      bookmaker: "nesine",
+      rawMarketName: "{{handicap}}. Gol Nasıl Atılır?",
+      rawSelectionName: "Şut",
+      marketId: "goal-method",
+      selectionId: "shot",
+      line: 1,
+      verification: "verified",
+      evidence: nesineEvidence,
+    };
+    expect(validateProductionMapping(candidate, INITIAL_MARKET_CATALOG).ready).toBe(true);
+    expect(validateProductionMapping({...candidate,line:1.5}, INITIAL_MARKET_CATALOG).ready).toBe(false);
+    expect(validateProductionMapping({...candidate,line:0}, INITIAL_MARKET_CATALOG).ready).toBe(false);
+  });
+
   it("requires an explicit numeric threshold for every threshold-based market mapping", () => {
     const dynamic: CanonicalMarket = {
       id: "dynamic-shots", family: "shots", labelTr: "Takım şut eşiği", verification: "verified",
