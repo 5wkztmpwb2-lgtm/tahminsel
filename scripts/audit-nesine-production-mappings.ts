@@ -76,7 +76,10 @@ async function getJson(url: string): Promise<unknown> {
 }
 
 async function getText(url: string): Promise<string> {
-  const response = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(45_000) });
+  const response = await fetch(url, {
+    headers: { ...HEADERS, Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "User-Agent": "Mozilla/5.0 (compatible; TahminselMarketCatalogAudit/1.0)" },
+    signal: AbortSignal.timeout(45_000)
+  });
   if (!response.ok) throw new Error("Nesine catalog HTTP " + response.status + " for " + url);
   return response.text();
 }
@@ -112,14 +115,14 @@ function readJsString(source: string, key: string): string | null {
 }
 function parseOfficialOutcomeOptions(entry: string, key: string) {
   const at = entry.indexOf(key + ":[");
-  if (at < 0) return [] as Array<{ id: string; title: string | null }>;
+  if (at < 0) return [] as Array<{ id: string; title: string | null; couponTitle: string | null }>;
   const start = entry.indexOf("[", at);
   const array = extractBalanced(entry, start, "[", "]");
-  if (!array) return [] as Array<{ id: string; title: string | null }>;
-  const result: Array<{ id: string; title: string | null }> = [];
+  if (!array) return [] as Array<{ id: string; title: string | null; couponTitle: string | null }>;
+  const result: Array<{ id: string; title: string | null; couponTitle: string | null }> = [];
   for (const match of array.value.slice(1, -1).matchAll(/\{[^{}]*\}/g)) {
     const object = match[0], id = object.match(/\bid:([^,}]+)/)?.[1]?.trim().replace(/^["']|["']$/g, "");
-    if (id) result.push({ id, title: readJsString(object, "title") });
+    if (id) result.push({ id, title: readJsString(object, "title"), couponTitle: readJsString(object, "couponTitle") });
   }
   return result;
 }
@@ -134,7 +137,13 @@ function parseNesineOutcomeGroups(script: string) {
   const sportStart = root.value.indexOf("{", sportMarker + 2);
   const sport = extractBalanced(root.value, sportStart);
   if (!sport) throw new Error("Could not parse official Nesine football market catalog");
-  const result = new Map<string, { title: string | null; values: Array<{ id: string; title: string | null }> }>();
+  const result = new Map<string, {
+    title: string | null;
+    couponTitle: string | null;
+    bultenTitle: string | null;
+    values: Array<{ id: string; title: string | null; couponTitle: string | null }>;
+    bultenValues: Array<{ id: string; title: string | null; couponTitle: string | null }>;
+  }>();
   let cursor = 1;
   while (cursor < sport.value.length - 1) {
     while (cursor < sport.value.length && /[,\s]/.test(sport.value[cursor])) cursor++;
@@ -143,7 +152,13 @@ function parseNesineOutcomeGroups(script: string) {
     const id = keyMatch[1], entryStart = cursor + keyMatch[0].length - 1;
     const entry = extractBalanced(sport.value, entryStart);
     if (!entry) throw new Error("Could not parse official Nesine market " + id);
-    result.set(id, { title: readJsString(entry.value, "Title"), values: parseOfficialOutcomeOptions(entry.value, "Value") });
+    result.set(id, {
+      title: readJsString(entry.value, "Title"),
+      couponTitle: readJsString(entry.value, "CouponTitle"),
+      bultenTitle: readJsString(entry.value, "BultenTitle"),
+      values: parseOfficialOutcomeOptions(entry.value, "Value"),
+      bultenValues: parseOfficialOutcomeOptions(entry.value, "BultenValue"),
+    });
     cursor = entry.end;
   }
   if (result.size < 150) throw new Error("Official Nesine market catalog unexpectedly small: " + result.size);
@@ -185,7 +200,7 @@ for (const eventValue of events) {
     if (!marketValue || typeof marketValue !== "object") continue;
     const market = marketValue as Record<string, unknown>;
     const group = resolveMarketGroup(market, groups);
-    const rawMarketName = clean(market.MN) || groupTitle(group) || clean(officialOutcomeGroups.get(String(market.MTID))?.title);
+    const rawMarketName = clean(market.MN) || clean(officialOutcomeGroups.get(String(market.MTID))?.title) || groupTitle(group);
     if (!rawMarketName) continue;
 
     const lineValue = market.SOV;
@@ -224,8 +239,10 @@ for (const eventValue of events) {
     for (const selectionValue of selections) {
       if (!selectionValue || typeof selectionValue !== "object") continue;
       const selection = selectionValue as Record<string, unknown>;
-      const officialOutcome = officialOutcomeGroups.get(String(market.MTID))?.values.find(option => option.id === String(selection.N));
-      const rawSelectionName = clean(selection.ON ?? maskMap.get(String(selection.N))?.title ?? officialOutcome?.title ?? selection.N);
+      const officialMarket = officialOutcomeGroups.get(String(market.MTID));
+      const officialOutcome = officialMarket?.bultenValues.find(option => option.id === String(selection.N)) ??
+        officialMarket?.values.find(option => option.id === String(selection.N));
+      const rawSelectionName = clean(selection.ON ?? officialOutcome?.title ?? maskMap.get(String(selection.N))?.title ?? selection.N);
       if (!rawSelectionName) continue;
       if (rawMarketName === "Kart Puanı Alt/Üst" && blockedRawSelectionDiagnostics.length < 120) {
         blockedRawSelectionDiagnostics.push({
