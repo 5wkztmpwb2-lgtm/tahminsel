@@ -481,6 +481,30 @@ describe("canonical market settlement dispatcher", () => {
     })).toMatchObject({ status: "pending", reason: "No complete official corner feed" });
   });
 
+  it("settles bench red and yellow cards only from accepted official card events", () => {
+    const cards = {
+      status: "accepted" as const,
+      confidence: "single_official_source" as const,
+      sourceIds: ["official-card-events"],
+      events: [
+        { id: "bench-red", type: "direct_red" as const, period: "first_half" as const,
+          isPlayingParticipant: false, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+        { id: "player-yellow", type: "yellow" as const, period: "second_half" as const,
+          isPlayingParticipant: true, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+      ],
+    };
+    expect(settleCanonicalMarketSelection({
+      marketId: "bench-red-card-occurs", selectionId: "yes", cards,
+    })).toMatchObject({ status: "won", reason: "official_bench_card_event_evaluated" });
+    expect(settleCanonicalMarketSelection({
+      marketId: "bench-yellow-card-occurs", selectionId: "yes", cards,
+    })).toMatchObject({ status: "lost" });
+    expect(settleCanonicalMarketSelection({
+      marketId: "bench-yellow-card-occurs", selectionId: "yes",
+      cards: { status: "unknown", reason: "No complete official card feed" },
+    })).toMatchObject({ status: "pending", reason: "No complete official card feed" });
+  });
+
   it("settles comeback, any-half-draw, and both-teams-goals special propositions from official scores", () => {
     expect(settleCanonicalMarketSelection({
       marketId: "comeback-win", selectionId: "yes", matchId: "match-1",
