@@ -2,6 +2,7 @@ import {describe,expect,it} from "vitest";
 import {BettingMappingRegistry,INITIAL_MARKET_CATALOG} from "../src/domain/bets/index.js";
 import type {CanonicalMarket,SourceMarketLabel} from "../src/domain/bets/index.js";
 const ev={bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol",checkedAt:"2026-12-04T00:00:00Z"};
+const nesineEv={bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol",checkedAt:"2026-12-08T03:06:24.666Z"};
 const market:CanonicalMarket={id:"match-result",family:"match_result",labelTr:"Maç Sonucu",verification:"verified",evidence:[ev],selections:[{id:"1",labelTr:"Ev Sahibi",verification:"verified",evidence:[ev]}]};
 const row:SourceMarketLabel={bookmaker:"iddaa",rawMarketName:"Maç Sonucu",rawSelectionName:"1",marketId:"match-result",selectionId:"1",verification:"verified",evidence:[ev]};
 describe("exact bookmaker mapping registry",()=>{
@@ -129,10 +130,10 @@ describe("exact bookmaker mapping registry",()=>{
  it("matches a verified dynamic player-name template and rejects placeholder outcomes",()=>{
   const player:CanonicalMarket={
    id:"player-to-score",family:"player_stats",labelTr:"Oyuncu Gol Atar",verification:"verified",
-   evidence:[ev],selectionModel:"player_selection",selections:[],
-   selectionTemplates:[{id:"player",labelTr:"Kaynakta belirtilen oyuncu",verification:"verified",evidence:[ev]}]
+   evidence:[nesineEv],selectionModel:"player_selection",selections:[],
+   selectionTemplates:[{id:"player",labelTr:"Kaynakta belirtilen oyuncu",verification:"verified",evidence:[nesineEv]}]
   };
-  const row:SourceMarketLabel={bookmaker:"nesine",rawMarketName:"Oyuncu Gol Atar",rawSelectionName:"{{player}}",marketId:"player-to-score",selectionId:"player",verification:"verified",evidence:[{...ev,bookmaker:"nesine"}]};
+  const row:SourceMarketLabel={bookmaker:"nesine",rawMarketName:"Oyuncu Gol Atar",rawSelectionName:"{{player}}",marketId:"player-to-score",selectionId:"player",verification:"verified",evidence:[nesineEv]};
   const registry=new BettingMappingRegistry([row],[player]);
   expect(registry.resolve("nesine","Oyuncu Gol Atar","Erling Haaland")).toMatchObject({status:"matched",marketId:"player-to-score",selectionId:"player"});
   expect(registry.resolve("nesine","Oyuncu Gol Atar","-").status).toBe("unknown");
@@ -142,10 +143,10 @@ describe("exact bookmaker mapping registry",()=>{
  it("extracts a player and integer threshold from a live player threshold selection",()=>{
   const player:CanonicalMarket={
    id:"player-shots",family:"player_stats",labelTr:"Oyuncu Şut Çeker",verification:"verified",
-   evidence:[{...ev,bookmaker:"nesine"}],selectionModel:"player_threshold",thresholdPolicy:"integer_at_least",selections:[],
-   selectionTemplates:[{id:"player",labelTr:"Kaynakta belirtilen oyuncu",verification:"verified",evidence:[{...ev,bookmaker:"nesine"}]}]
+   evidence:[nesineEv],selectionModel:"player_threshold",thresholdPolicy:"integer_at_least",selections:[],
+   selectionTemplates:[{id:"player",labelTr:"Kaynakta belirtilen oyuncu",verification:"verified",evidence:[nesineEv]}]
   };
-  const row:SourceMarketLabel={bookmaker:"nesine",rawMarketName:"Oyuncu Şut Çeker (Uzt. Dahil)",rawSelectionName:"{{player}} {{threshold}}+",marketId:"player-shots",selectionId:"player",verification:"verified",evidence:[{...ev,bookmaker:"nesine"}]};
+  const row:SourceMarketLabel={bookmaker:"nesine",rawMarketName:"Oyuncu Şut Çeker (Uzt. Dahil)",rawSelectionName:"{{player}} {{threshold}}+",marketId:"player-shots",selectionId:"player",verification:"verified",evidence:[nesineEv]};
   const registry=new BettingMappingRegistry([row],[player]);
   expect(registry.resolve("nesine","Oyuncu Şut Çeker (Uzt. Dahil)","Karim Adeyemi 2+")).toMatchObject({status:"matched",marketId:"player-shots",selectionId:"player",threshold:2});
   expect(registry.resolve("nesine","Oyuncu Şut Çeker (Uzt. Dahil)","Karim Adeyemi 1.5+").status).toBe("unknown");
@@ -155,10 +156,10 @@ describe("exact bookmaker mapping registry",()=>{
  it("extracts team identity text and threshold from a live team threshold selection",()=>{
   const team:CanonicalMarket={
    id:"team-shots",family:"team_stats",labelTr:"Takım Şut",verification:"verified",
-   evidence:[{...ev,bookmaker:"nesine"}],selectionModel:"team_threshold",thresholdPolicy:"integer_at_least",selections:[],
-   selectionTemplates:[{id:"at-least",labelTr:"En az belirtilen eşik",verification:"verified",evidence:[{...ev,bookmaker:"nesine"}]}]
+   evidence:[nesineEv],selectionModel:"team_threshold",thresholdPolicy:"integer_at_least",selections:[],
+   selectionTemplates:[{id:"at-least",labelTr:"En az belirtilen eşik",verification:"verified",evidence:[nesineEv]}]
   };
-  const row:SourceMarketLabel={bookmaker:"nesine",rawMarketName:"Takım Şut",rawSelectionName:"{{team}} {{threshold}}+",marketId:"team-shots",selectionId:"at-least",verification:"verified",evidence:[{...ev,bookmaker:"nesine"}]};
+  const row:SourceMarketLabel={bookmaker:"nesine",rawMarketName:"Takım Şut",rawSelectionName:"{{team}} {{threshold}}+",marketId:"team-shots",selectionId:"at-least",verification:"verified",evidence:[nesineEv]};
   const registry=new BettingMappingRegistry([row],[team]);
   expect(registry.resolve("nesine","Takım Şut","Aston Villa 14+")).toMatchObject({status:"matched",marketId:"team-shots",selectionId:"at-least",threshold:14});
   expect(registry.resolve("nesine","Takım Şut","Aston Villa 14.5+").status).toBe("unknown");
