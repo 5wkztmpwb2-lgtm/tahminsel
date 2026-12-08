@@ -69,7 +69,14 @@ export class BettingMappingRegistry {
   }
   if(market.selectionModel===undefined && threshold!==undefined)return {status:"unknown",reason:"This market does not accept a dynamic numeric threshold"};
   if(mapping.line!==undefined && mapping.line!==line)return {status:"unknown",reason:"Source mapping line does not match the requested line"};
-  const resolvedMapping:SourceMarketLabel={...mapping,...(line!==undefined?{line}:{}),...(threshold!==undefined?{threshold}:{}),...(halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{})};
+  const resolvedMapping:SourceMarketLabel={
+   ...mapping,
+   ...(line!==undefined && market.selectionModel!=="both_halves_over_under"?{line}:{}),
+   ...(threshold!==undefined?{threshold}:{}),
+   ...(market.selectionModel==="both_halves_over_under"
+    ? {firstHalfLine:halfLines?.firstHalf ?? mapping.firstHalfLine ?? line,secondHalfLine:halfLines?.secondHalf ?? mapping.secondHalfLine ?? line}
+    : halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{})
+  };
   const gate=validateProductionMapping(resolvedMapping,this.catalog);
   if(!gate.ready)return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:gate.reason ?? "Mapping gate rejected row"};
   return {status:"matched",marketId:mapping.marketId,selectionId:mapping.selectionId,...(line!==undefined?{line}:{}),...(threshold!==undefined?{threshold}:{}),...(halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{})};
