@@ -108,7 +108,7 @@ function cardForecastEvidenceFailure(
   const rule = CARD_EVIDENCE_RULES[forecast.marketId];
   if (!rule) return null;
   const selection = input.selections.find(item =>
-    item.marketId === forecast.marketId && item.selectionId === forecast.selectionId,
+    meaningSelectionIdentityKey(item) === meaningSelectionIdentityKey(forecast),
   );
   if (!selection) return "card_selection_not_in_verified_input";
   const expectedPeriod = selection.period === "first_half" ? "first_half"
