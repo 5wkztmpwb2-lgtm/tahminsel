@@ -224,7 +224,8 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ status: "matched", marketId: "total-card-points-over-under", selectionId: "under", line: 1.5 });
     expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Üst", 3.5))
       .toMatchObject({ status: "matched", marketId: "total-card-points-over-under", selectionId: "over", line: 3.5 });
-    expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Alt", 4.5).status).toBe("unknown");
+    expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Alt", 4.5))
+      .toMatchObject({ status: "matched", marketId: "total-card-points-over-under", selectionId: "under", line: 4.5 });
     expect(registry.resolve("nesine", "1. Yarı Kart Puanı Alt/Üst", "Üst", 0.5))
       .toMatchObject({ status: "matched", marketId: "first-half-card-points-over-under", selectionId: "over", line: 0.5 });
     expect(registry.resolve("nesine", "Hangi Takım Daha Çok Kart Puanı Alır?", "Ev."))
@@ -426,7 +427,8 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Alt", 1.5)).toMatchObject({
       status: "matched", marketId: "total-card-points-over-under", selectionId: "under", line: 1.5,
     });
-    expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Üst", 6.5).status).toBe("unknown");
+    expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Üst", 6.5))
+      .toMatchObject({ status: "matched", marketId: "total-card-points-over-under", selectionId: "over", line: 6.5 });
     expect(registry.resolve("nesine", "Toplam Kart Sayısı Alt / Üst", "Alt", 2.5).status).toBe("unknown");
     expect(registry.resolve("nesine", "Toplam Kart Sayısı Alt / Üst", "Üst", 2.5).status).toBe("unknown");
     expect(registry.resolve("nesine", "En Çok Korner", "X")).toMatchObject({
