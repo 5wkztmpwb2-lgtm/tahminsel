@@ -57,7 +57,8 @@ it("limits event-time markets to regulation and stoppage while keeping intervals
  });
   it("gives every dynamic market reusable semantic templates without inventing static threshold options",()=>{
     const ids=["team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","team-shots","team-shots-on-target","first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","total-throw-ins","first-half-fouls-committed","total-fouls","first-half-team-possession","second-half-team-possession","team-possession"];
-    const verifiedNesine=new Set(["match-combo","total-card-points-over-under","first-half-card-points-over-under","team-most-card-points","team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-tackles","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","total-offsides-over-under","total-shots-over-under","total-shots-on-target-over-under","team-shots","team-shots-on-target","total-throw-ins","total-fouls","team-possession"]);
+    const verifiedNesine=new Set(["match-combo","total-card-points-over-under","first-half-card-points-over-under","team-most-card-points","team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-tackles","team-throw-ins","team-offsides","team-shots","team-shots-on-target","team-possession"]);
+    const verifiedIddaaOnly=new Set(["home-team-fouls","away-team-fouls","total-offsides-over-under","total-shots-over-under","total-shots-on-target-over-under","total-throw-ins","total-fouls"]);
     for(const id of ids){
       const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
       expect(market.selectionModel).toBeDefined();
@@ -66,6 +67,10 @@ it("limits event-time markets to regulation and stoppage while keeping intervals
       if(verifiedNesine.has(id)){
         expect(market.verification).toBe("verified");
         expect(market.selectionTemplates?.every(x=>x.verification==="verified" && x.evidence.some(e=>e.bookmaker==="nesine"))).toBe(true);
+      }else if(verifiedIddaaOnly.has(id)){
+        expect(market.verification).toBe("verified");
+        expect(market.selectionTemplates?.every(x=>x.verification==="verified" && x.evidence.some(e=>e.bookmaker==="iddaa"))).toBe(true);
+        expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(false);
       }else{
         expect(market.verification).toBe("unverified");
         expect(market.selectionTemplates?.every(x=>x.verification==="unverified" && x.evidence.length===0)).toBe(true);
@@ -320,6 +325,7 @@ it("keeps official completed-pass markets as at-least thresholds and half varian
    expect(market.selections.map(x=>x.id)).toEqual(["under","over"]);
    expect(market.selections.every(x=>x.verification==="verified" && x.evidence.some(e=>e.bookmaker==="iddaa"))).toBe(true);
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(false);
   }
  });
  it("keeps unverified conceded-in-both-halves combinations hidden without source selections",()=>{
@@ -427,12 +433,21 @@ it("keeps official completed-pass markets as at-least thresholds and half varian
   expect(market?.selections.every(x=>x.verification==="verified" && x.evidence.some(e=>e.bookmaker==="nesine" && e.sourceUrl.endsWith("Iddaa_Oyun_Kurallari.pdf")))).toBe(true);
  });
  it("defines only odd/even choices for official goal and corner odd-even markets",()=>{
-  const ids=["corner-odd-even","first-half-score-odd-even","total-goals-odd-even","second-half-goals-odd-even","home-team-goals-odd-even","away-team-goals-odd-even","first-half-corners-odd-even","second-half-corners-odd-even","home-team-corners-odd-even","away-team-corners-odd-even"];
-  for(const id of ids){
-   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
-   expect(market?.verification).toBe("verified");
-   expect(market?.selections.map(x=>x.id)).toEqual(["odd","even"]);
-   expect(market?.selections.every(x=>x.evidence.some(e=>e.bookmaker==="nesine"))).toBe(true);
+  const verifiedIds=["corner-odd-even","first-half-score-odd-even","total-goals-odd-even","first-half-corners-odd-even"];
+  for(const id of verifiedIds){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.verification).toBe("verified");
+   expect(market.selections.map(x=>x.id)).toEqual(["odd","even"]);
+   expect(market.selections.every(x=>x.evidence.some(e=>e.bookmaker==="nesine"))).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
+  }
+  const unverifiedIds=["second-half-goals-odd-even","home-team-goals-odd-even","away-team-goals-odd-even","second-half-corners-odd-even","home-team-corners-odd-even","away-team-corners-odd-even"];
+  for(const id of unverifiedIds){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.verification).toBe("unverified");
+   expect(market.selections.map(x=>x.id)).toEqual(["odd","even"]);
+   expect(market.selections.every(x=>x.verification==="unverified" && x.evidence.length===0)).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(false);
   }
  });
  it("uses one canonical first-half/second-half BTTS market across Nesine and iddaa",()=>{
@@ -634,7 +649,7 @@ const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
 
 
   it("attaches direct iddaa definitions to statistical markets without promoting unsupported lines",()=>{
-    const verifiedNesine=["total-card-points-over-under","first-half-card-points-over-under","team-most-card-points","team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","home-team-fouls","away-team-fouls","total-fouls","team-offsides","total-offsides-over-under","team-throw-ins","total-throw-ins","team-possession","team-tackles"];
+    const verifiedNesine=["total-card-points-over-under","first-half-card-points-over-under","team-most-card-points","team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-shots","team-shots-on-target","team-fouls","team-offsides","team-throw-ins","team-possession","team-tackles","total-goalkeeper-saves"];
     for(const id of verifiedNesine){
       const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
       expect(market.verification).toBe("verified");
@@ -723,7 +738,7 @@ it("blocks dynamic threshold markets that carry guessed static selections or omi
   expect(halfMarkets.every(m=>m.timeScope!==undefined)).toBe(true);
  });
  it("assigns regulation, live-remaining, extra-time and shootout scopes explicitly",()=>{
-  const regulation=["match-result","double-chance","both-teams-to-score","first-second-half-btts-combination","both-halves-over","both-halves-under","total-goals-over-under","total-goals-range","total-corners-over-under","total-corner-handicap","goal-method","corner-odd-even","total-goals-odd-even","home-team-win-to-nil","away-team-win-to-nil","match-result-and-total-goals","home-team-total-goals-over-under","away-team-total-goals-over-under","match-result-and-btts","most-goals-half","home-team-most-goals-half","away-team-most-goals-half","home-team-wins-both-halves","away-team-wins-both-halves","home-team-wins-a-half","away-team-wins-a-half","penalty-occurs","draw-no-bet","home-team-goals-odd-even","away-team-goals-odd-even","home-team-corners-odd-even","away-team-corners-odd-even","extra-time-occurs"];
+  const regulation=["match-result","double-chance","both-teams-to-score","first-second-half-btts-combination","both-halves-over","both-halves-under","total-goals-over-under","total-goals-range","total-corners-over-under","total-corner-handicap","goal-method","corner-odd-even","total-goals-odd-even","home-team-win-to-nil","away-team-win-to-nil","match-result-and-total-goals","home-team-total-goals-over-under","away-team-total-goals-over-under","match-result-and-btts","most-goals-half","home-team-most-goals-half","away-team-most-goals-half","home-team-wins-both-halves","away-team-wins-both-halves","home-team-wins-a-half","away-team-wins-a-half","penalty-occurs","draw-no-bet","home-team-goals-odd-even","away-team-goals-odd-even","extra-time-occurs"];
   for(const id of regulation)expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("regulation_90_plus_stoppage");
   for(const id of ["next-corner-team","remaining-match-result"])expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("remaining_match_only");
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="extra-time-result")?.timeScope).toBe("extra_time_only");
