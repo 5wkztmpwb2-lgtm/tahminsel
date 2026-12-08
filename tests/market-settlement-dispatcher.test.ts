@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { settleCanonicalMarketSelection } from "../src/domain/bets/market-settlement-dispatcher.js";
 import type { CardEventReconciliation } from "../src/domain/bets/card-event-reconciliation.js";
 import type { PlayerMarketSettlementInput } from "../src/domain/bets/player-market-settlement.js";
+import { parseNesineComboSelection } from "../src/domain/bets/nesine-combo-parser.js";
 
 const score = { halfTimeHome: 1, halfTimeAway: 0, fullTimeHome: 2, fullTimeAway: 1 };
 const scoreEvidence = {
@@ -392,6 +393,37 @@ describe("canonical market settlement dispatcher", () => {
         counts: { homeFirstHalf: 4, awayFirstHalf: 3, homeFullTime: 9, awayFullTime: 7 },
         sourceIds: ["official-goal-kick-feed"] },
     })).toMatchObject({ status: "pending", reason: "goal_kick_market_threshold_or_scope_mismatch" });
+  });
+
+  it("settles a parsed Nesine match-combo only from complete official metric evidence", () => {
+    const parsed = parseNesineComboSelection("AEK Athens 1+Gol, 5+Korner");
+    expect(parsed.status).toBe("parsed");
+    if (parsed.status !== "parsed") return;
+    const evidence = [
+      { sourceId: "official-goals", matchId: "match-1", authority: "official" as const,
+        completeness: "complete" as const, fetchedAt: "2026-12-08T20:00:00Z",
+        metric: "goals" as const, scope: "team" as const, teamSide: "home" as const,
+        definitionId: "team-regulation-goals-v1", unit: "count" as const, value: 2,
+        evidence: { sourceUrl: "https://official.example/goals", checkedAt: "2026-12-08T20:00:00Z",
+          sourceVersion: "official-v1", notes: "Official team goal count" } },
+      { sourceId: "official-corners", matchId: "match-1", authority: "official" as const,
+        completeness: "complete" as const, fetchedAt: "2026-12-08T20:00:00Z",
+        metric: "corners" as const, scope: "match" as const,
+        definitionId: "match-corners-v1", unit: "count" as const, value: 8,
+        evidence: { sourceUrl: "https://official.example/corners", checkedAt: "2026-12-08T20:00:00Z",
+          sourceVersion: "official-v1", notes: "Official match corner count" } },
+    ];
+    expect(settleCanonicalMarketSelection({
+      marketId: "match-combo", selectionId: "combo", matchId: "match-1",
+      homeTeamName: "AEK Athens", awayTeamName: "Panathinaikos",
+      comboConditions: parsed.conditions, comboEvidence: evidence,
+    })).toMatchObject({ status: "won", reason: "official_combo_conditions_evaluated" });
+  });
+
+  it("keeps Nesine combos pending without their parsed conditions or official evidence", () => {
+    expect(settleCanonicalMarketSelection({
+      marketId: "match-combo", selectionId: "combo", matchId: "match-1",
+    })).toMatchObject({ status: "pending", reason: "combo_conditions_match_identity_or_official_metric_evidence_missing" });
   });
 
 });
