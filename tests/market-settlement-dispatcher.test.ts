@@ -426,4 +426,59 @@ describe("canonical market settlement dispatcher", () => {
     })).toMatchObject({ status: "pending", reason: "combo_conditions_match_identity_or_official_metric_evidence_missing" });
   });
 
+  it("settles goal-in-time-window propositions from accepted official goal events", () => {
+    const goals = {
+      status: "accepted" as const,
+      confidence: "single_official_source" as const,
+      sourceIds: ["official-goals"],
+      events: [
+        { goalId: "g1", scoringSide: "home" as const, matchMinute: 5, period: "first_half" as const, sequence: 0 },
+        { goalId: "g2", scoringSide: "away" as const, matchMinute: 18, period: "first_half" as const, sequence: 1 },
+      ],
+    };
+    expect(settleCanonicalMarketSelection({
+      marketId: "goal-in-time-window", selectionId: "yes", matchId: "match-1",
+      timeWindow: { startMinute: 0, endMinute: 5 }, goals,
+    })).toMatchObject({ status: "won", observedValue: 1 });
+    expect(settleCanonicalMarketSelection({
+      marketId: "goal-in-time-window", selectionId: "yes", matchId: "match-1",
+      timeWindow: { startMinute: 0, endMinute: 4 }, goals,
+    })).toMatchObject({ status: "lost", observedValue: 0 });
+  });
+
+  it("settles corner-in-time-window propositions with the exact published count threshold", () => {
+    const cornerEvents = {
+      status: "accepted" as const,
+      confidence: "single_official_source" as const,
+      sourceIds: ["official-corners"],
+      events: [
+        { id: "c1", team: "home" as const, period: "first_half" as const, matchMinute: 5,
+          sequence: 0, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+        { id: "c2", team: "away" as const, period: "first_half" as const, matchMinute: 14,
+          sequence: 1, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+        { id: "c3", team: "home" as const, period: "second_half" as const, matchMinute: 65,
+          sequence: 2, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+      ],
+    };
+    expect(settleCanonicalMarketSelection({
+      marketId: "corner-in-time-window", selectionId: "yes", matchId: "match-1",
+      threshold: 2, timeWindow: { startMinute: 0, endMinute: 15 }, cornerEvents,
+    })).toMatchObject({ status: "won", observedValue: 2 });
+    expect(settleCanonicalMarketSelection({
+      marketId: "corner-in-time-window", selectionId: "yes", matchId: "match-1",
+      threshold: 3, timeWindow: { startMinute: 0, endMinute: 15 }, cornerEvents,
+    })).toMatchObject({ status: "lost", observedValue: 2 });
+  });
+
+  it("keeps time-window special markets pending when the interval or official events are missing", () => {
+    expect(settleCanonicalMarketSelection({
+      marketId: "goal-in-time-window", selectionId: "yes", matchId: "match-1",
+    })).toMatchObject({ status: "pending", reason: "published_time_window_missing_or_invalid" });
+    expect(settleCanonicalMarketSelection({
+      marketId: "corner-in-time-window", selectionId: "yes", matchId: "match-1",
+      timeWindow: { startMinute: 0, endMinute: 15 },
+      cornerEvents: { status: "unknown", reason: "No complete official corner feed" },
+    })).toMatchObject({ status: "pending", reason: "No complete official corner feed" });
+  });
+
 });
