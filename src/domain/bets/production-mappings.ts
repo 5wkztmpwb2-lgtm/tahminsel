@@ -77,6 +77,21 @@ function nesineMapping(
   };
 }
 
+function nesineBothHalvesMapping(
+  rawMarketName: string,
+  rawSelectionName: string,
+  marketId: string,
+  selectionId: string,
+  line: number,
+  extraEvidence: SourceMarketLabel["evidence"] = [],
+): SourceMarketLabel {
+  return {
+    ...nesineMapping(rawMarketName, rawSelectionName, marketId, selectionId, undefined, extraEvidence),
+    firstHalfLine: line,
+    secondHalfLine: line,
+  };
+}
+
 export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   // Match result
   nesineMapping("Maç Sonucu", "MS 1", "match-result", "1"),
@@ -105,10 +120,10 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Hayır", "both-halves-btts", "no-no", undefined, nesineOfficialBothHalvesBttsPageEvidence),
 
   // Both halves over/under: exact provider IDs are resolved by Nesine's official OutcomeGroups dictionary.
-  nesineMapping("İki Yarı da 1,5 Alt", "Evet", "both-halves-under", "yes", 1.5, nesineOfficialBothHalvesGoalsOutcomeEvidence),
-  nesineMapping("İki Yarı da 1,5 Alt", "Hayır", "both-halves-under", "no", 1.5, nesineOfficialBothHalvesGoalsOutcomeEvidence),
-  nesineMapping("İki Yarı da 1,5 Üst", "Evet", "both-halves-over", "yes", 1.5, nesineOfficialBothHalvesGoalsOutcomeEvidence),
-  nesineMapping("İki Yarı da 1,5 Üst", "Hayır", "both-halves-over", "no", 1.5, nesineOfficialBothHalvesGoalsOutcomeEvidence),
+  nesineBothHalvesMapping("İki Yarı da 1,5 Alt", "Evet", "both-halves-under", "yes", 1.5, nesineOfficialBothHalvesGoalsOutcomeEvidence),
+  nesineBothHalvesMapping("İki Yarı da 1,5 Alt", "Hayır", "both-halves-under", "no", 1.5, nesineOfficialBothHalvesGoalsOutcomeEvidence),
+  nesineBothHalvesMapping("İki Yarı da 1,5 Üst", "Evet", "both-halves-over", "yes", 1.5, nesineOfficialBothHalvesGoalsOutcomeEvidence),
+  nesineBothHalvesMapping("İki Yarı da 1,5 Üst", "Hayır", "both-halves-over", "no", 1.5, nesineOfficialBothHalvesGoalsOutcomeEvidence),
 
   // Each team to score in both halves.
   nesineMapping("Ev Sahibi İki Yarıda da Gol", "Atar", "home-team-scores-both-halves", "yes"),
