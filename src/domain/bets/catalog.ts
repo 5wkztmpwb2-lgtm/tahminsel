@@ -1,3 +1,4 @@
+// Nesine semantics audit revision: official football rules 14, 29, 32, 34, 37, 39, 55 and 56 reviewed on 2026-12-09.
 import type { CanonicalMarket } from "./types.js";
 const u={verification:"unverified" as const,evidence:[]};
 const dynamicUnderOverTemplates = () => [
