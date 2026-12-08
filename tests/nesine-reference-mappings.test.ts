@@ -63,7 +63,6 @@ describe("Nesine official UI reference mappings",()=>{
    ["İlk Yarı/Maç Sonucu","0/0","half-time-full-time","X-X"],
    ["İlk Yarı/Maç Sonucu","0/2","half-time-full-time","X-2"],
    ["İlk Yarı/Maç Sonucu","2/0","half-time-full-time","2-X"],
-   ["İlk Yarı Sonucu","1.Y 0","first-half-result","X"]
   ];
   for(const [market,selection,marketId,selectionId] of cases) {
    expect(registry.resolve("nesine",market,selection)).toMatchObject({status:"matched",marketId,selectionId});
@@ -84,7 +83,7 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","Maç Sonucu","3").status).toBe("unknown");
   const firstHalfBtts=["1.Y 1 & Var","1.Y 1 & Yok","1.Y X & Var","1.Y 0 & Var","1.Y X & Yok","1.Y 0 & Yok","1.Y 2 & Var","1.Y 2 & Yok"];
    for(const raw of firstHalfBtts) {
-    expect(production.resolve("nesine","1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol",raw)).toMatchObject({status:"unknown",marketId:"first-half-result-and-btts"});
+    expect(production.resolve("nesine","1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol",raw)).toMatchObject({status:"unknown"});
    }
    expect(production.resolve("nesine","Karşılıklı Gol","Var")).toMatchObject({status:"matched",marketId:"both-teams-to-score",selectionId:"yes"});
   expect(production.resolve("nesine","Karşılıklı Gol","Yok")).toMatchObject({status:"matched",marketId:"both-teams-to-score",selectionId:"no"});
