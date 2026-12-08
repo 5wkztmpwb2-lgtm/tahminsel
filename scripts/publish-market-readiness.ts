@@ -19,6 +19,15 @@ const report = {
   bookmaker: "nesine",
   updatedAt: new Date().toISOString(),
   summary,
+  readyMarkets: rows.filter((row) => row.status === "ready").map((row) => row.marketId),
+  blockedMarkets: rows.filter((row) => row.status !== "ready").map((row) => ({
+    marketId: row.marketId,
+    status: row.status,
+    catalogVerified: row.catalogVerified,
+    missingSelectionIds: row.missingSelectionIds,
+    invalidMappingCount: row.invalidMappingCount,
+    conflictCount: row.conflictCount,
+  })),
   totals: {
     catalogMarkets: INITIAL_MARKET_CATALOG.length,
     auditedMarketRows: rows.length,
