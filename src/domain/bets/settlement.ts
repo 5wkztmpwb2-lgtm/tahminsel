@@ -167,6 +167,14 @@ export function settleHalfTimeFullTime(s:FootballScoreSnapshot):SettlementResult
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
  return {status:"settled",winningSelectionId:`${result(s.halfTimeHome,s.halfTimeAway)}-${result(s.fullTimeHome,s.fullTimeAway)}`};
 }
+function scorePairBucket(home:number,away:number):string {
+ return home+away>=4?"4-plus":`${home}-${away}`;
+}
+/** Settles the official first-half / match-score market; 4+ is a period total-goals bucket. */
+export function settleFirstHalfMatchScore(s:FootballScoreSnapshot):SettlementResult {
+ if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};
+ return {status:"settled",winningSelectionId:`ht-${scorePairBucket(s.halfTimeHome,s.halfTimeAway)}-ft-${scorePairBucket(s.fullTimeHome,s.fullTimeAway)}`};
+}
 /** Full-match BTTS is based on both teams scoring at least once in regulation time. */
 export function settleMatchResultAndBtts(s:FootballScoreSnapshot):SettlementResult {
  if(!valid(s))return {status:"invalid",reason:"Invalid or inconsistent score snapshot"};

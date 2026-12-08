@@ -2,7 +2,7 @@ import { INITIAL_MARKET_CATALOG } from "./catalog.js";
 import {
   settleAwayTeamScoresBothHalves, settleAwayTeamWinsAtLeastOneHalf, settleAwayTeamWinsBothHalves,
   settleDrawNoBet, settleDoubleChance, settleFirstAndSecondHalfBtts, settleFirstHalfBtts, settleFirstHalfDoubleChance,
-  settleFirstHalfGoalsOverUnder, settleFirstHalfResult, settleFirstHalfResultAndBtts,
+  settleFirstHalfGoalsOverUnder, settleFirstHalfMatchScore, settleFirstHalfResult, settleFirstHalfResultAndBtts,
   settleFullTimeBtts, settleFullTimeGoalsOverUnder, settleHalfTimeFullTime, settleHomeTeamScoresBothHalves,
   settleHomeTeamWinsAtLeastOneHalf, settleHomeTeamWinsBothHalves, settleMatchResult,
   settleMatchResultAndBtts, settleMatchResultAndTotalGoals, settleMostGoalsHalf, settleSecondHalfBtts,
@@ -156,6 +156,7 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
       case "draw-no-bet": value = settleDrawNoBet(score); break;
       case "winning-margin": value = settleWinningMargin(score); break;
       case "half-time-full-time": value = settleHalfTimeFullTime(score); break;
+      case "first-half-match-score": value = settleFirstHalfMatchScore(score); break;
       case "match-result-and-total-goals":
         if (request.line !== undefined) value = settleMatchResultAndTotalGoals(score, request.line);
         break;

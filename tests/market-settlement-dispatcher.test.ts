@@ -12,6 +12,30 @@ const scoreEvidence = {
 };
 
 describe("canonical market settlement dispatcher", () => {
+  it("settles exact and 4+ outcomes in the first-half / match-score market", () => {
+    const exact = settleCanonicalMarketSelection({
+      marketId: "first-half-match-score", selectionId: "ht-1-0-ft-2-1",
+      matchId: "match-1", score, scoreEvidence,
+    });
+    expect(exact).toMatchObject({ status: "won", reason: "official_settlement_rule_evaluated" });
+
+    const fourPlus = settleCanonicalMarketSelection({
+      marketId: "first-half-match-score", selectionId: "ht-0-0-ft-4-plus",
+      matchId: "match-1",
+      score: { halfTimeHome: 0, halfTimeAway: 0, fullTimeHome: 2, fullTimeAway: 2 },
+      scoreEvidence,
+    });
+    expect(fourPlus).toMatchObject({ status: "won", reason: "official_settlement_rule_evaluated" });
+
+    const bothPeriodsFourPlus = settleCanonicalMarketSelection({
+      marketId: "first-half-match-score", selectionId: "ht-4-plus-ft-4-plus",
+      matchId: "match-1",
+      score: { halfTimeHome: 2, halfTimeAway: 2, fullTimeHome: 3, fullTimeAway: 2 },
+      scoreEvidence,
+    });
+    expect(bothPeriodsFourPlus).toMatchObject({ status: "won", reason: "official_settlement_rule_evaluated" });
+  });
+
   it("settles 1X2 from the official full-time score", () => {
     const result = settleCanonicalMarketSelection({
       marketId: "match-result", selectionId: "1", matchId: "match-1", score, scoreEvidence,

@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(396);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(442);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -192,6 +192,18 @@ describe("production bookmaker mapping registry", () => {
         }));
       }
     }
+  });
+
+  it("maps all 46 official Nesine first-half / match-score outcomes", () => {
+    const registry = createProductionBettingMappingRegistry();
+    const market = INITIAL_MARKET_CATALOG.find(item => item.id === "first-half-match-score");
+    expect(market?.selections).toHaveLength(46);
+    for (const selection of market?.selections ?? []) {
+      expect(registry.resolve("nesine", "İlk Yarı / Maç Skoru", selection.labelTr))
+        .toMatchObject({ status: "matched", marketId: "first-half-match-score", selectionId: selection.id });
+    }
+    expect(getProductionMarketMappingReadiness(["nesine"]).find(row => row.marketId === "first-half-match-score"))
+      .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
   });
 
   it("maps all observed Nesine team first-half totals and half-win selections", () => {

@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 301 exact source mappings across 61 canonical markets.
+ * Live reference set: 442 exact source mappings across 62 canonical markets.
  * Only source labels with verified canonical meaning enter this registry; card-points settlement remains blocked pending its scoring contract.
  * The mapping gate still requires verified bookmaker-specific catalog and
  * outcome evidence; unsupported markets and unobserved labels remain closed.
@@ -101,6 +101,70 @@ function nesineMapping(
     ...(line !== undefined ? { line } : {}),
   };
 }
+
+const nesineOfficialFirstHalfMatchScoreEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: "https://www.nesine.com/iddaa/futbol",
+  checkedAt: "2026-12-08T04:37:24.499Z",
+  sourceVersion: "CCAll.min.js build 10982625400 + official live bulletin",
+  notes: "MarketTypeInfo[571] identifies İlk Yarı / Maç Skoru; the official bulletin exposes all 46 source selections. Exact score pairs use home:away order; 4+ denotes at least four total goals in that period."
+}];
+const nesineFirstHalfMatchScoreLabels = [
+  "0:0 / 0:0",
+  "0:0 / 0:1",
+  "0:0 / 0:2",
+  "0:0 / 0:3",
+  "0:0 / 1:0",
+  "0:0 / 1:1",
+  "0:0 / 1:2",
+  "0:0 / 2:0",
+  "0:0 / 2:1",
+  "0:0 / 3:0",
+  "0:0 / 4+",
+  "1:0 / 1:0",
+  "1:0 / 1:1",
+  "1:0 / 1:2",
+  "1:0 / 2:0",
+  "1:0 / 2:1",
+  "1:0 / 3:0",
+  "1:0 / 4+",
+  "0:1 / 0:1",
+  "0:1 / 0:2",
+  "0:1 / 0:3",
+  "0:1 / 1:1",
+  "0:1 / 1:2",
+  "0:1 / 2:1",
+  "0:1 / 4+",
+  "2:0 / 2:0",
+  "2:0 / 2:1",
+  "2:0 / 3:0",
+  "2:0 / 4+",
+  "1:1 / 1:1",
+  "1:1 / 1:2",
+  "1:1 / 2:1",
+  "1:1 / 4+",
+  "0:2 / 0:2",
+  "0:2 / 0:3",
+  "0:2 / 1:2",
+  "0:2 / 4+",
+  "3:0 / 3:0",
+  "3:0 / 4+",
+  "2:1 / 2:1",
+  "2:1 / 4+",
+  "1:2 / 1:2",
+  "1:2 / 4+",
+  "0:3 / 0:3",
+  "0:3 / 4+",
+  "4+ / 4+",
+] as const;
+const scorePairPart = (score: string): string => score === "4+" ? "4-plus" : score.replace(":", "-");
+const scorePairSelectionId = (label: string): string => {
+  const [halfTime, fullTime] = label.split(" / ");
+  return `ht-${scorePairPart(halfTime!)}-ft-${scorePairPart(fullTime!)}`;
+};
+const nesineFirstHalfMatchScoreMappings = nesineFirstHalfMatchScoreLabels.map(label =>
+  nesineMapping("İlk Yarı / Maç Skoru", label, "first-half-match-score", scorePairSelectionId(label), undefined, nesineOfficialFirstHalfMatchScoreEvidence)
+);
 
 function nesineBothHalvesMapping(
   rawMarketName: string,
@@ -610,6 +674,7 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("1. Yarı Skoru", "{{score}}", "first-half-score", "score"),
   nesineMapping("Hakem VAR Monitörüne Gider {{handicap}} Alt/Üst", "Alt", "referee-var-review-count-over-under", "under"),
   nesineMapping("Hakem VAR Monitörüne Gider {{handicap}} Alt/Üst", "Üst", "referee-var-review-count-over-under", "over"),
+  ...nesineFirstHalfMatchScoreMappings,
 ];
 
 export function createProductionBettingMappingRegistry(): BettingMappingRegistry {
