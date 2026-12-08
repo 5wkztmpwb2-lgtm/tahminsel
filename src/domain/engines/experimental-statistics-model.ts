@@ -7,29 +7,11 @@ const MINIMUM_MATCHES = 10;
 const MARKET_FEATURES: Readonly<Record<string, { metric: string; period: "first_half" | "second_half" | "full_time" }>> = {
   "total-corners-over-under": { metric: "corners", period: "full_time" },
   "first-half-corners-over-under": { metric: "corners", period: "first_half" },
-  "first-half-shots-over-under": { metric: "shots", period: "first_half" },
-  "total-shots-over-under": { metric: "shots", period: "full_time" },
-  "total-shots-on-target-over-under": { metric: "shots_on_target", period: "full_time" },
-  "first-half-shots-on-target-over-under": { metric: "shots_on_target", period: "first_half" },
-  "total-offsides-over-under": { metric: "offsides", period: "full_time" },
-  "first-half-offsides-over-under": { metric: "offsides", period: "first_half" },
-  "total-fouls": { metric: "fouls", period: "full_time" },
-  "first-half-fouls-committed": { metric: "fouls", period: "first_half" },
-  "second-half-fouls-committed": { metric: "fouls", period: "second_half" },
 };
 
 const SUPPORTED_MARKETS = [
   "total-corners-over-under",
   "first-half-corners-over-under",
-  "first-half-shots-over-under",
-  "total-shots-over-under",
-  "total-shots-on-target-over-under",
-  "first-half-shots-on-target-over-under",
-  "total-offsides-over-under",
-  "first-half-offsides-over-under",
-  "total-fouls",
-  "first-half-fouls-committed",
-  "second-half-fouls-committed",
 ] as const;
 
 function parseSelection(selectionId: string): { side: "over" | "under"; line: number } | null {
