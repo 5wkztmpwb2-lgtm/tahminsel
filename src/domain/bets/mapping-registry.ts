@@ -35,11 +35,12 @@ export class BettingMappingRegistry {
   const market=this.catalog.find(item=>item.id===mapping.marketId);
   if(!market)return {status:"unknown",reason:"Canonical market does not exist"};
   if(!hasVerifiedCatalogEvidence(market,bookmaker,mapping.selectionId))return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:"The market and selected outcome require verified bookmaker-specific evidence"};
+  let resolvedHalfLines:{firstHalf:number;secondHalf:number}|undefined;
   if(market.selectionModel==="both_halves_over_under") {
    const configuredHalfLines=mapping.firstHalfLine!==undefined && mapping.secondHalfLine!==undefined
     ? {firstHalf:mapping.firstHalfLine,secondHalf:mapping.secondHalfLine}
     : undefined;
-   const resolvedHalfLines=halfLines??configuredHalfLines??(line!==undefined?{firstHalf:line,secondHalf:line}:undefined);
+   resolvedHalfLines=halfLines??configuredHalfLines??(line!==undefined?{firstHalf:line,secondHalf:line}:undefined);
    if(threshold!==undefined || !resolvedHalfLines ||
       !isEuropeanHalfLine(resolvedHalfLines.firstHalf) || !isEuropeanHalfLine(resolvedHalfLines.secondHalf) ||
       ![0.5,1.5,2.5,3.5].includes(resolvedHalfLines.firstHalf) || ![0.5,1.5,2.5,3.5].includes(resolvedHalfLines.secondHalf) ||
@@ -79,7 +80,9 @@ export class BettingMappingRegistry {
   };
   const gate=validateProductionMapping(resolvedMapping,this.catalog);
   if(!gate.ready)return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:gate.reason ?? "Mapping gate rejected row"};
-  return {status:"matched",marketId:mapping.marketId,selectionId:mapping.selectionId,...(line!==undefined?{line}:{}),...(threshold!==undefined?{threshold}:{}),...(halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{})};
+  return {status:"matched",marketId:mapping.marketId,selectionId:mapping.selectionId,...(line!==undefined?{line}:{}),...(threshold!==undefined?{threshold}:{}),...(market.selectionModel==="both_halves_over_under" && resolvedHalfLines
+    ? {firstHalfLine:resolvedHalfLines.firstHalf,secondHalfLine:resolvedHalfLines.secondHalf}
+    : halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{})};
  }
  getConflicts():SourceMarketLabel[]{
   return Array.isArray(this.mappings) ? findConflictingRawLabels(this.mappings) : [];
