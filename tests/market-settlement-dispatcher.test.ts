@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { settleCanonicalMarketSelection } from "../src/domain/bets/market-settlement-dispatcher.js";
+import type { CardEventReconciliation } from "../src/domain/bets/card-event-reconciliation.js";
 import type { PlayerMarketSettlementInput } from "../src/domain/bets/player-market-settlement.js";
 
 const score = { halfTimeHome: 1, halfTimeAway: 0, fullTimeHome: 2, fullTimeAway: 1 };
@@ -12,6 +13,43 @@ const scoreEvidence = {
 };
 
 describe("canonical market settlement dispatcher", () => {
+  it("settles Nesine card-points totals, first-half points, and team-most points", () => {
+    const cards: CardEventReconciliation = {
+      status: "accepted",
+      definitionId: "nesine-card-points-v1",
+      sourceIds: ["official-card-points-feed"],
+      confidence: "single_official_source",
+      homeTeamId: "home",
+      awayTeamId: "away",
+      events: [
+        { id: "home-yellow", teamId: "home", teamSide: "home", type: "yellow", period: "first_half", isPlayingParticipant: true, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+        { id: "home-second-yellow-red", teamId: "home", teamSide: "home", type: "second_yellow_red", period: "first_half", isPlayingParticipant: true, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+        { id: "away-direct-red", teamId: "away", teamSide: "away", type: "direct_red", period: "second_half", isPlayingParticipant: true, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+        { id: "away-bench-yellow", teamId: "away", teamSide: "away", type: "yellow", period: "second_half", isPlayingParticipant: false, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+        { id: "home-post-match-yellow", teamId: "home", teamSide: "home", type: "yellow", period: "second_half", isPlayingParticipant: true, occurredDuringMarketPeriod: false, afterFinalWhistle: true },
+      ],
+    };
+    expect(settleCanonicalMarketSelection({
+      marketId: "total-card-points-over-under", selectionId: "over", line: 4.5, cardPeriod: "full_time", cards,
+    })).toMatchObject({ status: "won", reason: "official_settlement_rule_evaluated" });
+    expect(settleCanonicalMarketSelection({
+      marketId: "first-half-card-points-over-under", selectionId: "over", line: 2.5, cardPeriod: "first_half", cards,
+    })).toMatchObject({ status: "won", reason: "official_settlement_rule_evaluated" });
+    expect(settleCanonicalMarketSelection({
+      marketId: "team-most-card-points", selectionId: "1", cardPeriod: "full_time", cards,
+    })).toMatchObject({ status: "won", reason: "official_settlement_rule_evaluated" });
+    const tiedCards: CardEventReconciliation = {
+      ...cards,
+      events: [...cards.events, {
+        id: "away-equalizing-yellow", teamId: "away", teamSide: "away", type: "yellow",
+        period: "first_half", isPlayingParticipant: true, occurredDuringMarketPeriod: true, afterFinalWhistle: false,
+      }],
+    };
+    expect(settleCanonicalMarketSelection({
+      marketId: "team-most-card-points", selectionId: "X", cardPeriod: "full_time", cards: tiedCards,
+    })).toMatchObject({ status: "won", reason: "official_settlement_rule_evaluated" });
+  });
+
   it("settles exact and 4+ outcomes in the first-half / match-score market", () => {
     const exact = settleCanonicalMarketSelection({
       marketId: "first-half-match-score", selectionId: "ht-1-0-ft-2-1",

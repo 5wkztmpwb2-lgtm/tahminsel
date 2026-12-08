@@ -423,13 +423,10 @@ const expectedMarketIds = [
   "handicap-match-result", "home-team-total-goals-over-under",
   "away-team-total-goals-over-under", "both-halves-over", "both-halves-under", "home-full_time-clean-sheet",
   "away-full_time-clean-sheet", "red-card-occurs",
-  // Both-halves raw provider outcome codes and card-points remain blocked until their exact source contracts are verified.
+  "total-card-points-over-under", "first-half-card-points-over-under", "team-most-card-points",
+  // Both-halves raw provider outcome codes remain blocked until their exact source contracts are verified.
 ];
 const intentionallyBlockedSourceMarkets = new Map<string, { marketId: string; reason: string }>([
-  ["Kart Puanı Alt/Üst", {
-    marketId: "total-cards-points",
-    reason: "The source says card-points, not total card-count. The official game plan's card-count rule does not verify this separate points-market contract; keep all lines blocked.",
-  }],
   ["İlk Yarı Kalanını Kim Kazanır 0:0", {
     marketId: "live-first-half-remainder-result",
     reason: "Live remainder-result market: raw selections 1/2/3 are captured, but their source-specific outcome definitions are not verified; quarantine without mapping.",
@@ -471,17 +468,7 @@ const blockedMarketSummary = [...intentionallyBlockedSourceMarkets].map(([rawMar
   lines: [...new Set(blockedSourceSelections.filter(row => row.rawMarketName === rawMarketName).map(row => String(row.line ?? "")))].filter(Boolean).sort(),
 })).filter(group => group.selections.length > 0);
 const blockedGroupsByName = new Map(blockedMarketSummary.map(group => [group.rawMarketName, group]));
-const blockedCardPoints = blockedGroupsByName.get("Kart Puanı Alt/Üst");
-const blockedCardPointRows = blockedSourceSelections.filter(row => row.rawMarketName === "Kart Puanı Alt/Üst");
-const blockedCardPointLines = [...new Set(blockedCardPointRows.map(row => String(row.line ?? "")))].filter(Boolean);
-const blockedCardPointPairsComplete = blockedCardPointLines.length > 0 &&
-  blockedCardPointLines.every(line => {
-    const selections = new Set(blockedCardPointRows.filter(row => String(row.line) === line).map(row => row.rawSelectionName));
-    return selections.has("Alt") && selections.has("Üst");
-  });
 const blockedSourceCoverageComplete =
-  blockedCardPoints?.selections.length === 2 &&
-  blockedCardPointPairsComplete &&
   // Live remainder markets are fixture-dependent. If the bulletin contains them, require all three raw outcomes;
   // if no captured fixture offers them, do not fail the entire audit for their absence.
   ["İlk Yarı Kalanını Kim Kazanır 0:0", "Maçın Geri Kalanını Kim Kazanır 0:0"].every(name => {

@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(450);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(463);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -191,6 +191,27 @@ describe("production bookmaker mapping registry", () => {
           sourceUrl: "https://www.nesine.com/iddaa/futbol",
         }));
       }
+    }
+  });
+
+  it("maps Nesine total, first-half, and team-most card-points markets without merging card-count markets", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Alt", 1.5))
+      .toMatchObject({ status: "matched", marketId: "total-card-points-over-under", selectionId: "under", line: 1.5 });
+    expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Üst", 3.5))
+      .toMatchObject({ status: "matched", marketId: "total-card-points-over-under", selectionId: "over", line: 3.5 });
+    expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Alt", 4.5).status).toBe("unknown");
+    expect(registry.resolve("nesine", "1. Yarı Kart Puanı Alt/Üst", "Üst", 0.5))
+      .toMatchObject({ status: "matched", marketId: "first-half-card-points-over-under", selectionId: "over", line: 0.5 });
+    expect(registry.resolve("nesine", "Hangi Takım Daha Çok Kart Puanı Alır?", "Ev."))
+      .toMatchObject({ status: "matched", marketId: "team-most-card-points", selectionId: "1" });
+    expect(registry.resolve("nesine", "Hangi Takım Daha Çok Kart Puanı Alır?", "Eşit"))
+      .toMatchObject({ status: "matched", marketId: "team-most-card-points", selectionId: "X" });
+    expect(registry.resolve("nesine", "Hangi Takım Daha Çok Kart Puanı Alır?", "Dep."))
+      .toMatchObject({ status: "matched", marketId: "team-most-card-points", selectionId: "2" });
+    for (const marketId of ["total-card-points-over-under", "first-half-card-points-over-under", "team-most-card-points"]) {
+      expect(getProductionMarketMappingReadiness(["nesine"]).find(row => row.marketId === marketId))
+        .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
     }
   });
 

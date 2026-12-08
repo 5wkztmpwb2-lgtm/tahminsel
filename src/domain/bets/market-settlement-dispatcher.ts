@@ -11,7 +11,7 @@ import {
   settleWinningMargin, type FootballScoreSnapshot
 } from "./settlement.js";
 import {
-  calculateCardPointsForPeriod, IDDAA_CARD_COUNT_POLICY, settleEuropeanHandicapResult,
+  calculateCardPointsForPeriod, IDDAA_CARD_COUNT_POLICY, NESINE_CARD_POINTS_POLICY, settleEuropeanHandicapResult,
   settleFirstCornerTeam, settleMostCornersTeam, settleRedCardOccurs, settleTotalGoalsRange
 } from "./numeric-settlement.js";
 import type { TeamGoalCountPeriod } from "./numeric-settlement.js";
@@ -430,9 +430,23 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
     return finish(request, { status: "settled", outcome: result.outcome }, result.sourceIds);
   }
 
+  if (request.marketId === "team-most-card-points" && request.cards?.status === "accepted") {
+    if (request.cardPeriod !== "full_time") {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "card_period_does_not_match_market_definition", sourceIds: request.cards.sourceIds };
+    }
+    if (request.cards.events.some(event => event.teamSide === undefined)) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "team_scoped_card_events_missing_team_identity", sourceIds: request.cards.sourceIds };
+    }
+    const homePoints = calculateCardPointsForPeriod(request.cards.events.filter(event => event.teamSide === "home"), NESINE_CARD_POINTS_POLICY, "full_time");
+    const awayPoints = calculateCardPointsForPeriod(request.cards.events.filter(event => event.teamSide === "away"), NESINE_CARD_POINTS_POLICY, "full_time");
+    const winningSelectionId = homePoints > awayPoints ? "1" : homePoints === awayPoints ? "X" : "2";
+    return finish(request, { status: "settled", winningSelectionId }, request.cards.sourceIds);
+  }
+
+  const supportedCardPointMarkets = ["total-card-points-over-under", "first-half-card-points-over-under"];
   const supportedCardMarkets = ["total-cards-over-under", "first-half-total-cards-over-under",
     "second-half-total-cards-over-under", "home-team-cards-over-under", "away-team-cards-over-under"];
-  if (supportedCardMarkets.includes(request.marketId) && request.cards?.status === "accepted" &&
+  if ((supportedCardMarkets.includes(request.marketId) || supportedCardPointMarkets.includes(request.marketId)) && request.cards?.status === "accepted" &&
     request.line !== undefined && request.cardPeriod) {
     const expectedPeriod: CardMarketPeriod = request.marketId.includes("first-half") ? "first_half"
       : request.marketId.includes("second-half") ? "second_half" : "full_time";
@@ -446,8 +460,9 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
       return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "team_scoped_card_events_missing_team_identity", sourceIds: request.cards.sourceIds };
     }
     const events = teamSide ? request.cards.events.filter(event => event.teamSide === teamSide) : request.cards.events;
-    const count = calculateCardPointsForPeriod(events, IDDAA_CARD_COUNT_POLICY, request.cardPeriod);
-    if (!Number.isInteger(count) || count < 0) return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "invalid_reconciled_card_count", sourceIds: request.cards.sourceIds };
+    const policy = supportedCardPointMarkets.includes(request.marketId) ? NESINE_CARD_POINTS_POLICY : IDDAA_CARD_COUNT_POLICY;
+    const count = calculateCardPointsForPeriod(events, policy, request.cardPeriod);
+    if (!Number.isInteger(count) || count < 0) return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: supportedCardPointMarkets.includes(request.marketId) ? "invalid_reconciled_card_points" : "invalid_reconciled_card_count", sourceIds: request.cards.sourceIds };
     const settled = settleEuropeanOverUnder(count, request.line, side);
     if (settled.status === "invalid") return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: settled.reason, sourceIds: request.cards.sourceIds };
     return finish(request, { status: "settled", outcome: settled.outcome }, request.cards.sourceIds);

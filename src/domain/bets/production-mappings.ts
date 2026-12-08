@@ -9,8 +9,8 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 450 exact source mappings across 66 canonical markets.
- * Only source labels with verified canonical meaning enter this registry; card-points settlement remains blocked pending its scoring contract.
+ * Live reference set: 463 exact source mappings across 68 canonical markets.
+ * Only source labels with verified canonical meaning enter this registry; Nesine card-points markets use a separate 1/2-point contract and never merge with total-card counts.
  * Nesine two-way corner handicaps use a separate home/away contract and signed 0.5/1.5/2.5/3.5 lines; they are never routed through three-way 1/X/2 handicap markets.
  * Goal-kick thresholds are separately mapped for team, match-total, and first-half variants; team and total labels never share a conflicting template.
  * The mapping gate still requires verified bookmaker-specific catalog and
@@ -117,6 +117,13 @@ const nesineOfficialGoalKickEvidence = [{
   checkedAt: "2026-12-08T04:53:33.733Z",
   sourceVersion: "CCAll.min.js build 10982625400 + official live bulletin",
   notes: "MarketTypeInfo[871] identifies Takım Kale Vuruşu. Exact source outcomes include team threshold, match total threshold, first-half team threshold and first-half total threshold."
+}];
+const nesineOfficialCardPointsEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: "https://www.nesine.com/iddaa/futbol",
+  checkedAt: "2026-12-08T04:53:33.733Z",
+  sourceVersion: "CCAll.min.js and BetListConstants.min.js build 10982625400",
+  notes: "Official market dictionary identifies total card-points Alt/Üst (301), first-half card-points Alt/Üst (800), and team-most card-points (603). Official description: yellow=1 point; direct red or second-yellow red=2 points; the second yellow causing red is not counted separately. Team-most outcomes are home/equal/away."
 }];
 const nesineOfficialFirstHalfMatchScoreEvidence = [{
   bookmaker: "nesine" as const,
@@ -699,6 +706,19 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Takım Kale Vuruşu", "Toplam {{threshold}}+", "total-goal-kicks", "at-least", undefined, nesineOfficialGoalKickEvidence),
   nesineMapping("Takım Kale Vuruşu", "İY {{team}} {{threshold}}+", "first-half-team-goal-kicks", "at-least", undefined, nesineOfficialGoalKickEvidence),
   nesineMapping("Takım Kale Vuruşu", "İY Toplam {{threshold}}+", "first-half-total-goal-kicks", "at-least", undefined, nesineOfficialGoalKickEvidence),
+  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-card-points-over-under", "under", 1.5, nesineOfficialCardPointsEvidence),
+  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-card-points-over-under", "over", 1.5, nesineOfficialCardPointsEvidence),
+  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-card-points-over-under", "under", 2.5, nesineOfficialCardPointsEvidence),
+  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-card-points-over-under", "over", 2.5, nesineOfficialCardPointsEvidence),
+  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-card-points-over-under", "under", 3.5, nesineOfficialCardPointsEvidence),
+  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-card-points-over-under", "over", 3.5, nesineOfficialCardPointsEvidence),
+  nesineMapping("1. Yarı Kart Puanı Alt/Üst", "Alt", "first-half-card-points-over-under", "under", 0.5, nesineOfficialCardPointsEvidence),
+  nesineMapping("1. Yarı Kart Puanı Alt/Üst", "Üst", "first-half-card-points-over-under", "over", 0.5, nesineOfficialCardPointsEvidence),
+  nesineMapping("1. Yarı Kart Puanı Alt/Üst", "Alt", "first-half-card-points-over-under", "under", 1.5, nesineOfficialCardPointsEvidence),
+  nesineMapping("1. Yarı Kart Puanı Alt/Üst", "Üst", "first-half-card-points-over-under", "over", 1.5, nesineOfficialCardPointsEvidence),
+  nesineMapping("Hangi Takım Daha Çok Kart Puanı Alır?", "Ev.", "team-most-card-points", "1", undefined, nesineOfficialCardPointsEvidence),
+  nesineMapping("Hangi Takım Daha Çok Kart Puanı Alır?", "Eşit", "team-most-card-points", "X", undefined, nesineOfficialCardPointsEvidence),
+  nesineMapping("Hangi Takım Daha Çok Kart Puanı Alır?", "Dep.", "team-most-card-points", "2", undefined, nesineOfficialCardPointsEvidence),
   ...nesineFirstHalfMatchScoreMappings,
 ];
 

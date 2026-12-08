@@ -189,6 +189,8 @@ export interface CardEvent {id:string;type:CardEventType;period:CardPeriod;isPla
 export interface CardPointPolicy {yellow:number;directRed:number;secondYellowRed:number}
 /** Official iddaa total-card rule: yellow=1, direct red=2, second-yellow red=2; the second yellow is not separately counted. */
 export const IDDAA_CARD_COUNT_POLICY:CardPointPolicy={yellow:1,directRed:2,secondYellowRed:2};
+/** Official Nesine card-points contract: yellow=1, direct/second-yellow red=2; the second yellow causing red is not separately counted. */
+export const NESINE_CARD_POINTS_POLICY:CardPointPolicy={yellow:1,directRed:2,secondYellowRed:2};
 function validCardEventList(events:readonly CardEvent[]):boolean {
  if(!Array.isArray(events))return false;
  const ids=new Set<string>();

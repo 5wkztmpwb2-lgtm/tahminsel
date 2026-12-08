@@ -16,7 +16,7 @@ export interface CanonicalMarket {
   /** Dynamic market value: European half lines, European handicaps, or exact integer ordinals (e.g. Nth goal). */
   linePolicy?: "european_half" | "european_handicap" | "european_half_handicap" | "integer";
   /** Explicit operator settlement semantics; never inferred from a market label. */
-  settlementPolicy?: "iddaa_card_count";
+  settlementPolicy?: "iddaa_card_count" | "nesine_card_points";
   /** Reusable semantic outcomes for dynamic thresholds or player-name selections; numeric thresholds arrive separately only for threshold models. */
   selectionTemplates?: CanonicalSelection[];
   /** Dynamic operator choices: reusable over/under line outcomes, numeric threshold models, or player-name selections. */
