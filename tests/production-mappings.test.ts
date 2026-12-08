@@ -70,7 +70,12 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine", "Oyuncu Asist Yapar (Uzt. Dahil)", "Adeyemi, Karim 2+"))
       .toMatchObject({ status: "matched", marketId: "player-to-assist", selectionId: "player", threshold: 2 });
     expect(registry.resolve("nesine", "Oyuncu Asist Yapar (Uzt. Dahil)", "Adeyemi, Karim 1.5+").status).toBe("unknown");
-    expect(registry.resolve("nesine", "Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)", "Toplam 6+").status).toBe("unknown");
+    expect(registry.resolve("nesine", "Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)", "Toplam 6+"))
+      .toMatchObject({ status: "matched", marketId: "total-goalkeeper-saves", selectionId: "at-least", threshold: 6 });
+    expect(registry.resolve("nesine", "Gol Hangi Aralıkta Olur?", "1-10"))
+      .toMatchObject({ status: "matched", marketId: "goal-time", selectionId: "1-10" });
+    expect(registry.resolve("nesine", "Gol Hangi Aralıkta Olur?", "Olmaz"))
+      .toMatchObject({ status: "matched", marketId: "goal-time", selectionId: "none" });
     expect(registry.resolve("nesine", "Takım Şut", "Aston Villa 14+"))
       .toMatchObject({ status: "matched", marketId: "team-shots", selectionId: "at-least", teamName: "Aston Villa", threshold: 14 });
     expect(registry.resolve("nesine", "Takım Şut", "Toplam 29+"))
@@ -608,6 +613,10 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "goal-method"))
       .toMatchObject({ catalogVerified: true, status: "ready", mappedSelectionIds: ["free-kick", "header", "none", "own-goal", "penalty", "shot"] });
+    expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "total-goalkeeper-saves"))
+      .toMatchObject({ catalogVerified: true, status: "ready", mappedSelectionIds: ["at-least"], missingSelectionIds: [] });
+    expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "goal-time"))
+      .toMatchObject({ catalogVerified: true, status: "ready", missingSelectionIds: [] });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "total-cards-over-under"))
       .toMatchObject({ catalogVerified: false, status: "catalog_unverified", mappedSelectionIds: [] });
     const readinessTargets = [
