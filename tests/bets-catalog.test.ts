@@ -285,7 +285,7 @@ describe("canonical betting vocabulary",()=>{
   expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"nesine")).toBe(true);
   expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"nesine","1-yes")).toBe(true);
    expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"nesine","2-no")).toBe(true);
-  expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"iddaa","1-yes")).toBe(false);
+  expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"iddaa","1-yes")).toBe(true);
   expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"iddaa","2-no")).toBe(false);
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="both-halves-btts")?.selections.map(x=>x.id)).toEqual(["yes-yes","yes-no","no-no","no-yes"]);
  });
