@@ -117,7 +117,7 @@ const nesineExtraTimeGoalsDictionaryEvidence = nesineOfficialMarketDictionaryEvi
 const nesineFirstHalfCornersOddEvenDictionaryEvidence = nesineOfficialMarketDictionaryEvidence("300","1. Yarı Korner Tek/Çift; ID 1=Tek, ID 2=Çift.");
 const nesineTeamMostGoalsHalfEvidence = [{
  bookmaker:"nesine" as const,
- sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3356109",
+ sourceUrl:"https://www.nesine.com/iddaa/futbol",
  checkedAt:"2026-12-08T04:34:49.383Z",
  sourceVersion:"CCAll.min.js + live bulletin build 10982625400",
  notes:"Resmî Nesine MarketTypeInfo[586]/[587] defines home/away team most-goals-half markets. The live bulletin lists 1., Eşit, 2. for both markets; these mean the named team's first-half goals exceed second-half goals, the counts are equal, or second-half goals exceed first-half goals."
