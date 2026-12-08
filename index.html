@@ -107,12 +107,12 @@ main{padding-top:27px}.page[hidden]{display:none}.heading{display:flex;justify-c
     details.addEventListener('toggle',async()=>{
      if(!details.open||loaded)return;loaded=true;body.replaceChildren(node('div','feed-empty','Bütün marketler ve seçenekler alınıyor…'));
      try{
-      const mp=new URLSearchParams({select:'market_index,source_market_id,source_market_type_id,source_market_record_id,source_market_number,market_name,market_display_name,market_coupon_title,market_bulten_title,market_name_source,raw_market_name,outcome_group_name,outcome_group_aliases,category,period,line,raw_sov,raw_sov2,raw_sov3',snapshot_id:'eq.'+snapshot.id,source_event_id:'eq.'+fixture.source_event_id,order:'market_index.asc',limit:'1000'});
+      const mp=new URLSearchParams({select:'market_index,source_market_id,source_market_type_id,source_market_record_id,source_market_number,market_name,market_display_name,market_coupon_title,market_bulten_title,market_name_source,market_type_group,raw_market_name,outcome_group_name,outcome_group_aliases,category,period,line,raw_sov,raw_sov2,raw_sov3',snapshot_id:'eq.'+snapshot.id,source_event_id:'eq.'+fixture.source_event_id,order:'market_index.asc',limit:'1000'});
       const sp=new URLSearchParams({select:'market_index,selection_index,source_selection_id,selection_name,raw_odds,decimal_odds,odds_availability',snapshot_id:'eq.'+snapshot.id,source_event_id:'eq.'+fixture.source_event_id,order:'market_index.asc,selection_index.asc',limit:'5000'});
       const [markets,selections]=await Promise.all([fetchRows('/nesine_markets?'+mp.toString()),fetchRows('/nesine_selections?'+sp.toString())]);
       const byMarket=new Map();for(const selection of selections){if(!byMarket.has(selection.market_index))byMarket.set(selection.market_index,[]);byMarket.get(selection.market_index).push(selection)}
       body.replaceChildren();const count=node('div','feed-meta');count.append(node('span','',markets.length+' market'),node('span','',selections.length+' seçenek'),node('span','',selections.filter(x=>x.odds_availability==='open').length+' açık oran'));body.append(count);
-      const categories=new Map();for(const market of markets){const category=market.category||market.outcome_group_name||'Diğer / kaynak kategorisi yok';if(!categories.has(category))categories.set(category,[]);categories.get(category).push(market)}
+      const categories=new Map();for(const market of markets){const category=market.category||market.market_type_group||market.outcome_group_name||'Diğer / kaynak kategorisi yok';if(!categories.has(category))categories.set(category,[]);categories.get(category).push(market)}
       for(const [category,items] of categories){
        const cat=node('details','feed-category');cat.open=true;cat.append(node('summary','',category+' · '+items.length+' market'));
        for(const market of items){
