@@ -5,7 +5,7 @@ const HEADERS = {
   Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
   "User-Agent": "Mozilla/5.0 (compatible; TahminselMarketCatalogAudit/1.0)"
 };
-const TOKENS = ["GetOutcomeGroupFilters", "MTID", "MST", "outcomeGroups", "marketType", "MarketType", "marketName", "MarketName", "marketTypes", "marketTypeName", "MobileBulten", "MobileOtherOutcomeMasks", "MarketMappinigTable", "LiveDisplayGroupMap", "NsnMarketTypeId", "GetMobileMaskForMarketTypeId", "MarketTypeInfo", "GetCouponMarketName", "GetMobileMaskByMarketTypeId"];
+const TOKENS = ["GetOutcomeGroupFilters", "MTID", "MST", "outcomeGroups", "marketType", "MarketType", "marketName", "MarketName", "marketTypes", "marketTypeName", "MobileBulten", "MobileOtherOutcomeMasks", "MarketMappinigTable", "LiveDisplayGroupMap", "NsnMarketTypeId", "GetMobileMaskForMarketTypeId", "MarketTypeInfo", "GetCouponMarketName", "GetMobileMaskByMarketTypeId", "CouponTitle", "OutcomeGroups", "CouponConstants"];
 const TARGET_IDS = ["272","455","450","452","599","457","155","256","586","446","414","416","459","587","326","328","212","588","571","779","592","584","585","207","602","299","601","701","702","603","327","716","803","593","805","806","807","808","872","712","740","714","764","709","871","885","713","703","706","704","890","804","802","708","715","705","893","891","892","741"];
 
 function occurrences(source, token, limit = 8) {
@@ -76,7 +76,7 @@ try {
           if (found.length) targetHits[id] = found;
         }
         const dictionaries = {};
-        for (const marker of ["MobileBulten:", "MobileOtherOutcomeMasks:", "MarketMappinigTable:", "LiveDisplayGroupMap:", "CouponConstants:", "BetListConstants=", "BetListConstants:", "MarketTypeInfo:function", "GetCouponMarketName:function", "GetMobileMaskByMarketTypeId:function"]) {
+        for (const marker of ["MobileBulten:", "MobileOtherOutcomeMasks:", "MarketMappinigTable:", "LiveDisplayGroupMap:", "CouponConstants:", "BetListConstants=", "BetListConstants:", "MarketTypeInfo:function", "GetCouponMarketName:function", "GetMobileMaskByMarketTypeId:function", "OutcomeGroups:", "CouponConstants=", "CouponConstants:"]) {
           const object = extractObject(source, marker);
           if (object) dictionaries[marker] = object;
         }
