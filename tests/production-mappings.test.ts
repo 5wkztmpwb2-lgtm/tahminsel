@@ -756,6 +756,8 @@ describe("production bookmaker mapping registry", () => {
     });
     expect(registry.resolve("nesine", "Karşılaşma Kombo Bahisleri", "4+Gol, 7+Bilinmeyen"))
       .toMatchObject({ status: "unknown" });
+    expect(getProductionMarketMappingReadiness(["nesine"]).find(row => row.marketId === "match-combo"))
+      .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
   });
 
 });
