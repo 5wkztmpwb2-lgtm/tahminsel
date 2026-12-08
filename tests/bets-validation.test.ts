@@ -226,7 +226,7 @@ describe("whole canonical market catalog audit", () => {
 
   it("accepts positive integer goal ordinals for goal-method markets", () => {
     const market = INITIAL_MARKET_CATALOG.find(item => item.id === "goal-method")!;
-    const nesineEvidence = market.evidence.filter(item => item.bookmaker === "nesine");
+    const nesineEvidence = (market.evidence ?? []).filter(item => item.bookmaker === "nesine");
     const candidate: SourceMarketLabel = {
       bookmaker: "nesine",
       rawMarketName: "{{handicap}}. Gol Nasıl Atılır?",
