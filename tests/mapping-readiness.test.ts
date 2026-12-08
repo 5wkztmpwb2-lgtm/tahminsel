@@ -231,7 +231,7 @@ describe("market mapping readiness audit", () => {
   });
   it("requires exact Nesine mappings for verified second-half team-goal and clean-sheet markets",()=>{
     for(const marketId of ["home-second_half-goals-over-under","away-second_half-goals-over-under","home-second_half-to-score","away-second_half-to-score","home-second_half-clean-sheet","away-second_half-clean-sheet"]){
-      const row=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id===marketId),[],["nesine"])[0];
+      const row=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id===marketId),[],["nesine"])[0]!;
       expect(row.status).toBe("missing");
       expect(row.catalogVerified).toBe(true);
       expect(row.mappedSelectionIds).toEqual([]);
