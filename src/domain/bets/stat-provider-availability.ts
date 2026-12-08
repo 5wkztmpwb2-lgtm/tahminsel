@@ -21,7 +21,8 @@ const BSD_STAT_KEY: Record<ReconciledStatMetric, string> = {
   yellow_cards: "yellow_cards",
   red_cards: "red_cards",
   offsides: "offsides",
-  goal_kicks: "goal_kicks"
+  goal_kicks: "goal_kicks",
+  woodwork: "hit_woodwork"
 };
 
 /**
