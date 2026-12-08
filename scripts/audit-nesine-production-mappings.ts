@@ -481,6 +481,22 @@ const readinessSummary = readiness.reduce((summary, row) => {
   summary[row.status] = (summary[row.status] ?? 0) + 1;
   return summary;
 }, {} as Record<string, number>);
+const isPlayerMarket = (market: (typeof INITIAL_MARKET_CATALOG)[number]): boolean =>
+  market.id.startsWith("player-") ||
+  market.family === "player_stats" ||
+  market.selectionModel === "player_selection" ||
+  market.selectionModel === "player_threshold";
+const appScopeCatalog = INITIAL_MARKET_CATALOG.filter(market => !isPlayerMarket(market));
+const appScopeMarketIds = new Set(appScopeCatalog.map(market => market.id));
+const appScopeReadiness = readiness.filter(row => appScopeMarketIds.has(row.marketId));
+const appScopeReadinessSummary = appScopeReadiness.reduce((summary, row) => {
+  summary[row.status] = (summary[row.status] ?? 0) + 1;
+  return summary;
+}, { totalMarkets: appScopeReadiness.length } as Record<string, number>);
+const appScopeMissingMarketIds = appScopeReadiness
+  .filter(row => row.status === "missing")
+  .map(row => row.marketId)
+  .sort();
 const catalogById = new Map(INITIAL_MARKET_CATALOG.map(market => [market.id, market]));
 const nonReadyMarkets = readiness.filter(row => row.status !== "ready").map(row => ({
   marketId: row.marketId,
@@ -550,6 +566,12 @@ const report = {
   source: "Nesine captured football bulletin snapshot, official outcome-group filters, and official CCAll OutcomeGroups dictionary",
   feedSource: snapshotEvents.length ? "same-run captured snapshot" : "live fallback",
   mappingReadinessSummary: readinessSummary,
+  appScope: {
+    totalCatalogMarkets: appScopeCatalog.length,
+    excludedPlayerMarketCount: INITIAL_MARKET_CATALOG.length - appScopeCatalog.length,
+    mappingReadinessSummary: appScopeReadinessSummary,
+    missingMarketIds: appScopeMissingMarketIds,
+  },
   catalogUnverifiedMarketCount: readinessSummary.catalog_unverified ?? 0,
   missingMarketMappingCount: readinessSummary.missing ?? 0,
   nonReadyMarkets,
