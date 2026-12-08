@@ -44,10 +44,10 @@ describe("production bookmaker mapping registry", () => {
       ["Penaltı Olur Mu?", "Hayır", "penalty-occurs", "no"],
       ["Toplam Kart Sayısı Alt / Üst", "Alt", "total-cards-over-under", "under", 2.5],
       ["Toplam Kart Sayısı Alt / Üst", "Üst", "total-cards-over-under", "over", 2.5],
-      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Evet", "both-halves-btts", "yes-yes"],
-      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Hayır", "both-halves-btts", "yes-no"],
-      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Evet", "both-halves-btts", "no-yes"],
-      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Hayır", "both-halves-btts", "no-no"],
+      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Evet", "first-second-half-btts-combination", "yes-yes"],
+      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Hayır", "first-second-half-btts-combination", "yes-no"],
+      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Evet", "first-second-half-btts-combination", "no-yes"],
+      ["1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Hayır", "first-second-half-btts-combination", "no-no"],
       ["Ev Sahibi İki Yarıda da Gol", "Atar", "home-team-scores-both-halves", "yes"],
       ["Ev Sahibi İki Yarıda da Gol", "Atamaz", "home-team-scores-both-halves", "no"],
       ["Deplasman İki Yarıda da Gol", "Atar", "away-team-scores-both-halves", "yes"],
@@ -243,6 +243,30 @@ describe("production bookmaker mapping registry", () => {
       marketId: "first-half-most-corners-team",
       selectionId: "2",
     });
+  });
+
+  it("maps official second-half and extra-time goal lines without inventing lines", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "2.Yarı 1,5 Gol Alt/Üst", "Alt", 1.5)).toMatchObject({status:"matched",marketId:"second-half-goals-over-under",selectionId:"under",line:1.5});
+    expect(registry.resolve("nesine", "2.Yarı 1,5 Gol Alt/Üst", "Üst", 1.5)).toMatchObject({status:"matched",marketId:"second-half-goals-over-under",selectionId:"over",line:1.5});
+    expect(registry.resolve("nesine", "Uzt. 1,5 Gol Alt/Üst", "Alt", 1.5)).toMatchObject({status:"matched",marketId:"extra-time-goals-over-under",selectionId:"under",line:1.5});
+    expect(registry.resolve("nesine", "Uzt. 1,5 Gol Alt/Üst", "Üst", 1.5)).toMatchObject({status:"matched",marketId:"extra-time-goals-over-under",selectionId:"over",line:1.5});
+    expect(registry.resolve("nesine", "2.Yarı 1,5 Gol Alt/Üst", "Üst", 1.75)).toMatchObject({status:"unknown"});
+  });
+
+  it("requires exact integer goal ordinals for next-goal and goal-method markets", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "{{handicap}}. Gol Nasıl Atılır?", "Şut", 1)).toMatchObject({status:"matched",marketId:"goal-method",selectionId:"shot",line:1});
+    expect(registry.resolve("nesine", "Sıradaki Gol ({{handicap}}.Gol)", "Ev.", 2)).toMatchObject({status:"matched",marketId:"next-goal-team",selectionId:"home",line:2});
+    expect(registry.resolve("nesine", "{{handicap}}. Gol Nasıl Atılır?", "Şut", 1.5)).toMatchObject({status:"unknown"});
+    expect(registry.resolve("nesine", "Sıradaki Gol ({{handicap}}.Gol)", "Ev.")).toMatchObject({status:"unknown"});
+  });
+
+  it("maps official last-goal, first-half corner parity and half-combination outcomes", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "Son Golü Hangi Takım Atar?", "Olmaz")).toMatchObject({status:"matched",marketId:"last-goal-team",selectionId:"none"});
+    expect(registry.resolve("nesine", "1. Yarı Korner Tek/Çift", "Tek")).toMatchObject({status:"matched",marketId:"first-half-corners-odd-even",selectionId:"odd"});
+    expect(registry.resolve("nesine", "1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Evet")).toMatchObject({status:"matched",marketId:"first-second-half-btts-combination",selectionId:"yes-yes"});
   });
 
   it("keeps corner-handicap variants blocked until exact Nesine bulletin outcomes are captured", () => {
