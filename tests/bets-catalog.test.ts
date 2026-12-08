@@ -657,7 +657,7 @@ const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
   });
   it("keeps bookmaker threshold markets dynamic instead of fabricating Alt/Üst selections",()=>{
     const cases=[
-      ["team-offsides","team_or_total_threshold","integer_at_least","verified"],
+      ["team-offsides","team_threshold","integer_at_least","verified"],
       ["team-fouls","team_or_total_threshold","integer_at_least","verified"],
       ["team-throw-ins","team_or_total_threshold","integer_at_least","verified"],
       ["total-throw-ins","match_threshold","integer_at_least","verified"],
@@ -755,7 +755,7 @@ it("blocks dynamic threshold markets that carry guessed static selections or omi
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("regulation_plus_extra_time");
   }
   const saves=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-goalkeeper-saves")!;
-  expect(saves.evidence?.some(e=>e.sourceUrl.includes("36641") && /120 dakika/.test(e.notes ?? ""))).toBe(true);
+  expect(saves.evidence?.some(e=>e.bookmaker==="nesine" && e.sourceUrl.includes("Iddaa_Oyun_Kurallari.pdf") && (e.notes ?? "").includes("Madde 55") && (e.notes ?? "").includes("kurtarış"))).toBe(true);
  });
   it("catalogs player markets separately without fabricating live player selections",()=>{
     const ids=[
