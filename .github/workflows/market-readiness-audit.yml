@@ -7,7 +7,6 @@ on:
       - "src/domain/bets/**"
       - "scripts/publish-market-readiness.ts"
       - "package.json"
-      - "package-lock.json"
       - ".github/workflows/market-readiness-audit.yml"
   workflow_dispatch:
 
@@ -22,8 +21,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
-      - run: npm ci
+      - run: npm install
       - name: Build market readiness report (no external API calls)
         run: npm run report:market-readiness
       - name: Upload readiness report
