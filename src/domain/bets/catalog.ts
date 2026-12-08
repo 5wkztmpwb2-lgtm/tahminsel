@@ -65,6 +65,17 @@ const nesineFirstHalfScoreEvidence = [{
  sourceVersion:"Nesine resmî futbol oyun planı, Madde 11(b) ve Madde 14(3)",
  notes:"Madde 11(b), Maç Skoru pazarının yalnızca ilk yarı için de sunulabileceğini açıkça belirtir; Madde 14(3) ilk yarı sonucunu hakemin ilave süresi dahil ilk yarı sonunda resmi ilan edilen sonuç olarak tanımlar. Kaynak bültendeki 0:0, 0:1 vb. skorlar ve Diğer seçeneği bu dönem skoruna uygulanır."
 }];
+const nesineVarUseEvidence = [{
+ bookmaker:"nesine" as const,
+ sourceUrl:"https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf",
+ checkedAt:"2026-12-08T00:00:00Z",
+ sourceVersion:"Nesine resmî futbol oyun planı, Madde 32",
+ notes:"Madde 32, ilk yarı, ikinci yarı veya maç genelinde hakemin VAR ekranını izlemeye gitme sayısının programda belirtilen limitin altında mı üstünde mi olduğunu ya da belirli bir aralıkta olup olmadığını tanımlar."
+}];
+const nesineVerifiedVarUnderOverTemplates = [
+ {id:"under",labelTr:"Alt",verification:"verified" as const,evidence:nesineVarUseEvidence},
+ {id:"over",labelTr:"Üst",verification:"verified" as const,evidence:nesineVarUseEvidence}
+];
 const nesineCornerRulesEvidence = [{
  bookmaker:"nesine" as const,
  sourceUrl:"https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf",
@@ -333,7 +344,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"first-half-corners-range",family:"corners",labelTr:"İlk Yarı Korner Aralığı",verification:"verified",timeScope:"first_half_plus_stoppage",evidence:[...nesineFootballProgramEvidence,...iddaaFirstHalfCornerRangeEvidence],selections:verifiedFootballSelections([["0-4","0–4"],["5-6","5–6"],["7-plus","7+"]])},
  {id:"total-cards-over-under",family:"cards",labelTr:"Toplam Kart Alt/Üst (çizgiler dinamik)",verification:"verified",timeScope:"regulation_90_plus_stoppage",settlementPolicy:"iddaa_card_count",evidence:[...nesineFootballRulesEvidence,...iddaaTotalCardsEvidence],linePolicy:"european_half",selections:selections([["under","Alt"],["over","Üst"]]).map(selection=>({...selection,verification:"verified" as const,evidence:[...nesineFootballRulesEvidence,...iddaaTotalCardsEvidence]}))},
  {id:"first-half-total-cards-over-under",family:"cards",labelTr:"İlk Yarı Toplam Kart Alt/Üst",verification:"verified",timeScope:"first_half_plus_stoppage",settlementPolicy:"iddaa_card_count",evidence:iddaaFirstHalfCardsEvidence,linePolicy:"european_half",selections:selections([["under","Alt"],["over","Üst"]]).map(selection=>({...selection,verification:"verified" as const,evidence:iddaaFirstHalfCardsEvidence}))},
- {id:"referee-var-review-count-over-under",family:"var",labelTr:"Hakemin VAR Monitörüne Gitme Sayısı (dönem ve eşik bültenden alınır)",linePolicy:"european_half",verification:"unverified",selectionModel:"over_under_line",evidence:iddaaVarUsageEvidence,selectionTemplates:dynamicUnderOverTemplates(),selections:[]},
+ {id:"referee-var-review-count-over-under",family:"var",labelTr:"Hakemin VAR Monitörüne Gitme Sayısı (dönem ve eşik bültenden alınır)",linePolicy:"european_half",verification:"verified",selectionModel:"over_under_line",evidence:nesineVarUseEvidence,selectionTemplates:nesineVerifiedVarUnderOverTemplates,selections:[]},
   {id:"total-goalkeeper-saves",family:"team_stats",labelTr:"Karşılaşma Toplam Kaleci Kurtarışı (dinamik tam sayı eşiği)",verification:"verified",timeScope:"regulation_90_plus_stoppage",selectionModel:"match_threshold",thresholdPolicy:"integer_at_least",evidence:nesineTeamStatisticsRulesEvidence,selectionTemplates:nesineVerifiedAtLeastTemplates,selections:[]},
  {id:"team-goal-kicks",family:"team_stats",labelTr:"Takım Kale Vuruşu (dinamik tam sayı eşiği)",verification:"unverified",timeScope:"regulation_90_plus_stoppage",selectionModel:"team_or_total_threshold",thresholdPolicy:"integer_at_least",evidence:iddaaTeamGoalKickEvidence,selectionTemplates:dynamicAtLeastTemplates(),selections:[]},
  {id:"total-goal-kicks",family:"team_stats",labelTr:"Maç Geneli Toplam Kale Vuruşu (dinamik tam sayı eşiği)",verification:"unverified",timeScope:"regulation_90_plus_stoppage",selectionModel:"match_threshold",thresholdPolicy:"integer_at_least",evidence:iddaaTeamGoalKickEvidence,selectionTemplates:dynamicAtLeastTemplates(),selections:[]},
