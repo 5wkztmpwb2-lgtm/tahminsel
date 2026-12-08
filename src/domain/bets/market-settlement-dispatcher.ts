@@ -171,8 +171,7 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
     if (request.marketId === "goal-in-time-window") {
       if (request.goals?.status !== "accepted") {
         return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
-          reason: request.goals?.status === "accepted" ? "official_goal_events_missing"
-            : request.goals?.reason ?? "official_goal_event_reconciliation_missing",
+          reason: request.goals?.reason ?? "official_goal_event_reconciliation_missing",
           ...(request.goals?.status === "conflicted" ? { sourceIds: request.goals.sourceIds } : {}) };
       }
       const observedValue = request.goals.events.filter(event =>
