@@ -251,7 +251,7 @@ for (const eventValue of events) {
       ? undefined
       : (Number.isInteger(line) ? String(line) : String(line).replace(".", ","));
     const formattedMappingMarketName = templateMarketTitle && lineLabel
-      ? templateMarketTitle.replace(/\\{\\{\\s*(?:SOV|AH|handicap)\\s*\\}\\}/gi, lineLabel).replace(/\\s+/g, " ").trim()
+      ? templateMarketTitle.replace(/\{\{\s*(?:SOV|AH|handicap)\s*\}\}/gi, lineLabel).replace(/\s+/g, " ").trim()
       : rawMarketName;
 
     const selections = Array.isArray(market.OCA) ? market.OCA : [];
