@@ -209,10 +209,10 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("3,5 Gol Alt/Üst", "3,5 Üst", "total-goals-over-under", "over", 3.5),
 
   // Total goals range
-  nesineMapping("Toplam Gol Aralığı", "0-1 Gol", "total-goals-range", "0-1"),
-  nesineMapping("Toplam Gol Aralığı", "2-3 Gol", "total-goals-range", "2-3"),
-  nesineMapping("Toplam Gol Aralığı", "4-5 Gol", "total-goals-range", "4-5"),
-  nesineMapping("Toplam Gol Aralığı", "6+ Gol", "total-goals-range", "6-plus"),
+  nesineMapping("Toplam Gol Aralığı", "0-1", "total-goals-range", "0-1"),
+  nesineMapping("Toplam Gol Aralığı", "2-3", "total-goals-range", "2-3"),
+  nesineMapping("Toplam Gol Aralığı", "4-5", "total-goals-range", "4-5"),
+  nesineMapping("Toplam Gol Aralığı", "6+", "total-goals-range", "6-plus"),
 
   // Total goals odd/even
   nesineMapping("Tek/Çift", "Tek", "total-goals-odd-even", "odd"),
