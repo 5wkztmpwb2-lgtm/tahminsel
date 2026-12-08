@@ -81,12 +81,15 @@ export function buildMarketMappingReadiness(
       const missingSelectionIds = requiredSelectionIds.filter((id) => !mappedSelectionIds.includes(id));
       const invalidMappingCount = sourceRows.length - validRows.length;
       let status: MappingReadiness;
-      const catalogVerified = !ambiguousMarketIds.has(market.id) &&
+      const catalogVerified = market.verification === "verified" &&
+        !ambiguousMarketIds.has(market.id) &&
         !invalidMarketIds.has(market.id) &&
         requiredSelectionIds.length > 0;
 
       // Surface source-label conflicts even while catalog semantics remain unverified.
       if (conflictRows.length > 0) {
+        status = "conflicted";
+      } else if (market.verification === "conflicted") {
         status = "conflicted";
       } else if (ambiguousMarketIds.has(market.id) || !catalogVerified) {
         status = "catalog_unverified";
