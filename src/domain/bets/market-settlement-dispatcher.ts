@@ -193,6 +193,30 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
       sourceIds: request.cornerEvents.sourceIds, observedValue };
   }
 
+  if (request.marketId === "woodwork-count-threshold") {
+    if (request.statistics?.status !== "accepted" || request.statistics.metric !== "woodwork") {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: request.statistics?.status === "conflicted" ? request.statistics.reason
+          : request.statistics?.status === "invalid" ? request.statistics.reason
+          : "complete_official_woodwork_count_evidence_missing",
+        ...(request.statistics?.status === "conflicted" ? { sourceIds: request.statistics.sourceIds } : {}) };
+    }
+    if (!Number.isSafeInteger(request.threshold) || request.threshold! < 1) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: "published_woodwork_threshold_missing_or_invalid" };
+    }
+    const observedValue = request.statistics.fullTime;
+    return { status: observedValue >= request.threshold! ? "won" : "lost",
+      marketId: request.marketId, selectionId: request.selectionId,
+      reason: "official_woodwork_count_threshold_evaluated",
+      sourceIds: request.statistics.sourceIds, observedValue };
+  }
+
+  if (request.marketId === "team-woodwork-count-threshold") {
+    return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+      reason: "team_scoped_official_woodwork_count_reconciliation_missing" };
+  }
+
   if (request.marketId === "bench-red-card-occurs" || request.marketId === "bench-yellow-card-occurs") {
     if (request.cards?.status !== "accepted") {
       return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
