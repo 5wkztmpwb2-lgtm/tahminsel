@@ -311,6 +311,16 @@ it("keeps official completed-pass markets as at-least thresholds and half varian
    expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
   }
  });
+ it("keeps home and away card-points markets distinct from card-count markets",()=>{
+  for(const [id,marketType] of [["home-team-card-points-over-under","526"],["away-team-card-points-over-under","527"]] as const){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market).toMatchObject({verification:"verified",settlementPolicy:"nesine_card_points",linePolicy:"european_half",selectionModel:"over_under_line",selections:[]});
+   expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["under","over"]);
+   expect(market.evidence?.some(e=>e.bookmaker==="nesine" && e.notes?.includes(`OutcomeGroups[1][${marketType}]`)===true)).toBe(true);
+   expect(market.selectionTemplates?.every(x=>x.evidence.some(e=>e.bookmaker==="nesine"))).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
+  }
+ });
  it("attaches exact Nesine dictionary outcomes to goal and knockout markets",()=>{
   const cases=[
    ["which-team-scores","41",["home-only","away-only","both","none"]],
@@ -667,12 +677,12 @@ const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
 
 
   it("attaches direct iddaa definitions to statistical markets without promoting unsupported lines",()=>{
-    const verifiedNesine=["total-card-points-over-under","first-half-card-points-over-under","team-most-card-points","team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-shots","team-shots-on-target","team-fouls","team-offsides","team-throw-ins","team-possession","team-tackles","team-interceptions","team-successful-dribbles","team-aerial-duels-won","total-throw-ins","total-goalkeeper-saves"];
+    const verifiedNesine=["total-card-points-over-under","first-half-card-points-over-under","team-most-card-points","team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-shots","team-shots-on-target","team-fouls","team-offsides","team-throw-ins","team-possession","team-tackles","team-interceptions","team-successful-dribbles","team-aerial-duels-won","home-team-card-points-over-under","away-team-card-points-over-under","total-throw-ins","total-goalkeeper-saves"];
     for(const id of verifiedNesine){
       const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
       expect(market.verification).toBe("verified");
       expect(market.evidence?.some(e=>e.bookmaker==="nesine")).toBe(true);
-      if (["total-card-points-over-under","first-half-card-points-over-under","team-most-card-points","team-fouls","team-successful-dribbles","team-aerial-duels-won"].includes(id)) {
+      if (["total-card-points-over-under","first-half-card-points-over-under","team-most-card-points","team-fouls","team-successful-dribbles","team-aerial-duels-won","home-team-card-points-over-under","away-team-card-points-over-under"].includes(id)) {
         expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(false);
       } else {
         expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.startsWith("https://www.iddaa.com/yardim/futbol/"))).toBe(true);
