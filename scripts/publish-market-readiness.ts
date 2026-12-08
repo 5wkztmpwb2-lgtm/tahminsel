@@ -111,6 +111,27 @@ const report = {
   summary: [summary],
   totalCatalogMarkets: INITIAL_MARKET_CATALOG.length,
   hiddenNotOfferedMarketCount: INITIAL_MARKET_CATALOG.length - supportedMarkets.length,
+  catalogAudit: {
+    total: rows.length,
+    unverifiedCount: rows.filter((row) => !row.catalogVerified).length,
+    unverifiedMarkets: rows
+      .filter((row) => !row.catalogVerified)
+      .map((row) => {
+        const market = INITIAL_MARKET_CATALOG.find((item) => item.id === row.marketId);
+        return {
+          id: row.marketId,
+          label: market?.labelTr ?? row.marketId,
+          family: market?.family ?? "unknown",
+          status: row.status,
+          hasProductionMapping: mappedMarketIds.has(row.marketId),
+          requiredSelectionIds: row.requiredSelectionIds,
+          mappedSelectionIds: row.mappedSelectionIds,
+          missingSelectionIds: row.missingSelectionIds,
+          invalidMappingCount: row.invalidMappingCount,
+          conflictCount: row.conflictCount,
+        };
+      }),
+  },
   markets,
 };
 writeFileSync("market-readiness.json", JSON.stringify(report, null, 2) + "\n");
@@ -118,4 +139,6 @@ console.log(JSON.stringify(report.summary, null, 2));
 console.log("NESINE_MARKETS_BLOCKED=" + JSON.stringify(markets.filter((market) => market.status === "blocked").map(({ id, label, categoryLabel, reason }) => ({ id, label, categoryLabel, reason }))));
 console.log("NESINE_MARKETS_MISSING=" + JSON.stringify(markets.filter((market) => market.status === "missing" || market.status === "partial").map(({ id, label, categoryLabel, requiredSelectionCount, mappedSelectionCount, missingSelectionIds, invalidMappingCount, conflictCount }) => ({ id, label, categoryLabel, requiredSelectionCount, mappedSelectionCount, missingSelectionIds, invalidMappingCount, conflictCount }))));
 console.log("NESINE_MARKETS_UNVERIFIED=" + JSON.stringify(markets.filter((market) => ["unverified", "catalog_unverified", "conflicted", "partial"].includes(market.status)).map(({ id, label, categoryLabel, status }) => ({ id, label, categoryLabel, status }))));
+console.log("NESINE_CATALOG_UNVERIFIED_COUNT=" + report.catalogAudit.unverifiedCount);
+console.log("NESINE_CATALOG_UNVERIFIED=" + JSON.stringify(report.catalogAudit.unverifiedMarkets));
 console.log("NESINE_MARKETS_NOT_OFFERED_HIDDEN=" + report.hiddenNotOfferedMarketCount);
