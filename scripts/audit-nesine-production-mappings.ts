@@ -203,9 +203,11 @@ for (const eventValue of events) {
     const market = marketValue as Record<string, unknown>;
     const group = resolveMarketGroup(market, groups);
     const officialMarket = officialOutcomeGroups.get(String(market.MTID));
-    const sourceMarketTitle = [market.MN, officialMarket?.title, groupTitle(group)]
+    // Use the official outcome-group filter title first: it is the exact label
+    // used by the live bulletin UI and by the market-reference inventory.
+    const sourceMarketTitle = [groupTitle(group), market.MN, officialMarket?.title]
       .find(value => typeof value === "string" && value.trim()) as string | undefined;
-    const templateMarketTitle = [market.MN, officialMarket?.title, groupTitle(group)]
+    const templateMarketTitle = [groupTitle(group), market.MN, officialMarket?.title]
       .find(value => typeof value === "string" && /\{\{\s*(?:SOV|AH|handicap)\s*\}\}/i.test(value)) as string | undefined;
     const mappingMarketName = templateMarketTitle
       ? templateMarketTitle.replace(/\{\{\s*(?:SOV|AH|handicap)\s*\}\}/gi, "{{handicap}}").replace(/\s+/g, " ").trim()
@@ -264,7 +266,9 @@ for (const eventValue of events) {
       const selection = selectionValue as Record<string, unknown>;
       const officialOutcome = officialMarket?.bultenValues.find(option => option.id === String(selection.N)) ??
         officialMarket?.values.find(option => option.id === String(selection.N));
-      const rawSelectionName = clean(selection.ON ?? officialOutcome?.title ?? maskMap.get(String(selection.N))?.title ?? selection.N);
+      // Filter-group outcome masks carry the exact UI selection label; the CCAll
+      // dictionary is only a fallback because its coupon labels can differ.
+      const rawSelectionName = clean(selection.ON ?? maskMap.get(String(selection.N))?.title ?? officialOutcome?.title ?? selection.N);
       if (!rawSelectionName) continue;
       if (rawMarketName === "Kart Puanı Alt/Üst" && blockedRawSelectionDiagnostics.length < 120) {
         blockedRawSelectionDiagnostics.push({
