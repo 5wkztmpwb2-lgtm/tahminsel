@@ -398,10 +398,10 @@ describe("production bookmaker mapping registry", () => {
       selectionId: "under",
       line: 4.5,
     });
-    // Card-points is not interchangeable with total-card-count. Neither the
-    // live bulletin nor its official dictionary currently verifies a Nesine
-    // total-card-count market, so both labels stay unresolved.
-    expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Alt", 1.5).status).toBe("unknown");
+    // Card-points has its own verified Nesine contract; it is not total-card-count.
+    expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Alt", 1.5)).toMatchObject({
+      status: "matched", marketId: "total-card-points-over-under", selectionId: "under", line: 1.5,
+    });
     expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Üst", 6.5).status).toBe("unknown");
     expect(registry.resolve("nesine", "Toplam Kart Sayısı Alt / Üst", "Alt", 2.5).status).toBe("unknown");
     expect(registry.resolve("nesine", "Toplam Kart Sayısı Alt / Üst", "Üst", 2.5).status).toBe("unknown");
