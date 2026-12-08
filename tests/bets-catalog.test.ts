@@ -516,7 +516,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market.selections.map(selection=>selection.id)).toEqual(selections);
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
-   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(id==="first-goal-team-and-period");
+   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
   }
  });
  it("keeps unsupported team-goal bands and combined markets unverified",()=>{
