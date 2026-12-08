@@ -602,7 +602,7 @@ describe("canonical betting vocabulary",()=>{
   expect(market.selectionTemplates?.every(x=>x.verification==="verified" && x.evidence.some(e=>e.bookmaker==="iddaa"))).toBe(true);
   expect(market.evidence?.some(e=>e.notes?.includes("madde 22"))).toBe(true);
   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
-  expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(false);
+  expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
  });
  it("verifies extra-time goals Alt/Üst as extra-time-only with no shootout goals",()=>{
   const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="extra-time-goals-over-under")!;
@@ -660,16 +660,19 @@ describe("canonical betting vocabulary",()=>{
    expect(market.verification).toBe("verified");
   }
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="next-goal-team")?.evidence?.some(e=>e.sourceUrl.endsWith("siradaki-golu-kim-atar-278"))).toBe(true);
+  expect(hasVerifiedCatalogEvidence(INITIAL_MARKET_CATALOG.find(x=>x.id==="next-goal-team")!,"nesine")).toBe(true);
   const remaining=INITIAL_MARKET_CATALOG.find(x=>x.id==="remaining-match-result")!;
   const remainingHalf=INITIAL_MARKET_CATALOG.find(x=>x.id==="remaining-first-half-result")!;
   expect(remainingHalf).toMatchObject({verification:"verified",timeScope:"first_half_plus_stoppage"});
   expect(remainingHalf.selections.map(x=>x.id)).toEqual(["1","X","2"]);
   expect(remainingHalf.evidence?.some(e=>e.sourceUrl.endsWith("ilk-yari-kalanini-kim-kazanir-7446"))).toBe(true);
   expect(hasVerifiedCatalogEvidence(remainingHalf,"iddaa")).toBe(true);
+  expect(hasVerifiedCatalogEvidence(remainingHalf,"nesine")).toBe(true);
   expect(remaining).toMatchObject({verification:"verified"});
   expect(remaining.selections.map(x=>x.id)).toEqual(["1","X","2"]);
   expect(remaining.evidence?.some(e=>e.sourceUrl.endsWith("macin-kalanini-kim-kazanir-277"))).toBe(true);
   expect(hasVerifiedCatalogEvidence(remaining,"iddaa")).toBe(true);
+  expect(hasVerifiedCatalogEvidence(remaining,"nesine")).toBe(true);
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="next-goal-team")).toMatchObject({verification:"verified",selections:[{id:"home"},{id:"no-goal"},{id:"away"}]});
   for(const id of ["goal-time","corner-time","card-time"]){
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf"))).toBe(true);
