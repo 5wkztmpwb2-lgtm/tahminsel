@@ -14,7 +14,7 @@ function escapeRegExp(value:string):string {
  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 function matchDynamicSelectionTemplate(template:string,actual:string,marketId?:string):{threshold?:number;participantName?:string;teamName?:string;scoreline?:string;comboConditions?:readonly ComboCondition[];timeWindow?:{startMinute:number;endMinute:number}}|null {
- const tokenPattern=/\{\{(player|team|threshold|score|combo)\}\}/g;
+ const tokenPattern=/\{\{(player|team|threshold|score|combo|time_window)\}\}/g;
  const tokens=[...template.matchAll(tokenPattern)];
  if(tokens.length===0)return null;
  let pattern="^";
@@ -56,11 +56,16 @@ function matchDynamicSelectionTemplate(template:string,actual:string,marketId?:s
    comboConditions=parsed.conditions;
   } else if(token[1]==="time_window"){
    const [startText,endText]=captured.split("-");
-   const parseMinute=(value:string)=>{const [hours,minutes]=value.split(":").map(Number);return hours*60+minutes;};
+   const parseMinute=(value:string):number|null=>{
+    const parts=/^(\d{2}):(\d{2})$/.exec(value);
+    if(!parts)return null;
+    const hours=Number(parts[1]),minutes=Number(parts[2]);
+    const total=hours*60+minutes;
+    return minutes<=59&&total<=90?total:null;
+   };
    const startMinute=parseMinute(startText!);
    const endMinute=parseMinute(endText!);
-   if(!Number.isSafeInteger(startMinute)||!Number.isSafeInteger(endMinute)||
-      startMinute<0||endMinute<=startMinute||endMinute>90*60)return null;
+   if(startMinute===null||endMinute===null||endMinute<=startMinute)return null;
    timeWindow={startMinute,endMinute};
   }
  }
