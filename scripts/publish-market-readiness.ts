@@ -107,7 +107,7 @@ const report = {
   totalCatalogMarkets: INITIAL_MARKET_CATALOG.length,
   appScopeMarketCount: appMarkets.length,
   excludedPlayerMarketCount: INITIAL_MARKET_CATALOG.length - appMarkets.length,
-  hiddenNotOfferedMarketCount: appMarkets.length - supportedMarkets.length,
+  hiddenUnverifiedOrNotOfferedMarketCount: appMarkets.length - supportedMarkets.length,
   markets,
 };
 writeFileSync("market-readiness.json", JSON.stringify(report, null, 2) + "\n");
@@ -115,4 +115,6 @@ console.log(JSON.stringify(report.summary, null, 2));
 console.log("NESINE_MARKETS_BLOCKED=" + JSON.stringify(markets.filter((market) => market.status === "blocked").map(({ id, label, categoryLabel, reason }) => ({ id, label, categoryLabel, reason }))));
 console.log("NESINE_MARKETS_MISSING=" + JSON.stringify(markets.filter((market) => market.status === "missing").map(({ id, label, categoryLabel, requiredSelectionCount }) => ({ id, label, categoryLabel, requiredSelectionCount }))));
 console.log("NESINE_MARKETS_UNVERIFIED=" + JSON.stringify(markets.filter((market) => ["unverified", "catalog_unverified", "conflicted", "partial"].includes(market.status)).map(({ id, label, categoryLabel, status }) => ({ id, label, categoryLabel, status }))));
-console.log("NESINE_MARKETS_NOT_OFFERED_HIDDEN=" + report.hiddenNotOfferedMarketCount);
+console.log("NESINE_APP_SCOPE_MARKETS=" + report.appScopeMarketCount);
+console.log("NESINE_EXCLUDED_PLAYER_MARKETS=" + report.excludedPlayerMarketCount);
+console.log("NESINE_MARKETS_HIDDEN_UNVERIFIED_OR_NOT_OFFERED=" + report.hiddenUnverifiedOrNotOfferedMarketCount);
