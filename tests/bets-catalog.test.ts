@@ -311,6 +311,21 @@ it("keeps official completed-pass markets as at-least thresholds and half varian
    expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
   }
  });
+ it("attaches exact Nesine dictionary outcomes to goal and knockout markets",()=>{
+  const cases=[
+   ["which-team-scores","41",["home-only","away-only","both","none"]],
+   ["extra-time-occurs","203",["yes","no"]],
+   ["penalty-shootout-occurs","274",["yes","no"]],
+  ] as const;
+  for(const [id,marketType,selectionIds] of cases){
+   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+   expect(market.verification).toBe("verified");
+   expect(market.selections.map(x=>x.id)).toEqual(selectionIds);
+   expect(market.evidence?.some(e=>e.bookmaker==="nesine" && e.notes?.includes(`OutcomeGroups[1][${marketType}`)===true)).toBe(true);
+   expect(market.selections.every(x=>x.evidence.some(e=>e.bookmaker==="nesine"))).toBe(true);
+   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
+  }
+ });
  it("records iddaa directory-only markets without promoting their unknown selections",()=>{
   for(const id of ["total-corner-handicap","first-half-corner-handicap"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
