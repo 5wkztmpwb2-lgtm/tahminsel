@@ -1,4 +1,5 @@
 export interface NesinePeriodMarketFields {
+  MN?: string | null;
   SOV?: string | number | null;
   SOV2?: string | number | null;
   SOV3?: string | number | null;
