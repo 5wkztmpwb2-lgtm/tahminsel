@@ -306,7 +306,7 @@ function runObservationBot(
   if (validation.valid) return output;
   return {
     ...output, status: "blocked",
-    forecasts: forecasts.map((item) => blocked(item, validation.errors.join(",")),
+    forecasts: forecasts.map((item) => blocked(item, validation.errors.join(","))),
     warnings: ["engine_output_validation_failed"],
   };
 }
