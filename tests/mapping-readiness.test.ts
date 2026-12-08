@@ -246,6 +246,10 @@ describe("market mapping readiness audit", () => {
       expect(row).toMatchObject({bookmaker:"nesine",status:"missing",catalogVerified:true,mappedSelectionIds:[],requiredSelectionIds:["over","under"],missingSelectionIds:["over","under"]});
     }
   });
+  it("requires exact Nesine yes/no selections for the verified VAR monitor market",()=>{
+    const row=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id==="var-review"),[],["nesine"])[0]!;
+    expect(row).toMatchObject({status:"missing",catalogVerified:true,requiredSelectionIds:["no","yes"],mappedSelectionIds:[],missingSelectionIds:["no","yes"]});
+  });
   it("requires live player identity and threshold mappings for verified Nesine player-stat markets",()=>{
     const ids=["player-shots","player-shots-on-target","player-goalkeeper-saves","player-tackles","player-fouls-committed","player-offside","player-fouls-won","player-passes-completed","player-to-assist"];
     const rows=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>ids.includes(market.id)),[],["nesine"]);
