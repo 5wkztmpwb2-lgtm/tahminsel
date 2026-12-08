@@ -256,7 +256,7 @@ describe("canonical betting vocabulary",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="home-team-scores-both-halves")?.selections.map(x=>x.id)).toEqual(["yes","no"]);
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="away-team-scores-both-halves")?.selections.map(x=>x.id)).toEqual(["yes","no"]);
  });
- it("keeps one canonical first-half and second-half BTTS market with four distinct outcomes",()=>{ expect(INITIAL_MARKET_CATALOG.filter(x=>["both-halves-btts","first-second-half-btts-combination"].includes(x.id)).map(x=>x.id)).toEqual(["both-halves-btts"]); expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="both-halves-btts")?.selections.map(x=>x.id)).toEqual(["yes-yes","yes-no","no-no","no-yes"]); });
+ it("keeps one canonical first-half and second-half BTTS market with four distinct outcomes",()=>{ expect(INITIAL_MARKET_CATALOG.filter(x=>["both-halves-btts","first-second-half-btts-combination"].includes(x.id)).map(x=>x.id)).toEqual(["both-halves-btts"]); expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="both-halves-btts")?.selections.map(x=>x.id)).toEqual(["yes-yes","yes-no","no-no","no-yes"]); expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="both-halves-btts")?.selections.map(x=>x.labelTr)).toEqual(["Evet / Evet","Evet / Hayır","Hayır / Hayır","Hayır / Evet"]); });
  it("verifies only markets backed by official operator sources",()=>{
   expect(HALF_TIME_FULL_TIME_MARKET.verification).toBe("verified");
   expect(HALF_TIME_FULL_TIME_MARKET.selections.every(x=>x.verification==="verified" && x.evidence.length>=2)).toBe(true);
