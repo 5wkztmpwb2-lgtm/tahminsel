@@ -209,7 +209,8 @@ export function findConflictingRawLabels(mappings: readonly SourceMarketLabel[])
 
 /** Returns the finite outcomes or reusable dynamic outcome templates for a market. */
 export function getCanonicalMarketSelections(market: CanonicalMarket): readonly CanonicalSelection[] {
-  return market.selectionModel !== undefined ? (market.selectionTemplates ?? []) : market.selections;
+  if (market.selectionModel !== undefined) return market.selectionTemplates ?? [];
+  return market.selections.length > 0 ? market.selections : (market.selectionTemplates ?? []);
 }
 
 /** Checks market-level official evidence. The selected outcome is validated separately,
@@ -224,8 +225,9 @@ export function hasVerifiedCatalogEvidence(
       (market.verification !== "verified" && market.verification !== "conflicted") ||
       (market.selectionModel === undefined && !Array.isArray(market.selections)) ||
       (market.selectionModel !== undefined && (!Array.isArray(market.selectionTemplates) || market.selectionTemplates.length === 0 || !Array.isArray(market.selections) || market.selections.length !== 0)) ||
+      (market.selectionModel === undefined && market.selections.length === 0 && market.selectionTemplates !== undefined && !Array.isArray(market.selectionTemplates)) ||
       (market.evidence !== undefined && !isEvidenceList(market.evidence))) return false;
-  const canonicalSelections = market.selectionModel !== undefined ? market.selectionTemplates! : market.selections;
+  const canonicalSelections = getCanonicalMarketSelections(market);
   if (canonicalSelections.length === 0 ||
       canonicalSelections.some((selection) => typeof selection.id !== "string" || !selection.id.trim()) ||
       new Set(canonicalSelections.map((selection) => selection.id)).size !== canonicalSelections.length) return false;
