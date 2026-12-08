@@ -162,7 +162,7 @@ describe("market mapping readiness audit", () => {
   });
   it("marks exact Nesine team first-half and full-time goal lines ready",()=>{
     const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG,PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
-    for(const marketId of ["home-first_half-goals-over-under","away-first_half-goals-over-under","home-full_time-goals-over-under","away-full_time-goals-over-under"]){
+    for(const marketId of ["home-team-first-half-goals-over-under","away-team-first-half-goals-over-under","home-full_time-goals-over-under","away-full_time-goals-over-under"]){
       const row=report.find(item=>item.marketId===marketId);
       expect(row).toMatchObject({
         bookmaker:"nesine",marketId,status:"ready",catalogVerified:true,
@@ -179,7 +179,7 @@ describe("market mapping readiness audit", () => {
     });
   });
   it("readies only the four officially listed 0.5 home/away team-goal markets",()=>{
-    const ids=["home-first_half-goals-over-under","away-first_half-goals-over-under","home-full_time-goals-over-under","away-full_time-goals-over-under"];
+    const ids=["home-team-first-half-goals-over-under","away-team-first-half-goals-over-under","home-full_time-goals-over-under","away-full_time-goals-over-under"];
     const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG,PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]).filter(item=>ids.includes(item.marketId));
     expect(report).toHaveLength(4);
     for(const row of report) expect(row).toMatchObject({
