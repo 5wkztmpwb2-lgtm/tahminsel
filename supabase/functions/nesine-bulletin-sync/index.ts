@@ -27,8 +27,14 @@ function clean(value: unknown): string | null {
 }
 function lineAndPeriod(market: Record<string, unknown>) {
   const sov3 = text(market.SOV3);
-  const n = sov3 === null ? NaN : Number(sov3);
-  const line = Number.isFinite(n) && n > 0 ? sov3 : text(market.SOV);
+  const sov = text(market.SOV);
+  const sov3Number = sov3 === null ? NaN : Number(sov3);
+  const sovNumber = sov === null ? NaN : Number(sov);
+  const rawLabel = text(market.MN);
+  const labelLine = rawLabel?.match(/(?:^|\\s)(\\d+[,.]\\d+)(?=\\s|$)/)?.[1]?.replace(",", ".") ?? null;
+  const line = Number.isFinite(sov3Number) && sov3Number > 0
+    ? sov3
+    : Number.isFinite(sovNumber) && sovNumber > 0 ? sov : labelLine;
   const period = text(market.PERIOD ?? market.period ?? market.periodName ?? market.period_name ?? market.SOV2);
   return { line, period };
 }
@@ -369,11 +375,11 @@ Deno.serve(async (req: Request) => {
         const marketTypeId = text(market.MTID);
         const typeInfo = marketTypeId ? marketDictionary.groups.get(marketTypeId) ?? null : null;
         const { line, period } = lineAndPeriod(market);
-        const marketName = clean(typeInfo?.title) ?? clean(market.MN) ?? groupTitle(group);
+        const marketName = clean(market.MN) ?? clean(typeInfo?.title) ?? groupTitle(group);
         const marketDisplayName = formatMarketName(marketName, line);
         const marketCouponTitle = formatMarketName(typeInfo?.couponTitle ?? null, line);
         const marketBultenTitle = formatMarketName(typeInfo?.bultenTitle ?? null, line);
-        const marketNameSource = typeInfo ? "nesine_coupon_constants" : market.MN ? "nesine_event_market" : group ? "nesine_outcome_group_filter" : "unresolved";
+        const marketNameSource = clean(market.MN) ? "nesine_event_market" : typeInfo ? "nesine_official_outcome_groups" : group ? "nesine_outcome_group_filter" : "unresolved";
         marketRows.push({
           source_event_id: eventId,
           market_index: marketIndex,
@@ -389,8 +395,7 @@ Deno.serve(async (req: Request) => {
           raw_market_name: clean(market.MN),
           outcome_group_name: groupTitle(group),
           outcome_group_aliases: Array.isArray(group?.aliases) ? group!.aliases : [],
-          category: clean(group?.ctitle),
-          market_type_group: marketDictionary.categories.get(marketTypeId ?? "") ?? null,
+          category: clean(group?.ctitle) ?? marketDictionary.categories.get(marketTypeId ?? "") ?? null,
           period,
           line,
           raw_sov: text(market.SOV),
