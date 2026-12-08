@@ -404,7 +404,7 @@ describe("production bookmaker mapping registry", () => {
     expect(readiness.find(row => row.bookmaker === "iddaa" && row.marketId === "match-result"))
       .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "goal-method"))
-      .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
+      .toMatchObject({ catalogVerified: true, status: "ready", mappedSelectionIds: ["free-kick", "header", "none", "own-goal", "penalty", "shot"] });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "total-cards-over-under"))
       .toMatchObject({ catalogVerified: true, status: "ready", mappedSelectionIds: ["over", "under"] });
     const readinessTargets = [
