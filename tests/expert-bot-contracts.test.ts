@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  meaningSelectionIdentityKey,
   validateExpertBotOutput,
   type ExpertBotOutput,
   type SharedExpertBotInput,
@@ -82,6 +83,35 @@ const output: {
 };
 
 describe("expert bot contracts", () => {
+  it("keeps dynamic player identities distinct across specialist forecasts", () => {
+    const first = issueMeaningSelectionForTests({
+      marketId: "player-to-score", selectionId: "player", participantName: "Karim Adeyemi",
+      marketLabelTr: "Oyuncu gol atar", selectionLabelTr: "Karim Adeyemi",
+      semanticVersion: "1", period: "match",
+    });
+    const second = issueMeaningSelectionForTests({
+      marketId: "player-to-score", selectionId: "player", participantName: "Serhou Guirassy",
+      marketLabelTr: "Oyuncu gol atar", selectionLabelTr: "Serhou Guirassy",
+      semanticVersion: "1", period: "match",
+    });
+    expect(meaningSelectionIdentityKey(first)).not.toBe(meaningSelectionIdentityKey(second));
+    const dynamicInput = { ...input, selections: [first, second] };
+    const valid: ExpertBotOutput = {
+      ...output, botId: "player-performance", status: "partial",
+      forecasts: [first, second].map(selection => ({
+        marketId: selection.marketId, selectionId: selection.selectionId,
+        participantName: selection.participantName, status: "insufficient_data" as const,
+        rationaleCodes: ["verified_match_squad_missing"], sourceIds: [], evidenceIds: [],
+      })),
+    };
+    expect(validateExpertBotOutput(dynamicInput, valid).valid).toBe(true);
+    const collapsed: ExpertBotOutput = {
+      ...valid,
+      forecasts: valid.forecasts.map(({ participantName: _participantName, ...forecast }) => forecast),
+    };
+    expect(validateExpertBotOutput(dynamicInput, collapsed).valid).toBe(false);
+  });
+
   it("recognizes the three isolated specialist bot identities", () => {
     const botIds = ["goals-and-result", "match-statistics", "player-performance"] as const;
     for (const botId of botIds) {
