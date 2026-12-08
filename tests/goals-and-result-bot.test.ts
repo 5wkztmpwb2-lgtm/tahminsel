@@ -136,7 +136,7 @@ describe("goals and result bot", () => {
       model:{...model,supportedMarketIds:[selection.marketId],predict},
     });
     expect(predict).not.toHaveBeenCalled();
-    expect(result).toMatchObject({status:"skipped",reason:"no_supported_goal_markets",forecasts:[]});
+    expect(result).toMatchObject({status:"skipped",reason:"no_complete_official_observations",forecasts:[]});
   });
 
   it("does not price first/last goal markets without ordered goal-event observations",()=>{
