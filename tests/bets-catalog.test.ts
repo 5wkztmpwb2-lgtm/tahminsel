@@ -699,9 +699,16 @@ const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
       ["first-half-team-goal-kicks","team_or_total_threshold","integer_at_least","verified"],
       ["first-half-total-goal-kicks","match_threshold","integer_at_least","verified"],
       ["total-goalkeeper-saves","match_threshold","integer_at_least","verified"],
+      ["team-possession","team_or_total_threshold","percentage_point","verified"],
       ["total-passes-completed","match_threshold","integer_at_least","unverified"],
       ["team-passes-completed","team_threshold","integer_at_least","unverified"],
     ] as const;
+    const possession=INITIAL_MARKET_CATALOG.find(x=>x.id==="team-possession")!;
+    expect(possession.evidence?.some(e=>e.bookmaker==="nesine" && e.notes?.includes("OutcomeGroups[1][809]")===true)).toBe(true);
+    expect(hasVerifiedCatalogEvidence(possession,"nesine")).toBe(true);
+    const goalkeeperSaves=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goalkeeper-saves")!;
+    expect(goalkeeperSaves.evidence?.some(e=>e.bookmaker==="nesine" && e.notes?.includes("OutcomeGroups[1][803]")===true)).toBe(true);
+    expect(hasVerifiedCatalogEvidence(goalkeeperSaves,"nesine")).toBe(true);
     for(const [id,selectionModel,thresholdPolicy,verification] of cases){
       const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
       expect(market).toMatchObject({verification,selectionModel,thresholdPolicy,selections:[]});
