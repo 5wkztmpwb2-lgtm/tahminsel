@@ -45,19 +45,19 @@ const nesineOfficialBothHalvesGoalsOutcomeEvidence = [{
   notes: "Official Nesine CCAll.min.js OutcomeGroups[1] entries 528 and 529 define the exact both-halves Alt/Üst market titles and map provider outcome ID 1 to Evet and ID 2 to Hayır. The live bulletin exposes the corresponding exact labels İki Yarı da 1,5 Alt and İki Yarı da 1,5 Üst."
 }];
 
-const nesineOfficialOutcomeGroupEvidence = [{
+const nesineOfficialOutcomeGroupEvidence = {
   bookmaker: "nesine" as const,
   sourceUrl: "https://www.nesine.com/iddaa/futbol",
   checkedAt: "2026-12-08T01:51:27.196Z",
   sourceVersion: "CCAll.min.js + BetListConstants.min.js build 10982625400",
   notes: "Official Nesine football market dictionary capture: exact OutcomeGroups[1] titles and Value IDs were extracted from the CCAll and BetListConstants bundles linked by the official football bulletin page."
-}];
-const nesineSecondHalfGoalsOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence[0],notes:"Official Nesine CCAll OutcomeGroups[1][280-283]: second-half goal Alt/Üst titles for 0.5, 1.5, 2.5 and the {{handicap}} dynamic line; ID 1=Alt, ID 2=Üst."}];
-const nesineGoalMethodOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence[0],notes:"Official Nesine CCAll OutcomeGroups[1][451]: {{handicap}}. Gol Nasıl Atılır?; ID 1=Şut, 2=Kafa, 3=K.K., 4=Penaltı, 5=Frikik, 6=Olmaz. Official MarketTypeInfo describes the normal-time next-goal method; handicap is a positive goal ordinal."}];
-const nesineLastGoalTeamOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence[0],notes:"Official Nesine CCAll OutcomeGroups[1][293]: Son Golü Hangi Takım Atar?; ID 1=1, ID 2=Olmaz, ID 3=2."}];
-const nesineNextGoalTeamOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence[0],notes:"Official Nesine CCAll OutcomeGroups[1][95]: Sıradaki Gol ({{handicap}}.Gol); ID 1=Ev., ID 2=Olmaz, ID 3=Dep. Official MarketTypeInfo confirms next-goal team semantics; handicap is a positive goal ordinal."}];
-const nesineExtraTimeGoalsOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence[0],notes:"Official Nesine CCAll OutcomeGroups[1][210,211,259]: extra-time goals Alt/Üst titles for 0.5, 1.5 and the {{handicap}} dynamic line; ID 1=Alt, ID 2=Üst. MarketTypeInfo describes extra-time-only goals."}];
-const nesineFirstHalfCornersOddEvenOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence[0],notes:"Official Nesine CCAll OutcomeGroups[1][300]: 1. Yarı Korner Tek/Çift; ID 1=Tek, ID 2=Çift."}];
+};
+const nesineSecondHalfGoalsOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence,notes:"Official Nesine CCAll OutcomeGroups[1][280-283]: second-half goal Alt/Üst titles for 0.5, 1.5, 2.5 and the {{handicap}} dynamic line; ID 1=Alt, ID 2=Üst."}];
+const nesineGoalMethodOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence,notes:"Official Nesine CCAll OutcomeGroups[1][451]: {{handicap}}. Gol Nasıl Atılır?; ID 1=Şut, 2=Kafa, 3=K.K., 4=Penaltı, 5=Frikik, 6=Olmaz. Official MarketTypeInfo describes the normal-time next-goal method; handicap is a positive goal ordinal."}];
+const nesineLastGoalTeamOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence,notes:"Official Nesine CCAll OutcomeGroups[1][293]: Son Golü Hangi Takım Atar?; ID 1=1, ID 2=Olmaz, ID 3=2."}];
+const nesineNextGoalTeamOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence,notes:"Official Nesine CCAll OutcomeGroups[1][95]: Sıradaki Gol ({{handicap}}.Gol); ID 1=Ev., ID 2=Olmaz, ID 3=Dep. Official MarketTypeInfo confirms next-goal team semantics; handicap is a positive goal ordinal."}];
+const nesineExtraTimeGoalsOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence,notes:"Official Nesine CCAll OutcomeGroups[1][210,211,259]: extra-time goals Alt/Üst titles for 0.5, 1.5 and the {{handicap}} dynamic line; ID 1=Alt, ID 2=Üst. MarketTypeInfo describes extra-time-only goals."}];
+const nesineFirstHalfCornersOddEvenOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence,notes:"Official Nesine CCAll OutcomeGroups[1][300]: 1. Yarı Korner Tek/Çift; ID 1=Tek, ID 2=Çift."}];
 
 const nesineOfficialPenaltyPageEvidence = [{
   bookmaker: "nesine" as const,
