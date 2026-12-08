@@ -259,6 +259,21 @@ describe("Nesine official UI reference mappings",()=>{
   expect(getProductionMarketMappingReadiness(["nesine"]).filter(row=>["total-goals-odd-even","first-half-score-odd-even","corner-odd-even"].includes(row.marketId)).every(row=>row.status==="ready")).toBe(true);
  });
 
+ it("maps all four exact Nesine first-half/second-half BTTS outcomes",()=>{
+  const cases:readonly [string,string][]=[
+   ["Evet/Evet","yes-yes"],
+   ["Evet/Hayır","yes-no"],
+   ["Hayır/Evet","no-yes"],
+   ["Hayır/Hayır","no-no"]
+  ];
+  for(const [selection,selectionId] of cases){
+   expect(productionRegistry.resolve("nesine","1. Yarı / 2. Yarı Karşılıklı Gol",selection))
+    .toMatchObject({status:"matched",marketId:"both-halves-btts",selectionId});
+  }
+  expect(getProductionMarketMappingReadiness(["nesine"]).find(row=>row.marketId==="both-halves-btts"))
+   .toMatchObject({status:"ready",catalogVerified:true,requiredSelectionIds:["no-no","no-yes","yes-no","yes-yes"]});
+ });
+
  it("maps both-halves markets and requires two independent bulletin lines",()=>{
   const cases:readonly [string,string,string,string][]=[
    ["İki Yarı da Üst","Evet","both-halves-over","yes"],
