@@ -39,8 +39,7 @@ function matchDynamicSelectionTemplate(template:string,actual:string):{threshold
    if(["-","—","–","yok","gol olmaz","hiçbiri"].includes(captured.toLocaleLowerCase("tr-TR")))return null;
    participantName=captured;
   } else if(token[1]==="team"){
-   if(["-","—","–","toplam","genel toplam"].includes(captured.toLocaleLowerCase("tr-TR"))) teamName=captured;
-   else teamName=captured;
+   teamName=captured;
   }
  }
  return {
@@ -81,7 +80,7 @@ export class BettingMappingRegistry {
    const templates=this.marketIndex.get(key(bookmaker,rawMarketName,"")) ?? [];
    const matches=templates
     .map(mapping=>({mapping,capture:matchDynamicSelectionTemplate(mapping.rawSelectionName,rawSelectionName)}))
-    .filter((entry):entry is {mapping:SourceMarketLabel;capture:{threshold?:number}}=>entry.capture!==null);
+    .filter((entry):entry is {mapping:SourceMarketLabel;capture:{threshold?:number;participantName?:string;teamName?:string}}=>entry.capture!==null);
    if(matches.length===0)return {status:"unknown",reason:"No exact or verified dynamic source-specific mapping exists"};
    if(matches.length>1)return {status:"conflicted",reason:"Multiple dynamic source templates match the same operator selection"};
    candidates=[matches[0]!.mapping];
