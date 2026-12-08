@@ -80,7 +80,7 @@ try {
           const object = extractObject(source, marker);
           if (object) dictionaries[marker] = object;
         }
-        const mapMatch = source.match(/sourceMappingURL=([^\\s*]+)/);
+        const mapMatch = source.match(/sourceMappingURL=([^\s*]+)/);
         return { url, bytes: Buffer.byteLength(source), hits, targetHits, dictionaries, sourceMap: mapMatch?.[1] ?? null };
       } catch (error) {
         return { url, error: String(error) };
