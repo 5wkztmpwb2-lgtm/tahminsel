@@ -238,6 +238,14 @@ describe("market mapping readiness audit", () => {
       expect(row.missingSelectionIds).toHaveLength(2);
     }
   });
+  it("requires exact Nesine bulletin lines for period-scoped team statistics",()=>{
+    const ids=["first-half-offsides-over-under","second-half-offsides-over-under","first-half-shots-over-under","second-half-shots-over-under","first-half-shots-on-target-over-under","second-half-shots-on-target-over-under","first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed","first-half-passes-completed","second-half-passes-completed","first-half-team-possession","second-half-team-possession"];
+    const rows=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>ids.includes(market.id)),[],["nesine"]);
+    expect(rows).toHaveLength(ids.length);
+    for(const row of rows){
+      expect(row).toMatchObject({bookmaker:"nesine",status:"missing",catalogVerified:true,mappedSelectionIds:[],requiredSelectionIds:["over","under"],missingSelectionIds:["over","under"]});
+    }
+  });
   it("requires live player identity and threshold mappings for verified Nesine player-stat markets",()=>{
     const ids=["player-shots","player-shots-on-target","player-goalkeeper-saves","player-tackles","player-fouls-committed","player-offside","player-fouls-won","player-passes-completed","player-to-assist"];
     const rows=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>ids.includes(market.id)),[],["nesine"]);
