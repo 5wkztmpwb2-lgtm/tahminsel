@@ -76,6 +76,8 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({status:"matched",marketId:"team-tackles",selectionId:"at-least",threshold:8,teamName:"Arsenal"});
     expect(registry.resolve("nesine", "Takım Top Çalma", "Toplam 25+"))
       .toMatchObject({status:"matched",marketId:"team-tackles",selectionId:"at-least",threshold:25});
+    expect(registry.resolve("nesine", "Takım Taç Atışı", "Toplam 18+"))
+      .toMatchObject({status:"matched",marketId:"total-throw-ins",selectionId:"at-least",threshold:18});
     expect(registry.resolve("nesine", "Takım Pas Arası", "Arsenal 4+"))
       .toMatchObject({status:"matched",marketId:"team-interceptions",selectionId:"at-least",threshold:4,teamName:"Arsenal"});
     expect(registry.resolve("nesine", "Takım Pas Arası", "Toplam 12+"))
