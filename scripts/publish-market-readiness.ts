@@ -15,6 +15,7 @@ const playerMarkets = INITIAL_MARKET_CATALOG.filter(isPlayerMarket);
 // football OutcomeGroups dictionary (CCAll.min.js build 10982625400).
 // Similar-looking provider markets are already represented separately where
 // settlement differs (e.g. card points vs card count, team thresholds vs totals).
+const NESINE_REPLACED_MARKET_IDS = new Set(["total-corner-handicap", "first-half-corner-handicap"]);
 const NESINE_NOT_OFFERED_MARKET_IDS = new Set([
   "second-half-corners-over-under",
   "extra-time-corners-over-under",
@@ -98,6 +99,8 @@ const NESINE_NOT_OFFERED_MARKET_IDS = new Set([
   "home-team-goals-odd-even",
   "away-team-goals-odd-even",
   "second-half-corners-odd-even",
+  "total-corner-handicap",
+  "first-half-corner-handicap",
   "home-team-corners-odd-even",
   "away-team-corners-odd-even",
   "first-half-added-time-goal",
@@ -223,7 +226,9 @@ const report = {
   excludedNotOfferedMarkets: notOfferedMarkets.map((market) => ({
     id: market.id,
     label: market.labelTr,
-    reason: "not present in the captured official Nesine football market dictionary",
+    reason: NESINE_REPLACED_MARKET_IDS.has(market.id)
+      ? "legacy three-way corner-handicap catalog row does not match Nesine two-way outcomes; replaced by a Nesine-specific canonical market"
+      : "not present in the captured official Nesine football market dictionary",
   })),
   hiddenUnverifiedOrNotOfferedMarketCount: hiddenMarkets.length,
   hiddenMarkets,
