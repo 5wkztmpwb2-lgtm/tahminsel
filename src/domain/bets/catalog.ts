@@ -51,6 +51,16 @@ const nesineTeamStatisticsRulesEvidence = [{
  sourceVersion:"Nesine resmî futbol oyun planı, Madde 56",
  notes:"Madde 56 takım veya karşılaşma şut, kaleyi bulan şut, faul, isabetli pas, ofsayt, top çalma, kurtarış, taç atışı ve topla oynama yüzdesi bahislerini tanımlar; programdaki takım/karşılaşma ve limit esas alınır."
 }];
+const nesineMatchScoreEvidence = [{
+ bookmaker:"nesine" as const,
+ sourceUrl:"https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf",
+ checkedAt:"2026-12-08T00:00:00Z",
+ sourceVersion:"Nesine resmî futbol oyun planı, Madde 11",
+ notes:"Madde 11 Maç Skoru pazarını tanımlar; skor normal sürenin bitimindeki ve Risk Yönetim Merkezi tarafından ilan edilen sonuçtur. Uzatma devreleri ve seri penaltılar dahil değildir."
+}];
+const nesineVerifiedScoreTemplates = [{
+ id:"score",labelTr:"Kaynakta belirtilen skor",verification:"verified" as const,evidence:nesineMatchScoreEvidence
+}];
 const nesineCornerRulesEvidence = [{
  bookmaker:"nesine" as const,
  sourceUrl:"https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf",
@@ -434,7 +444,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"penalty-occurs",family:"match_events",timeScope:"regulation_90_plus_stoppage",labelTr:"Penaltı Olur mu",verification:"verified",evidence:nesineFootballProgramEvidence,selections:verifiedNesineSelections([["yes","Evet"],["no","Hayır"]])},
  {id:"next-goal-team",family:"first_last_goal",labelTr:"Sıradaki Golü Hangi Takım Atar (gol sıra numarası bültenden alınır)",verification:"verified",timeScope:"regulation_90_plus_stoppage",linePolicy:"integer",evidence:[...iddaaNextGoalTeamEvidence,...nesineGoalMarketRulesEvidence,...nesineNextGoalTeamDictionaryEvidence],selections:selections([["home","Ev Sahibi"],["no-goal","Gol Olmaz"],["away","Deplasman"]]).map(selection=>({...selection,verification:"verified" as const,evidence:[...iddaaNextGoalTeamEvidence,...nesineGoalMarketRulesEvidence,...nesineNextGoalTeamDictionaryEvidence]}))},
  {id:"draw-no-bet",family:"match_result",timeScope:"regulation_90_plus_stoppage",labelTr:"Beraberlikte İade (Beraberlikte Bahis Yok)",verification:"verified",evidence:nesineFootballRulesEvidence,selections:verifiedNesineRulebookSelections([["1","Ev Sahibi"],["2","Deplasman"]])},
- {id:"match-score",family:"other_score",labelTr:"Maç Skoru (90 dakika + ilave süre; uzatma ve penaltılar hariç)",verification:"unverified",timeScope:"regulation_90_plus_stoppage",evidence:iddaaMatchScoreEvidence,selections:[]},
+ {id:"match-score",family:"other_score",labelTr:"Maç Skoru (90 dakika + ilave süre; uzatma ve penaltılar hariç)",verification:"verified",timeScope:"regulation_90_plus_stoppage",evidence:nesineMatchScoreEvidence,selections:[],selectionTemplates:nesineVerifiedScoreTemplates},
  {id:"winning-margin",family:"match_result",labelTr:"Hangi Takım Kaç Farkla Kazanır",verification:"verified",timeScope:"regulation_90_plus_stoppage",evidence:[...nesineWinningMarginEvidence,...iddaaWinningMarginEvidence],selections:selections([["home-3-plus","Ev Sahibi 3+"],["home-2","Ev Sahibi 2"],["home-1","Ev Sahibi 1"],["away-1","Deplasman 1"],["away-2","Deplasman 2"],["away-3-plus","Deplasman 3+"],["X","0 (Beraberlik)"]]).map(selection=>({...selection,verification:"verified" as const,evidence:[...nesineWinningMarginEvidence,...iddaaWinningMarginEvidence]}))},
  {id:"goal-time",family:"goal_time",labelTr:"Golün Zaman Aralığı (90 dakika + ilave süre; aralık bültenden alınır)",verification:"unverified",timeScope:"regulation_90_plus_stoppage",evidence:[...iddaaGoalEventTimeEvidence,...nesineGoalMarketRulesEvidence],selections:[]},
  {id:"corner-time",family:"goal_time",labelTr:"Kornerin Kullanıldığı Zaman Aralığı (90 dakika + ilave süre; aralık bültenden alınır)",verification:"unverified",timeScope:"regulation_90_plus_stoppage",evidence:iddaaGoalEventTimeEvidence,selections:[]},
