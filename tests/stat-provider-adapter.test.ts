@@ -128,7 +128,7 @@ describe("evidence-gated statistic provider adapter", () => {
     const payload = {
       stats: {
         first_half: {
-          home: { corner_kicks: 3, total_shots: 5, shots_on_target: 2, fouls: 3, yellow_cards: 1, red_cards: 0, offsides: 0 },
+          home: { corner_kicks: 3, total_shots: 5, shots_on_target: 2, fouls: 3, yellow_cards: 1, red_cards: 0, offsides: 0, goal_kicks: 3 },
           away: { corner_kicks: 2, total_shots: 4, shots_on_target: 1, fouls: 2, yellow_cards: 2, red_cards: 1, offsides: 1, goal_kicks: 4 }
         },
         home: { corner_kicks: 6, total_shots: 10, shots_on_target: 4, fouls: 6, yellow_cards: 2, red_cards: 1, offsides: 2, goal_kicks: 9 },
