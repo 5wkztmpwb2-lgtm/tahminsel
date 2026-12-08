@@ -128,11 +128,11 @@ describe("evidence-gated statistic provider adapter", () => {
     const payload = {
       stats: {
         first_half: {
-          home: { corner_kicks: 3, total_shots: 5, shots_on_target: 2, fouls: 3, yellow_cards: 1, red_cards: 0, offsides: 0, goal_kicks: 3 },
-          away: { corner_kicks: 2, total_shots: 4, shots_on_target: 1, fouls: 2, yellow_cards: 2, red_cards: 1, offsides: 1, goal_kicks: 4 }
+          home: { corner_kicks: 3, total_shots: 5, shots_on_target: 2, fouls: 3, yellow_cards: 1, red_cards: 0, offsides: 0, goal_kicks: 3, hit_woodwork: 1 },
+          away: { corner_kicks: 2, total_shots: 4, shots_on_target: 1, fouls: 2, yellow_cards: 2, red_cards: 1, offsides: 1, goal_kicks: 4, hit_woodwork: 0 }
         },
-        home: { corner_kicks: 6, total_shots: 10, shots_on_target: 4, fouls: 6, yellow_cards: 2, red_cards: 1, offsides: 2, goal_kicks: 9 },
-        away: { corner_kicks: 4, total_shots: 8, shots_on_target: 3, fouls: 4, yellow_cards: 3, red_cards: 0, offsides: 3, goal_kicks: 7 }
+        home: { corner_kicks: 6, total_shots: 10, shots_on_target: 4, fouls: 6, yellow_cards: 2, red_cards: 1, offsides: 2, goal_kicks: 9, hit_woodwork: 3 },
+        away: { corner_kicks: 4, total_shots: 8, shots_on_target: 3, fouls: 4, yellow_cards: 3, red_cards: 0, offsides: 3, goal_kicks: 7, hit_woodwork: 2 }
       }
     };
     const expected = {
@@ -143,9 +143,10 @@ describe("evidence-gated statistic provider adapter", () => {
       yellow_cards: { firstHalf: 3, fullTime: 5 },
       red_cards: { firstHalf: 1, fullTime: 1 },
       offsides: { firstHalf: 1, fullTime: 5 },
-      goal_kicks: { firstHalf: 7, fullTime: 16 }
+      goal_kicks: { firstHalf: 7, fullTime: 16 },
+      woodwork: { firstHalf: 1, fullTime: 5 }
     };
-    for (const metric of ["corners", "shots", "shots_on_target", "fouls", "yellow_cards", "red_cards", "offsides", "goal_kicks"] as const) {
+    for (const metric of ["corners", "shots", "shots_on_target", "fouls", "yellow_cards", "red_cards", "offsides", "goal_kicks", "woodwork"] as const) {
       const verified = getBsdStatMapping(metric)!;
       expect(verified.verification).toBe("verified");
       expect(normalizeStatProviderSnapshot(verified, context, payload)).toMatchObject({
