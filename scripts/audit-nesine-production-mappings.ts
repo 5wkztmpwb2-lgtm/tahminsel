@@ -1,3 +1,4 @@
+import { mkdirSync, writeFileSync } from "node:fs";
 import { createProductionBettingMappingRegistry, getProductionMarketMappingReadiness } from "../src/domain/bets/index.js";
 import { INITIAL_MARKET_CATALOG } from "../src/domain/bets/catalog.js";
 import { extractNesineMarketPeriodLine } from "./nesine-market-reference-normalizer.mjs";
@@ -437,5 +438,7 @@ const report = {
   blockedRawSelectionDiagnostics,
   conflictedSamples: [...conflicted.values()].slice(0, 20),
 };
+mkdirSync("artifacts", { recursive: true });
+writeFileSync("artifacts/nesine-production-mapping-audit.json", JSON.stringify(report, null, 2) + "\\n");
 console.log("NESINE_PRODUCTION_MAPPING_AUDIT=" + JSON.stringify(report));
 if (report.status !== "success") process.exitCode = 1;
