@@ -165,7 +165,7 @@ const nesineOfficialSpecialMarketEvidence = [{
   sourceUrl: "https://www.nesine.com/iddaa/futbol",
   checkedAt: "2026-12-08T04:37:24.499Z",
   sourceVersion: "CCAll.min.js build 10982625400 + official live bulletin",
-  notes: "MarketTypeInfo[716] identifies Karşılaşma Özel Bahisleri. The official selection labels explicitly expose goal-in-time-window and corner-in-time-window propositions, including a two-or-more-corners threshold. The bulletin uses match-clock MM:SS labels (for example, 00:00-05:00); the parser accepts exact minute boundaries only."
+  notes: "MarketTypeInfo[716] identifies Karşılaşma Özel Bahisleri. The official selection labels explicitly expose goal-in-time-window and corner-in-time-window propositions, including a two-or-more-corners threshold. The bulletin uses match-clock MM:SS labels (for example, 00:00-05:00); the parser accepts exact minute boundaries only and rejects sub-minute windows that the canonical minute-based settlement model cannot represent."
 }];
 
 const nesineComboEvidence = [{
