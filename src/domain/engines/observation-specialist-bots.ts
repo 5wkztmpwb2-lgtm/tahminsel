@@ -35,7 +35,7 @@ export interface ObservationBotOptions {
   model?: ObservationBotModel;
 }
 
-const CARD_MARKET_RULES = {
+export const CARD_MARKET_RULES = {
   "total-card-points-over-under": {
     metric:"nesine_card_points", metricDefinitionId:"nesine_card_points_v1",
     unit:"points", scope:"paired",
@@ -69,7 +69,7 @@ function insufficient(selection: MeaningSelectionIdentityFields, reason: string)
     rationaleCodes: [reason], sourceIds: [], evidenceIds: [] };
 }
 
-const STAT_METRIC_BY_MARKET: Readonly<Record<string, string>> = {
+export const STAT_METRIC_BY_MARKET: Readonly<Record<string, string>> = {
   "total-corners-over-under":"corners",
   "first-half-corners-over-under":"corners",
   "team-shots":"shots",
