@@ -36,15 +36,17 @@ export class BettingMappingRegistry {
   if(!market)return {status:"unknown",reason:"Canonical market does not exist"};
   if(!hasVerifiedCatalogEvidence(market,bookmaker,mapping.selectionId))return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:"The market and selected outcome require verified bookmaker-specific evidence"};
   if(market.selectionModel==="both_halves_over_under") {
-   if(line!==undefined || threshold!==undefined || !halfLines ||
-      !isEuropeanHalfLine(halfLines.firstHalf) || !isEuropeanHalfLine(halfLines.secondHalf) ||
-      ![0.5,1.5,2.5,3.5].includes(halfLines.firstHalf) || ![0.5,1.5,2.5,3.5].includes(halfLines.secondHalf)) {
-    return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:"Both-halves markets require two separate supported European goal lines from the bulletin"};
+   const resolvedHalfLines=halfLines??(line!==undefined?{firstHalf:line,secondHalf:line}:undefined);
+   if(threshold!==undefined || !resolvedHalfLines ||
+      !isEuropeanHalfLine(resolvedHalfLines.firstHalf) || !isEuropeanHalfLine(resolvedHalfLines.secondHalf) ||
+      ![0.5,1.5,2.5,3.5].includes(resolvedHalfLines.firstHalf) || ![0.5,1.5,2.5,3.5].includes(resolvedHalfLines.secondHalf) ||
+      (line!==undefined && halfLines!==undefined && (line!==halfLines.firstHalf || line!==halfLines.secondHalf))) {
+    return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:"Both-halves markets require one shared or two separately supplied supported European goal lines from the bulletin"};
    }
   } else if(halfLines!==undefined) {
    return {status:"unknown",reason:"Independent half-goal lines are accepted only by both-halves markets"};
   }
-  if(market.linePolicy==="european_half" && line===undefined)return {status:"unknown",reason:"Dynamic European half-line value is required"};
+  if(market.linePolicy==="european_half" && line===undefined && !(market.selectionModel==="both_halves_over_under" && halfLines!==undefined))return {status:"unknown",reason:"Dynamic European half-line value is required"};
   if(market.linePolicy==="european_handicap" && line===undefined)return {status:"unknown",reason:"Dynamic integer/half handicap value is required"};
   if(line!==undefined && market.linePolicy==="european_half" && !isEuropeanHalfLine(line))return {status:"unknown",reason:"Only European half-point lines are supported"};
   if(line!==undefined && market.linePolicy==="european_handicap" && !isEuropeanHandicapLine(line))return {status:"unknown",reason:"Handicap must be an integer or European half-point line"};
