@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(376);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(377);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -50,6 +50,8 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ status: "matched", marketId: "match-score", selectionId: "score" });
     expect(registry.resolve("nesine", "Maç Skoru", "diğer"))
       .toMatchObject({ status: "matched", marketId: "match-score", selectionId: "score" });
+    expect(registry.resolve("nesine", "1. Yarı Skoru", "1:0"))
+      .toMatchObject({ status: "matched", marketId: "first-half-score", selectionId: "score" });
     expect(registry.resolve("nesine", "Maç Skoru", "1.5").status).toBe("unknown");
     expect(registry.resolve("nesine", "Ev Sahibi {{handicap}} Korner Alt/Üst", "Alt", 3.5))
       .toMatchObject({ status: "matched", marketId: "home-team-corners-over-under", selectionId: "under", line: 3.5 });
