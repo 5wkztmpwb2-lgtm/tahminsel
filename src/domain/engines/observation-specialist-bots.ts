@@ -58,7 +58,6 @@ const CARD_MARKET_RULES = {
   },
 } as const;;
 
-const CARD_MARKET_IDS = Object.keys(CARD_MARKET_RULES);
 const MATCH_STAT_MARKETS = MATCH_STATISTICS_MARKET_IDS;
 
 function blocked(selection: MeaningSelectionIdentityFields, reason: string): ExpertForecast {
@@ -95,7 +94,25 @@ const STAT_METRIC_BY_MARKET: Readonly<Record<string, string>> = {
   "red-card-occurs":"red_card_events",
   "woodwork-count-threshold":"woodwork",
   "team-woodwork-count-threshold":"woodwork",
+  "total-corners-range":"corners",
+  "first-half-corners-range":"corners",
+  "first-corner-team":"corners",
+  "home-team-corners-over-under":"corners",
+  "away-team-corners-over-under":"corners",
+  "both-teams-corners-threshold":"corners",
+  "both-teams-corners-each-half-threshold":"corners",
+  "first-half-most-corners-team":"corners",
+  "most-corners-team":"corners",
+  "match-combo":"match_combo",
+  "bench-red-card-occurs":"bench_red_card_events",
+  "bench-yellow-card-occurs":"bench_yellow_card_events",
 };
+const FIXED_TEAM_SIDE_BY_MARKET: Readonly<Record<string,"home"|"away">> = {
+  "home-team-corners-over-under":"home",
+  "away-team-corners-over-under":"away",
+};
+const PAIRED_TEAM_MARKET_IDS = new Set(["total-goalkeeper-saves"]);
+
 function periodMatches(selectionPeriod: string, observationPeriod: string): boolean {
   if (selectionPeriod === "first_half") return observationPeriod === "first_half";
   if (selectionPeriod === "second_half") return observationPeriod === "second_half";
@@ -175,7 +192,10 @@ function runObservationBot(
     }
     const normalizedTeam = selection.teamName ? normalizeTeamIdentity(selection.teamName) : "";
     const isTotalTeamSelection = normalizedTeam === "toplam" || normalizedTeam === "genel toplam";
-    const selectedTeamId = !selection.teamName || isTotalTeamSelection ? undefined
+    const fixedTeamSide = FIXED_TEAM_SIDE_BY_MARKET[selection.marketId];
+    const selectedTeamId = fixedTeamSide === "home" ? input.match.homeTeamId
+      : fixedTeamSide === "away" ? input.match.awayTeamId
+      : !selection.teamName || isTotalTeamSelection ? undefined
       : normalizedTeam === normalizeTeamIdentity(input.match.homeTeamName) ? input.match.homeTeamId
       : normalizedTeam === normalizeTeamIdentity(input.match.awayTeamName) ? input.match.awayTeamId
       : undefined;
@@ -190,7 +210,9 @@ function runObservationBot(
         : undefined;
       const cardScopeMatches = !cardRule
         ? selectedTeamId ? item.subjectId === selectedTeamId
-          : item.subjectId === input.match.homeTeamId || item.subjectId === input.match.awayTeamId
+          : PAIRED_TEAM_MARKET_IDS.has(selection.marketId)
+            ? item.teamSide === "home" || item.teamSide === "away"
+            : item.subjectId === input.match.homeTeamId || item.subjectId === input.match.awayTeamId
         : cardRule.scope === "paired"
           ? cardSubjectMatches(item, "home") || cardSubjectMatches(item, "away")
           : item.subjectId === expectedTeamId &&
