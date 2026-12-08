@@ -205,9 +205,9 @@ for (const eventValue of events) {
     const sourceMarketTitle = [market.MN, officialMarket?.title, groupTitle(group)]
       .find(value => typeof value === "string" && value.trim()) as string | undefined;
     const templateMarketTitle = [market.MN, officialMarket?.title, groupTitle(group)]
-      .find(value => typeof value === "string" && /\\{\\{\\s*(?:SOV|AH|handicap)\\s*\\}\\}/i.test(value)) as string | undefined;
+      .find(value => typeof value === "string" && /\{\{\s*(?:SOV|AH|handicap)\s*\}\}/i.test(value)) as string | undefined;
     const mappingMarketName = templateMarketTitle
-      ? templateMarketTitle.replace(/\\{\\{\\s*(?:SOV|AH|handicap)\\s*\\}\\}/gi, "{{handicap}}").replace(/\\s+/g, " ").trim()
+      ? templateMarketTitle.replace(/\{\{\s*(?:SOV|AH|handicap)\s*\}\}/gi, "{{handicap}}").replace(/\\s+/g, " ").trim()
       : clean(sourceMarketTitle);
     const rawMarketName = clean(sourceMarketTitle);
     if (!mappingMarketName || !rawMarketName) continue;
