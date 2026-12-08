@@ -35,14 +35,36 @@ async function getJson(url) {
 function indexGroups(root) {
   const byKey = new Map();
   const byLiveKey = new Map();
+  const signature = group => JSON.stringify({
+    key: String(group.key ?? ""),
+    liveKey: String(group.liveKey ?? ""),
+    masks: (Array.isArray(group.outcomeMasks) ? group.outcomeMasks : [])
+      .map(mask => [String(mask.outcomeID ?? ""), Boolean(mask.handicap), mask.handicapType ?? null])
+      .sort((a, b) => String(a[0]).localeCompare(String(b[0])))
+  });
   const add = (map, id, group) => {
     if (id === undefined || id === null || !String(id).trim() || String(id) === "-1") return;
     const key = String(id);
     const existing = map.get(key);
-    if (!existing) map.set(key, group);
-    else if (String(existing.key) !== String(group.key) ||
-             String(existing.title) !== String(group.title) ||
-             String(existing.liveKey) !== String(group.liveKey)) map.set(key, null);
+    if (existing === undefined) {
+      map.set(key, { ...group, aliases: group.title ? [group.title] : [] });
+      return;
+    }
+    if (!existing) return;
+    if (signature(existing) !== signature(group)) {
+      map.set(key, null);
+      return;
+    }
+    const aliases = [...new Set([...(existing.aliases ?? []), group.title].filter(Boolean))];
+    const title = [existing.title, group.title].filter(Boolean).sort((a, b) => String(b).length - String(a).length)[0];
+    const category = [existing.ctitle, group.ctitle].filter(Boolean).sort((a, b) => String(b).length - String(a).length)[0];
+    const outcomeMasks = (existing.outcomeMasks ?? []).map(mask => {
+      const peer = (group.outcomeMasks ?? []).find(candidate => String(candidate.outcomeID ?? "") === String(mask.outcomeID ?? ""));
+      if (!peer) return mask;
+      const maskTitle = [mask.title, peer.title].filter(Boolean).sort((a, b) => String(b).length - String(a).length)[0];
+      return { ...mask, title: maskTitle };
+    });
+    map.set(key, { ...existing, title, ctitle: category, aliases, outcomeMasks });
   };
   const queue = [root];
   const seen = new Set();
@@ -54,7 +76,7 @@ function indexGroups(root) {
     if (Array.isArray(item.outcomeGroups)) {
       for (const group of item.outcomeGroups) {
         if (!group || typeof group !== "object") continue;
-        for (const id of [group.key, group.id, group.ID, group.marketId, group.marketID, group.outcomeGroupId, group.outcomeGroupID, group.code, group.value]) add(byKey, id, group);
+        add(byKey, group.key, group);
         add(byLiveKey, group.liveKey, group);
       }
     }
@@ -63,11 +85,10 @@ function indexGroups(root) {
   return { byKey, byLiveKey };
 }
 function resolveGroup(market, groups) {
-  for (const id of [market?.MTID, market?.GROUPID, market?.GROUP_ID, market?.MKTID, market?.OUTCOME_GROUP_ID, market?.OUTCOMEGROUPID]) {
-    if (id !== undefined && id !== null) {
-      const match = groups.byKey.get(String(id));
-      if (match) return match;
-    }
+  const marketTypeId = market?.MTID;
+  if (marketTypeId !== undefined && marketTypeId !== null) {
+    const match = groups.byKey.get(String(marketTypeId));
+    if (match) return match;
   }
   const liveKey = market?.MST;
   if (liveKey !== undefined && liveKey !== null) {
