@@ -91,6 +91,22 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine", "Takım Topa Sahip Olma Yüzdesi", "Arsenal 55%+"))
       .toMatchObject({status:"matched",marketId:"team-possession",selectionId:"at-least",threshold:55,teamName:"Arsenal"});
     expect(registry.resolve("nesine", "Takım Topa Sahip Olma Yüzdesi", "Toplam 55%+").status).toBe("unknown");
+    expect(registry.resolve("nesine", "Gol Atacak Takım", "Yalnız 1"))
+      .toMatchObject({status:"matched",marketId:"which-team-scores",selectionId:"home-only"});
+    expect(registry.resolve("nesine", "Gol Atacak Takım", "Yalnız 2"))
+      .toMatchObject({status:"matched",marketId:"which-team-scores",selectionId:"away-only"});
+    expect(registry.resolve("nesine", "Gol Atacak Takım", "Her İkisi"))
+      .toMatchObject({status:"matched",marketId:"which-team-scores",selectionId:"both"});
+    expect(registry.resolve("nesine", "Gol Atacak Takım", "Hiçbiri"))
+      .toMatchObject({status:"matched",marketId:"which-team-scores",selectionId:"none"});
+    expect(registry.resolve("nesine", "Uzatma Oynanır", "Evet"))
+      .toMatchObject({status:"matched",marketId:"extra-time-occurs",selectionId:"yes"});
+    expect(registry.resolve("nesine", "Uzatma Oynanır", "Hayır"))
+      .toMatchObject({status:"matched",marketId:"extra-time-occurs",selectionId:"no"});
+    expect(registry.resolve("nesine", "Penaltılara Gider", "Evet"))
+      .toMatchObject({status:"matched",marketId:"penalty-shootout-occurs",selectionId:"yes"});
+    expect(registry.resolve("nesine", "Penaltılara Gider", "Hayır"))
+      .toMatchObject({status:"matched",marketId:"penalty-shootout-occurs",selectionId:"no"});
     expect(registry.resolve("nesine", "Gol Hangi Aralıkta Olur?", "1-10"))
       .toMatchObject({ status: "matched", marketId: "goal-time", selectionId: "1-10" });
     expect(registry.resolve("nesine", "Gol Hangi Aralıkta Olur?", "Olmaz"))
