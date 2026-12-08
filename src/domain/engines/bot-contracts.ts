@@ -1,3 +1,4 @@
+import type { ComboCondition } from "../bets/types.js";
 import { isRuntimeIssuedMeaningSelection } from "./meaning-verified-selection.js";
 
 /**
@@ -26,10 +27,11 @@ export type ObservationPeriod =
 
 export function meaningSelectionIdentityKey(item: {
   marketId: string; selectionId: string; line?: number; threshold?: number;
-  participantName?: string; teamName?: string; scoreline?: string;
+  participantName?: string; teamName?: string; scoreline?: string; comboConditions?: readonly ComboCondition[];
 }): string {
   const normalize = (value: string | undefined) => value?.trim().toLocaleLowerCase("tr-TR").replace(/\\s+/g, " ") ?? "";
-  return [item.marketId, item.selectionId, item.line ?? "", item.threshold ?? "", normalize(item.participantName), normalize(item.teamName), normalize(item.scoreline)].join("::");
+  const comboKey = item.comboConditions?.map(condition => [condition.scope, normalize(condition.teamName), condition.metric, condition.operator, condition.threshold].join(":")).join("|") ?? "";
+  return [item.marketId, item.selectionId, item.line ?? "", item.threshold ?? "", normalize(item.participantName), normalize(item.teamName), normalize(item.scoreline), comboKey].join("::");
 }
 
 export interface ExpertMatchIdentity {
@@ -61,13 +63,14 @@ export interface MeaningVerifiedSelection {
   teamName?: string;
   /** Exact score outcome from a verified dynamic score template. */
   scoreline?: string;
+  comboConditions?: readonly ComboCondition[];
   marketLabelTr: string;
   selectionLabelTr: string;
   semanticVersion: string;
   period: ObservationPeriod;
 }
 
-export type MeaningSelectionIdentityFields = Pick<MeaningVerifiedSelection, "marketId" | "selectionId" | "line" | "threshold" | "participantName" | "teamName" | "scoreline">;
+export type MeaningSelectionIdentityFields = Pick<MeaningVerifiedSelection, "marketId" | "selectionId" | "line" | "threshold" | "participantName" | "teamName" | "scoreline" | "comboConditions">;
 
 /** Copies the complete canonical identity into a specialist forecast. */
 export function meaningSelectionIdentityFields(item: MeaningSelectionIdentityFields): MeaningSelectionIdentityFields {
@@ -79,6 +82,7 @@ export function meaningSelectionIdentityFields(item: MeaningSelectionIdentityFie
     ...(item.participantName ? { participantName: item.participantName } : {}),
     ...(item.teamName ? { teamName: item.teamName } : {}),
     ...(item.scoreline ? { scoreline: item.scoreline } : {}),
+    ...(item.comboConditions ? { comboConditions: item.comboConditions } : {}),
   };
 }
 

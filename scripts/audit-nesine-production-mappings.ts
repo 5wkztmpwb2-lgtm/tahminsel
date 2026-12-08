@@ -424,6 +424,7 @@ const expectedMarketIds = [
   "away-team-total-goals-over-under", "both-halves-over", "both-halves-under", "home-full_time-clean-sheet",
   "away-full_time-clean-sheet", "red-card-occurs",
   "total-card-points-over-under", "first-half-card-points-over-under", "team-most-card-points",
+  "match-combo",
   // Both-halves raw provider outcome codes remain blocked until their exact source contracts are verified.
 ];
 const intentionallyBlockedSourceMarkets = new Map<string, { marketId: string; reason: string }>([

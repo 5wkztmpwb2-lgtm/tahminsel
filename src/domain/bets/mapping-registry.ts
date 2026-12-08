@@ -1,5 +1,7 @@
 import type { CanonicalMarket, MarketMappingResult, SourceMarketLabel } from "./types.js";
 import { findConflictingRawLabels, hasVerifiedCatalogEvidence, isEuropeanHalfLine, isEuropeanHandicapLine, validateProductionMapping } from "./validation.js";
+import { parseNesineComboSelection } from "./nesine-combo-parser.js";
+import type { ComboCondition } from "./types.js";
 
 function validText(value: unknown): value is string {
  return typeof value === "string" && value.trim().length > 0;
@@ -11,8 +13,8 @@ function key(bookmaker:string,market:string,selection:string):string {
 function escapeRegExp(value:string):string {
  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
-function matchDynamicSelectionTemplate(template:string,actual:string,marketId?:string):{threshold?:number;participantName?:string;teamName?:string;scoreline?:string}|null {
- const tokenPattern=/\{\{(player|team|threshold|score)\}\}/g;
+function matchDynamicSelectionTemplate(template:string,actual:string,marketId?:string):{threshold?:number;participantName?:string;teamName?:string;scoreline?:string;comboConditions?:readonly ComboCondition[]}|null {
+ const tokenPattern=/\{\{(player|team|threshold|score|combo)\}\}/g;
  const tokens=[...template.matchAll(tokenPattern)];
  if(tokens.length===0)return null;
  let pattern="^";
@@ -31,6 +33,7 @@ function matchDynamicSelectionTemplate(template:string,actual:string,marketId?:s
  let participantName:string|undefined;
  let teamName:string|undefined;
  let scoreline:string|undefined;
+ let comboConditions:readonly ComboCondition[]|undefined;
  for(const token of tokens){
   const captured=match[group++]!.trim();
   if(token[1]==="threshold"){
@@ -46,13 +49,18 @@ function matchDynamicSelectionTemplate(template:string,actual:string,marketId?:s
    teamName=captured;
   } else if(token[1]==="score"){
    scoreline=captured;
+  } else if(token[1]==="combo"){
+   const parsed=parseNesineComboSelection(captured);
+   if(parsed.status!=="parsed")return null;
+   comboConditions=parsed.conditions;
   }
  }
  return {
   ...(threshold!==undefined?{threshold}:{}),
   ...(participantName?{participantName}:{}),
   ...(teamName?{teamName}:{}),
-  ...(scoreline?{scoreline}:{})
+  ...(scoreline?{scoreline}:{}),
+  ...(comboConditions?{comboConditions}:{})
  };
 }
 
@@ -84,11 +92,12 @@ export class BettingMappingRegistry {
   let templateParticipantName:string|undefined;
   let templateTeamName:string|undefined;
   let templateScoreline:string|undefined;
+  let templateComboConditions:readonly ComboCondition[]|undefined;
   if(candidates.length===0){
    const templates=this.marketIndex.get(key(bookmaker,rawMarketName,"")) ?? [];
    const matches=templates
     .map(mapping=>({mapping,capture:matchDynamicSelectionTemplate(mapping.rawSelectionName,rawSelectionName,mapping.marketId)}))
-    .filter((entry):entry is {mapping:SourceMarketLabel;capture:{threshold?:number;participantName?:string;teamName?:string;scoreline?:string}}=>entry.capture!==null);
+    .filter((entry):entry is {mapping:SourceMarketLabel;capture:{threshold?:number;participantName?:string;teamName?:string;scoreline?:string;comboConditions?:readonly ComboCondition[]}}=>entry.capture!==null);
    if(matches.length===0)return {status:"unknown",reason:"No exact or verified dynamic source-specific mapping exists"};
    if(matches.length>1)return {status:"conflicted",reason:"Multiple dynamic source templates match the same operator selection"};
    candidates=[matches[0]!.mapping];
@@ -96,6 +105,7 @@ export class BettingMappingRegistry {
    templateParticipantName=matches[0]!.capture.participantName;
    templateTeamName=matches[0]!.capture.teamName;
    templateScoreline=matches[0]!.capture.scoreline;
+   templateComboConditions=matches[0]!.capture.comboConditions;
   }
   if(findConflictingRawLabels(candidates).length>0)return {status:"conflicted",reason:"The same raw operator label points to conflicting canonical destinations"};
   if(threshold!==undefined && templateThreshold!==undefined && threshold!==templateThreshold)return {status:"unknown",reason:"Parsed source threshold conflicts with the supplied threshold"};
@@ -169,6 +179,7 @@ export class BettingMappingRegistry {
    ...(templateParticipantName?{participantName:templateParticipantName}:{}),
    ...(templateTeamName?{teamName:templateTeamName}:{}),
    ...(templateScoreline?{scoreline:templateScoreline}:{}),
+   ...(templateComboConditions?{comboConditions:templateComboConditions}:{}),
    ...(market.selectionModel==="both_halves_over_under" && resolvedHalfLines
     ? {firstHalfLine:resolvedHalfLines.firstHalf,secondHalfLine:resolvedHalfLines.secondHalf}
     : halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{})

@@ -83,8 +83,9 @@ export function issueMeaningSelectionFromProductionSource(input: {
     ...(resolved.participantName ? { participantName: resolved.participantName } : {}),
     ...(resolved.teamName ? { teamName: resolved.teamName } : {}),
     ...(resolved.scoreline ? { scoreline: resolved.scoreline } : {}),
+    ...(resolved.comboConditions ? { comboConditions: resolved.comboConditions } : {}),
     marketLabelTr: market.labelTr,
-    selectionLabelTr: resolved.scoreline ?? (resolved.participantName ? resolved.participantName + suffix : resolved.teamName ? resolved.teamName + suffix : canonicalSelection.labelTr + suffix),
+    selectionLabelTr: resolved.comboConditions ? input.rawSelectionName : resolved.scoreline ?? (resolved.participantName ? resolved.participantName + suffix : resolved.teamName ? resolved.teamName + suffix : canonicalSelection.labelTr + suffix),
     semanticVersion: "canonical-catalog-v1",
     period: mapTimeScopeToObservationPeriod(market.timeScope),
   };

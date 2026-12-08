@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(463);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(464);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -192,6 +192,29 @@ describe("production bookmaker mapping registry", () => {
         }));
       }
     }
+  });
+
+  it("parses every match-combo selection into verified component conditions", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "Karşılaşma Kombo Bahisleri", "AEK Athens 1+Gol, 5+Korner"))
+      .toMatchObject({
+        status: "matched", marketId: "match-combo", selectionId: "combo",
+        comboConditions: [
+          { metric: "goals", scope: "team", teamName: "AEK Athens", threshold: 1, operator: "at_least" },
+          { metric: "corners", scope: "match", threshold: 5, operator: "at_least" },
+        ],
+      });
+    expect(registry.resolve("nesine", "Karşılaşma Kombo Bahisleri", "4+Gol, 7+Korner, 12+Şut"))
+      .toMatchObject({
+        status: "matched", marketId: "match-combo", selectionId: "combo",
+        comboConditions: [
+          { metric: "goals", scope: "match", threshold: 4 },
+          { metric: "corners", scope: "match", threshold: 7 },
+          { metric: "shots", scope: "match", threshold: 12 },
+        ],
+      });
+    expect(getProductionMarketMappingReadiness(["nesine"]).find(row => row.marketId === "match-combo"))
+      .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
   });
 
   it("maps Nesine total, first-half, and team-most card-points markets without merging card-count markets", () => {

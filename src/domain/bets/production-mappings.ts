@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 463 exact source mappings across 68 canonical markets.
+ * Live reference set: 464 exact source mappings across 69 canonical markets.
  * Only source labels with verified canonical meaning enter this registry; Nesine card-points markets use a separate 1/2-point contract and never merge with total-card counts.
  * Nesine two-way corner handicaps use a separate home/away contract and signed 0.5/1.5/2.5/3.5 lines; they are never routed through three-way 1/X/2 handicap markets.
  * Goal-kick thresholds are separately mapped for team, match-total, and first-half variants; team and total labels never share a conflicting template.
@@ -125,6 +125,14 @@ const nesineOfficialCardPointsEvidence = [{
   sourceVersion: "CCAll.min.js and BetListConstants.min.js build 10982625400",
   notes: "Official market dictionary identifies total card-points Alt/Üst (301), first-half card-points Alt/Üst (800), and team-most card-points (603). Official description: yellow=1 point; direct red or second-yellow red=2 points; the second yellow causing red is not counted separately. Team-most outcomes are home/equal/away."
 }];
+const nesineOfficialComboEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: "https://www.nesine.com/iddaa/futbol",
+  checkedAt: "2026-12-08T04:53:33.733Z",
+  sourceVersion: "CCAll.min.js build 10982625400",
+  notes: "MarketTypeInfo[885] identifies Karşılaşma Kombo Bahisleri. Every live selection is parsed as a conjunction of two or three integer at-least conditions over goals, corners, cards, shots, shots on target, goal kicks, throw-ins, and fouls."
+}];
+
 const nesineOfficialFirstHalfMatchScoreEvidence = [{
   bookmaker: "nesine" as const,
   sourceUrl: "https://www.nesine.com/iddaa/futbol",
@@ -719,6 +727,7 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Hangi Takım Daha Çok Kart Puanı Alır?", "Ev.", "team-most-card-points", "1", undefined, nesineOfficialCardPointsEvidence),
   nesineMapping("Hangi Takım Daha Çok Kart Puanı Alır?", "Eşit", "team-most-card-points", "X", undefined, nesineOfficialCardPointsEvidence),
   nesineMapping("Hangi Takım Daha Çok Kart Puanı Alır?", "Dep.", "team-most-card-points", "2", undefined, nesineOfficialCardPointsEvidence),
+  nesineMapping("Karşılaşma Kombo Bahisleri", "{{combo}}", "match-combo", "combo", undefined, nesineOfficialComboEvidence),
   ...nesineFirstHalfMatchScoreMappings,
 ];
 

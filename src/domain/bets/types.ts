@@ -36,6 +36,15 @@ export interface SourceMarketLabel {
   firstHalfLine?: number;
   secondHalfLine?: number;
 }
+export type ComboMetric = "goals" | "corners" | "cards" | "shots" | "shots_on_target" | "goal_kicks" | "throw_ins" | "fouls";
+export interface ComboCondition {
+  metric: ComboMetric;
+  scope: "match" | "team";
+  teamName?: string;
+  threshold: number;
+  operator: "at_least";
+  sourceLabel: string;
+}
 export interface MarketMappingResult {
   status: "matched" | "unknown" | "conflicted";
   marketId?: string;
@@ -50,5 +59,7 @@ export interface MarketMappingResult {
   teamName?: string;
   /** Exact score captured from a verified dynamic score template. */
   scoreline?: string;
+  /** Parsed conjunction of verified conditions in a Nesine match-combo selection. */
+  comboConditions?: readonly ComboCondition[];
   reason?: string;
 }

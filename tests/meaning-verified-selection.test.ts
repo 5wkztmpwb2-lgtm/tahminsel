@@ -60,6 +60,29 @@ describe("runtime meaning-selection provenance", () => {
     }
   });
 
+  it("issues combo meanings with every parsed component preserved", () => {
+    const result = issueMeaningSelectionFromProductionSource({
+      bookmaker: "nesine",
+      rawMarketName: "Karşılaşma Kombo Bahisleri",
+      rawSelectionName: "AEK Athens 1+Gol, 5+Korner, 12+Şut",
+    });
+    expect(result).toMatchObject({
+      status: "matched",
+      selection: {
+        marketId: "match-combo",
+        selectionId: "combo",
+        selectionLabelTr: "AEK Athens 1+Gol, 5+Korner, 12+Şut",
+        period: "full_time",
+        comboConditions: [
+          { metric: "goals", scope: "team", teamName: "AEK Athens", threshold: 1 },
+          { metric: "corners", scope: "match", threshold: 5 },
+          { metric: "shots", scope: "match", threshold: 12 },
+        ],
+      },
+    });
+    if (result.status === "matched") expect(isRuntimeIssuedMeaningSelection(result.selection)).toBe(true);
+  });
+
   it("issues only exact BSD aggregate keys whose canonical market and outcome are verified", () => {
     const cases = [
       ["home_win", "match-result", "1", "full_time"],

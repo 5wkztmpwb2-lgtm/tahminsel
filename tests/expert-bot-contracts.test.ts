@@ -83,6 +83,22 @@ const output: {
 };
 
 describe("expert bot contracts", () => {
+  it("keeps distinct combo condition sets as distinct specialist forecast identities", () => {
+    const first = issueMeaningSelectionForTests({
+      marketId: "match-combo", selectionId: "combo",
+      comboConditions: [{ metric: "goals", scope: "team", teamName: "AEK Athens", threshold: 1, operator: "at_least", sourceLabel: "AEK Athens 1+Gol" }],
+      marketLabelTr: "Karşılaşma Kombo Bahisleri", selectionLabelTr: "AEK Athens 1+Gol, 5+Korner",
+      semanticVersion: "1", period: "full_time",
+    });
+    const second = issueMeaningSelectionForTests({
+      marketId: "match-combo", selectionId: "combo",
+      comboConditions: [{ metric: "goals", scope: "team", teamName: "Bayern München", threshold: 1, operator: "at_least", sourceLabel: "Bayern München 1+Gol" }],
+      marketLabelTr: "Karşılaşma Kombo Bahisleri", selectionLabelTr: "Bayern München 1+Gol, 5+Korner",
+      semanticVersion: "1", period: "full_time",
+    });
+    expect(meaningSelectionIdentityKey(first)).not.toBe(meaningSelectionIdentityKey(second));
+  });
+
   it("keeps dynamic player identities distinct across specialist forecasts", () => {
     const first = issueMeaningSelectionForTests({
       marketId: "player-to-score", selectionId: "player", participantName: "Karim Adeyemi",
