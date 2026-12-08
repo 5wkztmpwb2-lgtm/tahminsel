@@ -377,26 +377,26 @@ describe("production bookmaker mapping registry", () => {
       selectionId: "under",
       line: 1.5,
     });
-    expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", "HMS X", -1)).toMatchObject({
+    expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", "X", -1)).toMatchObject({
       status: "matched",
       marketId: "handicap-match-result",
       selectionId: "X",
       line: -1,
     });
-    expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", "HMS 2", 2)).toMatchObject({
+    expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", "2", 2)).toMatchObject({
       status: "matched",
       marketId: "handicap-match-result",
       selectionId: "2",
       line: 2,
     });
     for (const line of [-4, 3]) {
-      for (const [selection, canonical] of [["HMS 1", "1"], ["HMS X", "X"], ["HMS 2", "2"]] as const) {
+      for (const [selection, canonical] of [["1", "1"], ["X", "X"], ["2", "2"]] as const) {
         expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", selection, line)).toMatchObject({
           status: "matched", marketId: "handicap-match-result", selectionId: canonical, line,
         });
       }
     }
-    expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", "HMS 1", -1.25).status).toBe("unknown");
+    expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", "1", -1.25).status).toBe("unknown");
   });
 
   it("maps every captured Nesine goals market and exact published selection", () => {
