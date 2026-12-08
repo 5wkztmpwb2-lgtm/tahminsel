@@ -178,6 +178,22 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.getConflicts()).toEqual([]);
   });
 
+  it("requires official Nesine evidence for team-specific most-goals-half markets", () => {
+    for (const marketId of ["home-team-most-goals-half", "away-team-most-goals-half"]) {
+      const market = INITIAL_MARKET_CATALOG.find(item => item.id === marketId);
+      expect(market?.evidence).toContainEqual(expect.objectContaining({
+        bookmaker: "nesine",
+        sourceUrl: "https://www.nesine.com/iddaa/futbol",
+      }));
+      for (const selection of market?.selections ?? []) {
+        expect(selection.evidence).toContainEqual(expect.objectContaining({
+          bookmaker: "nesine",
+          sourceUrl: "https://www.nesine.com/iddaa/futbol",
+        }));
+      }
+    }
+  });
+
   it("maps all observed Nesine team first-half totals and half-win selections", () => {
     const registry = createProductionBettingMappingRegistry();
     const cases: readonly [string, string, string, string, number?][] = [
