@@ -459,6 +459,9 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-card-points-over-under", "under", 6.5, nesineOfficialCardPointsEvidence),
   nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-card-points-over-under", "over", 6.5, nesineOfficialCardPointsEvidence),
 
+  nesineMapping("Karşılaşma Özel Bahisleri", "Yedek Kulübesine Kırmızı Kart Çıkar", "bench-red-card-occurs", "yes", undefined, nesineOfficialSpecialMarketEvidence),
+  nesineMapping("Karşılaşma Özel Bahisleri", "Yedek Kulübesine Sarı Kart Çıkar", "bench-yellow-card-occurs", "yes", undefined, nesineOfficialSpecialMarketEvidence),
+
   // Score- and corner-event special markets with direct official settlement evidence.
   nesineMapping("Karşılaşma Özel Bahisleri", "Herhangi Bir Takım Geriden Gelip Kazanır", "comeback-win", "yes", undefined, nesineOfficialSpecialMarketEvidence),
   nesineMapping("Karşılaşma Özel Bahisleri", "Herhangi Bir Yarı Berabere Biter", "any-half-draw", "yes", undefined, nesineOfficialSpecialMarketEvidence),
