@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(377);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(379);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -57,6 +57,8 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ status: "matched", marketId: "home-team-corners-over-under", selectionId: "under", line: 3.5 });
     expect(registry.resolve("nesine", "Deplasman {{handicap}} Korner Alt/Üst", "Üst", 4.5))
       .toMatchObject({ status: "matched", marketId: "away-team-corners-over-under", selectionId: "over", line: 4.5 });
+    expect(registry.resolve("nesine", "Hakem VAR Monitörüne Gider {{handicap}} Alt/Üst", "Üst", 1.5))
+      .toMatchObject({ status: "matched", marketId: "referee-var-review-count-over-under", selectionId: "over", line: 1.5 });
   });
 
   it("maps every observed Nesine Goller selection to its canonical meaning", () => {
