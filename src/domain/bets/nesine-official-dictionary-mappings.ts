@@ -328,7 +328,7 @@ export const NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS: readonly SourceMarke
   ...([-3.5,-2.5,-1.5,-0.5,0.5,1.5,2.5,3.5] as const).flatMap(line=>[
     {
       bookmaker:"nesine" as const,
-      rawMarketName:"Korner Handikap ({{handicap}})",
+      rawMarketName:"Korner Handikap",
       rawSelectionName:"1",
       marketId:"nesine-two-way-corner-handicap",
       selectionId:"1",
@@ -338,7 +338,7 @@ export const NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS: readonly SourceMarke
     },
     {
       bookmaker:"nesine" as const,
-      rawMarketName:"Korner Handikap ({{handicap}})",
+      rawMarketName:"Korner Handikap",
       rawSelectionName:"2",
       marketId:"nesine-two-way-corner-handicap",
       selectionId:"2",
@@ -350,7 +350,7 @@ export const NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS: readonly SourceMarke
   ...([-1.5,-0.5,0.5,1.5] as const).flatMap(line=>[
     {
       bookmaker:"nesine" as const,
-      rawMarketName:"1. Yarı Korner Handikap  ({{handicap}})",
+      rawMarketName:"1. Yarı Korner Handikap",
       rawSelectionName:"1",
       marketId:"nesine-first-half-two-way-corner-handicap",
       selectionId:"1",
@@ -360,7 +360,7 @@ export const NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS: readonly SourceMarke
     },
     {
       bookmaker:"nesine" as const,
-      rawMarketName:"1. Yarı Korner Handikap  ({{handicap}})",
+      rawMarketName:"1. Yarı Korner Handikap",
       rawSelectionName:"2",
       marketId:"nesine-first-half-two-way-corner-handicap",
       selectionId:"2",
