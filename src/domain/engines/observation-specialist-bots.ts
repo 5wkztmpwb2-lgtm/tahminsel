@@ -86,12 +86,12 @@ const MATCH_STAT_MARKETS = new Set([
   ...CARD_MARKET_IDS,
 ]);
 
-function blocked(marketId: string, selectionId: string, reason: string): ExpertForecast {
-  return { marketId, selectionId, status: "blocked", rationaleCodes: [],
+function blocked(selection: MeaningSelectionIdentityFields, reason: string): ExpertForecast {
+  return { ...meaningSelectionIdentityFields(selection), status: "blocked", rationaleCodes: [],
     sourceIds: [], evidenceIds: [], blockedReason: reason };
 }
-function insufficient(marketId: string, selectionId: string, reason: string): ExpertForecast {
-  return { marketId, selectionId, status: "insufficient_data",
+function insufficient(selection: MeaningSelectionIdentityFields, reason: string): ExpertForecast {
+  return { ...meaningSelectionIdentityFields(selection), status: "insufficient_data",
     rationaleCodes: [reason], sourceIds: [], evidenceIds: [] };
 }
 
@@ -127,6 +127,11 @@ function cardSubjectMatches(
   return true;
 }
 
+function normalizeTeamIdentity(value: string): string {
+  return value.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/\p{M}/gu, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
 function runObservationBot(
   input: SharedExpertBotInput,
   options: ObservationBotOptions,
@@ -152,19 +157,19 @@ function runObservationBot(
   for (const selection of input.selections) {
     if (!supportedMarkets.has(selection.marketId)) continue;
     if (selection.period === "unknown") {
-      forecasts.push(blocked(selection.marketId, selection.selectionId, "unsupported_settlement_time_scope"));
+      forecasts.push(blocked(selection, "unsupported_settlement_time_scope"));
       continue;
     }
     if (model && !model.supportedMarketIds.includes(selection.marketId)) {
-      forecasts.push(blocked(selection.marketId, selection.selectionId, "market_not_supported_by_model"));
+      forecasts.push(blocked(selection, "market_not_supported_by_model"));
       continue;
     }
     if (!model || model.calibrationStatus === "unavailable") {
-      forecasts.push(insufficient(selection.marketId, selection.selectionId, "validated_model_unavailable"));
+      forecasts.push(insufficient(selection, "validated_model_unavailable"));
       continue;
     }
     if (model.calibrationStatus !== "validated") {
-      forecasts.push(blocked(selection.marketId, selection.selectionId, "model_not_calibrated"));
+      forecasts.push(blocked(selection, "model_not_calibrated"));
       continue;
     }
     const kickoffMs = Date.parse(input.match.kickoffAt);
@@ -181,7 +186,17 @@ function runObservationBot(
     const cardRule = CARD_MARKET_RULES[selection.marketId as keyof typeof CARD_MARKET_RULES];
     const expectedMetric = cardRule?.metric ?? STAT_METRIC_BY_MARKET[selection.marketId];
     if (!expectedMetric) {
-      forecasts.push(blocked(selection.marketId, selection.selectionId, "market_metric_mapping_missing"));
+      forecasts.push(blocked(selection, "market_metric_mapping_missing"));
+      continue;
+    }
+    const normalizedTeam = selection.teamName ? normalizeTeamIdentity(selection.teamName) : "";
+    const isTotalTeamSelection = normalizedTeam === "toplam" || normalizedTeam === "genel toplam";
+    const selectedTeamId = !selection.teamName || isTotalTeamSelection ? undefined
+      : normalizedTeam === normalizeTeamIdentity(input.match.homeTeamName) ? input.match.homeTeamId
+      : normalizedTeam === normalizeTeamIdentity(input.match.awayTeamName) ? input.match.awayTeamId
+      : undefined;
+    if (selection.teamName && !isTotalTeamSelection && !selectedTeamId) {
+      forecasts.push(insufficient(selection, "source_team_not_in_exact_match_identity"));
       continue;
     }
     const observations = input.observations.filter((item) => {
@@ -190,7 +205,8 @@ function runObservationBot(
         ? cardRule.teamId === "home" ? input.match.homeTeamId : input.match.awayTeamId
         : undefined;
       const cardScopeMatches = !cardRule
-        ? item.subjectId === input.match.homeTeamId || item.subjectId === input.match.awayTeamId
+        ? selectedTeamId ? item.subjectId === selectedTeamId
+          : item.subjectId === input.match.homeTeamId || item.subjectId === input.match.awayTeamId
         : cardRule.scope === "paired"
           ? cardSubjectMatches(item, "home") || cardSubjectMatches(item, "away")
           : item.subjectId === expectedTeamId &&
@@ -239,29 +255,29 @@ function runObservationBot(
       });
     }
     if (acceptedObservations.length === 0) {
-      forecasts.push(insufficient(selection.marketId, selection.selectionId, "no_complete_official_observations"));
+      forecasts.push(insufficient(selection, "no_complete_official_observations"));
       continue;
     }
     let prediction: ObservationBotPrediction | null;
     try {
       prediction = model.predict({ match: input.match, selection, observations: acceptedObservations });
     } catch {
-      forecasts.push(blocked(selection.marketId, selection.selectionId, "model_execution_failed"));
+      forecasts.push(blocked(selection, "model_execution_failed"));
       continue;
     }
     if (prediction === null) {
-      forecasts.push(insufficient(selection.marketId, selection.selectionId, "model_declined_insufficient_features"));
+      forecasts.push(insufficient(selection, "model_declined_insufficient_features"));
       continue;
     }
     const allowedEvidence = new Set(acceptedObservations.map((item) => item.evidenceId));
     const evidenceIds = [...new Set(prediction.evidenceIds)];
     if (evidenceIds.length === 0 || evidenceIds.some((id) => !allowedEvidence.has(id))) {
-      forecasts.push(blocked(selection.marketId, selection.selectionId, "model_evidence_not_in_input"));
+      forecasts.push(blocked(selection, "model_evidence_not_in_input"));
       continue;
     }
     const cited = acceptedObservations.filter((item) => evidenceIds.includes(item.evidenceId));
     forecasts.push({
-      marketId: selection.marketId, selectionId: selection.selectionId, status: "priced",
+      ...meaningSelectionIdentityFields(selection), status: "priced",
       probability: prediction.probability, confidence: prediction.confidence,
       rationaleCodes: prediction.rationaleCodes,
       sourceIds: [...new Set(cited.map((item) => item.sourceId))], evidenceIds,
