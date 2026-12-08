@@ -32,9 +32,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Install dependencies
-        run: npm ci
+        run: npm install
       - name: Capture exact Nesine market and selection labels
         run: node scripts/capture-nesine-market-reference.mjs > nesine-market-reference.log
       - name: Audit exact live labels against the production mapping registry
