@@ -238,6 +238,14 @@ describe("market mapping readiness audit", () => {
       expect(row.missingSelectionIds).toHaveLength(2);
     }
   });
+  it("requires live player identity and threshold mappings for verified Nesine player-stat markets",()=>{
+    const ids=["player-shots","player-shots-on-target","player-goalkeeper-saves","player-tackles","player-fouls-committed","player-offside","player-fouls-won","player-passes-completed","player-to-assist"];
+    const rows=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>ids.includes(market.id)),[],["nesine"]);
+    expect(rows).toHaveLength(ids.length);
+    for(const row of rows){
+      expect(row).toMatchObject({bookmaker:"nesine",status:"missing",catalogVerified:true,mappedSelectionIds:[],requiredSelectionIds:["player"],missingSelectionIds:["player"]});
+    }
+  });
   it("requires exact Nesine mappings for verified period most-cards-team markets",()=>{
     for(const marketId of ["first-half-most-cards-team","second-half-most-cards-team"]){
       const row=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id===marketId),[],["nesine"])[0];
