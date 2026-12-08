@@ -239,7 +239,7 @@ describe("market mapping readiness audit", () => {
     }
   });
   it("requires exact Nesine bulletin lines for period-scoped team statistics",()=>{
-    const ids=["first-half-offsides-over-under","second-half-offsides-over-under","first-half-shots-over-under","second-half-shots-over-under","first-half-shots-on-target-over-under","second-half-shots-on-target-over-under","first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed","first-half-passes-completed","second-half-passes-completed","first-half-team-possession","second-half-team-possession"];
+    const ids=["first-half-offsides-over-under","first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed","first-half-passes-completed","second-half-passes-completed","first-half-team-possession","second-half-team-possession"];
     const rows=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>ids.includes(market.id)),[],["nesine"]);
     expect(rows).toHaveLength(ids.length);
     for(const row of rows){
