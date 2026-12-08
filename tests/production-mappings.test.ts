@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(446);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(450);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -191,6 +191,22 @@ describe("production bookmaker mapping registry", () => {
           sourceUrl: "https://www.nesine.com/iddaa/futbol",
         }));
       }
+    }
+  });
+
+  it("maps full-time and first-half Nesine team/total goal-kick thresholds", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "Takım Kale Vuruşu", "AEK Athens 8+"))
+      .toMatchObject({ status: "matched", marketId: "team-goal-kicks", selectionId: "at-least", threshold: 8, teamName: "AEK Athens" });
+    expect(registry.resolve("nesine", "Takım Kale Vuruşu", "Toplam 14+"))
+      .toMatchObject({ status: "matched", marketId: "total-goal-kicks", selectionId: "at-least", threshold: 14 });
+    expect(registry.resolve("nesine", "Takım Kale Vuruşu", "İY AEK Athens 4+"))
+      .toMatchObject({ status: "matched", marketId: "first-half-team-goal-kicks", selectionId: "at-least", threshold: 4, teamName: "AEK Athens" });
+    expect(registry.resolve("nesine", "Takım Kale Vuruşu", "İY Toplam 10+"))
+      .toMatchObject({ status: "matched", marketId: "first-half-total-goal-kicks", selectionId: "at-least", threshold: 10 });
+    for (const marketId of ["team-goal-kicks", "total-goal-kicks", "first-half-team-goal-kicks", "first-half-total-goal-kicks"]) {
+      expect(getProductionMarketMappingReadiness(["nesine"]).find(row => row.marketId === marketId))
+        .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
     }
   });
 

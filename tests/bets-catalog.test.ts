@@ -50,14 +50,14 @@ it("limits event-time markets to regulation and stoppage while keeping intervals
 
 
  it("uses at-least templates for official team event-count markets",()=>{
-  for(const id of ["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","total-throw-ins"]){
+  for(const id of ["team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","total-throw-ins"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["at-least"]);
   }
  });
   it("gives every dynamic market reusable semantic templates without inventing static threshold options",()=>{
-    const ids=["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","team-shots","team-shots-on-target","first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","total-throw-ins","first-half-fouls-committed","total-fouls","first-half-team-possession","second-half-team-possession","team-possession"];
-    const verifiedNesine=new Set(["team-tackles","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","total-offsides-over-under","total-shots-over-under","total-shots-on-target-over-under","team-shots","team-shots-on-target","total-throw-ins","total-fouls","team-possession"]);
+    const ids=["team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","team-shots","team-shots-on-target","first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","total-throw-ins","first-half-fouls-committed","total-fouls","first-half-team-possession","second-half-team-possession","team-possession"];
+    const verifiedNesine=new Set(["team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-tackles","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","total-offsides-over-under","total-shots-over-under","total-shots-on-target-over-under","team-shots","team-shots-on-target","total-throw-ins","total-fouls","team-possession"]);
     for(const id of ids){
       const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
       expect(market.selectionModel).toBeDefined();

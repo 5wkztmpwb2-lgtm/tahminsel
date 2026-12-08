@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 446 exact source mappings across 64 canonical markets.
+ * Live reference set: 450 exact source mappings across 66 canonical markets.
  * Only source labels with verified canonical meaning enter this registry; card-points settlement remains blocked pending its scoring contract.
  * Nesine two-way corner handicaps use a separate home/away contract and signed 0.5/1.5/2.5/3.5 lines; they are never routed through three-way 1/X/2 handicap markets.
  * The mapping gate still requires verified bookmaker-specific catalog and
@@ -109,6 +109,13 @@ const nesineOfficialCornerHandicapEvidence = [{
   checkedAt: "2026-12-08T04:41:55.240Z",
   sourceVersion: "CCAll.min.js build 10982625400",
   notes: "MarketTypeInfo[798]=Football_KornerHandikapSOV and [799]=Football_1YariKornerHandikapSOV. Official bulletin market records carry the signed home-side SOV line and exact outcome IDs 1=home, 2=away."
+}];
+const nesineOfficialGoalKickEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: "https://www.nesine.com/iddaa/futbol",
+  checkedAt: "2026-12-08T04:53:33.733Z",
+  sourceVersion: "CCAll.min.js build 10982625400 + official live bulletin",
+  notes: "MarketTypeInfo[871] identifies Takım Kale Vuruşu. Exact source outcomes include team threshold, match total threshold, first-half team threshold and first-half total threshold."
 }];
 const nesineOfficialFirstHalfMatchScoreEvidence = [{
   bookmaker: "nesine" as const,
@@ -687,6 +694,10 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("1. Yarı Skoru", "{{score}}", "first-half-score", "score"),
   nesineMapping("Hakem VAR Monitörüne Gider {{handicap}} Alt/Üst", "Alt", "referee-var-review-count-over-under", "under"),
   nesineMapping("Hakem VAR Monitörüne Gider {{handicap}} Alt/Üst", "Üst", "referee-var-review-count-over-under", "over"),
+  nesineMapping("Takım Kale Vuruşu", "{{team}} {{threshold}}+", "team-goal-kicks", "at-least", undefined, nesineOfficialGoalKickEvidence),
+  nesineMapping("Takım Kale Vuruşu", "Toplam {{threshold}}+", "total-goal-kicks", "at-least", undefined, nesineOfficialGoalKickEvidence),
+  nesineMapping("Takım Kale Vuruşu", "İY {{team}} {{threshold}}+", "first-half-team-goal-kicks", "at-least", undefined, nesineOfficialGoalKickEvidence),
+  nesineMapping("Takım Kale Vuruşu", "İY Toplam {{threshold}}+", "first-half-total-goal-kicks", "at-least", undefined, nesineOfficialGoalKickEvidence),
   ...nesineFirstHalfMatchScoreMappings,
 ];
 
