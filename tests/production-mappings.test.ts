@@ -353,6 +353,7 @@ describe("production bookmaker mapping registry", () => {
 
   it("maps Nesine both-halves goals only for the official 1.5 line and Evet/Hayır outcomes", () => {
     const registry = createProductionBettingMappingRegistry();
+    console.log("BOTH_HALVES_DEBUG", registry.resolve("nesine", "İki Yarı da 1,5 Alt", "Evet", 1.5));
     expect(registry.resolve("nesine", "İki Yarı da 1,5 Alt", "Evet", 1.5))
       .toMatchObject({ status: "matched", marketId: "both-halves-under", selectionId: "yes", line: 1.5 });
     expect(registry.resolve("nesine", "İki Yarı da 1,5 Alt", "Hayır", 1.5))
