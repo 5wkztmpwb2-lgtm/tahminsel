@@ -1,4 +1,4 @@
-export type ReconciledStatMetric = "corners" | "shots" | "shots_on_target" | "fouls" | "yellow_cards" | "red_cards" | "offsides";
+export type ReconciledStatMetric = "corners" | "shots" | "shots_on_target" | "fouls" | "yellow_cards" | "red_cards" | "offsides" | "goal_kicks";
 
 export interface StatCountFeed {
   sourceId: string;
