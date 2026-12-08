@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 481 exact source mappings across 78 canonical markets.
+ * Live reference set: 485 exact source mappings across 80 canonical markets.
  * Only source labels with verified canonical meaning enter this registry; Nesine card-points markets use a separate 1/2-point contract and never merge with total-card counts.
  * Nesine two-way corner handicaps use a separate home/away contract and signed 0.5/1.5/2.5/3.5 lines; they are never routed through three-way 1/X/2 handicap markets.
  * Goal-kick thresholds are separately mapped for team, match-total, and first-half variants; team and total labels never share a conflicting template.
