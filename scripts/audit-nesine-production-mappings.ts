@@ -193,6 +193,7 @@ const conflicted = new Map<string, { rawMarketName: string; rawSelectionName: st
 const blockedRawSelectionDiagnostics: Array<Record<string, unknown>> = [];
 let fixtureCount = 0;
 let sourceSelectionRows = 0;
+let unopenedPlaceholderSelectionCount = 0;
 
 for (const eventValue of events) {
   if (!eventValue || typeof eventValue !== "object") continue;
@@ -280,6 +281,13 @@ for (const eventValue of events) {
       const rawSelectionName = clean(selection.ON ??
         (numericMask && descriptiveOfficial ? officialSelectionName : maskSelectionName ?? officialSelectionName ?? selection.N));
       if (!rawSelectionName) continue;
+      sourceSelectionRows++;
+      // Nesine includes a dash row at odds 1.00 for unopened player/event options.
+      // It is a bulletin placeholder, not a selectable outcome; keep it out of mapping failures.
+      if (rawSelectionName === "-" && Number(selection.O) === 1) {
+        unopenedPlaceholderSelectionCount++;
+        continue;
+      }
       if (rawMarketName === "Kart Puanı Alt/Üst" && blockedRawSelectionDiagnostics.length < 120) {
         blockedRawSelectionDiagnostics.push({
           rawMarketName,
