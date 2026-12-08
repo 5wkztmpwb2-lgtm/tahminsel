@@ -117,7 +117,7 @@ describe("Nesine official UI reference mappings",()=>{
       status:"matched",marketId:"goal-time",selectionId,
     });
   }
-  expect(production.resolve("nesine","İlk Yarı Sonucu ve Karşılıklı Gol","2 ve Yok")).toMatchObject({status:"unknown"});
+  expect(production.resolve("nesine","İlk Yarı Sonucu ve Karşılıklı Gol","2 ve Yok")).toMatchObject({status:"matched",marketId:"first-half-result-and-btts",selectionId:"2-no"});
   expect(production.resolve("nesine","Ev Sahibi 1.Y 0,5 Gol Alt/Üst","Üst")).toMatchObject({status:"unknown"});
   expect(production.resolve("nesine","Ev Sahibi 1.Y 0,5 Gol Alt/Üst","Üst",0.5)).toMatchObject({status:"matched",marketId:"home-team-first-half-goals-over-under",selectionId:"over",line:0.5});
   expect(production.resolve("nesine","Ev Sahibi 1.Y 0,5 Gol Alt/Üst","Alt",0.5)).toMatchObject({status:"matched",marketId:"home-team-first-half-goals-over-under",selectionId:"under",line:0.5});
