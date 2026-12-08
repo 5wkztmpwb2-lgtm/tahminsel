@@ -41,7 +41,7 @@ function matchDynamicSelectionTemplate(template:string,actual:string):{threshold
    participantName=captured;
   } else if(token[1]==="team"){
    const periodPrefix=captured.toLocaleLowerCase("tr-TR").replace(/\s+/g," ").trim();
-   if(/^(?:iy|1\.?\s*y(?:arı)?|2\.?\s*y(?:arı)?|ilk\s*yarı|ikinci\s*yarı)\b/.test(periodPrefix)) return null;
+   if(/^(?:iy|1\.?\s*y(?:arı)?|2\.?\s*y(?:arı)?|ilk\s*yarı|ikinci\s*yarı|toplam)\b/.test(periodPrefix)) return null;
    teamName=captured;
   } else if(token[1]==="score"){
    scoreline=captured;
