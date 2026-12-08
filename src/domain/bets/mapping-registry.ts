@@ -11,7 +11,7 @@ function key(bookmaker:string,market:string,selection:string):string {
 function escapeRegExp(value:string):string {
  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
-function matchDynamicSelectionTemplate(template:string,actual:string):{threshold?:number}|null {
+function matchDynamicSelectionTemplate(template:string,actual:string):{threshold?:number;participantName?:string;teamName?:string}|null {
  const tokenPattern=/\{\{(player|team|threshold)\}\}/g;
  const tokens=[...template.matchAll(tokenPattern)];
  if(tokens.length===0)return null;
@@ -28,16 +28,26 @@ function matchDynamicSelectionTemplate(template:string,actual:string):{threshold
  if(!match)return null;
  let group=1;
  let threshold:number|undefined;
+ let participantName:string|undefined;
+ let teamName:string|undefined;
  for(const token of tokens){
-  const captured=match[group++]!;
+  const captured=match[group++]!.trim();
   if(token[1]==="threshold"){
    threshold=Number(captured);
    if(!Number.isSafeInteger(threshold)||threshold<0)return null;
-  } else if(token[1]==="player" && ["-","—","–","yok","gol olmaz","hiçbiri"].includes(captured.trim().toLocaleLowerCase("tr-TR"))){
-   return null;
+  } else if(token[1]==="player"){
+   if(["-","—","–","yok","gol olmaz","hiçbiri"].includes(captured.toLocaleLowerCase("tr-TR")))return null;
+   participantName=captured;
+  } else if(token[1]==="team"){
+   if(["-","—","–","toplam","genel toplam"].includes(captured.toLocaleLowerCase("tr-TR"))) teamName=captured;
+   else teamName=captured;
   }
  }
- return threshold===undefined?{}:{threshold};
+ return {
+  ...(threshold!==undefined?{threshold}:{}),
+  ...(participantName?{participantName}:{}),
+  ...(teamName?{teamName}:{})
+ };
 }
 
 /** Exact source-label resolver with explicit, verified dynamic player/team threshold templates. */
@@ -65,6 +75,8 @@ export class BettingMappingRegistry {
   const exactCandidates=this.exactIndex.get(key(bookmaker,rawMarketName,rawSelectionName)) ?? [];
   let candidates=exactCandidates;
   let templateThreshold:number|undefined;
+  let templateParticipantName:string|undefined;
+  let templateTeamName:string|undefined;
   if(candidates.length===0){
    const templates=this.marketIndex.get(key(bookmaker,rawMarketName,"")) ?? [];
    const matches=templates
@@ -74,6 +86,8 @@ export class BettingMappingRegistry {
    if(matches.length>1)return {status:"conflicted",reason:"Multiple dynamic source templates match the same operator selection"};
    candidates=[matches[0]!.mapping];
    templateThreshold=matches[0]!.capture.threshold;
+   templateParticipantName=matches[0]!.capture.participantName;
+   templateTeamName=matches[0]!.capture.teamName;
   }
   if(findConflictingRawLabels(candidates).length>0)return {status:"conflicted",reason:"The same raw operator label points to conflicting canonical destinations"};
   if(threshold!==undefined && templateThreshold!==undefined && threshold!==templateThreshold)return {status:"unknown",reason:"Parsed source threshold conflicts with the supplied threshold"};
@@ -138,9 +152,16 @@ export class BettingMappingRegistry {
   };
   const gate=validateProductionMapping(resolvedMapping,this.catalog);
   if(!gate.ready)return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:gate.reason ?? "Mapping gate rejected row"};
-  return {status:"matched",marketId:mapping.marketId,selectionId:mapping.selectionId,...(line!==undefined?{line}:{}),...(resolvedThreshold!==undefined?{threshold:resolvedThreshold}:{}),...(market.selectionModel==="both_halves_over_under" && resolvedHalfLines
+  return {
+   status:"matched",marketId:mapping.marketId,selectionId:mapping.selectionId,
+   ...(line!==undefined?{line}:{}),
+   ...(resolvedThreshold!==undefined?{threshold:resolvedThreshold}:{}),
+   ...(templateParticipantName?{participantName:templateParticipantName}:{}),
+   ...(templateTeamName?{teamName:templateTeamName}:{}),
+   ...(market.selectionModel==="both_halves_over_under" && resolvedHalfLines
     ? {firstHalfLine:resolvedHalfLines.firstHalf,secondHalfLine:resolvedHalfLines.secondHalf}
-    : halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{})};
+    : halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{})
+  };
  }
  getConflicts():SourceMarketLabel[]{
   return Array.isArray(this.mappings) ? findConflictingRawLabels(this.mappings) : [];
