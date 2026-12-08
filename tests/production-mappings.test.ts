@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(394);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(388);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -106,8 +106,6 @@ describe("production bookmaker mapping registry", () => {
       ["2. Yarı Karşılıklı Gol", "Yok", "second-half-btts", "no"],
       ["Penaltı Olur Mu?", "Evet", "penalty-occurs", "yes"],
       ["Penaltı Olur Mu?", "Hayır", "penalty-occurs", "no"],
-      ["Toplam Kart Sayısı Alt / Üst", "Alt", "total-cards-over-under", "under", 2.5],
-      ["Toplam Kart Sayısı Alt / Üst", "Üst", "total-cards-over-under", "over", 2.5],
       ["1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Evet", "first-second-half-btts-combination", "yes-yes"],
       ["1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Hayır", "first-second-half-btts-combination", "yes-no"],
       ["1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Evet", "first-second-half-btts-combination", "no-yes"],
@@ -171,12 +169,18 @@ describe("production bookmaker mapping registry", () => {
   it("maps all observed Nesine team first-half totals and half-win selections", () => {
     const registry = createProductionBettingMappingRegistry();
     const cases: readonly [string, string, string, string, number?][] = [
-      ["1.Y 0,5 Alt / Üst", "1.Y 0,5 Alt", "first-half-goals-over-under", "under", 0.5],
-      ["1.Y 0,5 Alt / Üst", "1.Y 0,5 Üst", "first-half-goals-over-under", "over", 0.5],
-      ["Ev Sahibi 1.Y 0,5 Gol Alt/Üst", "Alt", "home-team-first-half-goals-over-under", "under", 0.5],
-      ["Ev Sahibi 1.Y 0,5 Gol Alt/Üst", "Üst", "home-team-first-half-goals-over-under", "over", 0.5],
-      ["Deplasman 1.Y 0,5 Gol Alt/Üst", "Alt", "away-team-first-half-goals-over-under", "under", 0.5],
-      ["Deplasman 1.Y 0,5 Gol Alt/Üst", "Üst", "away-team-first-half-goals-over-under", "over", 0.5],
+      ["1.Y 0,5 Alt / Üst", "Alt", "first-half-goals-over-under", "under", 0.5],
+      ["1.Y 0,5 Alt / Üst", "Üst", "first-half-goals-over-under", "over", 0.5],
+      ["Ev Sahibi 1.Y {{handicap}} Gol Alt/Üst", "1", "home-team-first-half-goals-over-under", "under", 0.5],
+      ["Ev Sahibi 1.Y {{handicap}} Gol Alt/Üst", "2", "home-team-first-half-goals-over-under", "over", 0.5],
+      ["Ev Sahibi 1.Y {{handicap}} Gol Alt/Üst", "1", "home-team-first-half-goals-over-under", "under", 1.5],
+      ["Ev Sahibi 1.Y {{handicap}} Gol Alt/Üst", "2", "home-team-first-half-goals-over-under", "over", 1.5],
+      ["Ev Sahibi 1.Y {{handicap}} Gol Alt/Üst", "1", "home-team-first-half-goals-over-under", "under", 2.5],
+      ["Ev Sahibi 1.Y {{handicap}} Gol Alt/Üst", "2", "home-team-first-half-goals-over-under", "over", 2.5],
+      ["Deplasman 1.Y {{handicap}} Gol Alt/Üst", "1", "away-team-first-half-goals-over-under", "under", 0.5],
+      ["Deplasman 1.Y {{handicap}} Gol Alt/Üst", "2", "away-team-first-half-goals-over-under", "over", 0.5],
+      ["Deplasman 1.Y {{handicap}} Gol Alt/Üst", "1", "away-team-first-half-goals-over-under", "under", 1.5],
+      ["Deplasman 1.Y {{handicap}} Gol Alt/Üst", "2", "away-team-first-half-goals-over-under", "over", 1.5],
       ["Ev Sahibi Her İki Yarıyı da Kazanır", "Evet", "home-team-wins-both-halves", "yes"],
       ["Ev Sahibi Her İki Yarıyı da Kazanır", "Hayır", "home-team-wins-both-halves", "no"],
       ["Deplasman Her İki Yarıyı da Kazanır", "Evet", "away-team-wins-both-halves", "yes"],
@@ -293,10 +297,13 @@ describe("production bookmaker mapping registry", () => {
       selectionId: "under",
       line: 4.5,
     });
-    // Card-points is not interchangeable with total-card-count; keep it closed
-    // until Nesine's point-settlement contract is explicitly verified.
+    // Card-points is not interchangeable with total-card-count. Neither the
+    // live bulletin nor its official dictionary currently verifies a Nesine
+    // total-card-count market, so both labels stay unresolved.
     expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Alt", 1.5).status).toBe("unknown");
     expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Üst", 6.5).status).toBe("unknown");
+    expect(registry.resolve("nesine", "Toplam Kart Sayısı Alt / Üst", "Alt", 2.5).status).toBe("unknown");
+    expect(registry.resolve("nesine", "Toplam Kart Sayısı Alt / Üst", "Üst", 2.5).status).toBe("unknown");
     expect(registry.resolve("nesine", "En Çok Korner", "X")).toMatchObject({
       status: "matched",
       marketId: "most-corners-team",
@@ -474,7 +481,7 @@ describe("production bookmaker mapping registry", () => {
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "goal-method"))
       .toMatchObject({ catalogVerified: true, status: "ready", mappedSelectionIds: ["free-kick", "header", "none", "own-goal", "penalty", "shot"] });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "total-cards-over-under"))
-      .toMatchObject({ catalogVerified: true, status: "ready", mappedSelectionIds: ["over", "under"] });
+      .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
     const readinessTargets = [
       "first-half-goals-over-under",
       "total-corners-over-under",
@@ -554,10 +561,10 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ catalogVerified: true, status: "ready", missingSelectionIds: [] });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "both-halves-btts"))
       .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
-    for (const marketId of ["penalty-occurs", "total-cards-over-under"]) {
-      expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
-        .toMatchObject({ catalogVerified: true, status: "ready", missingSelectionIds: [] });
-    }
+    expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "penalty-occurs"))
+      .toMatchObject({ catalogVerified: true, status: "ready", missingSelectionIds: [] });
+    expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "total-cards-over-under"))
+      .toMatchObject({ catalogVerified: true, status: "missing", missingSelectionIds: ["over", "under"] });
     for (const marketId of [
       "home-team-first-half-goals-over-under",
       "away-team-first-half-goals-over-under",
