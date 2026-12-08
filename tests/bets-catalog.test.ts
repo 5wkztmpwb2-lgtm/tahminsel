@@ -55,7 +55,7 @@ it("limits event-time markets to regulation and stoppage while keeping intervals
   }
  });
   it("gives every dynamic market reusable semantic templates without inventing static threshold options",()=>{
-    const ids=["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","total-throw-ins","first-half-fouls-committed","total-fouls","first-half-team-possession","second-half-team-possession","team-possession"];
+    const ids=["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","team-shots","team-shots-on-target","first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","total-throw-ins","first-half-fouls-committed","total-fouls","first-half-team-possession","second-half-team-possession","team-possession"];
     const verifiedNesine=new Set(["team-tackles","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","total-offsides-over-under","total-shots-over-under","total-shots-on-target-over-under","team-shots","team-shots-on-target","total-throw-ins","total-fouls","team-possession"]);
     for(const id of ids){
       const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
@@ -96,7 +96,7 @@ it("keeps official completed-pass markets as at-least thresholds and half varian
    "second-half-goals-over-under","second-half-total-cards-over-under","referee-var-review-count-over-under",
    "home-team-fouls","away-team-fouls","first-half-offsides-over-under","total-offsides-over-under",
    "first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under",
-   "first-half-shots-on-target-over-under","team-shots","team-shots-on-target",
+   "first-half-shots-on-target-over-under",
    "first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed",
    "total-fouls","fouls-won","first-half-fouls-won","second-half-fouls-won",
    "first-half-passes-attempted","second-half-passes-attempted","total-passes",
