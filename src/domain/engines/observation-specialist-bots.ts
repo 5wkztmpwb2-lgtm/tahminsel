@@ -3,6 +3,7 @@ import {
   meaningSelectionIdentityFields,
   validateExpertBotOutput,
   type ExpertBotOutput,
+  type MeaningSelectionIdentityFields,
   type ExpertBotId,
   type ExpertDataObservation,
   type ExpertForecast,
