@@ -9,9 +9,8 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 269 exact source mappings across 53 canonical markets.
- * Only source labels with verified canonical meaning enter this registry; ambiguous
- * both-halves codes and card-points outcomes remain intentionally blocked.
+ * Live reference set: 273 exact source mappings across 55 canonical markets.
+ * Only source labels with verified canonical meaning enter this registry; card-points settlement remains blocked pending its scoring contract.
  * The mapping gate still requires verified bookmaker-specific catalog and
  * outcome evidence; unsupported markets and unobserved labels remain closed.
  * Goller readiness tests require every source-backed canonical outcome to map.
@@ -38,6 +37,13 @@ const nesineOfficialBothHalvesBttsPageEvidence = [{
   checkedAt: "2026-12-08T20:00:00Z",
   notes: "Official Nesine football program displays the exact 1st-half/2nd-half BTTS market and the four Evet/Evet, Evet/Hayır, Hayır/Evet, Hayır/Hayır selections (public page event code 3356109)."
 }];
+const nesineOfficialBothHalvesGoalsOutcomeEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: "https://www.nesine.com/iddaa/futbol",
+  checkedAt: "2026-12-08T01:29:57Z",
+  notes: "Official Nesine CCAll.min.js OutcomeGroups[1] entries 528 and 529 define the exact both-halves Alt/Üst market titles and map provider outcome ID 1 to Evet and ID 2 to Hayır. The live bulletin exposes the corresponding exact labels İki Yarı da 1,5 Alt and İki Yarı da 1,5 Üst."
+}];
+
 const nesineOfficialPenaltyPageEvidence = [{
   bookmaker: "nesine" as const,
   sourceUrl: "https://www.nesine.com/iddaa/futbol",
@@ -97,6 +103,12 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Hayır", "both-halves-btts", "yes-no", undefined, nesineOfficialBothHalvesBttsPageEvidence),
   nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Evet", "both-halves-btts", "no-yes", undefined, nesineOfficialBothHalvesBttsPageEvidence),
   nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Hayır", "both-halves-btts", "no-no", undefined, nesineOfficialBothHalvesBttsPageEvidence),
+
+  // Both halves over/under: exact provider IDs are resolved by Nesine's official OutcomeGroups dictionary.
+  nesineMapping("İki Yarı da 1,5 Alt", "Evet", "both-halves-under", "yes", undefined, nesineOfficialBothHalvesGoalsOutcomeEvidence),
+  nesineMapping("İki Yarı da 1,5 Alt", "Hayır", "both-halves-under", "no", undefined, nesineOfficialBothHalvesGoalsOutcomeEvidence),
+  nesineMapping("İki Yarı da 1,5 Üst", "Evet", "both-halves-over", "yes", undefined, nesineOfficialBothHalvesGoalsOutcomeEvidence),
+  nesineMapping("İki Yarı da 1,5 Üst", "Hayır", "both-halves-over", "no", undefined, nesineOfficialBothHalvesGoalsOutcomeEvidence),
 
   // Each team to score in both halves.
   nesineMapping("Ev Sahibi İki Yarıda da Gol", "Atar", "home-team-scores-both-halves", "yes"),
