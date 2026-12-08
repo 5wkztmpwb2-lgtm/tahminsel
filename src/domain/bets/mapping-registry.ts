@@ -81,6 +81,17 @@ export function matchDynamicSelectionTemplate(template:string,actual:string,mark
  };
 }
 
+function matchDynamicMarketNameOrdinalTemplate(template:string,actual:string):number|null {
+ const token="{{ordinal}}";
+ const index=template.indexOf(token);
+ if(index<0 || template.indexOf(token,index+token.length)>=0)return null;
+ const pattern="^"+escapeRegExp(template.slice(0,index))+"(\\\\d+)"+escapeRegExp(template.slice(index+token.length))+"$";
+ const match=actual.trim().match(new RegExp(pattern,"i"));
+ if(!match)return null;
+ const ordinal=Number(match[1]);
+ return Number.isSafeInteger(ordinal)&&ordinal>=1?ordinal:null;
+}
+
 /** Exact source-label resolver with explicit, verified dynamic player/team threshold templates. */
 export class BettingMappingRegistry {
  private readonly exactIndex = new Map<string, SourceMarketLabel[]>();
@@ -111,6 +122,20 @@ export class BettingMappingRegistry {
   }
   const exactCandidates=this.exactIndex.get(key(bookmaker,rawMarketName,rawSelectionName)) ?? [];
   let candidates=exactCandidates;
+  let templateMarketOrdinal:number|undefined;
+  if(candidates.length===0){
+   const ordinalMatches=this.mappings
+    .filter(mapping=>mapping.bookmaker===bookmaker &&
+      mapping.rawMarketName.includes("{{ordinal}}") &&
+      key(mapping.bookmaker,"",mapping.rawSelectionName)===key(bookmaker,"",rawSelectionName))
+    .map(mapping=>({mapping,ordinal:matchDynamicMarketNameOrdinalTemplate(mapping.rawMarketName,rawMarketName)}))
+    .filter((entry):entry is {mapping:SourceMarketLabel;ordinal:number}=>entry.ordinal!==null);
+   if(ordinalMatches.length>1)return {status:"conflicted",reason:"Multiple ordinal market-name templates match the same source market"};
+   if(ordinalMatches.length===1){
+    candidates=[ordinalMatches[0]!.mapping];
+    templateMarketOrdinal=ordinalMatches[0]!.ordinal;
+   }
+  }
   let templateThreshold:number|undefined;
   let templateParticipantName:string|undefined;
   let templateTeamName:string|undefined;
@@ -134,8 +159,10 @@ export class BettingMappingRegistry {
   }
   if(findConflictingRawLabels(candidates).length>0)return {status:"conflicted",reason:"The same raw operator label points to conflicting canonical destinations"};
   if(threshold!==undefined && templateThreshold!==undefined && threshold!==templateThreshold)return {status:"unknown",reason:"Parsed source threshold conflicts with the supplied threshold"};
+  if(line!==undefined && templateMarketOrdinal!==undefined && line!==templateMarketOrdinal)return {status:"unknown",reason:"Supplied ordinal conflicts with the ordinal captured from the source market name"};
   const resolvedThreshold=threshold??templateThreshold??(candidates.length===1?candidates[0]?.threshold:undefined);
-  const exactLine=line===undefined?[]:candidates.filter(m=>m.line===line);
+  const resolvedLine=line??templateMarketOrdinal;
+  const exactLine=resolvedLine===undefined?[]:candidates.filter(m=>m.line===resolvedLine);
   const generic=candidates.filter(m=>m.line===undefined);
   const lineMatching=exactLine.length>0?exactLine:generic;
   const exactThreshold=resolvedThreshold===undefined?lineMatching:lineMatching.filter(m=>m.threshold===resolvedThreshold);
@@ -163,15 +190,15 @@ export class BettingMappingRegistry {
   } else if(halfLines!==undefined) {
    return {status:"unknown",reason:"Independent half-goal lines are accepted only by both-halves markets"};
   }
-  if(market.linePolicy==="european_half" && line===undefined && !(market.selectionModel==="both_halves_over_under" && halfLines!==undefined))return {status:"unknown",reason:"Dynamic European half-line value is required"};
-  if(market.linePolicy==="european_handicap" && line===undefined)return {status:"unknown",reason:"Dynamic integer/half handicap value is required"};
-  if(market.linePolicy==="european_half_handicap" && line===undefined)return {status:"unknown",reason:"Signed European half-point handicap value is required"};
-  if(market.linePolicy==="integer" && line===undefined)return {status:"unknown",reason:"Exact integer market ordinal is required"};
-  if(line!==undefined && market.linePolicy==="european_half" && !isEuropeanHalfLine(line))return {status:"unknown",reason:"Only European half-point lines are supported"};
-  if(line!==undefined && market.linePolicy==="european_handicap" && !isEuropeanHandicapLine(line))return {status:"unknown",reason:"Handicap must be an integer or European half-point line"};
-  if(line!==undefined && market.linePolicy==="european_half_handicap" && ![0.5,1.5,2.5,3.5].includes(Math.abs(line)))return {status:"unknown",reason:"Two-way corner handicap supports only signed 0.5, 1.5, 2.5 and 3.5 European lines"};
-  if(line!==undefined && market.linePolicy==="integer" && (!Number.isInteger(line) || line<1))return {status:"unknown",reason:"Market ordinal must be a positive integer"};
-  if(line!==undefined && market.linePolicy===undefined && market.selectionModel!=="both_halves_over_under")return {status:"unknown",reason:"This market does not accept a dynamic line"};
+  if(market.linePolicy==="european_half" && resolvedLine===undefined && !(market.selectionModel==="both_halves_over_under" && halfLines!==undefined))return {status:"unknown",reason:"Dynamic European half-line value is required"};
+  if(market.linePolicy==="european_handicap" && resolvedLine===undefined)return {status:"unknown",reason:"Dynamic integer/half handicap value is required"};
+  if(market.linePolicy==="european_half_handicap" && resolvedLine===undefined)return {status:"unknown",reason:"Signed European half-point handicap value is required"};
+  if(market.linePolicy==="integer" && resolvedLine===undefined)return {status:"unknown",reason:"Exact integer market ordinal is required"};
+  if(resolvedLine!==undefined && market.linePolicy==="european_half" && !isEuropeanHalfLine(resolvedLine))return {status:"unknown",reason:"Only European half-point lines are supported"};
+  if(resolvedLine!==undefined && market.linePolicy==="european_handicap" && !isEuropeanHandicapLine(resolvedLine))return {status:"unknown",reason:"Handicap must be an integer or European half-point line"};
+  if(resolvedLine!==undefined && market.linePolicy==="european_half_handicap" && ![0.5,1.5,2.5,3.5].includes(Math.abs(resolvedLine)))return {status:"unknown",reason:"Two-way corner handicap supports only signed 0.5, 1.5, 2.5 and 3.5 European lines"};
+  if(resolvedLine!==undefined && market.linePolicy==="integer" && (!Number.isInteger(resolvedLine) || resolvedLine<1))return {status:"unknown",reason:"Market ordinal must be a positive integer"};
+  if(resolvedLine!==undefined && market.linePolicy===undefined && market.selectionModel!=="both_halves_over_under")return {status:"unknown",reason:"This market does not accept a dynamic line"};
   if(market.selectionModel==="player_selection" && resolvedThreshold!==undefined)return {status:"unknown",reason:"Player-name selections do not accept numeric thresholds"};
   if(market.selectionModel==="over_under_line" && resolvedThreshold!==undefined)return {status:"unknown",reason:"Over/under line markets do not accept a separate numeric threshold"};
   if(market.selectionModel==="handicap_result"){
@@ -185,11 +212,11 @@ export class BettingMappingRegistry {
    if(!validThreshold)return {status:"unknown",reason:"Dynamic numeric threshold is required and must match the market threshold policy"};
   }
   if(market.selectionModel===undefined && resolvedThreshold!==undefined)return {status:"unknown",reason:"This market does not accept a dynamic numeric threshold"};
-  if(mapping.line!==undefined && mapping.line!==line)return {status:"unknown",reason:"Source mapping line does not match the requested line"};
+  if(mapping.line!==undefined && mapping.line!==resolvedLine)return {status:"unknown",reason:"Source mapping line does not match the requested line"};
   const resolvedMapping:SourceMarketLabel={
    ...mapping,
    rawSelectionName,
-   ...(line!==undefined && market.selectionModel!=="both_halves_over_under"?{line}:{}),
+   ...(resolvedLine!==undefined && market.selectionModel!=="both_halves_over_under"?{line:resolvedLine}:{}),
    ...(resolvedThreshold!==undefined?{threshold:resolvedThreshold}:{}),
    ...(market.selectionModel==="both_halves_over_under" && resolvedHalfLines
     ? {firstHalfLine:resolvedHalfLines.firstHalf,secondHalfLine:resolvedHalfLines.secondHalf}
@@ -199,7 +226,7 @@ export class BettingMappingRegistry {
   if(!gate.ready)return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:gate.reason ?? "Mapping gate rejected row"};
   return {
    status:"matched",marketId:mapping.marketId,selectionId:mapping.selectionId,
-   ...(line!==undefined?{line}:{}),
+   ...(resolvedLine!==undefined?{line:resolvedLine}:{}),
    ...(resolvedThreshold!==undefined?{threshold:resolvedThreshold}:{}),
    ...(templateParticipantName?{participantName:templateParticipantName}:{}),
    ...(templateTeamName?{teamName:templateTeamName}:{}),
