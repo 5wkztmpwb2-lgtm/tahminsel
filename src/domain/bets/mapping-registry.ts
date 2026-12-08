@@ -10,17 +10,22 @@ function key(bookmaker:string,market:string,selection:string):string {
 
 /** Exact source-label resolver. No fuzzy matching or cross-bookmaker alias leakage. */
 export class BettingMappingRegistry {
- constructor(private readonly mappings:readonly SourceMarketLabel[],private readonly catalog:readonly CanonicalMarket[]) {}
+ private readonly exactIndex = new Map<string, SourceMarketLabel[]>();
+ constructor(private readonly mappings:readonly SourceMarketLabel[],private readonly catalog:readonly CanonicalMarket[]) {
+  if(Array.isArray(mappings)) for(const mapping of mappings) {
+   if(!mapping || typeof mapping!=="object" || !validText(mapping.bookmaker) || !validText(mapping.rawMarketName) || !validText(mapping.rawSelectionName)) continue;
+   const mappingKey=key(mapping.bookmaker,mapping.rawMarketName,mapping.rawSelectionName);
+   const existing=this.exactIndex.get(mappingKey);
+   if(existing) existing.push(mapping);
+   else this.exactIndex.set(mappingKey,[mapping]);
+  }
+ }
  resolve(bookmaker:SourceMarketLabel["bookmaker"],rawMarketName:string,rawSelectionName:string,line?:number,threshold?:number,halfLines?:{firstHalf:number;secondHalf:number}):MarketMappingResult {
   if (!validText(bookmaker) || !validText(rawMarketName) || !validText(rawSelectionName) ||
       !Array.isArray(this.mappings) || !Array.isArray(this.catalog)) {
    return {status:"unknown",reason:"Source identity or registry data is malformed"};
   }
-  const candidates=this.mappings.filter((m) =>
-   typeof m === "object" && m !== null &&
-   validText(m.bookmaker) && validText(m.rawMarketName) && validText(m.rawSelectionName) &&
-   key(m.bookmaker,m.rawMarketName,m.rawSelectionName)===key(bookmaker,rawMarketName,rawSelectionName)
-  );
+  const candidates=this.exactIndex.get(key(bookmaker,rawMarketName,rawSelectionName)) ?? [];
   if(candidates.length===0)return {status:"unknown",reason:"No exact source-specific mapping exists"};
   if(findConflictingRawLabels(candidates).length>0)return {status:"conflicted",reason:"The same raw operator label points to conflicting canonical destinations"};
   const exactLine=line===undefined?[]:candidates.filter(m=>m.line===line);
