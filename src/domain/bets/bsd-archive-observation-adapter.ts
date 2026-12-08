@@ -135,7 +135,7 @@ export function mapBsdArchiveRecordToObservations(record: BsdArchivedEventRecord
   }
   if (!statsRoot) return output;
   const metrics = BSD_STAT_MAPPINGS.filter(mapping =>
-    ["corners", "shots", "shots_on_target", "fouls", "offsides", "yellow_cards", "red_cards", "goal_kicks"].includes(mapping.metric));
+    ["corners", "shots", "shots_on_target", "fouls", "offsides", "yellow_cards", "red_cards", "goal_kicks", "woodwork"].includes(mapping.metric));
   for (const mapping of metrics) {
     const paths = mapping.fields;
     const periods: Array<{ period: ObservationPeriod; fields: readonly string[] }> = [
