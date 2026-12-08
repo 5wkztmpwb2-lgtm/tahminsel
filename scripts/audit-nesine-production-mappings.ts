@@ -297,7 +297,6 @@ for (const eventValue of events) {
           selection,
         });
       }
-      sourceSelectionRows++;
       const resolutionNames = [...new Set([mappingMarketName, formattedMappingMarketName, rawMarketName])];
       let result = registry.resolve("nesine", resolutionNames[0], rawSelectionName, line);
       for (const candidateName of resolutionNames.slice(1)) {
@@ -383,6 +382,26 @@ const intentionallyBlockedSourceMarkets = new Map<string, { marketId: string; re
   ["Maçın Geri Kalanını Kim Kazanır 0:0", {
     marketId: "live-match-remainder-result",
     reason: "Live remainder-result market: raw selections 1/2/3 are captured, but their source-specific outcome definitions are not verified; quarantine without mapping.",
+  }],
+  ["Takım Faul", {
+    marketId: "unmapped-first-half-team-fouls",
+    reason: "Selections carry the first-half marker (İY) and team/total thresholds. The official rulebook evidence does not verify this first-half team-stat settlement contract; keep quarantined.",
+  }],
+  ["Takım İsabetli Şut", {
+    marketId: "unmapped-first-half-team-shots-on-target",
+    reason: "Selections carry the first-half marker (İY). The available team-stat rule defines full-match totals, not this first-half team threshold; keep quarantined.",
+  }],
+  ["Takım Ofsayt", {
+    marketId: "unmapped-first-half-team-offsides",
+    reason: "Selections carry the first-half marker (İY). The available offside rule does not verify first-half team threshold settlement; keep quarantined.",
+  }],
+  ["Takım Şut", {
+    marketId: "unmapped-first-half-team-shots",
+    reason: "Selections carry the first-half marker (İY). The available team-stat rule defines full-match totals, not this first-half team threshold; keep quarantined.",
+  }],
+  ["Takım Taç Atışı", {
+    marketId: "unmapped-first-half-team-throw-ins",
+    reason: "Selections carry the first-half marker (İY). The available throw-in rule defines full-match totals, not this first-half team threshold; keep quarantined.",
   }],
 ]);
 const matchedMarketIds = [...new Set([...matched.values()].map(row => row.marketId))].sort();
@@ -502,6 +521,7 @@ const report = {
   supabaseCalls: 0,
   fixtureCount,
   sourceSelectionRows,
+  unopenedPlaceholderSelectionCount,
   sourceGroupSelectionRows,
   uniqueMappedSourceSelections: matched.size,
   uniqueUnmappedSourceSelections: unexpectedUnknownSelections.length,
