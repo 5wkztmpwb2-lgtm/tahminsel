@@ -125,6 +125,14 @@ const nesineOfficialCardPointsEvidence = [{
   sourceVersion: "CCAll.min.js and BetListConstants.min.js build 10982625400",
   notes: "Official market dictionary identifies total card-points Alt/Üst (301), first-half card-points Alt/Üst (800), and team-most card-points (603). Official description: yellow=1 point; direct red or second-yellow red=2 points; the second yellow causing red is not counted separately. Team-most outcomes are home/equal/away."
 }];
+const nesineOfficialSpecialMarketEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: "https://www.nesine.com/iddaa/futbol",
+  checkedAt: "2026-12-08T04:37:24.499Z",
+  sourceVersion: "CCAll.min.js build 10982625400 + official live bulletin",
+  notes: "MarketTypeInfo[716] identifies Karşılaşma Özel Bahisleri. The official selection labels explicitly expose goal-in-time-window and corner-in-time-window propositions, including a two-or-more-corners threshold; interval endpoints are parsed from the exact HH:MM-HH:MM label."
+}];
+
 const nesineOfficialComboEvidence = [{
   bookmaker: "nesine" as const,
   sourceUrl: "https://www.nesine.com/iddaa/futbol",
@@ -435,6 +443,11 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Deplasman 1,5 Gol Alt/Üst", "Üst", "away-team-total-goals-over-under", "over", 1.5),
   nesineMapping("Deplasman 2,5 Gol Alt/Üst", "Alt", "away-team-total-goals-over-under", "under", 2.5),
   nesineMapping("Deplasman 2,5 Gol Alt/Üst", "Üst", "away-team-total-goals-over-under", "over", 2.5),
+
+  // Time-window special markets: retain the exact published interval and threshold.
+  nesineMapping("Karşılaşma Özel Bahisleri", "{{time_window}} Dakika Aralığında Gol Olur", "goal-in-time-window", "yes", undefined, nesineOfficialSpecialMarketEvidence),
+  nesineMapping("Karşılaşma Özel Bahisleri", "{{time_window}} Dk. Ara. Korner Kullanılır", "corner-in-time-window", "yes", undefined, nesineOfficialSpecialMarketEvidence),
+  nesineMapping("Karşılaşma Özel Bahisleri", "{{time_window}} Dk. Ara. {{threshold}}+Korner Kullanılır", "corner-in-time-window", "yes", undefined, nesineOfficialSpecialMarketEvidence),
 
   // Binary special markets whose exact Nesine labels and outcomes are present in the official outcome-group dictionary.
   nesineMapping("Ev Sahibi Gol Yemez", "Evet", "home-full_time-clean-sheet", "yes"),
