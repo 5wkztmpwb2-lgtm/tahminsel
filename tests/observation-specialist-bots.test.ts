@@ -99,21 +99,25 @@ describe("match statistics bot", () => {
     });
   });
 
-  it("routes the exact canonical total and first-half shots-on-target market IDs", () => {
+  it("routes team shots and shots-on-target thresholds to matching observations", () => {
     const predict = vi.fn(({ observations }) => ({
       probability: 0.61, confidence: "medium" as const,
-      rationaleCodes: ["verified_shot_history"], evidenceIds: [observations[0]!.evidenceId],
+      rationaleCodes: ["verified_team_shot_history"], evidenceIds: [observations[0]!.evidenceId],
     }));
     const selections = [
-      { marketId: "total-shots-on-target-over-under", selectionId: "over:4.5",
-        marketLabelTr: "Toplam isabetli şut", selectionLabelTr: "Üst 4.5", semanticVersion: "1", period: "match" as const },
-      { marketId: "first-half-shots-on-target-over-under", selectionId: "over:1.5",
-        marketLabelTr: "İlk yarı isabetli şut", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "first_half" as const },
+      { marketId: "team-shots-on-target", selectionId: "at-least", threshold: 5, teamName: "Home",
+        marketLabelTr: "Takım isabetli şut", selectionLabelTr: "Ev sahibi en az 5", semanticVersion: "1", period: "match" as const },
+      { marketId: "team-shots", selectionId: "at-least", threshold: 10, teamName: "Away",
+        marketLabelTr: "Takım şut", selectionLabelTr: "Deplasman en az 10", semanticVersion: "1", period: "match" as const },
     ];
     issueTestSelections(selections);
     const observations = [
-      { ...base.observations[0]!, observationId: "shots-on-target-full-observation", metric: "shots_on_target", metricDefinitionId: "shots-on-target-v1", period: "full_time" as const, evidenceId: "shots-on-target-full" },
-      { ...base.observations[0]!, observationId: "shots-on-target-half-observation", metric: "shots_on_target", metricDefinitionId: "shots-on-target-v1", period: "first_half" as const, evidenceId: "shots-on-target-half" },
+      { ...base.observations[0]!, observationId: "home-shots-on-target", subjectId: "home",
+        teamSide: "home" as const, metric: "shots_on_target", metricDefinitionId: "shots-on-target-v1",
+        period: "full_time" as const, evidenceId: "home-shots-on-target-evidence" },
+      { ...base.observations[0]!, observationId: "away-shots", subjectId: "away",
+        teamSide: "away" as const, metric: "shots", metricDefinitionId: "shots-v1",
+        period: "full_time" as const, evidenceId: "away-shots-evidence" },
     ];
     const result = runMatchStatisticsBot({ ...base, selections, observations }, {
       generatedAt: "2026-12-04T12:00:00Z",
@@ -135,10 +139,10 @@ describe("match statistics bot", () => {
     issueTestSelections(selections);
     const observations = [
       { ...base.observations[0]!, observationId:"home-offsides",matchId:"past-offsides",
-        subjectId:"h",teamSide:"home" as const,metric:"offsides",metricDefinitionId:"offsides-v1",
+        subjectId:"home",teamSide:"home" as const,metric:"offsides",metricDefinitionId:"offsides-v1",
         period:"full_time" as const,evidenceId:"home-offsides-evidence" },
       { ...base.observations[0]!, observationId:"away-fouls",matchId:"past-fouls",
-        subjectId:"a",teamSide:"away" as const,metric:"fouls",metricDefinitionId:"fouls-v1",
+        subjectId:"away",teamSide:"away" as const,metric:"fouls",metricDefinitionId:"fouls-v1",
         period:"full_time" as const,evidenceId:"away-fouls-evidence" },
     ];
     const predict = vi.fn(({ observations: rows }: {
@@ -304,10 +308,10 @@ describe("match statistics bot", () => {
 
   it("blocks team-specific shot markets when the model only supports match totals", () => {
     const selections = [
-      { marketId: "team-shots", selectionId: "over:4.5", marketLabelTr: "Takım şut",
-        selectionLabelTr: "Ev sahibi 5+ şut", semanticVersion: "1", period: "match" as const },
-      { marketId: "team-shots-on-target", selectionId: "over:1.5", marketLabelTr: "Takım isabetli şut",
-        selectionLabelTr: "Ev sahibi 2+ isabetli şut", semanticVersion: "1", period: "match" as const },
+      { marketId: "team-shots", selectionId: "at-least", threshold: 5, teamName: "Home", marketLabelTr: "Takım şut",
+        selectionLabelTr: "Ev sahibi en az 5 şut", semanticVersion: "1", period: "match" as const },
+      { marketId: "team-shots-on-target", selectionId: "at-least", threshold: 2, teamName: "Home", marketLabelTr: "Takım isabetli şut",
+        selectionLabelTr: "Ev sahibi en az 2 isabetli şut", semanticVersion: "1", period: "match" as const },
     ];
     issueTestSelections(selections);
     const predict = vi.fn();
@@ -353,8 +357,8 @@ describe("match statistics bot", () => {
       cardObservation("cards-h1-away", "past-h1", "a", "away", "nesine_card_points", "nesine_card_points_v1", "points", "first_half", "cards-h1-away-evidence"),
       cardObservation("red-ft-home", "past-red", "h", "home", "red_card_events", "red_card_events_v1", "events", "full_time", "red-ft-home-evidence"),
       cardObservation("red-ft-away", "past-red", "a", "away", "red_card_events", "red_card_events_v1", "events", "full_time", "red-ft-away-evidence"),
-      cardObservation("home-team-cards-history", "past-home-team-cards", "h", "home", "nesine_card_points", "nesine_card_points_v1", "points", "full_time", "home-team-cards-history-evidence"),
-      cardObservation("away-team-cards-history", "past-away-team-cards", "a", "away", "nesine_card_points", "nesine_card_points_v1", "points", "full_time", "away-team-cards-history-evidence"),
+      cardObservation("home-team-cards-history", "past-home-team-cards", "home", "home", "nesine_card_points", "nesine_card_points_v1", "points", "full_time", "home-team-cards-history-evidence"),
+      cardObservation("away-team-cards-history", "past-away-team-cards", "away", "away", "nesine_card_points", "nesine_card_points_v1", "points", "full_time", "away-team-cards-history-evidence"),
     ];
     const predict = vi.fn(({ observations: rows }: {
       selection: SharedExpertBotInput["selections"][number];
@@ -376,9 +380,9 @@ describe("match statistics bot", () => {
     ]));
     expect(byMarket.get("total-card-points-over-under")?.map(item => item.period)).toEqual(["full_time", "full_time"]);
     expect(byMarket.get("first-half-card-points-over-under")?.map(item => item.period)).toEqual(["first_half", "first_half"]);
-    expect(byMarket.get("home-team-card-points-over-under")?.map(item => item.subjectId)).toEqual(["h"]);
-    expect(byMarket.get("away-team-card-points-over-under")?.map(item => item.subjectId)).toEqual(["a"]);
-    expect(byMarket.get("team-most-card-points")?.map(item => item.subjectId)).toEqual(["h", "a"]);
+    expect(byMarket.get("home-team-card-points-over-under")?.map(item => item.subjectId)).toEqual(["home"]);
+    expect(byMarket.get("away-team-card-points-over-under")?.map(item => item.subjectId)).toEqual(["away"]);
+    expect(byMarket.get("team-most-card-points")?.map(item => item.subjectId)).toEqual(["home", "away"]);
     expect(byMarket.get("red-card-occurs")?.every(item => item.metric === "red_card_events")).toBe(true);
     expect(byMarket.get("red-card-occurs")?.every(item => item.metric !== "nesine_card_points")).toBe(true);
   });
