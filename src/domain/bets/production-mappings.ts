@@ -451,6 +451,14 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Karşılaşma Özel Bahisleri", "{{time_window}} Dk. Ara. Korner Kullanılır", "corner-in-time-window", "at-least", undefined, nesineOfficialSpecialMarketEvidence, 1),
   nesineMapping("Karşılaşma Özel Bahisleri", "{{time_window}} Dk. Ara. {{threshold}}+Korner Kullanılır", "corner-in-time-window", "at-least", undefined, nesineOfficialSpecialMarketEvidence),
 
+  // Score- and corner-event special markets with direct official settlement evidence.
+  nesineMapping("Karşılaşma Özel Bahisleri", "Herhangi Bir Takım Geriden Gelip Kazanır", "comeback-win", "yes", undefined, nesineOfficialSpecialMarketEvidence),
+  nesineMapping("Karşılaşma Özel Bahisleri", "Herhangi Bir Yarı Berabere Biter", "any-half-draw", "yes", undefined, nesineOfficialSpecialMarketEvidence),
+  nesineMapping("Karşılaşma Özel Bahisleri", "İki Takım da En Az {{threshold}} Gol Atar", "both-teams-goals-threshold", "at-least", undefined, nesineOfficialSpecialMarketEvidence),
+  nesineMapping("Karşılaşma Özel Bahisleri", "İki Takım da En Az {{threshold}} Korner Kullanır", "both-teams-corners-threshold", "at-least", undefined, nesineOfficialSpecialMarketEvidence),
+  nesineMapping("Karşılaşma Özel Bahisleri", "İki Takım da Her Yarı {{threshold}}+ Korner Kullanır", "both-teams-corners-each-half-threshold", "at-least", undefined, nesineOfficialSpecialMarketEvidence),
+  nesineMapping("Karşılaşma Özel Bahisleri", "İki Takım da Her Yarı Korner Kullanır", "both-teams-corners-each-half-threshold", "at-least", undefined, nesineOfficialSpecialMarketEvidence, 1),
+
   // Binary special markets whose exact Nesine labels and outcomes are present in the official outcome-group dictionary.
   nesineMapping("Ev Sahibi Gol Yemez", "Evet", "home-full_time-clean-sheet", "yes"),
   nesineMapping("Ev Sahibi Gol Yemez", "Hayır", "home-full_time-clean-sheet", "no"),
