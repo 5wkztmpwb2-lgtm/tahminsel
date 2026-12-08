@@ -91,6 +91,7 @@ function nesineMapping(
   selectionId: string,
   line?: number,
   extraEvidence: SourceMarketLabel["evidence"] = [],
+  threshold?: number,
 ): SourceMarketLabel {
   return {
     bookmaker: "nesine",
@@ -101,6 +102,7 @@ function nesineMapping(
     verification: "verified",
     evidence: [...nesineLiveFeedEvidence, ...nesineRulesEvidence, ...extraEvidence],
     ...(line !== undefined ? { line } : {}),
+    ...(threshold !== undefined ? { threshold } : {}),
   };
 }
 
@@ -445,9 +447,9 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Deplasman 2,5 Gol Alt/Üst", "Üst", "away-team-total-goals-over-under", "over", 2.5),
 
   // Time-window special markets: retain the exact published interval and threshold.
-  nesineMapping("Karşılaşma Özel Bahisleri", "{{time_window}} Dakika Aralığında Gol Olur", "goal-in-time-window", "yes", undefined, nesineOfficialSpecialMarketEvidence),
-  nesineMapping("Karşılaşma Özel Bahisleri", "{{time_window}} Dk. Ara. Korner Kullanılır", "corner-in-time-window", "yes", undefined, nesineOfficialSpecialMarketEvidence),
-  nesineMapping("Karşılaşma Özel Bahisleri", "{{time_window}} Dk. Ara. {{threshold}}+Korner Kullanılır", "corner-in-time-window", "yes", undefined, nesineOfficialSpecialMarketEvidence),
+  nesineMapping("Karşılaşma Özel Bahisleri", "{{time_window}} Dakika Aralığında Gol Olur", "goal-in-time-window", "at-least", undefined, nesineOfficialSpecialMarketEvidence, 1),
+  nesineMapping("Karşılaşma Özel Bahisleri", "{{time_window}} Dk. Ara. Korner Kullanılır", "corner-in-time-window", "at-least", undefined, nesineOfficialSpecialMarketEvidence, 1),
+  nesineMapping("Karşılaşma Özel Bahisleri", "{{time_window}} Dk. Ara. {{threshold}}+Korner Kullanılır", "corner-in-time-window", "at-least", undefined, nesineOfficialSpecialMarketEvidence),
 
   // Binary special markets whose exact Nesine labels and outcomes are present in the official outcome-group dictionary.
   nesineMapping("Ev Sahibi Gol Yemez", "Evet", "home-full_time-clean-sheet", "yes"),
