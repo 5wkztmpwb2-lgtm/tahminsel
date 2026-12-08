@@ -50,14 +50,14 @@ it("limits event-time markets to regulation and stoppage while keeping intervals
 
 
  it("uses at-least templates for official team event-count markets",()=>{
-  for(const id of ["team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","total-throw-ins"]){
+  for(const id of ["team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-tackles","team-interceptions","team-successful-dribbles","team-aerial-duels-won","team-throw-ins","team-offsides","total-throw-ins"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["at-least"]);
   }
  });
   it("gives every dynamic market reusable semantic templates without inventing static threshold options",()=>{
     const ids=["team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","team-shots","team-shots-on-target","first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","total-throw-ins","first-half-fouls-committed","total-fouls","first-half-team-possession","second-half-team-possession","team-possession"];
-    const verifiedNesine=new Set(["match-combo","total-card-points-over-under","first-half-card-points-over-under","team-most-card-points","team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-tackles","team-throw-ins","team-offsides","team-shots","team-shots-on-target","team-possession"]);
+    const verifiedNesine=new Set(["match-combo","total-card-points-over-under","first-half-card-points-over-under","team-most-card-points","team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-tackles","team-interceptions","team-successful-dribbles","team-aerial-duels-won","team-throw-ins","team-offsides","team-shots","team-shots-on-target","team-possession"]);
     const verifiedIddaaOnly=new Set(["home-team-fouls","away-team-fouls","total-offsides-over-under","total-shots-over-under","total-shots-on-target-over-under","total-throw-ins","total-fouls"]);
     for(const id of ids){
       const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
@@ -312,7 +312,7 @@ it("keeps official completed-pass markets as at-least thresholds and half varian
   }
  });
  it("records iddaa directory-only markets without promoting their unknown selections",()=>{
-  for(const id of ["team-interceptions","total-corner-handicap","first-half-corner-handicap"]){
+  for(const id of ["total-corner-handicap","first-half-corner-handicap"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
@@ -652,7 +652,7 @@ const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
 
 
   it("attaches direct iddaa definitions to statistical markets without promoting unsupported lines",()=>{
-    const verifiedNesine=["total-card-points-over-under","first-half-card-points-over-under","team-most-card-points","team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-shots","team-shots-on-target","team-fouls","team-offsides","team-throw-ins","team-possession","team-tackles","total-goalkeeper-saves"];
+    const verifiedNesine=["total-card-points-over-under","first-half-card-points-over-under","team-most-card-points","team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-shots","team-shots-on-target","team-fouls","team-offsides","team-throw-ins","team-possession","team-tackles","team-interceptions","team-successful-dribbles","team-aerial-duels-won","total-goalkeeper-saves"];
     for(const id of verifiedNesine){
       const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
       expect(market.verification).toBe("verified");
@@ -670,7 +670,7 @@ const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
       expect(market.evidence?.some(e=>e.sourceUrl.includes("takim-kale-vurusu"))).toBe(true);
       expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
     }
-    const indexOnly=["team-interceptions"];
+    const indexOnly: string[]=[];
     for(const id of indexOnly){
       const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
       expect(market?.verification).toBe("unverified");
@@ -695,6 +695,9 @@ const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
       ["team-throw-ins","team_or_total_threshold","integer_at_least","verified"],
       ["total-throw-ins","match_threshold","integer_at_least","verified"],
       ["team-tackles","team_or_total_threshold","integer_at_least","verified"],
+      ["team-interceptions","team_or_total_threshold","integer_at_least","verified"],
+      ["team-successful-dribbles","team_or_total_threshold","integer_at_least","verified"],
+      ["team-aerial-duels-won","team_or_total_threshold","integer_at_least","verified"],
       ["team-shots","team_or_total_threshold","integer_at_least","verified"],
       ["team-shots-on-target","team_or_total_threshold","integer_at_least","verified"],
       ["team-goal-kicks","team_or_total_threshold","integer_at_least","verified"],
@@ -706,6 +709,12 @@ const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
       ["total-passes-completed","match_threshold","integer_at_least","unverified"],
       ["team-passes-completed","team_threshold","integer_at_least","unverified"],
     ] as const;
+    for(const [id,marketType] of [["team-interceptions","874"],["team-successful-dribbles","888"],["team-aerial-duels-won","889"]] as const){
+      const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
+      expect(market.verification).toBe("verified");
+      expect(market.evidence?.some(e=>e.bookmaker==="nesine" && e.notes?.includes(`OutcomeGroups[1][${marketType}]`)===true)).toBe(true);
+      expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
+    }
     const possession=INITIAL_MARKET_CATALOG.find(x=>x.id==="team-possession")!;
     expect(possession.evidence?.some(e=>e.bookmaker==="nesine" && e.notes?.includes("OutcomeGroups[1][809]")===true)).toBe(true);
     expect(hasVerifiedCatalogEvidence(possession,"nesine")).toBe(true);
