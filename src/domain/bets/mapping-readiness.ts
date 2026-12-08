@@ -68,7 +68,7 @@ export function buildMarketMappingReadiness(
       );
       const conflictRows = sourceRows.filter((row) => conflicts.includes(row));
       const validRows = sourceRows.filter((row) =>
-        validateProductionMapping(row, safeCatalog).ready,
+        validateProductionMapping(row, safeCatalog, { allowReusableDynamicParameters: true }).ready,
       );
       const mappedSelectionIds = [...new Set(validRows.map((row) => row.selectionId))].sort();
       // A market can contain a single conflicted outcome while other outcomes remain
