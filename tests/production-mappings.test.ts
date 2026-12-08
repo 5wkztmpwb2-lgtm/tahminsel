@@ -449,7 +449,8 @@ describe("production bookmaker mapping registry", () => {
       "total-goals-range",
       "most-goals-half",
     ]) {
-      expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
+      const row = readiness.find(item => item.bookmaker === "nesine" && item.marketId === marketId);
+      expect(row, `Nesine readiness mismatch: ${marketId}; actual=${JSON.stringify(row)}`)
         .toMatchObject({ catalogVerified: true, status: "ready" });
     }
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "match-result-and-total-goals"))
