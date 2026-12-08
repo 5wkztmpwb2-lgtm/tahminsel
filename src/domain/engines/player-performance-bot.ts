@@ -38,6 +38,8 @@ export interface PlayerPerformanceModel {
   }): PlayerPerformancePrediction | null;
 }
 export interface VerifiedMatchSquad {
+  /** Must identify this exact fixture; a club's squad from another match is not reusable. */
+  matchId: string;
   teamId: string;
   playerIds: readonly string[];
   sourceId: string;
@@ -107,17 +109,27 @@ export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: Pl
   const validSquads = (options.squads ?? []).filter(squad => {
     const checked = Date.parse(squad.checkedAt);
     const source = input.sources.find(item => item.sourceId === squad.sourceId);
-    return squad.status === "confirmed" && squad.authority === "official" &&
+    return squad.matchId === input.match.matchId &&
+      squad.status === "confirmed" && squad.authority === "official" &&
       [input.match.homeTeamId, input.match.awayTeamId].includes(squad.teamId) &&
       squad.playerIds.length > 0 && new Set(squad.playerIds).size === squad.playerIds.length &&
       squad.playerIds.every(id => typeof id === "string" && id.trim().length > 0) &&
       Number.isFinite(checked) && checked <= generatedMs &&
       sourceCounts.get(squad.sourceId) === 1 && source?.status === "available" &&
-      Date.parse(source.checkedAt) <= generatedMs;
+      Number.isFinite(Date.parse(source.checkedAt)) && Date.parse(source.checkedAt) <= generatedMs;
   });
-  const squadPlayerIds = new Set(validSquads.flatMap(squad => squad.playerIds));
+  const squadTeamCounts = new Map<string, number>();
+  const squadPlayerCounts = new Map<string, number>();
+  for (const squad of validSquads) {
+    squadTeamCounts.set(squad.teamId, (squadTeamCounts.get(squad.teamId) ?? 0) + 1);
+    for (const playerId of squad.playerIds) {
+      squadPlayerCounts.set(playerId, (squadPlayerCounts.get(playerId) ?? 0) + 1);
+    }
+  }
+  const duplicateTeamSquads = [...squadTeamCounts.values()].some(count => count !== 1);
   const selectedPlayerIds = [...new Set(selections.map(selection => selection.selectionId))];
-  if (validSquads.length === 0 || selectedPlayerIds.some(id => !squadPlayerIds.has(id))) {
+  if (validSquads.length === 0 || duplicateTeamSquads ||
+      selectedPlayerIds.some(id => squadPlayerCounts.get(id) !== 1)) {
     return skipped(input, options.generatedAt, "selected_player_not_in_verified_match_squad");
   }
   const rows = verifiedPlayerRows(input, options.generatedAt);

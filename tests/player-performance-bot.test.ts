@@ -42,6 +42,20 @@ describe("player performance bot", () => {
     });
   });
 
+  it("rejects a verified squad belonging to a different fixture", () => {
+    const result = runPlayerPerformanceBot(input, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      squads: [{ matchId: "another-match", teamId: "home", playerIds: ["player-17"],
+        sourceId: "official-source", checkedAt: "2026-12-04T11:30:00Z",
+        status: "confirmed", authority: "official" }],
+    });
+    expect(result).toMatchObject({
+      status: "skipped",
+      reason: "selected_player_not_in_verified_match_squad",
+      forecasts: [],
+    });
+  });
+
   it("uses only the selected player's matching metric and cited evidence", () => {
     const playerObservation = {
       observationId: "player-goal-history", matchId: "past-match-player",
@@ -53,7 +67,7 @@ describe("player performance bot", () => {
     };
     const result = runPlayerPerformanceBot({ ...input, observations: [...input.observations, playerObservation] }, {
       generatedAt: "2026-12-04T12:00:00Z",
-      squads: [{ teamId: "home", playerIds: ["player-17"], sourceId: "official-source", checkedAt: "2026-12-04T11:30:00Z", status: "confirmed", authority: "official" }],
+      squads: [{ matchId: "match-next", teamId: "home", playerIds: ["player-17"], sourceId: "official-source", checkedAt: "2026-12-04T11:30:00Z", status: "confirmed", authority: "official" }],
       model: {
         modelId: "validated-player-model", modelVersion: "1", calibrationStatus: "validated",
         supportedMarketIds: ["player-to-score"],
@@ -87,7 +101,7 @@ describe("player performance bot", () => {
       observations: [...input.observations, selectedPlayerObservation],
     }, {
       generatedAt: "2026-12-04T12:00:00Z",
-      squads: [{ teamId: "home", playerIds: ["player-17"], sourceId: "official-source", checkedAt: "2026-12-04T11:30:00Z", status: "confirmed", authority: "official" }],
+      squads: [{ matchId: "match-next", teamId: "home", playerIds: ["player-17"], sourceId: "official-source", checkedAt: "2026-12-04T11:30:00Z", status: "confirmed", authority: "official" }],
       model: {
         modelId: "validated-player-model", modelVersion: "1", calibrationStatus: "validated",
         supportedMarketIds: [],
@@ -117,7 +131,7 @@ describe("player performance bot", () => {
       observations: [...input.observations, otherPlayerObservation],
     }, {
       generatedAt: "2026-12-04T12:00:00Z",
-      squads: [{ teamId: "home", playerIds: ["player-17"], sourceId: "official-source", checkedAt: "2026-12-04T11:30:00Z", status: "confirmed", authority: "official" }],
+      squads: [{ matchId: "match-next", teamId: "home", playerIds: ["player-17"], sourceId: "official-source", checkedAt: "2026-12-04T11:30:00Z", status: "confirmed", authority: "official" }],
       model: {
         modelId: "player-test", modelVersion: "1", calibrationStatus: "validated",
         supportedMarketIds: ["player-to-score"],
@@ -134,7 +148,7 @@ describe("player performance bot", () => {
   it("does not substitute team observations for player observations", () => {
     const result = runPlayerPerformanceBot(input, {
       generatedAt: "2026-12-04T12:00:00Z",
-      squads: [{ teamId: "home", playerIds: ["player-17"], sourceId: "official-source", checkedAt: "2026-12-04T11:30:00Z", status: "confirmed", authority: "official" }],
+      squads: [{ matchId: "match-next", teamId: "home", playerIds: ["player-17"], sourceId: "official-source", checkedAt: "2026-12-04T11:30:00Z", status: "confirmed", authority: "official" }],
       model: {
         modelId: "player-test", modelVersion: "1", calibrationStatus: "validated",
         supportedMarketIds: ["player-to-score"],
