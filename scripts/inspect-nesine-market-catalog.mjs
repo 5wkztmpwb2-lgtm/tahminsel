@@ -60,7 +60,8 @@ try {
   for (const match of html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)) refs.add(match[1]);
   for (const match of html.matchAll(/<link\b[^>]*\bas=["']script["'][^>]*\bhref=["']([^"']+)["'][^>]*>/gi)) refs.add(match[1]);
   report.scriptUrls = [...refs].map(value => new URL(value, PAGE_URL).href).filter(url => /\.m?js(?:\?|$)/i.test(url));
-  const inlineBlocks = [...html.matchAll(/<script\\b(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]).filter(value => value.trim());
+  const inlinePattern = new RegExp('<script\\b(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)</script>', 'gi');
+  const inlineBlocks = [...html.matchAll(inlinePattern)].map(match => match[1]).filter(value => value.trim());
   report.inlineScripts = inlineBlocks.map((source, index) => {
     const hits = {};
     for (const token of TOKENS) {
