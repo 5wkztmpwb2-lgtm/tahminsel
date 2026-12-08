@@ -78,7 +78,7 @@ describe("metric-scoped statistic reconciliation", () => {
   });
 
   it("reconciles and settles each newly supported BSD count metric independently",()=>{
-    for(const metric of ["fouls","yellow_cards","red_cards","offsides"] as const){
+    for(const metric of ["fouls","yellow_cards","red_cards","offsides","goal_kicks"] as const){
       const definitionId=`bsd-${metric}-count-v2`;
       const feed:StatCountFeed={...official,metric,definitionId,firstHalf:2,fullTime:5};
       const result=reconcileStatCountFeeds("match-42",metric,definitionId,[feed]);
