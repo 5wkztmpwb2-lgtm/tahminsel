@@ -1,4 +1,5 @@
 import { isRuntimeIssuedMeaningSelection } from "./meaning-verified-selection.js";
+import { MATCH_STATISTICS_MARKET_IDS } from "./market-ownership.js";
 import {
   meaningSelectionIdentityFields,
   validateExpertBotOutput,
@@ -35,58 +36,30 @@ export interface ObservationBotOptions {
 }
 
 const CARD_MARKET_RULES = {
-  "total-cards-over-under": {
-    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-    unit: "iddaa_card_points", scope: "paired",
+  "total-card-points-over-under": {
+    metric:"card_points", metricDefinitionId:"nesine_card_points_v1",
+    unit:"points", scope:"paired",
   },
-  "first-half-total-cards-over-under": {
-    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-    unit: "iddaa_card_points", scope: "paired",
+  "first-half-card-points-over-under": {
+    metric:"card_points", metricDefinitionId:"nesine_card_points_v1",
+    unit:"points", scope:"paired",
   },
-  "second-half-total-cards-over-under": {
-    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-    unit: "iddaa_card_points", scope: "paired",
+  "team-most-card-points": {
+    metric:"card_points", metricDefinitionId:"nesine_card_points_v1",
+    unit:"points", scope:"paired",
   },
-  "most-cards-team": {
-    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-    unit: "iddaa_card_points", scope: "paired",
+  "home-team-card-points-over-under": {
+    metric:"card_points", metricDefinitionId:"nesine_card_points_v1",
+    unit:"points", scope:"team", teamId:"home",
   },
-  "first-half-most-cards-team": {
-    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-    unit: "iddaa_card_points", scope: "paired",
+  "away-team-card-points-over-under": {
+    metric:"card_points", metricDefinitionId:"nesine_card_points_v1",
+    unit:"points", scope:"team", teamId:"away",
   },
-  "second-half-most-cards-team": {
-    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-    unit: "iddaa_card_points", scope: "paired",
-  },
-  "home-team-cards-over-under": {
-    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-    unit: "iddaa_card_points", scope: "team", teamId: "home",
-  },
-  "away-team-cards-over-under": {
-    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-    unit: "iddaa_card_points", scope: "team", teamId: "away",
-  },
-  "red-card-occurs": {
-    metric: "red_card_events", metricDefinitionId: "red_card_events_v1",
-    unit: "events", scope: "paired",
-  },
-  "direct-red-card": {
-    metric: "direct_red_card_events", metricDefinitionId: "direct_red_card_events_v1",
-    unit: "events", scope: "paired",
-  },
-} as const;
+} as const;;
 
 const CARD_MARKET_IDS = Object.keys(CARD_MARKET_RULES);
-const MATCH_STAT_MARKETS = new Set([
-  "total-corners-over-under", "first-half-corners-over-under",
-  "first-half-shots-over-under", "total-shots-over-under",
-  "total-shots-on-target-over-under", "first-half-shots-on-target-over-under",
-  "team-shots", "team-shots-on-target",
-  "total-offsides-over-under", "first-half-offsides-over-under",
-  "total-fouls", "first-half-fouls-committed", "second-half-fouls-committed",
-  ...CARD_MARKET_IDS,
-]);
+const MATCH_STAT_MARKETS = MATCH_STATISTICS_MARKET_IDS;
 
 function blocked(selection: MeaningSelectionIdentityFields, reason: string): ExpertForecast {
   return { ...meaningSelectionIdentityFields(selection), status: "blocked", rationaleCodes: [],
@@ -98,26 +71,30 @@ function insufficient(selection: MeaningSelectionIdentityFields, reason: string)
 }
 
 const STAT_METRIC_BY_MARKET: Readonly<Record<string, string>> = {
-  "total-corners-over-under": "corners",
-  "first-half-corners-over-under": "corners",
-  "first-half-shots-over-under": "shots",
-  "total-shots-over-under": "shots",
-  "total-shots-on-target-over-under": "shots_on_target",
-  "first-half-shots-on-target-over-under": "shots_on_target",
-  "team-shots": "shots",
-  "team-shots-on-target": "shots_on_target",
-  "team-fouls": "fouls",
-  "team-offsides": "offsides",
-  "home-team-fouls": "fouls",
-  "away-team-fouls": "fouls",
-  "team-throw-ins": "throw_ins",
-  "total-throw-ins": "throw_ins",
-  "team-possession": "possession",
-  "total-offsides-over-under": "offsides",
-  "first-half-offsides-over-under": "offsides",
-  "total-fouls": "fouls",
-  "first-half-fouls-committed": "fouls",
-  "second-half-fouls-committed": "fouls",
+  "total-corners-over-under":"corners",
+  "first-half-corners-over-under":"corners",
+  "team-shots":"shots",
+  "team-shots-on-target":"shots_on_target",
+  "team-fouls":"fouls",
+  "team-offsides":"offsides",
+  "team-throw-ins":"throw_ins",
+  "total-throw-ins":"throw_ins",
+  "team-possession":"possession",
+  "team-tackles":"tackles",
+  "team-interceptions":"interceptions",
+  "team-successful-dribbles":"successful_dribbles",
+  "team-aerial-duels-won":"aerial_duels_won",
+  "total-goalkeeper-saves":"goalkeeper_saves",
+  "team-goal-kicks":"goal_kicks",
+  "total-goal-kicks":"goal_kicks",
+  "first-half-team-goal-kicks":"goal_kicks",
+  "first-half-total-goal-kicks":"goal_kicks",
+  "next-corner-team":"corners",
+  "nesine-two-way-corner-handicap":"corners",
+  "nesine-first-half-two-way-corner-handicap":"corners",
+  "red-card-occurs":"red_card_events",
+  "woodwork-count-threshold":"woodwork",
+  "team-woodwork-count-threshold":"woodwork",
 };
 function periodMatches(selectionPeriod: string, observationPeriod: string): boolean {
   if (selectionPeriod === "first_half") return observationPeriod === "first_half";
@@ -168,7 +145,7 @@ function runObservationBot(
       continue;
     }
     if (model && !model.supportedMarketIds.includes(selection.marketId)) {
-      forecasts.push(blocked(selection, "market_not_supported_by_model"));
+      forecasts.push(insufficient(selection, "model_market_not_implemented"));
       continue;
     }
     if (!model || model.calibrationStatus === "unavailable") {
@@ -198,9 +175,7 @@ function runObservationBot(
     }
     const normalizedTeam = selection.teamName ? normalizeTeamIdentity(selection.teamName) : "";
     const isTotalTeamSelection = normalizedTeam === "toplam" || normalizedTeam === "genel toplam";
-    const selectedTeamId = selection.marketId === "home-team-fouls" ? input.match.homeTeamId
-      : selection.marketId === "away-team-fouls" ? input.match.awayTeamId
-      : !selection.teamName || isTotalTeamSelection ? undefined
+    const selectedTeamId = !selection.teamName || isTotalTeamSelection ? undefined
       : normalizedTeam === normalizeTeamIdentity(input.match.homeTeamName) ? input.match.homeTeamId
       : normalizedTeam === normalizeTeamIdentity(input.match.awayTeamName) ? input.match.awayTeamId
       : undefined;
