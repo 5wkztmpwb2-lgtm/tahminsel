@@ -23,6 +23,9 @@ import type { CornerEventReconciliation } from "./corner-event-reconciliation.js
 import type { KnockoutResultReconciliation } from "./knockout-result-reconciliation.js";
 import { settleGoalKickThreshold } from "./goal-kick-reconciliation.js";
 import type { GoalKickReconciliation } from "./goal-kick-reconciliation.js";
+import { settleNesineComboConditions } from "./nesine-combo-settlement.js";
+import type { ComboCondition } from "./types.js";
+import type { ComboConditionEvidence } from "./nesine-combo-settlement.js";
 import { MATCH_LEVEL_PLAYER_MARKETS, settlePlayerMarket, type PlayerMarketSettlementInput } from "./player-market-settlement.js";
 import { settleVerifiedFirstOrLastGoalTeam, settleVerifiedTeamGoalsOverUnder, settleVerifiedTeamToScore } from "./verified-goal-settlement.js";
 import { settleEuropeanOverUnder } from "./numeric-settlement.js";
@@ -47,6 +50,10 @@ export interface MarketSettlementRequest {
   cornerEvents?: CornerEventReconciliation;
   knockout?: KnockoutResultReconciliation;
   goalKicks?: GoalKickReconciliation;
+  comboConditions?: readonly ComboCondition[];
+  comboEvidence?: readonly ComboConditionEvidence[];
+  homeTeamName?: string;
+  awayTeamName?: string;
   player?: PlayerMarketSettlementInput;
 }
 export interface MarketSettlementResult {
@@ -147,6 +154,23 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
     }
   }
   let value: CanonicalResult | undefined;
+
+  if (request.marketId === "match-combo") {
+    if (!request.matchId?.trim() || !request.homeTeamName?.trim() || !request.awayTeamName?.trim() ||
+        !request.comboConditions || !request.comboEvidence) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: "combo_conditions_match_identity_or_official_metric_evidence_missing" };
+    }
+    const result = settleNesineComboConditions(request.matchId, request.homeTeamName, request.awayTeamName,
+      request.comboConditions, request.comboEvidence);
+    if (result.status === "blocked") {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: result.reason, ...(result.sourceIds ? { sourceIds: result.sourceIds } : {}) };
+    }
+    return { status: result.outcome === "win" ? "won" : "lost", marketId: request.marketId,
+      selectionId: request.selectionId, reason: "official_combo_conditions_evaluated",
+      sourceIds: result.sourceIds };
+  }
 
   if (score) {
     switch (request.marketId) {
