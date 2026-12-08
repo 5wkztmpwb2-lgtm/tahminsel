@@ -1,5 +1,5 @@
 import { runGoalsAndResultBot, type GoalsAndResultBotOptions } from "./goals-and-result-bot.js";
-import { INITIAL_MARKET_CATALOG } from "../bets/catalog.js";
+import { GOALS_AND_RESULT_MARKET_IDS, MATCH_STATISTICS_MARKET_IDS, PLAYER_PERFORMANCE_MARKET_IDS } from "./market-ownership.js";
 import {
   runMatchStatisticsBot,
   type ObservationBotOptions,
@@ -40,53 +40,37 @@ export interface CentralDecisionResult {
 }
 
 type CardEvidenceRule = {
-  metric: "iddaa_card_count" | "red_card_events" | "direct_red_card_events";
-  metricDefinitionId: "iddaa_card_count_v1" | "red_card_events_v1" | "direct_red_card_events_v1";
-  unit: "iddaa_card_points" | "events";
+  metric: "nesine_card_points" | "red_card_events";
+  metricDefinitionId: "nesine_card_points_v1" | "red_card_events_v1";
+  unit: "points" | "events";
   scope: "paired" | "team";
   teamSide?: "home" | "away";
 };
 
 const CARD_EVIDENCE_RULES: Readonly<Record<string, CardEvidenceRule>> = {
-  "total-cards-over-under": {
-    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-    unit: "iddaa_card_points", scope: "paired",
+  "total-card-points-over-under": {
+    metric:"nesine_card_points",metricDefinitionId:"nesine_card_points_v1",
+    unit:"points",scope:"paired",
   },
-  "first-half-total-cards-over-under": {
-    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-    unit: "iddaa_card_points", scope: "paired",
+  "first-half-card-points-over-under": {
+    metric:"nesine_card_points",metricDefinitionId:"nesine_card_points_v1",
+    unit:"points",scope:"paired",
   },
-  "second-half-total-cards-over-under": {
-    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-    unit: "iddaa_card_points", scope: "paired",
+  "team-most-card-points": {
+    metric:"nesine_card_points",metricDefinitionId:"nesine_card_points_v1",
+    unit:"points",scope:"paired",
   },
-  "most-cards-team": {
-    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-    unit: "iddaa_card_points", scope: "paired",
+  "home-team-card-points-over-under": {
+    metric:"nesine_card_points",metricDefinitionId:"nesine_card_points_v1",
+    unit:"points",scope:"team",teamSide:"home",
   },
-  "first-half-most-cards-team": {
-    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-    unit: "iddaa_card_points", scope: "paired",
-  },
-  "second-half-most-cards-team": {
-    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-    unit: "iddaa_card_points", scope: "paired",
-  },
-  "home-team-cards-over-under": {
-    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-    unit: "iddaa_card_points", scope: "team", teamSide: "home",
-  },
-  "away-team-cards-over-under": {
-    metric: "iddaa_card_count", metricDefinitionId: "iddaa_card_count_v1",
-    unit: "iddaa_card_points", scope: "team", teamSide: "away",
+  "away-team-card-points-over-under": {
+    metric:"nesine_card_points",metricDefinitionId:"nesine_card_points_v1",
+    unit:"points",scope:"team",teamSide:"away",
   },
   "red-card-occurs": {
-    metric: "red_card_events", metricDefinitionId: "red_card_events_v1",
-    unit: "events", scope: "paired",
-  },
-  "direct-red-card": {
-    metric: "direct_red_card_events", metricDefinitionId: "direct_red_card_events_v1",
-    unit: "events", scope: "paired",
+    metric:"red_card_events",metricDefinitionId:"red_card_events_v1",
+    unit:"events",scope:"paired",
   },
 };
 
@@ -177,30 +161,9 @@ function cardForecastEvidenceFailure(
 }
 
 const OWNED_MARKETS: Record<ExpertBotId, ReadonlySet<string>> = {
-  "goals-and-result": new Set([
-    "match-result", "double-chance", "half-time-full-time",
-    "first-half-result-and-btts", "both-teams-to-score", "first-half-btts",
-    "second-half-btts", "first-second-half-btts-combination", "both-halves-btts",
-    "first-half-score", "total-goals-over-under", "total-goals-range",
-    "first-half-goals-over-under", "second-half-goals-over-under",
-  ]),
-  "match-statistics": new Set([
-    "total-corners-over-under", "first-half-corners-over-under",
-    "first-half-shots-over-under", "total-shots-over-under",
-    "total-shots-on-target-over-under", "first-half-shots-on-target-over-under",
-    "team-shots", "team-shots-on-target",
-    "total-offsides-over-under", "first-half-offsides-over-under",
-    "total-fouls", "first-half-fouls-committed", "second-half-fouls-committed",
-    "total-cards-over-under", "first-half-total-cards-over-under",
-    "home-team-cards-over-under", "away-team-cards-over-under", "red-card-occurs",
-    "direct-red-card",
-    "second-half-total-cards-over-under", "most-cards-team",
-    "first-half-most-cards-team", "second-half-most-cards-team",
-  ]),
-  "player-performance": new Set([
-    ...Object.keys(PLAYER_MARKET_METRICS),
-    ...INITIAL_MARKET_CATALOG.filter(market => market.family === "player_stats").map(market => market.id),
-  ]),
+  "goals-and-result": GOALS_AND_RESULT_MARKET_IDS,
+  "match-statistics": MATCH_STATISTICS_MARKET_IDS,
+  "player-performance": PLAYER_PERFORMANCE_MARKET_IDS,
 };
 
 /**
