@@ -125,58 +125,44 @@ describe("match statistics bot", () => {
   });
 
 
-  it("routes canonical total/half-time offsides and fouls markets only to matching observations", () => {
+  it("routes team offsides and team fouls thresholds only to matching observations", () => {
     const selections = [
-      { marketId: "total-offsides-over-under", selectionId: "over:2.5",
-        marketLabelTr: "Toplam ofsayt", selectionLabelTr: "Üst 2.5", semanticVersion: "1", period: "match" as const },
-      { marketId: "first-half-offsides-over-under", selectionId: "over:0.5",
-        marketLabelTr: "İlk yarı ofsayt", selectionLabelTr: "Üst 0.5", semanticVersion: "1", period: "first_half" as const },
-      { marketId: "total-fouls", selectionId: "over:20.5",
-        marketLabelTr: "Toplam faul", selectionLabelTr: "Üst 20.5", semanticVersion: "1", period: "match" as const },
-      { marketId: "first-half-fouls-committed", selectionId: "over:9.5",
-        marketLabelTr: "İlk yarı faul", selectionLabelTr: "Üst 9.5", semanticVersion: "1", period: "first_half" as const },
-      { marketId: "second-half-fouls-committed", selectionId: "over:9.5",
-        marketLabelTr: "İkinci yarı faul", selectionLabelTr: "Üst 9.5", semanticVersion: "1", period: "second_half" as const },
+      { marketId: "team-offsides", selectionId: "at-least", threshold: 3, teamName: "Home",
+        marketLabelTr: "Takım ofsayt", selectionLabelTr: "Ev sahibi en az 3", semanticVersion: "1", period: "match" as const },
+      { marketId: "team-fouls", selectionId: "at-least", threshold: 20, teamName: "Away",
+        marketLabelTr: "Takım faul", selectionLabelTr: "Deplasman en az 20", semanticVersion: "1", period: "match" as const },
     ];
     issueTestSelections(selections);
-    const metricPeriods = [
-      ["offsides", "full_time"], ["offsides", "first_half"],
-      ["fouls", "full_time"], ["fouls", "first_half"], ["fouls", "second_half"],
-    ] as const;
-    const observations = metricPeriods.flatMap(([metric, period], index) =>
-      ["home", "away"].map((subjectId, side) => ({
-        ...base.observations[0]!,
-        observationId: `stat-${index}-${side}`,
-        matchId: `past-${index}-${side}`,
-        subjectId,
-        metric,
-        metricDefinitionId: `${metric}-v1`,
-        period,
-        evidenceId: `evidence-${index}-${side}`,
-      })),
-    );
+    const observations = [
+      { ...base.observations[0]!, observationId:"home-offsides",matchId:"past-offsides",
+        subjectId:"h",teamSide:"home" as const,metric:"offsides",metricDefinitionId:"offsides-v1",
+        period:"full_time" as const,evidenceId:"home-offsides-evidence" },
+      { ...base.observations[0]!, observationId:"away-fouls",matchId:"past-fouls",
+        subjectId:"a",teamSide:"away" as const,metric:"fouls",metricDefinitionId:"fouls-v1",
+        period:"full_time" as const,evidenceId:"away-fouls-evidence" },
+    ];
     const predict = vi.fn(({ observations: rows }: {
       selection: SharedExpertBotInput["selections"][number];
       observations: readonly ExpertDataObservation[];
     }) => ({
       probability: 0.57, confidence: "medium" as const,
       rationaleCodes: ["matching_stat_history"],
-      evidenceIds: rows.map((item) => item.evidenceId),
+      evidenceIds: rows.map(item => item.evidenceId),
     }));
     const result = runMatchStatisticsBot({ ...base, selections, observations }, {
       generatedAt: "2026-12-04T12:00:00Z",
       model: { ...model, supportedMarketIds: selections.map(item => item.marketId), predict },
     });
-    expect(result.forecasts).toHaveLength(5);
+    expect(result.forecasts).toHaveLength(2);
     expect(result.forecasts.every(item => item.status === "priced")).toBe(true);
     expect(result.forecasts.map(item => item.marketId)).toEqual(selections.map(item => item.marketId));
-    expect(predict).toHaveBeenCalledTimes(5);
-    for (const call of predict.mock.calls) {
-      expect(call[0].observations).toHaveLength(2);
-      expect(new Set(call[0].observations.map(item => item.metric)).size).toBe(1);
-      expect(new Set(call[0].observations.map(item => item.period)).size).toBe(1);
-    }
+    expect(predict).toHaveBeenCalledTimes(2);
+    expect(predict.mock.calls[0]![0].observations).toHaveLength(1);
+    expect(predict.mock.calls[0]![0].observations[0]!.metric).toBe("offsides");
+    expect(predict.mock.calls[1]![0].observations).toHaveLength(1);
+    expect(predict.mock.calls[1]![0].observations[0]!.metric).toBe("fouls");
   });
+
 
 
   it("requires a unique healthy source and unambiguous observation evidence", () => {
@@ -186,8 +172,8 @@ describe("match statistics bot", () => {
       evidenceIds: rows.map((item) => item.evidenceId),
     }));
     const selection = {
-      marketId: "total-fouls", selectionId: "over:20.5",
-      marketLabelTr: "Toplam faul", selectionLabelTr: "Üst 20.5",
+      marketId: "team-fouls", selectionId: "at-least", threshold: 20, teamName: "Home",
+      marketLabelTr: "Takım faul", selectionLabelTr: "Ev sahibi en az 20",
       semanticVersion: "1", period: "match" as const,
     };
     issueTestSelections([selection]);
