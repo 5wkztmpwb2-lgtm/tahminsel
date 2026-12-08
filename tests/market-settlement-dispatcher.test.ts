@@ -484,6 +484,7 @@ describe("canonical market settlement dispatcher", () => {
   it("settles bench red and yellow cards only from accepted official card events", () => {
     const cards = {
       status: "accepted" as const,
+      definitionId: "nesine-card-event-v1",
       confidence: "single_official_source" as const,
       sourceIds: ["official-card-events"],
       events: [
