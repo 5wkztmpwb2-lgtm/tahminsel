@@ -37,5 +37,16 @@ export interface SourceMarketLabel {
   secondHalfLine?: number;
 }
 export interface MarketMappingResult {
-  status: "matched" | "unknown" | "conflicted"; marketId?: string; selectionId?: string; line?: number; threshold?: number; firstHalfLine?: number; secondHalfLine?: number; reason?: string;
+  status: "matched" | "unknown" | "conflicted";
+  marketId?: string;
+  selectionId?: string;
+  line?: number;
+  threshold?: number;
+  firstHalfLine?: number;
+  secondHalfLine?: number;
+  /** Exact participant captured from a verified dynamic player-selection template. */
+  participantName?: string;
+  /** Exact team captured from a verified dynamic team-threshold template. */
+  teamName?: string;
+  reason?: string;
 }
