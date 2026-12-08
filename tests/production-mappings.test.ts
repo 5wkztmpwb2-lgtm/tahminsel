@@ -97,6 +97,11 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({status:"matched",marketId:"first-goal-team-and-period",selectionId:"period-1-home"});
     expect(registry.resolve("nesine", "2. Periyotta Son Golü Hangi Takım Atar?", "Olmaz"))
       .toMatchObject({status:"matched",marketId:"last-goal-team-and-period",selectionId:"period-2-none"});
+    expect(registry.resolve("nesine", "6. Korneri Hangi Takım Kullanır?", "Ev."))
+      .toMatchObject({status:"matched",marketId:"next-corner-team",selectionId:"home",line:6});
+    expect(registry.resolve("nesine", "6. Korneri Hangi Takım Kullanır?", "Olmaz"))
+      .toMatchObject({status:"matched",marketId:"next-corner-team",selectionId:"no-corner",line:6});
+    expect(registry.resolve("nesine", "0. Korneri Hangi Takım Kullanır?", "Ev.").status).toBe("unknown");
     expect(registry.resolve("nesine", "2. Periyot Tek/Çift", "Tek"))
       .toMatchObject({status:"matched",marketId:"second-half-goals-odd-even",selectionId:"odd"});
     expect(registry.resolve("nesine", "Kalan Süreyi Kim Kazanır?", "X"))
