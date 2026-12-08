@@ -227,8 +227,8 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("En Çok Gol Olacak Yarı", "2.Y", "most-goals-half", "second_half"),
 
   // First-half total goals, verified against the official first-half rule.
-  nesineMapping("1.Y 0,5 Alt / Üst", "Alt", "first-half-goals-over-under", "under", 0.5, nesineOfficialOutcomeGroupEvidence),
-  nesineMapping("1.Y 0,5 Alt / Üst", "Üst", "first-half-goals-over-under", "over", 0.5, nesineOfficialOutcomeGroupEvidence),
+  nesineMapping("1.Y 0,5 Alt / Üst", "Alt", "first-half-goals-over-under", "under", 0.5, [nesineOfficialOutcomeGroupEvidence]),
+  nesineMapping("1.Y 0,5 Alt / Üst", "Üst", "first-half-goals-over-under", "over", 0.5, [nesineOfficialOutcomeGroupEvidence]),
   nesineMapping("1. Yarı 1,5 Gol Alt/Üst", "1.Y 1,5 Alt", "first-half-goals-over-under", "under", 1.5),
   nesineMapping("1. Yarı 1,5 Gol Alt/Üst", "1.Y 1,5 Üst", "first-half-goals-over-under", "over", 1.5),
 
