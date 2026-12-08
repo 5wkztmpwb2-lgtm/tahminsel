@@ -11,7 +11,7 @@ function key(bookmaker:string,market:string,selection:string):string {
 function escapeRegExp(value:string):string {
  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
-function matchDynamicSelectionTemplate(template:string,actual:string):{threshold?:number;participantName?:string;teamName?:string;scoreline?:string}|null {
+function matchDynamicSelectionTemplate(template:string,actual:string,marketId?:string):{threshold?:number;participantName?:string;teamName?:string;scoreline?:string}|null {
  const tokenPattern=/\{\{(player|team|threshold|score)\}\}/g;
  const tokens=[...template.matchAll(tokenPattern)];
  if(tokens.length===0)return null;
@@ -41,7 +41,8 @@ function matchDynamicSelectionTemplate(template:string,actual:string):{threshold
    participantName=captured;
   } else if(token[1]==="team"){
    const periodPrefix=captured.toLocaleLowerCase("tr-TR").replace(/\s+/g," ").trim();
-   if(/^(?:iy|1\.?\s*y(?:arı)?|2\.?\s*y(?:arı)?|ilk\s*yarı|ikinci\s*yarı|toplam)\b/.test(periodPrefix)) return null;
+   if(/^(?:iy|1\.?\s*y(?:arı)?|2\.?\s*y(?:arı)?|ilk\s*yarı|ikinci\s*yarı)\b/.test(periodPrefix)) return null;
+    if((marketId==="team-goal-kicks" || marketId==="first-half-team-goal-kicks") && /^toplam\b/.test(periodPrefix)) return null;
    teamName=captured;
   } else if(token[1]==="score"){
    scoreline=captured;
@@ -86,7 +87,7 @@ export class BettingMappingRegistry {
   if(candidates.length===0){
    const templates=this.marketIndex.get(key(bookmaker,rawMarketName,"")) ?? [];
    const matches=templates
-    .map(mapping=>({mapping,capture:matchDynamicSelectionTemplate(mapping.rawSelectionName,rawSelectionName)}))
+    .map(mapping=>({mapping,capture:matchDynamicSelectionTemplate(mapping.rawSelectionName,rawSelectionName,mapping.marketId)}))
     .filter((entry):entry is {mapping:SourceMarketLabel;capture:{threshold?:number;participantName?:string;teamName?:string;scoreline?:string}}=>entry.capture!==null);
    if(matches.length===0)return {status:"unknown",reason:"No exact or verified dynamic source-specific mapping exists"};
    if(matches.length>1)return {status:"conflicted",reason:"Multiple dynamic source templates match the same operator selection"};
