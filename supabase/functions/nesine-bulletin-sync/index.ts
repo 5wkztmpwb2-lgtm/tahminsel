@@ -389,7 +389,7 @@ Deno.serve(async (req: Request) => {
           raw_market_name: clean(market.MN),
           outcome_group_name: groupTitle(group),
           outcome_group_aliases: Array.isArray(group?.aliases) ? group!.aliases : [],
-          category: clean(group?.ctitle),
+          category: clean(group?.ctitle) ?? marketDictionary.categories.get(marketTypeId ?? "") ?? null,
           market_type_group: marketDictionary.categories.get(marketTypeId ?? "") ?? null,
           period,
           line,
