@@ -48,7 +48,7 @@ export function reconcileStatCountFeeds(
   if (typeof expectedMatchId !== "string" || !expectedMatchId.trim() ||
       typeof expectedDefinitionId !== "string" || !expectedDefinitionId.trim())
     return { status: "invalid", reason: "Expected match ID and metric definition are required" };
-  if (!["corners","shots","shots_on_target","fouls","yellow_cards","red_cards","offsides"].includes(expectedMetric))
+  if (!["corners","shots","shots_on_target","fouls","yellow_cards","red_cards","offsides","goal_kicks"].includes(expectedMetric))
     return { status: "invalid", reason: "Unsupported statistic metric" };
   if (!Array.isArray(feeds))
     return { status: "invalid", reason: "Statistic feeds must be an array" };
