@@ -481,4 +481,60 @@ describe("canonical market settlement dispatcher", () => {
     })).toMatchObject({ status: "pending", reason: "No complete official corner feed" });
   });
 
+  it("settles comeback, any-half-draw, and both-teams-goals special propositions from official scores", () => {
+    expect(settleCanonicalMarketSelection({
+      marketId: "comeback-win", selectionId: "yes", matchId: "match-1",
+      score: { halfTimeHome: 0, halfTimeAway: 1, fullTimeHome: 2, fullTimeAway: 1 }, scoreEvidence,
+    })).toMatchObject({ status: "won", reason: "official_score_comeback_evaluated" });
+    expect(settleCanonicalMarketSelection({
+      marketId: "any-half-draw", selectionId: "yes", matchId: "match-1",
+      score: { halfTimeHome: 0, halfTimeAway: 0, fullTimeHome: 2, fullTimeAway: 1 }, scoreEvidence,
+    })).toMatchObject({ status: "won", reason: "official_score_any_half_draw_evaluated" });
+    expect(settleCanonicalMarketSelection({
+      marketId: "both-teams-goals-threshold", selectionId: "at-least", threshold: 2,
+      matchId: "match-1", score: { halfTimeHome: 1, halfTimeAway: 1, fullTimeHome: 2, fullTimeAway: 2 }, scoreEvidence,
+    })).toMatchObject({ status: "won", observedValue: "home=2,away=2" });
+    expect(settleCanonicalMarketSelection({
+      marketId: "both-teams-goals-threshold", selectionId: "at-least", threshold: 3,
+      matchId: "match-1", score: { halfTimeHome: 1, halfTimeAway: 1, fullTimeHome: 2, fullTimeAway: 2 }, scoreEvidence,
+    })).toMatchObject({ status: "lost" });
+  });
+
+  it("settles both-teams corner thresholds overall and in each half", () => {
+    const cornerEvents = {
+      status: "accepted" as const,
+      confidence: "single_official_source" as const,
+      sourceIds: ["official-corners"],
+      events: [
+        { id: "c1", team: "home" as const, period: "first_half" as const, matchMinute: 5, sequence: 0, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+        { id: "c2", team: "home" as const, period: "first_half" as const, matchMinute: 10, sequence: 1, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+        { id: "c3", team: "away" as const, period: "first_half" as const, matchMinute: 15, sequence: 2, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+        { id: "c4", team: "away" as const, period: "first_half" as const, matchMinute: 25, sequence: 3, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+        { id: "c5", team: "home" as const, period: "second_half" as const, matchMinute: 55, sequence: 4, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+        { id: "c6", team: "home" as const, period: "second_half" as const, matchMinute: 70, sequence: 5, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+        { id: "c7", team: "away" as const, period: "second_half" as const, matchMinute: 60, sequence: 6, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+        { id: "c8", team: "away" as const, period: "second_half" as const, matchMinute: 80, sequence: 7, occurredDuringMarketPeriod: true, afterFinalWhistle: false },
+      ],
+    };
+    expect(settleCanonicalMarketSelection({
+      marketId: "both-teams-corners-threshold", selectionId: "at-least", threshold: 4, cornerEvents,
+    })).toMatchObject({ status: "won", observedValue: "home=4,away=4" });
+    expect(settleCanonicalMarketSelection({
+      marketId: "both-teams-corners-each-half-threshold", selectionId: "at-least", threshold: 2, cornerEvents,
+    })).toMatchObject({ status: "won" });
+    expect(settleCanonicalMarketSelection({
+      marketId: "both-teams-corners-each-half-threshold", selectionId: "at-least", threshold: 3, cornerEvents,
+    })).toMatchObject({ status: "lost" });
+  });
+
+  it("keeps score and corner special propositions pending without complete official evidence", () => {
+    expect(settleCanonicalMarketSelection({
+      marketId: "comeback-win", selectionId: "yes", matchId: "match-1", score,
+    })).toMatchObject({ status: "pending", reason: "official_match_score_evidence_missing_or_wrong_match" });
+    expect(settleCanonicalMarketSelection({
+      marketId: "both-teams-corners-threshold", selectionId: "at-least", threshold: 4,
+      cornerEvents: { status: "unknown", reason: "No complete official corner feed" },
+    })).toMatchObject({ status: "pending", reason: "No complete official corner feed" });
+  });
+
 });
