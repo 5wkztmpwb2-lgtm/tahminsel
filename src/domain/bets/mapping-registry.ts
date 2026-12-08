@@ -12,7 +12,7 @@ function escapeRegExp(value:string):string {
  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 function matchDynamicSelectionTemplate(template:string,actual:string):{threshold?:number;participantName?:string;teamName?:string}|null {
- const tokenPattern=/\{\{(player|team|threshold)\}\}/g;
+ const tokenPattern=/\{\{(player|team|threshold|score)\}\}/g;
  const tokens=[...template.matchAll(tokenPattern)];
  if(tokens.length===0)return null;
  let pattern="^";
@@ -20,7 +20,7 @@ function matchDynamicSelectionTemplate(template:string,actual:string):{threshold
  for(const token of tokens){
   const index=token.index??0;
   pattern+=escapeRegExp(template.slice(cursor,index));
-  pattern+=token[1]==="threshold" ? "(\\d+)" : "(.+?)";
+  pattern+=token[1]==="threshold" ? "(\\d+)" : token[1]==="score" ? "(\\d{1,2}:\\d{1,2}|diğer)" : "(.+?)";
   cursor=index+token[0].length;
  }
  pattern+=escapeRegExp(template.slice(cursor))+"$";
