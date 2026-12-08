@@ -332,7 +332,7 @@ export function auditCanonicalMarketCatalog(catalog: readonly CanonicalMarket[])
     if (market.settlementPolicy !== undefined && market.settlementPolicy !== "iddaa_card_count") {
       issues.push({ code: "invalid_settlement_policy", marketId, message: "Market settlement policy is unsupported" });
     }
-    if (market.linePolicy !== undefined && market.linePolicy !== "european_half" && market.linePolicy !== "european_handicap" && market.linePolicy !== "integer") {
+    if (market.linePolicy !== undefined && market.linePolicy !== "european_half" && market.linePolicy !== "european_handicap" && market.linePolicy !== "european_half_handicap" && market.linePolicy !== "integer") {
       issues.push({ code: "invalid_line_policy", marketId, message: "Market line policy is unsupported" });
     }
     if (market.verification === "verified") {
