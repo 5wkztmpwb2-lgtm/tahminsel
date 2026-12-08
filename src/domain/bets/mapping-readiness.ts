@@ -1,5 +1,6 @@
 import type { Bookmaker, CanonicalMarket, SourceMarketLabel } from "./types.js";
 import { auditCanonicalMarketCatalog, findConflictingRawLabels, getCanonicalMarketSelections, hasVerifiedCatalogEvidence, validateProductionMapping } from "./validation.js";
+import { NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS } from "./nesine-official-dictionary-mappings.js";
 
 export type MappingReadiness = "ready" | "partial" | "missing" | "unverified" | "conflicted" | "catalog_unverified";
 
@@ -37,16 +38,19 @@ export function buildMarketMappingReadiness(
       )
     : [];
   const safeMappings = Array.isArray(mappings)
-    ? mappings.filter((row): row is SourceMarketLabel =>
-        typeof row === "object" && row !== null &&
-        typeof row.bookmaker === "string" &&
-        typeof row.rawMarketName === "string" &&
-        typeof row.rawSelectionName === "string" &&
-        typeof row.marketId === "string" &&
-        typeof row.selectionId === "string" &&
-        typeof row.verification === "string" &&
-        Array.isArray(row.evidence),
-      )
+    ? [
+        ...mappings.filter((row): row is SourceMarketLabel =>
+          typeof row === "object" && row !== null &&
+          typeof row.bookmaker === "string" &&
+          typeof row.rawMarketName === "string" &&
+          typeof row.rawSelectionName === "string" &&
+          typeof row.marketId === "string" &&
+          typeof row.selectionId === "string" &&
+          typeof row.verification === "string" &&
+          Array.isArray(row.evidence),
+        ),
+        ...NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS,
+      ]
     : [];
   const safeBookmakers = Array.isArray(bookmakers)
     ? [...new Set(bookmakers.filter((bookmaker): bookmaker is Bookmaker =>
