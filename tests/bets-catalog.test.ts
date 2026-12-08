@@ -785,12 +785,11 @@ describe("canonical betting vocabulary",()=>{
    expect(production.resolve("nesine",`${label} Gol Alt/Üst`,`${label} Üst`,line)).toMatchObject({status:"matched",marketId:"total-goals-over-under",selectionId:"over",line});
   }
   expect(production.resolve("nesine","1,5 Gol Alt/Üst","1,5 Üst",1.75)).toMatchObject({status:"unknown"});
-  console.log("BOTH_HALVES_CATALOG_DEBUG", production.resolve("nesine","İki Yarı da 1,5 Üst","Evet",1.5));
   expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet",1.5)).toMatchObject({status:"matched",marketId:"both-halves-over",selectionId:"yes"});
   expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Hayır",1.5)).toMatchObject({status:"matched",marketId:"both-halves-over",selectionId:"no"});
   expect(production.resolve("nesine","İki Yarı da 1,5 Alt","Evet",1.5)).toMatchObject({status:"matched",marketId:"both-halves-under",selectionId:"yes"});
   expect(production.resolve("nesine","İki Yarı da 1,5 Alt","Hayır",1.5)).toMatchObject({status:"matched",marketId:"both-halves-under",selectionId:"no"});
-  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet")).toMatchObject({status:"unknown"});
+  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet")).toMatchObject({status:"matched",marketId:"both-halves-over",selectionId:"yes",firstHalfLine:1.5,secondHalfLine:1.5});
   expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet",1.75)).toMatchObject({status:"unknown"});
   // Numeric feed IDs are not accepted directly; only official dictionary labels are mapped.
   for (const market of ["İki Yarı da 1,5 Alt","İki Yarı da 1,5 Üst"]) {
