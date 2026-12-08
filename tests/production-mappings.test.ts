@@ -72,6 +72,13 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine", "Oyuncu Asist Yapar (Uzt. Dahil)", "Adeyemi, Karim 1.5+").status).toBe("unknown");
     expect(registry.resolve("nesine", "Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)", "Toplam 6+"))
       .toMatchObject({ status: "matched", marketId: "total-goalkeeper-saves", selectionId: "at-least", threshold: 6 });
+    expect(registry.resolve("nesine", "Takım Top Çalma", "Arsenal 8+"))
+      .toMatchObject({status:"matched",marketId:"team-tackles",selectionId:"at-least",threshold:8,teamName:"Arsenal"});
+    expect(registry.resolve("nesine", "Takım Top Çalma", "Toplam 25+"))
+      .toMatchObject({status:"matched",marketId:"team-tackles",selectionId:"at-least",threshold:25});
+    expect(registry.resolve("nesine", "Takım Topa Sahip Olma Yüzdesi", "Arsenal 55%+"))
+      .toMatchObject({status:"matched",marketId:"team-possession",selectionId:"at-least",threshold:55,teamName:"Arsenal"});
+    expect(registry.resolve("nesine", "Takım Topa Sahip Olma Yüzdesi", "Toplam 55%+").status).toBe("unknown");
     expect(registry.resolve("nesine", "Gol Hangi Aralıkta Olur?", "1-10"))
       .toMatchObject({ status: "matched", marketId: "goal-time", selectionId: "1-10" });
     expect(registry.resolve("nesine", "Gol Hangi Aralıkta Olur?", "Olmaz"))
