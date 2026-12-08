@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { createProductionBettingMappingRegistry, getProductionMarketMappingReadiness } from "../src/domain/bets/index.js";
 import { INITIAL_MARKET_CATALOG } from "../src/domain/bets/catalog.js";
+import { readFile } from "node:fs/promises";
 import { extractNesineMarketPeriodLine } from "./nesine-market-reference-normalizer.mjs";
 
 const HEADERS = {
@@ -174,10 +175,49 @@ async function fetchNesineOutcomeGroups() {
   return parseNesineOutcomeGroups(await getText(new URL(match[1], pageUrl).href));
 }
 
-const [feedValue, filters, officialOutcomeGroups] = await Promise.all([getJson(BULLETIN_URL), getJson(FILTERS_URL), fetchNesineOutcomeGroups()]);
-if (!feedValue || typeof feedValue !== "object") throw new Error("Malformed Nesine bulletin envelope");
-const feed = feedValue as { sg?: { EA?: unknown[] } };
-const events = Array.isArray(feed.sg?.EA) ? feed.sg.EA : [];
+const [filters, officialOutcomeGroups] = await Promise.all([getJson(FILTERS_URL), fetchNesineOutcomeGroups()]);
+let capturedSnapshot: Record<string, unknown> | undefined;
+try {
+  const snapshotText = await readFile("nesine-football-bulletin.json", "utf8");
+  const parsedSnapshot: unknown = JSON.parse(snapshotText);
+  if (parsedSnapshot && typeof parsedSnapshot === "object" && Array.isArray((parsedSnapshot as Record<string, unknown>).fixtures)) {
+    capturedSnapshot = parsedSnapshot as Record<string, unknown>;
+  }
+} catch {
+  // Standalone audits may run without the capture workflow's local snapshot.
+}
+const capturedFixtures = Array.isArray(capturedSnapshot?.fixtures) ? capturedSnapshot!.fixtures as Array<Record<string, unknown>> : [];
+const events: Array<Record<string, unknown>> = capturedFixtures.length
+  ? capturedFixtures.map(fixture => ({
+      TYPE: 1,
+      MA: (Array.isArray(fixture.markets) ? fixture.markets : []).map(marketValue => {
+        const market = marketValue as Record<string, unknown>;
+        const rawProviderMarket = market.rawProviderMarket && typeof market.rawProviderMarket === "object"
+          ? market.rawProviderMarket as Record<string, unknown>
+          : {};
+        const selections = Array.isArray(market.selections) ? market.selections as Array<Record<string, unknown>> : [];
+        return {
+          ...rawProviderMarket,
+          MN: market.rawMarketName ?? market.name ?? rawProviderMarket.MN,
+          MTID: rawProviderMarket.MTID ?? market.sourceMarketTypeId,
+          SOV: rawProviderMarket.SOV ?? market.rawSOV ?? market.line,
+          OCA: selections.map(selection => {
+            const rawProviderSelection = selection.rawProviderSelection && typeof selection.rawProviderSelection === "object"
+              ? selection.rawProviderSelection as Record<string, unknown>
+              : {};
+            return {
+              ...rawProviderSelection,
+              N: selection.sourceSelectionId ?? rawProviderSelection.N,
+              O: selection.odds ?? rawProviderSelection.O,
+              ON: selection.name ?? rawProviderSelection.ON,
+            };
+          }),
+        };
+      }),
+    }))
+  : (() => {
+      throw new Error("Captured Nesine snapshot is missing or contains no fixtures; rerun the official capture step before auditing");
+    })();
 if (events.length === 0) throw new Error("Nesine football bulletin returned no events");
 
 const groups = buildMarketGroupIndex(filters);
@@ -514,7 +554,8 @@ const unknownMarketSummary = [...unknownMarketGroups.values()].map(group => ({
 })).sort((a, b) => a.rawMarketName.localeCompare(b.rawMarketName, "tr"));
 const report = {
   status: missingExpectedMarketIds.length === 0 && unexpectedUnknownSelections.length === 0 && conflicted.size === 0 && blockedSourceCoverageComplete ? "success" : "review_required",
-  source: "Nesine public football bulletin, official outcome-group filters, and official CCAll OutcomeGroups dictionary",
+  source: "Nesine captured football bulletin snapshot, official outcome-group filters, and official CCAll OutcomeGroups dictionary",
+  feedSource: capturedFixtures.length ? "same-run captured snapshot" : "none",
   mappingReadinessSummary: readinessSummary,
   catalogUnverifiedMarketCount: readinessSummary.catalog_unverified ?? 0,
   missingMarketMappingCount: readinessSummary.missing ?? 0,
