@@ -119,6 +119,7 @@ main{padding-top:27px}.page[hidden]{display:none}.heading{display:flex;justify-c
         const title=market.market_name||market.raw_market_name||('Kaynak market etiketi yok · MTID '+(market.source_market_id||'—')+' / MST '+(market.source_market_type_id||'—')+' / NO '+(market.source_market_number||'—'));
         const titleRow=node('span','feed-market-name');titleRow.append(node('span','',title),node('small','',opts.length+' seçenek'));
         const mSummary=node('summary','');mSummary.append(titleRow);m.append(mSummary);
+        if(Array.isArray(market.outcome_group_aliases)&&market.outcome_group_aliases.length>1)m.append(node('div','feed-market-aliases','Kaynak adları: '+market.outcome_group_aliases.join(' · ')));
         if(market.line&&market.line!=='0')m.append(node('div','feed-market-name','Bülten çizgisi: '+market.line));
         const outcomes=node('div','feed-selections');
         for(const option of opts){
