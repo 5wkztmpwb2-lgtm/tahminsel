@@ -40,6 +40,7 @@ export function issueMeaningSelectionFromProductionSource(input: {
   rawSelectionName: string;
   line?: number;
   threshold?: number;
+  halfLines?: { firstHalf: number; secondHalf: number };
 }): MeaningSelectionIssueResult {
   if (!input || typeof input !== "object" ||
       typeof input.rawMarketName !== "string" || !input.rawMarketName.trim() ||
@@ -54,6 +55,7 @@ export function issueMeaningSelectionFromProductionSource(input: {
     input.rawSelectionName,
     input.line,
     input.threshold,
+    input.halfLines,
   );
   if (resolved.status !== "matched" || !resolved.marketId || !resolved.selectionId) {
     return {
@@ -70,16 +72,22 @@ export function issueMeaningSelectionFromProductionSource(input: {
     return { status: "unknown", reason: "Canonical selection is missing" };
   }
 
-  const suffix = resolved.line !== undefined
-    ? ` (${resolved.line})`
-    : resolved.threshold !== undefined
-      ? ` (en az ${resolved.threshold})`
-      : "";
+  const resolvedHalfLines = resolved.firstHalfLine !== undefined && resolved.secondHalfLine !== undefined
+    ? { firstHalf: resolved.firstHalfLine, secondHalf: resolved.secondHalfLine }
+    : undefined;
+  const suffix = resolvedHalfLines
+    ? ` (İY ${resolvedHalfLines.firstHalf} / 2Y ${resolvedHalfLines.secondHalf})`
+    : resolved.line !== undefined
+      ? ` (${resolved.line})`
+      : resolved.threshold !== undefined
+        ? ` (en az ${resolved.threshold})`
+        : "";
   const selection: MeaningVerifiedSelection = {
     marketId: market.id,
     selectionId: canonicalSelection.id,
-    ...(resolved.line !== undefined ? { line: resolved.line } : {}),
+    ...(resolved.line !== undefined && !resolvedHalfLines ? { line: resolved.line } : {}),
     ...(resolved.threshold !== undefined ? { threshold: resolved.threshold } : {}),
+    ...(resolvedHalfLines ? { halfLines: resolvedHalfLines } : {}),
     ...(resolved.participantName ? { participantName: resolved.participantName } : {}),
     ...(resolved.teamName ? { teamName: resolved.teamName } : {}),
     ...(resolved.scoreline ? { scoreline: resolved.scoreline } : {}),
@@ -160,7 +168,7 @@ export function issueMeaningSelectionsFromBsdOddsPayload(payload: unknown): BsdO
       continue;
     }
     const selection = issued.selection;
-    const identity = `${selection.marketId}::${selection.selectionId}::${selection.line ?? ""}::${selection.threshold ?? ""}`;
+    const identity = `${selection.marketId}::${selection.selectionId}::${selection.line ?? ""}::${selection.threshold ?? ""}::${selection.halfLines ? `${selection.halfLines.firstHalf}:${selection.halfLines.secondHalf}` : ""}`;
     if (seen.has(identity)) {
       quarantined.push({ rawKey, reason: "Duplicate BSD key resolves to an already-issued market selection and line" });
       continue;
