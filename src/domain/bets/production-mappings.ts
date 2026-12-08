@@ -571,10 +571,10 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Takım Taç Atışı", "{{team}} {{threshold}}+", "team-throw-ins", "at-least"),
 
   // These provider market names carry the live line in the {{handicap}} token.
-  nesineMapping("Ev Sahibi {{handicap}} Korner Alt/Üst", "Alt", "home-team-corners-over-under", "under"),
-  nesineMapping("Ev Sahibi {{handicap}} Korner Alt/Üst", "Üst", "home-team-corners-over-under", "over"),
-  nesineMapping("Deplasman {{handicap}} Korner Alt/Üst", "Alt", "away-team-corners-over-under", "under"),
-  nesineMapping("Deplasman {{handicap}} Korner Alt/Üst", "Üst", "away-team-corners-over-under", "over"),
+  nesineMapping("Ev Sahibi {{handicap}} Korner Alt/Üst", "1", "home-team-corners-over-under", "under"),
+  nesineMapping("Ev Sahibi {{handicap}} Korner Alt/Üst", "2", "home-team-corners-over-under", "over"),
+  nesineMapping("Deplasman {{handicap}} Korner Alt/Üst", "1", "away-team-corners-over-under", "under"),
+  nesineMapping("Deplasman {{handicap}} Korner Alt/Üst", "2", "away-team-corners-over-under", "over"),
   nesineMapping("Ev Sahibi 1.Y {{handicap}} Gol Alt/Üst", "1", "home-team-first-half-goals-over-under", "under"),
   nesineMapping("Ev Sahibi 1.Y {{handicap}} Gol Alt/Üst", "2", "home-team-first-half-goals-over-under", "over"),
   nesineMapping("Deplasman 1.Y {{handicap}} Gol Alt/Üst", "1", "away-team-first-half-goals-over-under", "under"),
