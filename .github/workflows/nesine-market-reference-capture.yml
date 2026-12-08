@@ -16,6 +16,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: nesine-market-reference-capture
+  cancel-in-progress: true
+
 jobs:
   capture:
     runs-on: ubuntu-latest
