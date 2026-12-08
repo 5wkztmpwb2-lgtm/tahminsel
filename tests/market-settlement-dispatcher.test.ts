@@ -441,7 +441,7 @@ describe("canonical market settlement dispatcher", () => {
       timeWindow: { startMinute: 0, endMinute: 5 }, goals,
     })).toMatchObject({ status: "won", observedValue: 1 });
     expect(settleCanonicalMarketSelection({
-      marketId: "goal-in-time-window", selectionId: "yes", matchId: "match-1",
+      marketId: "goal-in-time-window", selectionId: "at-least", matchId: "match-1",
       timeWindow: { startMinute: 0, endMinute: 4 }, goals,
     })).toMatchObject({ status: "lost", observedValue: 0 });
   });
@@ -465,7 +465,7 @@ describe("canonical market settlement dispatcher", () => {
       threshold: 2, timeWindow: { startMinute: 0, endMinute: 15 }, cornerEvents,
     })).toMatchObject({ status: "won", observedValue: 2 });
     expect(settleCanonicalMarketSelection({
-      marketId: "corner-in-time-window", selectionId: "yes", matchId: "match-1",
+      marketId: "corner-in-time-window", selectionId: "at-least", matchId: "match-1",
       threshold: 3, timeWindow: { startMinute: 0, endMinute: 15 }, cornerEvents,
     })).toMatchObject({ status: "lost", observedValue: 2 });
   });
