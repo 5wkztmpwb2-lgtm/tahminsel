@@ -20,7 +20,7 @@ The player bot may analyze only player-identified observations with explicit met
 - Explicit unknown handling and 0/X normalization.
 - Exact bookmaker-scoped mappings; unknown and conflicting labels fail closed.
 - Dynamic statistic-line templates; no fabricated fixed thresholds.
-- Raw bookmaker snapshot capture with source and retrieval provenance.
+- Raw bookmaker snapshot capture with source and retrieval provenance. Added a validated Nesine event-code deep-link helper and a real fixture audit sample (Kasımpaşa–Göztepe, event 3359622) showing player goal, 2+ goals, first scorer, assists, goalkeeper saves and special player markets on the public fixture page; this is a manual public-page reference, not an authenticated/live odds API integration.
 - BSD archive ingestion with availability-gated sections, durable checkpoints and quota guards.
 - PostgreSQL persistence, idempotent event writes, checkpoint compare-and-swap and shared quota ledger.
 - Bounded archive repair for failed sections.
@@ -36,7 +36,7 @@ The player bot may analyze only player-identified observations with explicit met
 3. Complete match-statistics model validation using metric-specific, complete and source-backed history.
 4. Calibrate the goals/result model and validate probabilities out of sample.
 5. Connect an official fixture-specific lineup/squad provider, then validate the player-performance model only where selected-player identities, market-specific metrics and historical evidence are complete. A squad from another fixture must never authorize a player market.
-6. Finish operator-specific market labels, settlement evidence and void/interruption rules before enabling affected markets.
+6. Use the linked Nesine fixture audit sample to expand exact player-market label mapping and verify player identities, thresholds, odds and settlement clocks per fixture; then finish operator-specific settlement evidence and void/interruption rules before enabling affected markets. Do not treat a single fixture as proof that every player market is always offered.
 7. Review and apply `docs/storage/005_tahminsel_coupon_ledger.sql` through the approved Supabase migration process; do not apply schema changes through the read-only audit workflow.
 8. Connect the coupon ledger adapter to the actual bot-generated coupon lifecycle and expose prepared/completed coupon history and P/L in the dashboard.
 9. Connect official result/lineup/stat provider adapters to settlement contracts; unsupported or incomplete evidence must remain pending.
