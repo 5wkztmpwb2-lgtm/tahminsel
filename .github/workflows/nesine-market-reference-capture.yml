@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/capture-nesine-market-reference.mjs"
       - "scripts/capture-nesine-full-bulletin.mjs"
+      - "scripts/inspect-nesine-market-catalog.mjs"
       - "scripts/audit-nesine-production-mappings.ts"
       - "src/domain/bets/production-mappings.ts"
       - "src/domain/bets/catalog.ts"
@@ -30,6 +31,8 @@ jobs:
           node-version: 22
       - name: Capture complete Nesine football fixtures, markets, selections and odds
         run: node scripts/capture-nesine-full-bulletin.mjs
+      - name: Inspect official Nesine market catalog scripts
+        run: node scripts/inspect-nesine-market-catalog.mjs
       - name: Capture exact market reference inventory
         run: node scripts/capture-nesine-market-reference.mjs
       - name: Audit exact live labels against the production mapping registry
@@ -38,6 +41,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: nesine-football-bulletin
-          path: artifacts/nesine-football-bulletin.json
+          path: artifacts/
           if-no-files-found: error
           retention-days: 7
