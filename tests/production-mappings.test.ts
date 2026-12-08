@@ -496,7 +496,6 @@ describe("production bookmaker mapping registry", () => {
       "player-shots-on-target",
       "player-shots",
       "player-tackles",
-      "player-passes-completed",
       "player-goalkeeper-saves",
       "player-two-plus-goals",
       "either-player-assists",
@@ -514,6 +513,8 @@ describe("production bookmaker mapping registry", () => {
       "either-player-carded",
       "player-to-be-sent-off",
     ];
+    expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "player-passes-completed"))
+      .toMatchObject({ catalogVerified: true, status: "missing", missingSelectionIds: ["player"] });
     for (const marketId of readinessTargets) {
       expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId), `Nesine readiness mismatch: ${marketId}`)
         .toMatchObject({ catalogVerified: true, status: "ready" });
