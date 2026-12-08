@@ -421,7 +421,7 @@ describe("production bookmaker mapping registry", () => {
       "red-card-occurs",
     ];
     for (const marketId of readinessTargets) {
-      expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
+      expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId), `Nesine readiness mismatch: ${marketId}`)
         .toMatchObject({ catalogVerified: true, status: "ready" });
     }
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "first-half-result-and-btts"))
