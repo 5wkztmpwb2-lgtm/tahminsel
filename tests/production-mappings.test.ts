@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(390);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(396);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -201,6 +201,12 @@ describe("production bookmaker mapping registry", () => {
       ["Ev Sahibi Herhangi Bir Yarıyı Kazanır", "Hayır", "home-team-wins-a-half", "no"],
       ["Deplasman Herhangi Bir Yarıyı Kazanır", "Evet", "away-team-wins-a-half", "yes"],
       ["Deplasman Herhangi Bir Yarıyı Kazanır", "Hayır", "away-team-wins-a-half", "no"],
+      ["Ev Sahibi Hangi Yarıda Daha Çok Gol Atar?", "1.", "home-team-most-goals-half", "first_half"],
+      ["Ev Sahibi Hangi Yarıda Daha Çok Gol Atar?", "Eşit", "home-team-most-goals-half", "equal"],
+      ["Ev Sahibi Hangi Yarıda Daha Çok Gol Atar?", "2.", "home-team-most-goals-half", "second_half"],
+      ["Deplasman Hangi Yarıda Daha Çok Gol Atar?", "1.", "away-team-most-goals-half", "first_half"],
+      ["Deplasman Hangi Yarıda Daha Çok Gol Atar?", "Eşit", "away-team-most-goals-half", "equal"],
+      ["Deplasman Hangi Yarıda Daha Çok Gol Atar?", "2.", "away-team-most-goals-half", "second_half"],
     ];
     for (const [market, selection, marketId, selectionId, line] of cases) {
       expect(registry.resolve("nesine", market, selection, line))
@@ -213,6 +219,8 @@ describe("production bookmaker mapping registry", () => {
       "away-team-wins-both-halves",
       "home-team-wins-a-half",
       "away-team-wins-a-half",
+      "home-team-most-goals-half",
+      "away-team-most-goals-half",
     ]) {
       expect(getProductionMarketMappingReadiness(["nesine"]).find(row => row.marketId === marketId))
         .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
