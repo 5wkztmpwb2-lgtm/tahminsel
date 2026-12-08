@@ -152,7 +152,7 @@ const fixtures = footballEvents.map(event => {
       rawMarketName: clean(market?.MN) || null,
       outcomeGroupName: clean(group?.title ?? group?.name ?? group?.marketName ?? group?.label) || null,
       outcomeGroupAliases: Array.isArray(group?.aliases) ? group.aliases : [],
-      category: text(group?.ctitle),
+      category: clean(group?.ctitle),
       period,
       line,
       rawSOV: text(market?.SOV),
