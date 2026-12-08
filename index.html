@@ -25,7 +25,7 @@ main{padding-top:27px}.page[hidden]{display:none}.heading{display:flex;justify-c
 .feed-category>summary,.feed-market>summary{cursor:pointer;list-style:none;padding:9px 0;font-size:11px;font-weight:700;color:#a9c9ee}
 .feed-category>summary::-webkit-details-marker,.feed-market>summary::-webkit-details-marker{display:none}
 .feed-market{border-top:1px solid #24354a;padding:0 8px}
-.feed-market>summary{color:#e3edf9;font-weight:600}
+.feed-market>summary{color:#e3edf9;font-weight:600}\n.feed-market-aliases{color:var(--muted);font-size:9px;padding:0 0 6px}
 .feed-market-name{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .feed-market-name small{color:var(--muted);font-size:9px;font-weight:400}
 .feed-selections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 0 9px}
@@ -106,7 +106,7 @@ main{padding-top:27px}.page[hidden]{display:none}.heading{display:flex;justify-c
     details.addEventListener('toggle',async()=>{
      if(!details.open||loaded)return;loaded=true;body.replaceChildren(node('div','feed-empty','Bütün marketler ve seçenekler alınıyor…'));
      try{
-      const mp=new URLSearchParams({select:'market_index,source_market_id,source_market_type_id,source_market_record_id,source_market_number,market_name,raw_market_name,outcome_group_name,category,period,line,raw_sov,raw_sov2,raw_sov3',snapshot_id:'eq.'+snapshot.id,source_event_id:'eq.'+fixture.source_event_id,order:'market_index.asc',limit:'1000'});
+      const mp=new URLSearchParams({select:'market_index,source_market_id,source_market_type_id,source_market_record_id,source_market_number,market_name,raw_market_name,outcome_group_name,outcome_group_aliases,category,period,line,raw_sov,raw_sov2,raw_sov3',snapshot_id:'eq.'+snapshot.id,source_event_id:'eq.'+fixture.source_event_id,order:'market_index.asc',limit:'1000'});
       const sp=new URLSearchParams({select:'market_index,selection_index,source_selection_id,selection_name,raw_odds,decimal_odds,odds_availability',snapshot_id:'eq.'+snapshot.id,source_event_id:'eq.'+fixture.source_event_id,order:'market_index.asc,selection_index.asc',limit:'5000'});
       const [markets,selections]=await Promise.all([fetchRows('/nesine_markets?'+mp.toString()),fetchRows('/nesine_selections?'+sp.toString())]);
       const byMarket=new Map();for(const selection of selections){if(!byMarket.has(selection.market_index))byMarket.set(selection.market_index,[]);byMarket.get(selection.market_index).push(selection)}
