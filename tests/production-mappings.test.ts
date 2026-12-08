@@ -760,4 +760,29 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
   });
 
+  it("maps exact Nesine goal and corner time-window special selections", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "00:00-05:00 Dakika Aralığında Gol Olur"))
+      .toMatchObject({
+        status: "matched", marketId: "goal-in-time-window", selectionId: "yes",
+        timeWindow: { startMinute: 0, endMinute: 5 },
+      });
+    expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "00:00-05:00 Dk. Ara. Korner Kullanılır"))
+      .toMatchObject({
+        status: "matched", marketId: "corner-in-time-window", selectionId: "yes",
+        timeWindow: { startMinute: 0, endMinute: 5 },
+      });
+    expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "00:00-15:00 Dk. Ara. 2+Korner Kullanılır"))
+      .toMatchObject({
+        status: "matched", marketId: "corner-in-time-window", selectionId: "yes", threshold: 2,
+        timeWindow: { startMinute: 0, endMinute: 15 },
+      });
+    expect(getProductionMarketMappingReadiness(["nesine"]).filter(row =>
+      ["goal-in-time-window", "corner-in-time-window"].includes(row.marketId)))
+      .toMatchObject([
+        { status: "ready", missingSelectionIds: [] },
+        { status: "ready", missingSelectionIds: [] },
+      ]);
+  });
+
 });
