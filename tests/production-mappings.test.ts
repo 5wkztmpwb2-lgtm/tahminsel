@@ -87,9 +87,9 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine", "1. Yarı Skoru", "1:0"))
       .toMatchObject({ status: "matched", marketId: "first-half-score", selectionId: "score", scoreline: "1:0" });
     expect(registry.resolve("nesine", "Maç Skoru", "1.5").status).toBe("unknown");
-    expect(registry.resolve("nesine", "Ev Sahibi {{handicap}} Korner Alt/Üst", "Alt", 3.5))
+    expect(registry.resolve("nesine", "Ev Sahibi {{handicap}} Korner Alt/Üst", "1", 3.5))
       .toMatchObject({ status: "matched", marketId: "home-team-corners-over-under", selectionId: "under", line: 3.5 });
-    expect(registry.resolve("nesine", "Deplasman {{handicap}} Korner Alt/Üst", "Üst", 4.5))
+    expect(registry.resolve("nesine", "Deplasman {{handicap}} Korner Alt/Üst", "2", 4.5))
       .toMatchObject({ status: "matched", marketId: "away-team-corners-over-under", selectionId: "over", line: 4.5 });
     expect(registry.resolve("nesine", "Hakem VAR Monitörüne Gider {{handicap}} Alt/Üst", "Üst", 1.5))
       .toMatchObject({ status: "matched", marketId: "referee-var-review-count-over-under", selectionId: "over", line: 1.5 });
