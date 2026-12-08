@@ -7,15 +7,15 @@ const goalTimeEvidence = [{
   bookmaker: "nesine" as const,
   sourceUrl: nesineMarketDictionaryUrl,
   checkedAt,
-  sourceVersion: "Official CCAll.min.js OutcomeGroups[1][567]",
-  notes: "Official Nesine market title Gol Hangi Aralıkta Olur? and all ten BultenValue outcomes (1-10 through 81-90, plus Olmaz) are captured exactly.",
+  sourceVersion: "Official CCAll.min.js OutcomeGroups[1][567] and BetListConstants MarketTypeInfo(567)",
+  notes: "Official Nesine market title Gol Hangi Aralıkta Olur? and MarketTypeInfo(567) define the next goal time window; 41-50 includes first-half stoppage and 81-90 includes second-half stoppage. All ten BultenValue outcomes are captured exactly.",
 }];
 
 const goalkeeperTotalEvidence = [{
   bookmaker: "nesine" as const,
   sourceUrl: nesineMarketDictionaryUrl,
   checkedAt,
-  sourceVersion: "Official CCAll.min.js OutcomeGroups[1][803] and same-run Nesine bulletin snapshot",
+  sourceVersion: "Official CCAll.min.js OutcomeGroups[1][803], BetListConstants MarketTypeInfo(803), and same-run Nesine bulletin snapshot",
   notes: "The official Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil) market contains player-specific thresholds and separate Toplam 6+, Toplam 7+ match-total selections. Only the Toplam subset maps to the match-total goalkeeper-saves market; player selections remain separate and are not redirected.",
 }];
 
