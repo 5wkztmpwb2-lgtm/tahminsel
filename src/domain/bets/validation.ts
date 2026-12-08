@@ -201,7 +201,7 @@ export function hasVerifiedCatalogEvidence(
   selectionId?: string,
 ): boolean {
   if (typeof market !== "object" || market === null ||
-      (market.verification !== "verified" && market.verification !== "conflicted") ||
+      market.verification !== "verified" ||
       (market.selectionModel === undefined && !Array.isArray(market.selections)) ||
       (market.selectionModel !== undefined && (!Array.isArray(market.selectionTemplates) || market.selectionTemplates.length === 0 || !Array.isArray(market.selections) || market.selections.length !== 0)) ||
       (market.evidence !== undefined && !isEvidenceList(market.evidence))) return false;
@@ -214,10 +214,8 @@ export function hasVerifiedCatalogEvidence(
     isOfficialBookmakerUrl(bookmaker, item.sourceUrl) && isIsoTimestamp(item.checkedAt)
   )) return false;
 
-  // Legacy whole-market checks remain strict when no outcome is specified.
+  // A conflicted market is blocked as a whole; per-outcome evidence cannot override it.
   if (selectionId === undefined) {
-    // A market can be conflicted for one bookmaker yet fully verified for another.
-    // Whole-market readiness is therefore evaluated against this bookmaker's evidence.
     return canonicalSelections.every((selection) => {
       if (selection.verification !== "verified" || !isEvidenceList(selection.evidence)) return false;
       const evidence = selection.evidence.filter((item: EvidenceRecord) => item.bookmaker === bookmaker);
