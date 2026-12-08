@@ -67,8 +67,12 @@ describe("Nesine combo condition settlement", () => {
       feed({ value: 5 }),
       feed({ sourceId: "second-official", value: 4 }),
     ])).toMatchObject({ status: "blocked", cause: "conflicted" });
-    expect(settleNesineComboConditions("match-combo-1", "AEK Athens", "Panathinaikos", parsed.conditions, [
-      feed({ definitionId: "different-goal-definition" }),
+    const incompatible = parseNesineComboSelection("4+Gol, 5+Gol");
+    expect(incompatible.status).toBe("parsed");
+    if (incompatible.status !== "parsed") return;
+    expect(settleNesineComboConditions("match-combo-1", "AEK Athens", "Panathinaikos", incompatible.conditions, [
+      feed({ definitionId: "regulation-goals-count-v1" }),
+      feed({ sourceId: "second-official", definitionId: "different-goal-definition" }),
     ])).toMatchObject({ status: "blocked", cause: "invalid" });
   });
 
