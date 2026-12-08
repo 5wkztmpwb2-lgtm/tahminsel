@@ -580,6 +580,8 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   // Exact score is a dynamic scoreline, not a fixed list of players or a fallback score.
   nesineMapping("Maç Skoru", "{{score}}", "match-score", "score"),
   nesineMapping("1. Yarı Skoru", "{{score}}", "first-half-score", "score"),
+  nesineMapping("Hakem VAR Monitörüne Gider {{handicap}} Alt/Üst", "Alt", "referee-var-review-count-over-under", "under"),
+  nesineMapping("Hakem VAR Monitörüne Gider {{handicap}} Alt/Üst", "Üst", "referee-var-review-count-over-under", "over"),
 ];
 
 export function createProductionBettingMappingRegistry(): BettingMappingRegistry {
