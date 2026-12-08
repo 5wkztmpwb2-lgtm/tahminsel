@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { INITIAL_MARKET_CATALOG } from "../src/domain/bets/catalog.js";
+import { matchDynamicSelectionTemplate } from "../src/domain/bets/mapping-registry.js";
 import {
   createProductionBettingMappingRegistry,
   getProductionMarketMappingReadiness,
