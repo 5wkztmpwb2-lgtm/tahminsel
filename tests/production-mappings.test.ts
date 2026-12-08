@@ -9,7 +9,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(481);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(485);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -761,6 +761,20 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ status: "unknown" });
     expect(getProductionMarketMappingReadiness(["nesine"]).find(row => row.marketId === "match-combo"))
       .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
+  });
+
+  it("maps total and team-specific woodwork propositions from official Nesine special labels", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "Top Direkten Döner"))
+      .toMatchObject({ status: "matched", marketId: "woodwork-count-threshold", selectionId: "at-least", threshold: 1 });
+    expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "Top En Az 2 Kez Direkten Döner"))
+      .toMatchObject({ status: "matched", marketId: "woodwork-count-threshold", selectionId: "at-least", threshold: 2 });
+    expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "AEK Athens'in Topu Direkten Döner"))
+      .toMatchObject({ status: "matched", marketId: "team-woodwork-count-threshold", selectionId: "at-least",
+        threshold: 1, teamName: "AEK Athens" });
+    expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "Fenerbahçe'ninTopu Direkten Döner"))
+      .toMatchObject({ status: "matched", marketId: "team-woodwork-count-threshold", selectionId: "at-least",
+        threshold: 1, teamName: "Fenerbahçe" });
   });
 
   it("maps bench red and yellow card special markets", () => {
