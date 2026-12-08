@@ -20,6 +20,9 @@ export interface CentralDecisionCandidate {
   selectionId: string;
   line?: number;
   threshold?: number;
+  participantName?: string;
+  teamName?: string;
+  scoreline?: string;
   probability: number;
   confidence: "low" | "medium" | "high";
   contributingBots: readonly ExpertBotId[];
@@ -307,6 +310,9 @@ export function runCentralDecisionEngine(
         selectionId: forecast.selectionId,
         ...(forecast.line !== undefined ? { line: forecast.line } : {}),
         ...(forecast.threshold !== undefined ? { threshold: forecast.threshold } : {}),
+        ...(forecast.participantName ? { participantName: forecast.participantName } : {}),
+        ...(forecast.teamName ? { teamName: forecast.teamName } : {}),
+        ...(forecast.scoreline ? { scoreline: forecast.scoreline } : {}),
         probability: forecast.probability!,
         confidence: forecast.confidence!,
         contributingBots: [output.botId],
