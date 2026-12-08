@@ -43,6 +43,7 @@ it("limits event-time markets to regulation and stoppage while keeping intervals
     if(market.selectionModel==="over_under_line") expect(market.linePolicy).toBe("european_half");
    }
    if(market.linePolicy==="integer") expect(["goal-method","next-goal-team"]).toContain(market.id);
+   else if(["nesine-two-way-corner-handicap","nesine-first-half-two-way-corner-handicap"].includes(market.id)) expect(market.linePolicy).toBe("european_half_handicap");
    else if(market.linePolicy!==undefined) expect(market.linePolicy).toBe(market.selectionModel==="handicap_result"?"european_handicap":"european_half");
   }
  });
