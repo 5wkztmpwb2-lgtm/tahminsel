@@ -58,8 +58,9 @@ async function getJson(url: string) {
   }
   throw lastError;
 }
-function buildGroupIndex(root: unknown): Map<string, Record<string, unknown>> {
-  const index = new Map<string, Record<string, unknown>>();
+function buildGroupIndex(root: unknown) {
+  const byKey = new Map<string, Record<string, unknown>>();
+  const byLiveKey = new Map<string, Record<string, unknown>>();
   const queue: unknown[] = [root];
   const visited = new Set<object>();
   while (queue.length) {
@@ -73,17 +74,24 @@ function buildGroupIndex(root: unknown): Map<string, Record<string, unknown>> {
         if (!value || typeof value !== "object") continue;
         const group = value as Record<string, unknown>;
         for (const id of [group.key, group.id, group.ID, group.marketId, group.marketID, group.outcomeGroupId, group.outcomeGroupID, group.code, group.value]) {
-          if (id !== undefined && id !== null && String(id).trim()) index.set(String(id), group);
+          if (id !== undefined && id !== null && String(id).trim()) byKey.set(String(id), group);
+        }
+        if (group.liveKey !== undefined && group.liveKey !== null && String(group.liveKey).trim()) {
+          byLiveKey.set(String(group.liveKey), group);
         }
       }
     }
     queue.push(...Object.values(row).filter(value => value && typeof value === "object"));
   }
-  return index;
+  return { byKey, byLiveKey };
 }
-function resolveGroup(market: Record<string, unknown>, groups: Map<string, Record<string, unknown>>) {
+function resolveGroup(market: Record<string, unknown>, groups: ReturnType<typeof buildGroupIndex>) {
   for (const id of [market.MTID, market.GROUPID, market.GROUP_ID, market.MKTID, market.OUTCOME_GROUP_ID, market.OUTCOMEGROUPID]) {
-    if (id !== undefined && id !== null && groups.has(String(id))) return groups.get(String(id))!;
+    if (id !== undefined && id !== null && groups.byKey.has(String(id))) return groups.byKey.get(String(id))!;
+  }
+  const liveKey = market.MST;
+  if (liveKey !== undefined && liveKey !== null && groups.byLiveKey.has(String(liveKey))) {
+    return groups.byLiveKey.get(String(liveKey))!;
   }
   return null;
 }
