@@ -14,7 +14,7 @@ export interface NesineFixtureReference {
 
 export function buildNesineFixtureUrl(eventCode: string | number): string {
   const code = String(eventCode).trim();
-  if (!/^\\d{5,12}$/.test(code)) {
+  if (!/^\d{5,12}$/.test(code)) {
     throw new Error("Nesine event code must contain 5 to 12 digits");
   }
   return `https://www.nesine.com/iddaa/futbol?code=${code}`;
