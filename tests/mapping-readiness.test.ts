@@ -59,6 +59,49 @@ describe("market mapping readiness audit", () => {
     });
   });
 
+  it("counts verified reusable player and team threshold templates as ready", () => {
+    const nesineEvidence = {
+      bookmaker: "nesine" as const,
+      sourceUrl: "https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf",
+      checkedAt: "2026-12-08T00:00:00Z",
+    };
+    const playerMarket: CanonicalMarket = {
+      id: "player-shots", family: "player_stats", labelTr: "Oyuncu Şut Çeker",
+      verification: "verified", evidence: [nesineEvidence],
+      selectionModel: "player_threshold", thresholdPolicy: "integer_at_least",
+      selections: [],
+      selectionTemplates: [{
+        id: "player", labelTr: "Kaynakta belirtilen oyuncu",
+        verification: "verified", evidence: [nesineEvidence],
+      }],
+    };
+    const teamMarket: CanonicalMarket = {
+      id: "team-shots", family: "team_stats", labelTr: "Takım Şut",
+      verification: "verified", evidence: [nesineEvidence],
+      selectionModel: "team_threshold", thresholdPolicy: "integer_at_least",
+      selections: [],
+      selectionTemplates: [{
+        id: "at-least", labelTr: "En az belirtilen eşik",
+        verification: "verified", evidence: [nesineEvidence],
+      }],
+    };
+    const rows: SourceMarketLabel[] = [
+      {
+        bookmaker: "nesine", rawMarketName: "Oyuncu Şut Çeker",
+        rawSelectionName: "{{player}} {{threshold}}+", marketId: "player-shots",
+        selectionId: "player", verification: "verified", evidence: [nesineEvidence],
+      },
+      {
+        bookmaker: "nesine", rawMarketName: "Takım Şut",
+        rawSelectionName: "{{team}} {{threshold}}+", marketId: "team-shots",
+        selectionId: "at-least", verification: "verified", evidence: [nesineEvidence],
+      },
+    ];
+    const readiness = buildMarketMappingReadiness([playerMarket, teamMarket], rows, ["nesine"]);
+    expect(readiness.map(item => item.status)).toEqual(["ready", "ready"]);
+    expect(readiness.every(item => item.catalogVerified)).toBe(true);
+  });
+
   it("ignores malformed rows and returns an empty summary for empty input", () => {
     expect(summarizeMarketMappingReadiness([])).toEqual([]);
     expect(summarizeMarketMappingReadiness([null] as never)).toEqual([]);
