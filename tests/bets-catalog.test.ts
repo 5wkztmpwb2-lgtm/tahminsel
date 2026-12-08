@@ -149,9 +149,14 @@ describe("canonical betting vocabulary",()=>{
   for(const id of ["extra-time-corners-over-under","extra-time-most-corners-team"]){
    const extra=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(extra.timeScope).toBe("extra_time_only");
-   expect(extra.verification).toBe("unverified");
-   expect(extra.selections).toEqual([]);
-   expect(extra.evidence?.some(e=>e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf#page=14") && (e.notes ?? "").includes("eşitse beraberlik"))).toBe(true);
+   expect(extra.verification).toBe("verified");
+   expect(extra.evidence?.some(e=>e.bookmaker==="nesine")).toBe(true);
+   if(id==="extra-time-corners-over-under"){
+    expect(extra.selections).toEqual([]);
+    expect(extra.selectionTemplates?.map(selection=>selection.id)).toEqual(["under","over"]);
+   }else{
+    expect(extra.selections.map(selection=>selection.id)).toEqual(["1","X","2"]);
+   }
   }
  });
  it("keeps handicap markets tied to official dynamic line and period rules",()=>{
@@ -168,8 +173,8 @@ describe("canonical betting vocabulary",()=>{
    expect(market.evidence?.some(e=>(e.notes ?? "").includes("korner handikapı ilk yarı, ikinci yarı"))).toBe(true);
   }
  });
- it("keeps unverified period cards, penalties and extra-time corners hidden until their runtime contracts are supported",()=>{
-  for(const id of ["second-half-total-cards-over-under","first-half-most-cards-team","second-half-most-cards-team","first-half-penalties-over-under","second-half-penalties-over-under","total-penalties-over-under",]){
+ it("keeps period-specific most-cards-team outcomes hidden until their source selections are supported",()=>{
+  for(const id of ["first-half-most-cards-team","second-half-most-cards-team"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
@@ -583,8 +588,9 @@ describe("canonical betting vocabulary",()=>{
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market).toBeDefined();
    expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.includes(urlPart))).toBe(true);
-   expect(market.verification).toBe(["second-half-goals-over-under","extra-time-goals-over-under"].includes(id)?"verified":"unverified");
+   expect(market.verification).toBe(["second-half-goals-over-under","extra-time-goals-over-under","total-penalties-over-under"].includes(id)?"verified":"unverified");
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(["second-half-goals-over-under","extra-time-goals-over-under"].includes(id));
+   if(id==="total-penalties-over-under")expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
   }
  });
 
@@ -719,9 +725,10 @@ describe("canonical betting vocabulary",()=>{
    expect(market?.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.startsWith("https://www.iddaa.com/yardim/futbol"))).toBe(true);
   }
   const varCount=INITIAL_MARKET_CATALOG.find(x=>x.id==="referee-var-review-count-over-under")!;
-  expect(varCount.verification).toBe("unverified");
+  expect(varCount.verification).toBe("verified");
   expect(varCount.timeScope).toBeUndefined();
-  expect(varCount.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.endsWith("iddaa-oyun-kurallari.pdf"))).toBe(true);
+  expect(varCount.evidence?.some(e=>e.bookmaker==="nesine" && e.sourceUrl.endsWith("Iddaa_Oyun_Kurallari.pdf"))).toBe(true);
+  expect(hasVerifiedCatalogEvidence(varCount,"nesine")).toBe(true);
   for(const id of ["first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-offsides-over-under","first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed","fouls-won","first-half-fouls-won","second-half-fouls-won","first-half-team-possession","second-half-team-possession"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
    expect(market?.verification).toBe("unverified");
@@ -772,8 +779,8 @@ describe("canonical betting vocabulary",()=>{
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("regulation_90_plus_stoppage");
   }
  });
- it("requires an explicit settlement clock for every verified market except kickoff",()=>{
-  const missing=INITIAL_MARKET_CATALOG.filter(m=>m.verification==="verified" && m.timeScope===undefined).map(m=>m.id);
+ it("requires an explicit settlement clock except for kickoff and bulletin-period VAR markets",()=>{
+  const missing=INITIAL_MARKET_CATALOG.filter(m=>m.verification==="verified" && m.timeScope===undefined && !["kickoff-team","referee-var-review-count-over-under"].includes(m.id)).map(m=>m.id);
   expect(missing).toEqual([]);
   const halfMarkets=INITIAL_MARKET_CATALOG.filter(m=>m.id.startsWith("first-half-") || m.id.startsWith("second-half-"));
   expect(halfMarkets.every(m=>m.timeScope!==undefined)).toBe(true);
