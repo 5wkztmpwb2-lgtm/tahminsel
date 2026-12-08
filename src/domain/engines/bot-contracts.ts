@@ -53,6 +53,10 @@ export interface MeaningVerifiedSelection {
   line?: number;
   /** Exact numeric threshold for threshold-based markets; not a goal line. */
   threshold?: number;
+  /** Dynamic player identity from an exact official source selection. */
+  participantName?: string;
+  /** Dynamic team identity from an exact official source selection. */
+  teamName?: string;
   marketLabelTr: string;
   selectionLabelTr: string;
   semanticVersion: string;
