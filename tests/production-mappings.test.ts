@@ -775,6 +775,12 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "Fenerbahçe'ninTopu Direkten Döner"))
       .toMatchObject({ status: "matched", marketId: "team-woodwork-count-threshold", selectionId: "at-least",
         threshold: 1, teamName: "Fenerbahçe" });
+    expect(getProductionMarketMappingReadiness(["nesine"]).filter(row =>
+      ["woodwork-count-threshold", "team-woodwork-count-threshold"].includes(row.marketId)))
+      .toMatchObject([
+        { status: "ready", missingSelectionIds: [] },
+        { status: "ready", missingSelectionIds: [] },
+      ]);
   });
 
   it("maps bench red and yellow card special markets", () => {
