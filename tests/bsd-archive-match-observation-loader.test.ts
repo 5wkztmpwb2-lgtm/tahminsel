@@ -184,7 +184,7 @@ describe("attachBsdArchiveObservations", () => {
     expect(queried).toBe(false);
   });
 
-  it("filters player markets before archive loading while preserving archive observations for the goals preview", async () => {
+  it("routes verified player markets into the player bot and preserves archive observations for the goals preview", async () => {
     const selections = [
       { marketId: "both-teams-to-score", selectionId: "yes", marketLabelTr: "Karşılıklı Gol", selectionLabelTr: "Var", semanticVersion: "1", period: "full_time" as const },
       { marketId: "player-to-score", selectionId: "player", marketLabelTr: "Oyuncu Gol Atar", selectionLabelTr: "Kaynakta belirtilen oyuncu", semanticVersion: "1", period: "match" as const },
@@ -216,7 +216,8 @@ describe("attachBsdArchiveObservations", () => {
     expect(queryCount).toBe(1);
     expect(result.classification.accepted.goals_and_result).toHaveLength(1);
     expect(result.classification.accepted.player_performance).toHaveLength(1);
-    expect(result.archive.input.selections).toEqual([selections[0]]);
+    expect(result.decision.warnings).toContain("player-performance:no_usable_forecasts");
+    expect(result.archive.input.selections).toEqual(selections);
     expect(result.archive.input.observations.length).toBeGreaterThan(0);
     expect(result.archive.input.observations.every(row => row.authority === "secondary")).toBe(true);
     expect(result.goalsPreview).toHaveLength(1);

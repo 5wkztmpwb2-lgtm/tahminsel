@@ -12,10 +12,11 @@ import { classifyMeaningVerifiedMarkets } from "../bets/expert-market-routing.js
 import { previewBsdArchiveGoals } from "./bsd-archive-goals-preview.js";
 
 /**
- * Read-only BSD-backed entry point for the existing expert pipeline.
- * BSD observations are attached with their original secondary authority;
- * specialist production gates therefore continue to reject them as official
- * evidence until a separately approved source-authority policy exists.
+ * Read-only BSD-backed entry point for all three specialist bots.
+ * Player markets are routed only when their runtime-issued meaning is verified;
+ * the archive loader attaches history only for the explicitly selected player IDs.
+ * BSD observations retain secondary authority and cannot be promoted to official
+ * lineup or settlement evidence by this pipeline.
  */
 export async function runBsdBackedExpertPredictionPipeline(params: {
   executor: Pick<BsdPostgresExecutor, "query">;
@@ -24,12 +25,10 @@ export async function runBsdBackedExpertPredictionPipeline(params: {
   archiveOptions?: BsdArchiveMatchLoadOptions;
 }) {
   const classification = classifyMeaningVerifiedMarkets(params.input.selections);
-  // Player markets are intentionally outside the active product scope.
-  // Filter before archive loading so the read-only loader does not fetch
-  // player-specific history for selections that production will not price.
   const botSelections = [
     ...classification.accepted.goals_and_result,
     ...classification.accepted.match_statistics,
+    ...classification.accepted.player_performance,
   ];
   const routedInput = { ...params.input, selections: botSelections };
   const archive = await attachBsdArchiveObservations(
