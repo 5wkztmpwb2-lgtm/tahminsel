@@ -9,7 +9,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(479);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(481);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -759,6 +759,14 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ status: "unknown" });
     expect(getProductionMarketMappingReadiness(["nesine"]).find(row => row.marketId === "match-combo"))
       .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
+  });
+
+  it("maps bench red and yellow card special markets", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "Yedek Kulübesine Kırmızı Kart Çıkar"))
+      .toMatchObject({ status: "matched", marketId: "bench-red-card-occurs", selectionId: "yes" });
+    expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "Yedek Kulübesine Sarı Kart Çıkar"))
+      .toMatchObject({ status: "matched", marketId: "bench-yellow-card-occurs", selectionId: "yes" });
   });
 
   it("maps all published higher European half-point card-points lines", () => {
