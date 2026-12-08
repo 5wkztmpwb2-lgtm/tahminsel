@@ -59,9 +59,10 @@ function matchDynamicSelectionTemplate(template:string,actual:string,marketId?:s
    const parseMinute=(value:string):number|null=>{
     const parts=/^(\d{2}):(\d{2})$/.exec(value);
     if(!parts)return null;
-    const hours=Number(parts[1]),minutes=Number(parts[2]);
-    const total=hours*60+minutes;
-    return minutes<=59&&total<=90?total:null;
+    const minutes=Number(parts[1]),seconds=Number(parts[2]);
+    // Nesine publishes match-clock intervals as MM:SS (for example 05:00 = minute 5).
+    // The canonical settlement window is minute-based, so only exact minute boundaries are accepted.
+    return seconds===0&&minutes<=90?minutes:null;
    };
    const startMinute=parseMinute(startText!);
    const endMinute=parseMinute(endText!);
