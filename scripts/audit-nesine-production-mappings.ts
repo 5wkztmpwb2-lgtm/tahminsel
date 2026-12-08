@@ -87,6 +87,16 @@ const matched = new Map<string, { marketId: string; selectionId: string; rawMark
 const unknown = new Map<string, { rawMarketName: string; rawSelectionName: string; line?: number; reason?: string }>();
 const conflicted = new Map<string, { rawMarketName: string; rawSelectionName: string; line?: number; reason?: string }>();
 const blockedRawSelectionDiagnostics: Array<Record<string, unknown>> = [];
+const observedSourceMarketVariants = new Map<string, {
+  rawMarketName: string;
+  providerMarketId: string;
+  providerMarketTypeId: string;
+  providerMarketNo: string;
+  providerMarketRecordId: string;
+  line: string;
+  eventIds: Set<string>;
+  selections: Set<string>;
+}>();
 let fixtureCount = 0;
 let sourceSelectionRows = 0;
 
@@ -107,6 +117,28 @@ for (const eventValue of events) {
     if (!rawMarketName) continue;
 
     const lineValue = market.SOV;
+    const sourceVariantKey = [
+      rawMarketName,
+      String(market.MTID ?? ""),
+      String(market.MT ?? ""),
+      String(lineValue ?? ""),
+    ].join("::");
+    let sourceVariant = observedSourceMarketVariants.get(sourceVariantKey);
+    if (!sourceVariant) {
+      sourceVariant = {
+        rawMarketName,
+        providerMarketId: String(market.MTID ?? ""),
+        providerMarketTypeId: String(market.MT ?? ""),
+        providerMarketNo: String(market.NO ?? ""),
+        providerMarketRecordId: String(market.ID ?? ""),
+        line: String(lineValue ?? ""),
+        eventIds: new Set<string>(),
+        selections: new Set<string>(),
+      };
+      observedSourceMarketVariants.set(sourceVariantKey, sourceVariant);
+    }
+    sourceVariant.eventIds.add(String(event.ID ?? event.EID ?? fixtureCount));
+
     const parsedLine = lineValue === undefined || lineValue === null || lineValue === ""
       ? null
       : Number(String(lineValue).replace(",", "."));
@@ -144,6 +176,7 @@ for (const eventValue of events) {
       const selection = selectionValue as Record<string, unknown>;
       const rawSelectionName = clean(selection.ON ?? maskMap.get(String(selection.N))?.title ?? selection.N);
       if (!rawSelectionName) continue;
+      sourceVariant.selections.add(rawSelectionName);
       if (["İki Yarı da 1,5 Alt", "İki Yarı da 1,5 Üst", "Kart Puanı Alt/Üst"].includes(rawMarketName) && blockedRawSelectionDiagnostics.length < 120) {
         blockedRawSelectionDiagnostics.push({
           rawMarketName,
@@ -267,14 +300,34 @@ const readinessSummary = readiness.reduce((summary, row) => {
   return summary;
 }, {} as Record<string, number>);
 const catalogById = new Map(INITIAL_MARKET_CATALOG.map(market => [market.id, market]));
+const blockedCanonicalMarketIds = new Set(blockedMarketSummary.map(row => row.marketId));
 const nonReadyMarkets = readiness.filter(row => row.status !== "ready").map(row => ({
   marketId: row.marketId,
   label: catalogById.get(row.marketId)?.labelTr ?? row.marketId,
   status: row.status,
+  sourceCoverage: matchedMarketIds.includes(row.marketId)
+    ? "observed_and_mapped"
+    : blockedCanonicalMarketIds.has(row.marketId)
+      ? "observed_but_quarantined"
+      : row.status === "catalog_unverified"
+        ? "catalog_evidence_unverified"
+        : "not_observed_in_current_bulletin",
   missingSelectionIds: row.missingSelectionIds,
   mappedSelectionIds: row.mappedSelectionIds,
   conflictCount: row.conflictCount,
 }));
+const observedSourceMarkets = [...observedSourceMarketVariants.values()]
+  .map(row => ({
+    rawMarketName: row.rawMarketName,
+    providerMarketId: row.providerMarketId,
+    providerMarketTypeId: row.providerMarketTypeId,
+    providerMarketNo: row.providerMarketNo,
+    providerMarketRecordId: row.providerMarketRecordId,
+    line: row.line,
+    fixtureCount: row.eventIds.size,
+    selections: [...row.selections].sort((a, b) => a.localeCompare(b, "tr")),
+  }))
+  .sort((a, b) => a.rawMarketName.localeCompare(b.rawMarketName, "tr") || a.line.localeCompare(b.line));
 const unknownReasonCounts = unexpectedUnknownSelections.reduce((counts, row) => {
   const reason = row.reason ?? "unspecified";
   counts[reason] = (counts[reason] ?? 0) + 1;
@@ -320,6 +373,13 @@ const report = {
   fixtureCount,
   sourceSelectionRows,
   sourceGroupSelectionRows,
+  sourceMarketCoverage: {
+    uniqueRawMarketVariants: observedSourceMarkets.length,
+    uniqueRawMarketNames: new Set(observedSourceMarkets.map(row => row.rawMarketName)).size,
+    uniqueProviderMarketIds: new Set(observedSourceMarkets.map(row => row.providerMarketId)).size,
+    uniqueProviderMarketTypeIds: new Set(observedSourceMarkets.map(row => row.providerMarketTypeId)).size,
+    observedSourceMarkets,
+  },
   uniqueMappedSourceSelections: matched.size,
   uniqueUnmappedSourceSelections: unexpectedUnknownSelections.length,
   uniqueBlockedSourceSelections: blockedSourceSelections.length,
