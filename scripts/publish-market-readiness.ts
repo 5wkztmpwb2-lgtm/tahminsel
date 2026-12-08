@@ -8,12 +8,26 @@ const rows = buildMarketMappingReadiness(
   PRODUCTION_SOURCE_MARKET_MAPPINGS,
   ["nesine"],
 );
+const summary = summarizeMarketMappingReadiness(rows);
+const productionReady = summary.length === 1 && summary.every((item) => item.productionReady);
 const report = {
-  status: "success",
+  // "audit_complete" means the report was generated; it does not imply production readiness.
+  status: "audit_complete",
+  productionStatus: productionReady ? "production_ready" : "blocked",
   source: "canonical catalog + production source mappings",
+  bookmaker: "nesine",
   updatedAt: new Date().toISOString(),
-  summary: summarizeMarketMappingReadiness(rows),
-  totalCatalogMarkets: INITIAL_MARKET_CATALOG.length,
+  summary,
+  totals: {
+    catalogMarkets: INITIAL_MARKET_CATALOG.length,
+    auditedMarketRows: rows.length,
+    ready: rows.filter((row) => row.status === "ready").length,
+    partial: rows.filter((row) => row.status === "partial").length,
+    missing: rows.filter((row) => row.status === "missing").length,
+    unverified: rows.filter((row) => row.status === "unverified").length,
+    conflicted: rows.filter((row) => row.status === "conflicted").length,
+    catalogUnverified: rows.filter((row) => row.status === "catalog_unverified").length,
+  },
 };
 writeFileSync("market-readiness.json", JSON.stringify(report, null, 2) + "\n");
-console.log(JSON.stringify(report.summary, null, 2));
+console.log(JSON.stringify(report, null, 2));
