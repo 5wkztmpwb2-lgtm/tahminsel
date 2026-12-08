@@ -26,8 +26,10 @@ export type ObservationPeriod =
 
 export function meaningSelectionIdentityKey(item: {
   marketId: string; selectionId: string; line?: number; threshold?: number;
+  participantName?: string; teamName?: string; scoreline?: string;
 }): string {
-  return `${item.marketId}::${item.selectionId}::${item.line ?? ""}::${item.threshold ?? ""}`;
+  const normalize = (value: string | undefined) => value?.trim().toLocaleLowerCase("tr-TR").replace(/\\s+/g, " ") ?? "";
+  return [item.marketId, item.selectionId, item.line ?? "", item.threshold ?? "", normalize(item.participantName), normalize(item.teamName), normalize(item.scoreline)].join("::");
 }
 
 export interface ExpertMatchIdentity {
@@ -57,10 +59,27 @@ export interface MeaningVerifiedSelection {
   participantName?: string;
   /** Dynamic team identity from an exact official source selection. */
   teamName?: string;
+  /** Exact score outcome from a verified dynamic score template. */
+  scoreline?: string;
   marketLabelTr: string;
   selectionLabelTr: string;
   semanticVersion: string;
   period: ObservationPeriod;
+}
+
+export type MeaningSelectionIdentityFields = Pick<MeaningVerifiedSelection, "marketId" | "selectionId" | "line" | "threshold" | "participantName" | "teamName" | "scoreline">;
+
+/** Copies the complete canonical identity into a specialist forecast. */
+export function meaningSelectionIdentityFields(item: MeaningSelectionIdentityFields): MeaningSelectionIdentityFields {
+  return {
+    marketId: item.marketId,
+    selectionId: item.selectionId,
+    ...(item.line !== undefined ? { line: item.line } : {}),
+    ...(item.threshold !== undefined ? { threshold: item.threshold } : {}),
+    ...(item.participantName ? { participantName: item.participantName } : {}),
+    ...(item.teamName ? { teamName: item.teamName } : {}),
+    ...(item.scoreline ? { scoreline: item.scoreline } : {}),
+  };
 }
 
 export interface ExpertDataObservation {
@@ -104,6 +123,9 @@ export interface ExpertForecast {
   line?: number;
   /** Must exactly match the threshold carried by the meaning-verified input selection. */
   threshold?: number;
+  participantName?: string;
+  teamName?: string;
+  scoreline?: string;
   status: ForecastStatus;
   /**
    * "priced" means a probability forecast has been produced with verified
@@ -177,6 +199,9 @@ export function validateExpertBotOutput(
         !selection.semanticVersion.trim() || !validPeriods.has(selection.period) ||
         (selection.line !== undefined && (!Number.isFinite(selection.line) || selection.line <= 0)) ||
         (selection.threshold !== undefined && (!Number.isSafeInteger(selection.threshold) || selection.threshold < 0)) ||
+        (selection.participantName !== undefined && !selection.participantName.trim()) ||
+        (selection.teamName !== undefined && !selection.teamName.trim()) ||
+        (selection.scoreline !== undefined && !/^(?:\\d{1,2}:\\d{1,2}|diğer)$/i.test(selection.scoreline)) ||
         (selection.line !== undefined && selection.threshold !== undefined)) {
       errors.push("invalid_meaning_verified_selection");
     }
@@ -298,6 +323,9 @@ export function validateExpertBotOutput(
     const key = selectionKey(forecast);
     if ((forecast.line !== undefined && (!Number.isFinite(forecast.line) || forecast.line <= 0)) ||
         (forecast.threshold !== undefined && (!Number.isSafeInteger(forecast.threshold) || forecast.threshold < 0)) ||
+        (forecast.participantName !== undefined && !forecast.participantName.trim()) ||
+        (forecast.teamName !== undefined && !forecast.teamName.trim()) ||
+        (forecast.scoreline !== undefined && !/^(?:\\d{1,2}:\\d{1,2}|diğer)$/i.test(forecast.scoreline)) ||
         (forecast.line !== undefined && forecast.threshold !== undefined)) {
       errors.push("invalid_forecast_line_or_threshold");
     }
