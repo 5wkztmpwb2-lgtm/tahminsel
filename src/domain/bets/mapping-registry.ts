@@ -8,9 +8,49 @@ function key(bookmaker:string,market:string,selection:string):string {
  return [bookmaker,market,selection].map(x=>x.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g," ")).join("::");
 }
 
+function escapeRegExp(value:string):string {
+ return value.replace(/[.*+?^${}()|[\]\\]/g,"\\function key(bookmaker:string,market:string,selection:string):string {
+ return [bookmaker,market,selection].map(x=>x.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g," ")).join("::");
+}
+
 /** Exact source-label resolver. No fuzzy matching or cross-bookmaker alias leakage. */
 export class BettingMappingRegistry {
+ private readonly exactIndex = new Map<string, SourceMarketLabel[]>();");
+}
+
+function matchDynamicSelectionTemplate(template:string,actual:string):{threshold?:number}|null {
+ const tokenPattern=/\{\{(player|team|threshold)\}\}/g;
+ const tokens=[...template.matchAll(tokenPattern)];
+ if(tokens.length===0)return null;
+ let pattern="^";
+ let cursor=0;
+ for(const token of tokens){
+  const index=token.index??0;
+  pattern+=escapeRegExp(template.slice(cursor,index));
+  pattern+=token[1]==="threshold" ? "(\\d+)" : "(.+?)";
+  cursor=index+token[0].length;
+ }
+ pattern+=escapeRegExp(template.slice(cursor))+"$";
+ const match=actual.trim().match(new RegExp(pattern,"i"));
+ if(!match)return null;
+ let group=1;
+ let threshold:number|undefined;
+ for(const token of tokens){
+  const captured=match[group++]!;
+  if(token[1]==="threshold"){
+   threshold=Number(captured);
+   if(!Number.isSafeInteger(threshold)||threshold<0)return null;
+  } else if(token[1]==="player" && ["-","—","–","yok","gol olmaz","hiçbiri"].includes(captured.trim().toLocaleLowerCase("tr-TR"))){
+   return null;
+  }
+ }
+ return threshold===undefined?{}:{threshold};
+}
+
+/** Exact source-label resolver with explicit, verified dynamic player/team threshold templates. */
+export class BettingMappingRegistry {
  private readonly exactIndex = new Map<string, SourceMarketLabel[]>();
+ private readonly marketIndex = new Map<string, SourceMarketLabel[]>();
  constructor(private readonly mappings:readonly SourceMarketLabel[],private readonly catalog:readonly CanonicalMarket[]) {
   if(Array.isArray(mappings)) for(const mapping of mappings) {
    if(!mapping || typeof mapping!=="object" || !validText(mapping.bookmaker) || !validText(mapping.rawMarketName) || !validText(mapping.rawSelectionName)) continue;
@@ -18,6 +58,10 @@ export class BettingMappingRegistry {
    const existing=this.exactIndex.get(mappingKey);
    if(existing) existing.push(mapping);
    else this.exactIndex.set(mappingKey,[mapping]);
+   const marketKey=key(mapping.bookmaker,mapping.rawMarketName,"");
+   const marketRows=this.marketIndex.get(marketKey);
+   if(marketRows) marketRows.push(mapping);
+   else this.marketIndex.set(marketKey,[mapping]);
   }
  }
  resolve(bookmaker:SourceMarketLabel["bookmaker"],rawMarketName:string,rawSelectionName:string,line?:number,threshold?:number,halfLines?:{firstHalf:number;secondHalf:number}):MarketMappingResult {
@@ -25,15 +69,28 @@ export class BettingMappingRegistry {
       !Array.isArray(this.mappings) || !Array.isArray(this.catalog)) {
    return {status:"unknown",reason:"Source identity or registry data is malformed"};
   }
-  const candidates=this.exactIndex.get(key(bookmaker,rawMarketName,rawSelectionName)) ?? [];
-  if(candidates.length===0)return {status:"unknown",reason:"No exact source-specific mapping exists"};
+  const exactCandidates=this.exactIndex.get(key(bookmaker,rawMarketName,rawSelectionName)) ?? [];
+  let candidates=exactCandidates;
+  let templateThreshold:number|undefined;
+  if(candidates.length===0){
+   const templates=this.marketIndex.get(key(bookmaker,rawMarketName,"")) ?? [];
+   const matches=templates
+    .map(mapping=>({mapping,capture:matchDynamicSelectionTemplate(mapping.rawSelectionName,rawSelectionName)}))
+    .filter((entry):entry is {mapping:SourceMarketLabel;capture:{threshold?:number}}=>entry.capture!==null);
+   if(matches.length===0)return {status:"unknown",reason:"No exact or verified dynamic source-specific mapping exists"};
+   if(matches.length>1)return {status:"conflicted",reason:"Multiple dynamic source templates match the same operator selection"};
+   candidates=[matches[0]!.mapping];
+   templateThreshold=matches[0]!.capture.threshold;
+  }
   if(findConflictingRawLabels(candidates).length>0)return {status:"conflicted",reason:"The same raw operator label points to conflicting canonical destinations"};
+  if(threshold!==undefined && templateThreshold!==undefined && threshold!==templateThreshold)return {status:"unknown",reason:"Parsed source threshold conflicts with the supplied threshold"};
+  const resolvedThreshold=threshold??templateThreshold;
   const exactLine=line===undefined?[]:candidates.filter(m=>m.line===line);
   const generic=candidates.filter(m=>m.line===undefined);
   const lineMatching=exactLine.length>0?exactLine:generic;
-  const exactThreshold=threshold===undefined?lineMatching:lineMatching.filter(m=>m.threshold===threshold);
-  const genericThreshold=threshold===undefined?[]:lineMatching.filter(m=>m.threshold===undefined);
-  const matching=threshold===undefined?lineMatching:(exactThreshold.length>0?exactThreshold:genericThreshold);
+  const exactThreshold=resolvedThreshold===undefined?lineMatching:lineMatching.filter(m=>m.threshold===resolvedThreshold);
+  const genericThreshold=resolvedThreshold===undefined?[]:lineMatching.filter(m=>m.threshold===undefined);
+  const matching=resolvedThreshold===undefined?lineMatching:(exactThreshold.length>0?exactThreshold:genericThreshold);
   if(matching.length===0)return {status:"unknown",reason:"No mapping exists for this exact line"};
   if(matching.length>1)return {status:"conflicted",reason:"Duplicate source label mappings are ambiguous, even when their destinations match"};
   const mapping=matching[0]!;
@@ -63,31 +120,32 @@ export class BettingMappingRegistry {
   if(line!==undefined && market.linePolicy==="european_handicap" && !isEuropeanHandicapLine(line))return {status:"unknown",reason:"Handicap must be an integer or European half-point line"};
   if(line!==undefined && market.linePolicy==="integer" && (!Number.isInteger(line) || line<1))return {status:"unknown",reason:"Market ordinal must be a positive integer"};
   if(line!==undefined && market.linePolicy===undefined && market.selectionModel!=="both_halves_over_under")return {status:"unknown",reason:"This market does not accept a dynamic line"};
-  if(market.selectionModel==="player_selection" && threshold!==undefined)return {status:"unknown",reason:"Player-name selections do not accept numeric thresholds"};
-  if(market.selectionModel==="over_under_line" && threshold!==undefined)return {status:"unknown",reason:"Over/under line markets do not accept a separate numeric threshold"};
+  if(market.selectionModel==="player_selection" && resolvedThreshold!==undefined)return {status:"unknown",reason:"Player-name selections do not accept numeric thresholds"};
+  if(market.selectionModel==="over_under_line" && resolvedThreshold!==undefined)return {status:"unknown",reason:"Over/under line markets do not accept a separate numeric threshold"};
   if(market.selectionModel==="handicap_result"){
-   if(threshold!==undefined || line===undefined || (mapping.selectionId==="X" && !Number.isInteger(line)))return {status:"unknown",reason:"Handicap draw is available only on integer handicap lines"};
+   if(resolvedThreshold!==undefined || line===undefined || (mapping.selectionId==="X" && !Number.isInteger(line)))return {status:"unknown",reason:"Handicap draw is available only on integer handicap lines"};
   } else if(market.selectionModel!==undefined && market.selectionModel!=="player_selection" && market.selectionModel!=="over_under_line" && market.selectionModel!=="both_halves_over_under"){
    const validThreshold=market.thresholdPolicy==="integer_at_least"
-    ? Number.isInteger(threshold) && threshold! >= 0
+    ? Number.isInteger(resolvedThreshold) && resolvedThreshold! >= 0
     : market.thresholdPolicy==="percentage_point"
-     ? Number.isInteger(threshold) && threshold! >= 0 && threshold! <= 100
+     ? Number.isInteger(resolvedThreshold) && resolvedThreshold! >= 0 && resolvedThreshold! <= 100
      : false;
    if(!validThreshold)return {status:"unknown",reason:"Dynamic numeric threshold is required and must match the market threshold policy"};
   }
-  if(market.selectionModel===undefined && threshold!==undefined)return {status:"unknown",reason:"This market does not accept a dynamic numeric threshold"};
+  if(market.selectionModel===undefined && resolvedThreshold!==undefined)return {status:"unknown",reason:"This market does not accept a dynamic numeric threshold"};
   if(mapping.line!==undefined && mapping.line!==line)return {status:"unknown",reason:"Source mapping line does not match the requested line"};
   const resolvedMapping:SourceMarketLabel={
    ...mapping,
+   rawSelectionName,
    ...(line!==undefined && market.selectionModel!=="both_halves_over_under"?{line}:{}),
-   ...(threshold!==undefined?{threshold}:{}),
+   ...(resolvedThreshold!==undefined?{threshold:resolvedThreshold}:{}),
    ...(market.selectionModel==="both_halves_over_under" && resolvedHalfLines
     ? {firstHalfLine:resolvedHalfLines.firstHalf,secondHalfLine:resolvedHalfLines.secondHalf}
     : halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{})
   };
   const gate=validateProductionMapping(resolvedMapping,this.catalog);
   if(!gate.ready)return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:gate.reason ?? "Mapping gate rejected row"};
-  return {status:"matched",marketId:mapping.marketId,selectionId:mapping.selectionId,...(line!==undefined?{line}:{}),...(threshold!==undefined?{threshold}:{}),...(market.selectionModel==="both_halves_over_under" && resolvedHalfLines
+  return {status:"matched",marketId:mapping.marketId,selectionId:mapping.selectionId,...(line!==undefined?{line}:{}),...(resolvedThreshold!==undefined?{threshold:resolvedThreshold}:{}),...(market.selectionModel==="both_halves_over_under" && resolvedHalfLines
     ? {firstHalfLine:resolvedHalfLines.firstHalf,secondHalfLine:resolvedHalfLines.secondHalf}
     : halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{})};
  }
