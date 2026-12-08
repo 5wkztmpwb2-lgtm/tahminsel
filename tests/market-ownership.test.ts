@@ -30,7 +30,7 @@ describe("Nesine specialist market ownership", () => {
 
   it("has an explicit observation metric contract for every statistics market", () => {
     for (const marketId of MATCH_STATISTICS_MARKET_IDS) {
-      expect(Boolean(CARD_MARKET_RULES[marketId] || STAT_METRIC_BY_MARKET[marketId]), marketId).toBe(true);
+      expect(Object.prototype.hasOwnProperty.call(CARD_MARKET_RULES, marketId) || Boolean(STAT_METRIC_BY_MARKET[marketId]), marketId).toBe(true);
     }
   });
 
