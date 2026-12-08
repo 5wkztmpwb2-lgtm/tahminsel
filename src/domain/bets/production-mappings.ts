@@ -459,6 +459,7 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-card-points-over-under", "under", 6.5, nesineOfficialCardPointsEvidence),
   nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-card-points-over-under", "over", 6.5, nesineOfficialCardPointsEvidence),
 
+  // Dynamic team labels strip Turkish possessive suffixes before team identity matching.
   nesineMapping("Karşılaşma Özel Bahisleri", "Top Direkten Döner", "woodwork-count-threshold", "at-least", undefined, nesineOfficialSpecialMarketEvidence, 1),
   nesineMapping("Karşılaşma Özel Bahisleri", "Top En Az {{threshold}} Kez Direkten Döner", "woodwork-count-threshold", "at-least", undefined, nesineOfficialSpecialMarketEvidence),
   nesineMapping("Karşılaşma Özel Bahisleri", "{{team}}Topu Direkten Döner", "team-woodwork-count-threshold", "at-least", undefined, nesineOfficialSpecialMarketEvidence, 1),
