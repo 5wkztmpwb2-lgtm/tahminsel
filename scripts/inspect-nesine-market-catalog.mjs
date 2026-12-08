@@ -76,7 +76,7 @@ try {
           if (found.length) targetHits[id] = found;
         }
         const dictionaries = {};
-        for (const marker of ["MobileBulten:", "MobileOtherOutcomeMasks:", "MarketMappinigTable:", "LiveDisplayGroupMap:"]) {
+        for (const marker of ["MobileBulten:", "MobileOtherOutcomeMasks:", "MarketMappinigTable:", "LiveDisplayGroupMap:", "CouponConstants:", "BetListConstants=", "BetListConstants:"]) {
           const object = extractObject(source, marker);
           if (object) dictionaries[marker] = object;
         }
