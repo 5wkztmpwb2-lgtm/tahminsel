@@ -20,8 +20,8 @@ function text(value: unknown): string | null {
 }
 function clean(value: unknown): string | null {
   const result = String(value ?? "")
-    .replace(/\s*\(\{\{\s*SOV\s*\}\}\)\s*/gi, "")
-    .replace(/\{\{\s*SOV\s*\}\}/gi, "")
+    .replace(/\s*\(\{\{\s*(?:SOV|AH)\s*\}\}\)\s*/gi, "")
+    .replace(/\{\{\s*(?:SOV|AH)\s*\}\}/gi, "")
     .trim();
   return result || null;
 }
@@ -207,7 +207,7 @@ Deno.serve(async (req: Request) => {
           raw_market_name: clean(market.MN),
           outcome_group_name: groupTitle(group),
           outcome_group_aliases: Array.isArray(group?.aliases) ? group!.aliases : [],
-          category: text(group?.ctitle),
+          category: clean(group?.ctitle),
           period,
           line,
           raw_sov: text(market.SOV),
