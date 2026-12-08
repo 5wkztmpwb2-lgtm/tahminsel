@@ -8,12 +8,15 @@ describe("exact bookmaker mapping registry",()=>{
  it("resolves only exact bookmaker scoped labels",()=>{const r=new BettingMappingRegistry([row],[market]);expect(r.resolve("iddaa"," maç sonucu ","1").status).toBe("matched");expect(r.resolve("bilyoner","Maç Sonucu","1").status).toBe("unknown");});
  it("does not fuzzy-match labels",()=>expect(new BettingMappingRegistry([row],[market]).resolve("iddaa","Maç Sonuç","1").status).toBe("unknown"));
  it("resolves dynamic player-threshold markets without hardcoding player names",()=>{
-  const dynamic=INITIAL_MARKET_CATALOG.find(item=>item.id==="player-shots")!;
-  const nesineEvidence={bookmaker:"nesine" as const,sourceUrl:"https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf",checkedAt:"2026-12-09T17:00:00Z"};
-  const playerRow:SourceMarketLabel={bookmaker:"nesine",rawMarketName:"Oyuncu Şut Çeker",rawSelectionName:"*",marketId:"player-shots",selectionId:"player",verification:"verified",evidence:[nesineEvidence]};
+  const dynamic:CanonicalMarket={
+   id:"dynamic-player-shots",family:"player_stats",labelTr:"Oyuncu Şut Çeker",verification:"verified",
+   timeScope:"regulation_90_plus_stoppage",selectionModel:"player_threshold",thresholdPolicy:"integer_at_least",
+   selections:[],evidence:[ev],selectionTemplates:[{id:"player",labelTr:"Kaynakta belirtilen oyuncu",verification:"verified",evidence:[ev]}]
+  };
+  const playerRow:SourceMarketLabel={bookmaker:"iddaa",rawMarketName:"Oyuncu Şut Çeker",rawSelectionName:"*",marketId:"dynamic-player-shots",selectionId:"player",verification:"verified",evidence:[ev]};
   const registry=new BettingMappingRegistry([playerRow],[dynamic]);
-  expect(registry.resolve("nesine","Oyuncu Şut Çeker","Arda Güler").status).toBe("unknown");
-  expect(registry.resolve("nesine","Oyuncu Şut Çeker","Arda Güler",undefined,1)).toEqual({status:"matched",marketId:"player-shots",selectionId:"player",threshold:1});
+  expect(registry.resolve("iddaa","Oyuncu Şut Çeker","Arda Güler").status).toBe("unknown");
+  expect(registry.resolve("iddaa","Oyuncu Şut Çeker","Arda Güler",undefined,1)).toEqual({status:"matched",marketId:"dynamic-player-shots",selectionId:"player",threshold:1});
  });
  it("keeps unverified rows out of production",()=>expect(new BettingMappingRegistry([{...row,verification:"unverified"}],[market]).resolve("iddaa","Maç Sonucu","1").status).toBe("unknown"));
  it("detects conflicting exact mappings",()=>{const other:SourceMarketLabel={...row,selectionId:"X"};expect(new BettingMappingRegistry([row,other],[market]).resolve("iddaa","Maç Sonucu","1").status).toBe("conflicted");});
