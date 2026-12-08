@@ -275,11 +275,8 @@ describe("market mapping readiness audit", () => {
       expect(iddaa.mappedSelectionIds).toEqual([]);
       expect(iddaa.missingSelectionIds).toHaveLength(id==="last-goal-team"?3:5);
       const nesine=report.find(row=>row.marketId===id&&row.bookmaker==="nesine")!;
-      if(id==="first-goal-team-and-period"){
-        expect(nesine).toMatchObject({status:"missing",catalogVerified:true,requiredSelectionIds:["away-first_half","away-second_half","home-first_half","home-second_half","no_goal"],mappedSelectionIds:[]});
-      }else{
-        expect(nesine).toMatchObject({status:"catalog_unverified",catalogVerified:false,requiredSelectionIds:[],mappedSelectionIds:[]});
-      }
+      const expected= id==="last-goal-team" ? ["away","home","no_goal"] : ["away-first_half","away-second_half","home-first_half","home-second_half","no_goal"];
+      expect(nesine).toMatchObject({status:"missing",catalogVerified:true,requiredSelectionIds:expected,mappedSelectionIds:[],missingSelectionIds:expected});
     }
   });
   it("requires exact Nesine mappings for verified goal-time intervals",()=>{
