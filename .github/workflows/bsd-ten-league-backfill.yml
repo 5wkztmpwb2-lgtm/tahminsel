@@ -2,6 +2,11 @@ name: BSD ten-league historical data pool
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - v2-clean-start
+    paths:
+      - .github/backfill-trigger-2026-12-08.txt
   schedule:
     # 03:05 Türkiye time (00:05 UTC); BSD quota resets at 03:00 Türkiye.
     - cron: "5 0 * * *"
