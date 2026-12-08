@@ -33,7 +33,8 @@ async function getJson(url) {
   throw lastError;
 }
 function indexGroups(root) {
-  const result = new Map();
+  const byKey = new Map();
+  const byLiveKey = new Map();
   const queue = [root];
   const seen = new Set();
   while (queue.length) {
@@ -45,17 +46,24 @@ function indexGroups(root) {
       for (const group of item.outcomeGroups) {
         if (!group || typeof group !== "object") continue;
         for (const id of [group.key, group.id, group.ID, group.marketId, group.marketID, group.outcomeGroupId, group.outcomeGroupID, group.code, group.value]) {
-          if (id !== undefined && id !== null && String(id).trim()) result.set(String(id), group);
+          if (id !== undefined && id !== null && String(id).trim()) byKey.set(String(id), group);
+        }
+        if (group.liveKey !== undefined && group.liveKey !== null && String(group.liveKey).trim()) {
+          byLiveKey.set(String(group.liveKey), group);
         }
       }
     }
     queue.push(...Object.values(item).filter(value => value && typeof value === "object"));
   }
-  return result;
+  return { byKey, byLiveKey };
 }
 function resolveGroup(market, groups) {
   for (const id of [market?.MTID, market?.GROUPID, market?.GROUP_ID, market?.MKTID, market?.OUTCOME_GROUP_ID, market?.OUTCOMEGROUPID]) {
-    if (id !== undefined && id !== null && groups.has(String(id))) return groups.get(String(id));
+    if (id !== undefined && id !== null && groups.byKey.has(String(id))) return groups.byKey.get(String(id));
+  }
+  const liveKey = market?.MST;
+  if (liveKey !== undefined && liveKey !== null && groups.byLiveKey.has(String(liveKey))) {
+    return groups.byLiveKey.get(String(liveKey));
   }
   return null;
 }
