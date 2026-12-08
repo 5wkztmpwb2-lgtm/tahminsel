@@ -109,12 +109,15 @@ const fixtures = footballEvents.map(event => {
       sourceMarketRecordId: text(market?.ID),
       sourceMarketNumber: text(market?.NO),
       name: clean(group?.title ?? group?.name ?? group?.marketName ?? group?.label ?? market?.MN ?? group?.ctitle) || null,
+      rawMarketName: clean(market?.MN) || null,
+      outcomeGroupName: clean(group?.title ?? group?.name ?? group?.marketName ?? group?.label) || null,
       category: text(group?.ctitle),
       period,
       line,
-      rawLine: text(market?.SOV),
-      firstHalfLine: text(market?.SOV2),
-      secondHalfLine: text(market?.SOV3),
+      rawSOV: text(market?.SOV),
+      rawSOV2: text(market?.SOV2),
+      rawSOV3: text(market?.SOV3),
+      rawProviderMarket: market,
       selections
     };
   });
