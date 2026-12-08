@@ -144,7 +144,7 @@ const selections=(pairs:readonly (readonly [string,string])[])=>pairs.map(([id,l
 const verifiedNesineRulebookSelections=(pairs:readonly (readonly [string,string])[])=>selections(pairs).map(selection=>({...selection,verification:"verified" as const,evidence:nesineFootballRulesEvidence}));
 const iddaaBothHalvesOverEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/iki-yari-da-ust-12253",checkedAt:"2026-12-06T00:00:00+03:00",notes:"Resmî iddaa tanımı, belirlenen gol çizgisinin karşılaşmanın iki yarısında da ayrı ayrı değerlendirilmesini tarif eder. Her iki yarı için uygulanacak çizgi/seçenek sözleşmesi canlı bültenden doğrulanmadan tahmin üretilmez."}];
 const iddaaBothHalvesUnderEvidence = [{bookmaker:"iddaa" as const,sourceUrl:"https://www.iddaa.com/yardim/futbol/detay/iki-yari-da-alt-12252",checkedAt:"2026-12-06T00:00:00+03:00",notes:"Resmî iddaa Alt tanımı, belirlenen gol çizgisinin karşılaşmanın iki yarısında da ayrı ayrı değerlendirilmesini tarif eder. Her iki yarı için uygulanacak çizgi/seçenek sözleşmesi canlı bültenden doğrulanmadan tahmin üretilmez."}];
-const nesineBothHalvesFeedPresenceEvidence = [{bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol",checkedAt:"2026-12-07T05:08:34Z",notes:"Resmî Nesine feed kaydı provider market/type 528/729 (İki Yarı da 1,5 Alt) ve 529/730 (İki Yarı da 1,5 Üst) olarak doğrulandı. Feed yalnızca seçim kodu 1 ve 2 veriyor; Evet/Hayır anlamını doğrulayan resmî outcome-group etiketi bulunmadığından bu kanıt market varlığını ve çizgisini doğrular, seçim anlamını doğrulamaz."}];
+const nesineBothHalvesFeedPresenceEvidence = [{bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol",checkedAt:"2026-12-08T01:29:57Z",notes:"Resmî Nesine feed kaydı provider market/type 528/729 (İki Yarı da 1,5 Alt) ve 529/730 (İki Yarı da 1,5 Üst) olarak doğrulandı. Canlı bültendeki çizgi 1,5; resmî OutcomeGroups sözlüğü her iki markette seçim kodu 1/2'nin Evet/Hayır olduğunu doğrular."}];
 
 const nesineGoalMarketRulesEvidence = [{
  bookmaker:"nesine" as const,
@@ -155,8 +155,8 @@ const nesineGoalMarketRulesEvidence = [{
 const nesineBothHalvesOutcomeLabelsEvidence = [{
  bookmaker:"nesine" as const,
  sourceUrl:"https://www.nesine.com/iddaa/futbol",
- checkedAt:"2026-12-07T07:15:00Z",
- notes:"Nesine resmî bülteninde 'İki Yarı da 1,5 Alt' ve 'İki Yarı da 1,5 Üst' marketleri Evet/Hayır seçenekleriyle listelenir. Kullanıcının sağladığı gerçek Nesine bülten ekran görüntüsü bu iki marketin görünür seçim etiketlerini doğrular: Alt marketinde Evet=her iki yarıda ayrı ayrı 1,5 gol altı, Hayır=bu koşulun gerçekleşmemesi; Üst marketinde Evet=her iki yarıda ayrı ayrı 1,5 gol üstü, Hayır=bu koşulun gerçekleşmemesi. Bu kanıt görünür UI etiket eşlemesini doğrular; ham provider seçim kodları 1/2 için outcome-group anlamı doğrulanmadığından provider seçim kodları 1/2 üretim eşlemesinde kapalı kalır."
+ checkedAt:"2026-12-08T01:29:57Z",
+ notes:"Nesine'nin resmî CCAll.min.js OutcomeGroups[1] sözlüğünde market 528 'Her İki Yarıda da {{handicap}} Alt', market 529 'Her İki Yarı da {{handicap}} Üst' olarak tanımlıdır. Her iki markette outcome ID 1=Evet ve 2=Hayır; canlı bültendeki ham etiketler sırasıyla 'İki Yarı da 1,5 Alt' ve 'İki Yarı da 1,5 Üst'tür. Böylece provider kodu ile seçim anlamı birebir doğrulanmıştır."
 }];
 const nesineFirstHalfResultTotalProgramEvidence = [{
  bookmaker:"nesine" as const,
