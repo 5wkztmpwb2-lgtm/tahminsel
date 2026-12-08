@@ -193,6 +193,21 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
       sourceIds: request.cornerEvents.sourceIds, observedValue };
   }
 
+  if (request.marketId === "bench-red-card-occurs" || request.marketId === "bench-yellow-card-occurs") {
+    if (request.cards?.status !== "accepted") {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: request.cards?.reason ?? "official_card_event_reconciliation_missing",
+        ...(request.cards?.status === "conflicted" ? { sourceIds: request.cards.sourceIds } : {}) };
+    }
+    const occurs = request.cards.events.some(event =>
+      !event.isPlayingParticipant && event.occurredDuringMarketPeriod && !event.afterFinalWhistle &&
+      (request.marketId === "bench-red-card-occurs"
+        ? event.type === "direct_red" || event.type === "second_yellow_red"
+        : event.type === "yellow"));
+    return { status: occurs ? "won" : "lost", marketId: request.marketId, selectionId: request.selectionId,
+      reason: "official_bench_card_event_evaluated", sourceIds: request.cards.sourceIds };
+  }
+
   if (request.marketId === "comeback-win" || request.marketId === "any-half-draw" ||
       request.marketId === "both-teams-goals-threshold") {
     if (!score) {
