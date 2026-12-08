@@ -19,16 +19,13 @@ describe("iddaa official bulletin reference mappings",()=>{
   expect(registry.resolve("iddaa","MAÇ SONUCU ve ALTI / ÜSTÜ 2,5","0A",2.5)).toMatchObject({status:"matched",marketId:"match-result-and-total-goals",selectionId:"X-under",line:2.5});
   expect(registry.resolve("iddaa","MAÇ SONUCU ve ALTI / ÜSTÜ 2,5","2Ü",2.5)).toMatchObject({status:"matched",marketId:"match-result-and-total-goals",selectionId:"2-over",line:2.5});
  });
- it("maps all six official iddaa first-half result and BTTS options",()=>{
-  const outcomes:readonly (readonly [string,string])[]=[["1 ve Var","1-yes"],["1 ve Yok","1-no"],["0 ve Var","X-yes"],["0 ve Yok","X-no"],["2 ve Var","2-yes"]];
-  for(const [raw,canonical] of outcomes) {
+ it("blocks every iddaa first-half result and BTTS option while the canonical market is conflicted",()=>{
+  const outcomes=["1 ve Var","1 ve Yok","0 ve Var","0 ve Yok","2 ve Var","2 ve Yok"];
+  for(const raw of outcomes) {
    expect(registry.resolve("iddaa","İlk Yarı Sonucu ve Karşılıklı Gol",raw)).toMatchObject({
-    status:"matched",marketId:"first-half-result-and-btts",selectionId:canonical
+    status:"unknown",marketId:"first-half-result-and-btts"
    });
   }
-  expect(registry.resolve("iddaa","İlk Yarı Sonucu ve Karşılıklı Gol","2 ve Yok")).toMatchObject({
-   status:"unknown",marketId:"first-half-result-and-btts",selectionId:"2-no"
-  });
  });
  it("maps total-goal and first-half Alt/Üst lines exactly",()=>{
   expect(registry.resolve("iddaa","ALTI / ÜSTÜ 2,5","ALT",2.5)).toMatchObject({status:"matched",marketId:"total-goals-over-under",selectionId:"under",line:2.5});
