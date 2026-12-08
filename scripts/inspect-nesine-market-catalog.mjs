@@ -5,7 +5,7 @@ const HEADERS = {
   Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
   "User-Agent": "Mozilla/5.0 (compatible; TahminselMarketCatalogAudit/1.0)"
 };
-const TOKENS = ["GetOutcomeGroupFilters", "MTID", "MST", "outcomeGroups", "marketType", "MarketType", "marketName", "MarketName", "marketTypes", "marketTypeName"];
+const TOKENS = ["GetOutcomeGroupFilters", "MTID", "MST", "outcomeGroups", "marketType", "MarketType", "marketName", "MarketName", "marketTypes", "marketTypeName", "MobileBulten", "MobileOtherOutcomeMasks", "MarketMappinigTable", "LiveDisplayGroupMap", "NsnMarketTypeId", "GetMobileMaskForMarketTypeId"];
 const TARGET_IDS = ["272","455","450","452","599","457","155","256","586","446","414","416","459","587","326","328","212","588","571","779","592","584","585","207","602","299","601","701","702","603","327","716","803","593","805","806","807","808","872","712","740","714","764","709","871","885","713","703","706","704","890","804","802","708","715","705","893","891","892","741"];
 
 function occurrences(source, token, limit = 8) {
@@ -18,6 +18,33 @@ function occurrences(source, token, limit = 8) {
     from = at + token.length;
   }
   return result;
+}
+function extractObject(source, marker) {
+  const markerAt = source.indexOf(marker);
+  if (markerAt < 0) return null;
+  const start = source.indexOf("{", markerAt + marker.length);
+  if (start < 0) return null;
+  let depth = 0, quote = null, escaped = false, lineComment = false, blockComment = false;
+  for (let i = start; i < source.length; i++) {
+    const ch = source[i], next = source[i + 1];
+    if (lineComment) { if (ch === "\n") lineComment = false; continue; }
+    if (blockComment) { if (ch === "*" && next === "/") { blockComment = false; i++; } continue; }
+    if (quote) {
+      if (escaped) { escaped = false; continue; }
+      if (ch === "\\") { escaped = true; continue; }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === "/" && next === "/") { lineComment = true; i++; continue; }
+    if (ch === "/" && next === "*") { blockComment = true; i++; continue; }
+    if (ch === "'" || ch === '"' || ch === String.fromCharCode(96)) { quote = ch; continue; }
+    if (ch === "{") depth++;
+    else if (ch === "}") {
+      depth--;
+      if (depth === 0) return source.slice(start, i + 1);
+    }
+  }
+  return null;
 }
 async function get(url, accept = "*/*") {
   const response = await fetch(url, { headers: { ...HEADERS, Accept: accept }, signal: AbortSignal.timeout(30000) });
@@ -48,8 +75,13 @@ try {
           const found = occurrences(source, id, 3);
           if (found.length) targetHits[id] = found;
         }
-        const mapMatch = source.match(/sourceMappingURL=([^\s*]+)/);
-        return { url, bytes: Buffer.byteLength(source), hits, targetHits, sourceMap: mapMatch?.[1] ?? null };
+        const dictionaries = {};
+        for (const marker of ["MobileBulten:", "MobileOtherOutcomeMasks:", "MarketMappinigTable:", "LiveDisplayGroupMap:"]) {
+          const object = extractObject(source, marker);
+          if (object) dictionaries[marker] = object;
+        }
+        const mapMatch = source.match(/sourceMappingURL=([^\\s*]+)/);
+        return { url, bytes: Buffer.byteLength(source), hits, targetHits, dictionaries, sourceMap: mapMatch?.[1] ?? null };
       } catch (error) {
         return { url, error: String(error) };
       }
