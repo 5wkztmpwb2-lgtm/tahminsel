@@ -1,10 +1,50 @@
 {
-  "updated_at": "2026-12-08T20:28:15.419Z",
+  "updated_at": "2026-12-08T21:25:51.098Z",
   "source": "ESPN public soccer API",
   "description": "Uygulama için hafifletilmiş arşiv görünümü; tam arşiv ayrıca korunur.",
-  "total_matches": 2185,
-  "matches_with_statistics": 1643,
+  "total_matches": 2197,
+  "matches_with_statistics": 1646,
   "matches": [
+    {
+      "id": "eng.5-401889150",
+      "eventId": "401889150",
+      "league": "İngiltere · National League",
+      "country": "İngiltere",
+      "leagueName": "National League",
+      "leagueSlug": "eng.5",
+      "home": "Boreham Wood",
+      "away": "Sutton United",
+      "homeTeamId": "2595",
+      "awayTeamId": "3231",
+      "date": "2026-12-08T19:00Z",
+      "completedAt": "2026-12-08T21:25:50.283Z",
+      "archivedAt": "2026-12-08T21:25:50.283Z",
+      "status": "Full Time",
+      "completed": true,
+      "homeScore": 2,
+      "awayScore": 2,
+      "winner": "draw",
+      "archived": true,
+      "statistics": {
+        "available": true,
+        "statisticsStatus": "available",
+        "source": "ESPN public soccer summary API",
+        "fetchedAt": "2026-12-08T21:25:51.089Z",
+        "teamStatistics": [
+          {
+            "teamId": "2595",
+            "team": "Boreham Wood",
+            "statistics": []
+          },
+          {
+            "teamId": "3231",
+            "team": "Sutton United",
+            "statistics": []
+          }
+        ]
+      },
+      "lastUpdatedAt": "2026-12-08T21:25:51.092Z"
+    },
     {
       "id": "mackolik-4534836",
       "eventId": null,
@@ -19,17 +59,17 @@
       "date": "2026-12-08T18:30:00.000Z",
       "completedAt": "2026-12-08T20:28:13.947Z",
       "archivedAt": "2026-12-08T20:28:13.947Z",
-      "status": "Full Time",
+      "status": "FT",
       "completed": true,
       "homeScore": 0,
       "awayScore": 0,
-      "winner": "home",
+      "winner": "draw",
       "archived": true,
       "statistics": {
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:15.287Z",
+        "fetchedAt": "2026-12-08T21:25:51.086Z",
         "teamStatistics": [
           {
             "teamId": "2734",
@@ -68,7 +108,7 @@
               {
                 "name": "saves",
                 "abbreviation": null,
-                "displayValue": "3",
+                "displayValue": "2",
                 "value": null
               },
               {
@@ -170,7 +210,7 @@
               {
                 "name": "totalClearance",
                 "abbreviation": null,
-                "displayValue": "26",
+                "displayValue": "27",
                 "value": null
               }
             ]
@@ -224,19 +264,19 @@
               {
                 "name": "totalShots",
                 "abbreviation": null,
-                "displayValue": "10",
+                "displayValue": "9",
                 "value": null
               },
               {
                 "name": "shotsOnTarget",
                 "abbreviation": null,
-                "displayValue": "3",
+                "displayValue": "2",
                 "value": null
               },
               {
                 "name": "shotPct",
                 "abbreviation": null,
-                "displayValue": "0.3",
+                "displayValue": "0.2",
                 "value": null
               },
               {
@@ -328,7 +368,10 @@
         "away": 0,
         "source": "Maçkolik"
       },
-      "sourceProvider": "Maçkolik"
+      "sourceProvider": "Maçkolik",
+      "sourceProviders": [
+        "Maçkolik"
+      ]
     },
     {
       "id": "mackolik-4562742",
@@ -362,334 +405,6 @@
         "source": "Maçkolik"
       },
       "sourceProvider": "Maçkolik"
-    },
-    {
-      "id": "mackolik-4481955",
-      "eventId": null,
-      "league": "Hollanda · Eerste Divisie",
-      "country": "Hollanda",
-      "leagueName": "Eerste Divisie",
-      "leagueSlug": "ned.2",
-      "home": "VVV-Venlo",
-      "away": "RKC Waalwijk",
-      "homeTeamId": "3731",
-      "awayTeamId": "155",
-      "date": "2026-12-08T17:45:00.000Z",
-      "completedAt": null,
-      "archivedAt": null,
-      "status": "FT",
-      "completed": true,
-      "homeScore": 0,
-      "awayScore": 1,
-      "winner": "away",
-      "archived": true,
-      "statistics": {
-        "available": true,
-        "statisticsStatus": "available",
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T05:50:47.818Z",
-        "teamStatistics": [
-          {
-            "teamId": "3731",
-            "team": "VVV-Venlo",
-            "statistics": [
-              {
-                "name": "foulsCommitted",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "yellowCards",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "redCards",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "offsides",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "wonCorners",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "saves",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "possessionPct",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "totalShots",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "shotsOnTarget",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "shotPct",
-                "abbreviation": null,
-                "displayValue": "0.0",
-                "value": null
-              },
-              {
-                "name": "penaltyKickGoals",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "penaltyKickShots",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "accuratePasses",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "totalPasses",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "passPct",
-                "abbreviation": null,
-                "displayValue": "0.0",
-                "value": null
-              },
-              {
-                "name": "crossPct",
-                "abbreviation": null,
-                "displayValue": "0.0",
-                "value": null
-              },
-              {
-                "name": "longballPct",
-                "abbreviation": null,
-                "displayValue": "0.0",
-                "value": null
-              },
-              {
-                "name": "blockedShots",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "effectiveTackles",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "totalTackles",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "tacklePct",
-                "abbreviation": null,
-                "displayValue": "0.0",
-                "value": null
-              },
-              {
-                "name": "effectiveClearance",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "totalClearance",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              }
-            ]
-          },
-          {
-            "teamId": "155",
-            "team": "RKC Waalwijk",
-            "statistics": [
-              {
-                "name": "foulsCommitted",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "yellowCards",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "redCards",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "offsides",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "wonCorners",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "saves",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "possessionPct",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "totalShots",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "shotsOnTarget",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "shotPct",
-                "abbreviation": null,
-                "displayValue": "0.0",
-                "value": null
-              },
-              {
-                "name": "penaltyKickGoals",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "penaltyKickShots",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "accuratePasses",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "totalPasses",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "passPct",
-                "abbreviation": null,
-                "displayValue": "0.0",
-                "value": null
-              },
-              {
-                "name": "crossPct",
-                "abbreviation": null,
-                "displayValue": "0.0",
-                "value": null
-              },
-              {
-                "name": "longballPct",
-                "abbreviation": null,
-                "displayValue": "0.0",
-                "value": null
-              },
-              {
-                "name": "blockedShots",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "effectiveTackles",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "totalTackles",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "tacklePct",
-                "abbreviation": null,
-                "displayValue": "0.0",
-                "value": null
-              },
-              {
-                "name": "effectiveClearance",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "totalClearance",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              }
-            ]
-          }
-        ]
-      },
-      "lastUpdatedAt": null,
-      "mackolikId": "4481955",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik",
-      "sourceProviders": [
-        "Maçkolik"
-      ]
     },
     {
       "id": "uefa.champions-401915290",
@@ -1448,6 +1163,334 @@
       "lastUpdatedAt": "2026-12-08T20:28:15.414Z"
     },
     {
+      "id": "mackolik-4481955",
+      "eventId": null,
+      "league": "Hollanda · Eerste Divisie",
+      "country": "Hollanda",
+      "leagueName": "Eerste Divisie",
+      "leagueSlug": "ned.2",
+      "home": "VVV-Venlo",
+      "away": "RKC Waalwijk",
+      "homeTeamId": "3731",
+      "awayTeamId": "155",
+      "date": "2026-12-08T17:45:00.000Z",
+      "completedAt": "2026-12-08T20:28:13.947Z",
+      "archivedAt": "2026-12-08T20:28:13.947Z",
+      "status": "FT",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 1,
+      "winner": "away",
+      "archived": true,
+      "statistics": {
+        "available": true,
+        "statisticsStatus": "available",
+        "source": "ESPN public soccer summary API",
+        "fetchedAt": "2026-12-08T21:25:51.092Z",
+        "teamStatistics": [
+          {
+            "teamId": "3731",
+            "team": "VVV-Venlo",
+            "statistics": [
+              {
+                "name": "foulsCommitted",
+                "abbreviation": null,
+                "displayValue": "17",
+                "value": null
+              },
+              {
+                "name": "yellowCards",
+                "abbreviation": null,
+                "displayValue": "1",
+                "value": null
+              },
+              {
+                "name": "redCards",
+                "abbreviation": null,
+                "displayValue": "1",
+                "value": null
+              },
+              {
+                "name": "offsides",
+                "abbreviation": null,
+                "displayValue": "2",
+                "value": null
+              },
+              {
+                "name": "wonCorners",
+                "abbreviation": null,
+                "displayValue": "2",
+                "value": null
+              },
+              {
+                "name": "saves",
+                "abbreviation": null,
+                "displayValue": "3",
+                "value": null
+              },
+              {
+                "name": "possessionPct",
+                "abbreviation": null,
+                "displayValue": "37",
+                "value": null
+              },
+              {
+                "name": "totalShots",
+                "abbreviation": null,
+                "displayValue": "5",
+                "value": null
+              },
+              {
+                "name": "shotsOnTarget",
+                "abbreviation": null,
+                "displayValue": "2",
+                "value": null
+              },
+              {
+                "name": "shotPct",
+                "abbreviation": null,
+                "displayValue": "0.4",
+                "value": null
+              },
+              {
+                "name": "penaltyKickGoals",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "penaltyKickShots",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "accuratePasses",
+                "abbreviation": null,
+                "displayValue": "210",
+                "value": null
+              },
+              {
+                "name": "totalPasses",
+                "abbreviation": null,
+                "displayValue": "288",
+                "value": null
+              },
+              {
+                "name": "passPct",
+                "abbreviation": null,
+                "displayValue": "0.7",
+                "value": null
+              },
+              {
+                "name": "crossPct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null
+              },
+              {
+                "name": "longballPct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null
+              },
+              {
+                "name": "blockedShots",
+                "abbreviation": null,
+                "displayValue": "2",
+                "value": null
+              },
+              {
+                "name": "effectiveTackles",
+                "abbreviation": null,
+                "displayValue": "14",
+                "value": null
+              },
+              {
+                "name": "totalTackles",
+                "abbreviation": null,
+                "displayValue": "18",
+                "value": null
+              },
+              {
+                "name": "tacklePct",
+                "abbreviation": null,
+                "displayValue": "0.8",
+                "value": null
+              },
+              {
+                "name": "effectiveClearance",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "totalClearance",
+                "abbreviation": null,
+                "displayValue": "39",
+                "value": null
+              }
+            ]
+          },
+          {
+            "teamId": "155",
+            "team": "RKC Waalwijk",
+            "statistics": [
+              {
+                "name": "foulsCommitted",
+                "abbreviation": null,
+                "displayValue": "6",
+                "value": null
+              },
+              {
+                "name": "yellowCards",
+                "abbreviation": null,
+                "displayValue": "2",
+                "value": null
+              },
+              {
+                "name": "redCards",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "offsides",
+                "abbreviation": null,
+                "displayValue": "3",
+                "value": null
+              },
+              {
+                "name": "wonCorners",
+                "abbreviation": null,
+                "displayValue": "10",
+                "value": null
+              },
+              {
+                "name": "saves",
+                "abbreviation": null,
+                "displayValue": "1",
+                "value": null
+              },
+              {
+                "name": "possessionPct",
+                "abbreviation": null,
+                "displayValue": "63",
+                "value": null
+              },
+              {
+                "name": "totalShots",
+                "abbreviation": null,
+                "displayValue": "22",
+                "value": null
+              },
+              {
+                "name": "shotsOnTarget",
+                "abbreviation": null,
+                "displayValue": "7",
+                "value": null
+              },
+              {
+                "name": "shotPct",
+                "abbreviation": null,
+                "displayValue": "0.3",
+                "value": null
+              },
+              {
+                "name": "penaltyKickGoals",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "penaltyKickShots",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "accuratePasses",
+                "abbreviation": null,
+                "displayValue": "400",
+                "value": null
+              },
+              {
+                "name": "totalPasses",
+                "abbreviation": null,
+                "displayValue": "484",
+                "value": null
+              },
+              {
+                "name": "passPct",
+                "abbreviation": null,
+                "displayValue": "0.8",
+                "value": null
+              },
+              {
+                "name": "crossPct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null
+              },
+              {
+                "name": "longballPct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null
+              },
+              {
+                "name": "blockedShots",
+                "abbreviation": null,
+                "displayValue": "7",
+                "value": null
+              },
+              {
+                "name": "effectiveTackles",
+                "abbreviation": null,
+                "displayValue": "5",
+                "value": null
+              },
+              {
+                "name": "totalTackles",
+                "abbreviation": null,
+                "displayValue": "12",
+                "value": null
+              },
+              {
+                "name": "tacklePct",
+                "abbreviation": null,
+                "displayValue": "0.4",
+                "value": null
+              },
+              {
+                "name": "effectiveClearance",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "totalClearance",
+                "abbreviation": null,
+                "displayValue": "21",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      "lastUpdatedAt": "2026-12-08T20:28:13.947Z",
+      "mackolikId": "4481955",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "sourceProvider": "Maçkolik",
+      "sourceProviders": [
+        "Maçkolik"
+      ]
+    },
+    {
       "id": "mackolik-4549509",
       "eventId": null,
       "league": "Avrupa · Şampiyonlar Ligi",
@@ -1537,7 +1580,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:15.413Z",
+        "fetchedAt": "2026-12-08T21:25:51.070Z",
         "teamStatistics": [
           {
             "teamId": "3346",
@@ -1997,7 +2040,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:15.204Z",
+        "fetchedAt": "2026-12-08T21:25:51.051Z",
         "teamStatistics": [
           {
             "teamId": "3988",
@@ -2325,7 +2368,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:15.248Z",
+        "fetchedAt": "2026-12-08T21:25:51.061Z",
         "teamStatistics": [
           {
             "teamId": "120",
@@ -3712,7 +3755,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:15.143Z",
+        "fetchedAt": "2026-12-08T21:25:51.024Z",
         "teamStatistics": [
           {
             "teamId": "243",
@@ -4100,7 +4143,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:15.198Z",
+        "fetchedAt": "2026-12-08T21:25:51.048Z",
         "teamStatistics": [
           {
             "teamId": "258",
@@ -4746,7 +4789,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:15.162Z",
+        "fetchedAt": "2026-12-08T21:25:51.014Z",
         "teamStatistics": [
           {
             "teamId": "109",
@@ -7537,7 +7580,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:15.169Z",
+        "fetchedAt": "2026-12-08T21:25:51.000Z",
         "teamStatistics": [
           {
             "teamId": "17530",
@@ -8276,7 +8319,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:15.106Z",
+        "fetchedAt": "2026-12-08T21:25:50.995Z",
         "teamStatistics": [
           {
             "teamId": "6870",
@@ -11618,7 +11661,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:15.075Z",
+        "fetchedAt": "2026-12-08T21:25:50.992Z",
         "teamStatistics": [
           {
             "teamId": "1068",
@@ -12894,7 +12937,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:15.058Z",
+        "fetchedAt": "2026-12-08T21:25:50.966Z",
         "teamStatistics": [
           {
             "teamId": "11137",
@@ -15047,7 +15090,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:15.081Z",
+        "fetchedAt": "2026-12-08T21:25:50.948Z",
         "teamStatistics": [
           {
             "teamId": "2922",
@@ -16326,7 +16369,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:15.029Z",
+        "fetchedAt": "2026-12-08T21:25:50.953Z",
         "teamStatistics": [
           {
             "teamId": "111",
@@ -18364,7 +18407,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:15.014Z",
+        "fetchedAt": "2026-12-08T21:25:50.961Z",
         "teamStatistics": [
           {
             "teamId": "119",
@@ -20641,7 +20684,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.999Z",
+        "fetchedAt": "2026-12-08T21:25:50.922Z",
         "teamStatistics": [
           {
             "teamId": "997",
@@ -24900,7 +24943,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.967Z",
+        "fetchedAt": "2026-12-08T21:25:50.907Z",
         "teamStatistics": [
           {
             "teamId": "133",
@@ -26242,7 +26285,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.803Z",
+        "fetchedAt": "2026-12-08T21:25:50.833Z",
         "teamStatistics": [
           {
             "teamId": "368",
@@ -26630,7 +26673,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.868Z",
+        "fetchedAt": "2026-12-08T21:25:50.862Z",
         "teamStatistics": [
           {
             "teamId": "361",
@@ -26995,722 +27038,6 @@
       ]
     },
     {
-      "id": "mackolik-4534819",
-      "eventId": null,
-      "league": "İtalya · Serie B",
-      "country": "İtalya",
-      "leagueName": "Serie B",
-      "leagueSlug": "ita.2",
-      "home": "Cremonese",
-      "away": "Catanzaro",
-      "homeTeamId": "4050",
-      "awayTeamId": "3257",
-      "date": "2026-12-06T14:00:00.000Z",
-      "completedAt": "2026-12-06T16:11:47.575Z",
-      "archivedAt": "2026-12-06T16:11:47.575Z",
-      "status": "FT",
-      "completed": true,
-      "homeScore": 0,
-      "awayScore": 0,
-      "winner": "draw",
-      "archived": true,
-      "statistics": {
-        "available": true,
-        "statisticsStatus": "available",
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.839Z",
-        "teamStatistics": [
-          {
-            "teamId": "4050",
-            "team": "Cremonese",
-            "statistics": [
-              {
-                "name": "foulsCommitted",
-                "abbreviation": null,
-                "displayValue": "11",
-                "value": null
-              },
-              {
-                "name": "yellowCards",
-                "abbreviation": null,
-                "displayValue": "1",
-                "value": null
-              },
-              {
-                "name": "redCards",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "offsides",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "wonCorners",
-                "abbreviation": null,
-                "displayValue": "3",
-                "value": null
-              },
-              {
-                "name": "saves",
-                "abbreviation": null,
-                "displayValue": "2",
-                "value": null
-              },
-              {
-                "name": "possessionPct",
-                "abbreviation": null,
-                "displayValue": "54",
-                "value": null
-              },
-              {
-                "name": "totalShots",
-                "abbreviation": null,
-                "displayValue": "21",
-                "value": null
-              },
-              {
-                "name": "shotsOnTarget",
-                "abbreviation": null,
-                "displayValue": "4",
-                "value": null
-              },
-              {
-                "name": "shotPct",
-                "abbreviation": null,
-                "displayValue": "0.2",
-                "value": null
-              },
-              {
-                "name": "penaltyKickGoals",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "penaltyKickShots",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "accuratePasses",
-                "abbreviation": null,
-                "displayValue": "487",
-                "value": null
-              },
-              {
-                "name": "totalPasses",
-                "abbreviation": null,
-                "displayValue": "555",
-                "value": null
-              },
-              {
-                "name": "passPct",
-                "abbreviation": null,
-                "displayValue": "0.9",
-                "value": null
-              },
-              {
-                "name": "crossPct",
-                "abbreviation": null,
-                "displayValue": "0.0",
-                "value": null
-              },
-              {
-                "name": "longballPct",
-                "abbreviation": null,
-                "displayValue": "0.0",
-                "value": null
-              },
-              {
-                "name": "blockedShots",
-                "abbreviation": null,
-                "displayValue": "7",
-                "value": null
-              },
-              {
-                "name": "effectiveTackles",
-                "abbreviation": null,
-                "displayValue": "7",
-                "value": null
-              },
-              {
-                "name": "totalTackles",
-                "abbreviation": null,
-                "displayValue": "13",
-                "value": null
-              },
-              {
-                "name": "tacklePct",
-                "abbreviation": null,
-                "displayValue": "0.5",
-                "value": null
-              },
-              {
-                "name": "effectiveClearance",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "totalClearance",
-                "abbreviation": null,
-                "displayValue": "23",
-                "value": null
-              }
-            ]
-          },
-          {
-            "teamId": "3257",
-            "team": "Catanzaro",
-            "statistics": [
-              {
-                "name": "foulsCommitted",
-                "abbreviation": null,
-                "displayValue": "10",
-                "value": null
-              },
-              {
-                "name": "yellowCards",
-                "abbreviation": null,
-                "displayValue": "4",
-                "value": null
-              },
-              {
-                "name": "redCards",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "offsides",
-                "abbreviation": null,
-                "displayValue": "1",
-                "value": null
-              },
-              {
-                "name": "wonCorners",
-                "abbreviation": null,
-                "displayValue": "6",
-                "value": null
-              },
-              {
-                "name": "saves",
-                "abbreviation": null,
-                "displayValue": "3",
-                "value": null
-              },
-              {
-                "name": "possessionPct",
-                "abbreviation": null,
-                "displayValue": "46",
-                "value": null
-              },
-              {
-                "name": "totalShots",
-                "abbreviation": null,
-                "displayValue": "10",
-                "value": null
-              },
-              {
-                "name": "shotsOnTarget",
-                "abbreviation": null,
-                "displayValue": "3",
-                "value": null
-              },
-              {
-                "name": "shotPct",
-                "abbreviation": null,
-                "displayValue": "0.3",
-                "value": null
-              },
-              {
-                "name": "penaltyKickGoals",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "penaltyKickShots",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "accuratePasses",
-                "abbreviation": null,
-                "displayValue": "395",
-                "value": null
-              },
-              {
-                "name": "totalPasses",
-                "abbreviation": null,
-                "displayValue": "469",
-                "value": null
-              },
-              {
-                "name": "passPct",
-                "abbreviation": null,
-                "displayValue": "0.8",
-                "value": null
-              },
-              {
-                "name": "crossPct",
-                "abbreviation": null,
-                "displayValue": "0.0",
-                "value": null
-              },
-              {
-                "name": "longballPct",
-                "abbreviation": null,
-                "displayValue": "0.0",
-                "value": null
-              },
-              {
-                "name": "blockedShots",
-                "abbreviation": null,
-                "displayValue": "3",
-                "value": null
-              },
-              {
-                "name": "effectiveTackles",
-                "abbreviation": null,
-                "displayValue": "8",
-                "value": null
-              },
-              {
-                "name": "totalTackles",
-                "abbreviation": null,
-                "displayValue": "14",
-                "value": null
-              },
-              {
-                "name": "tacklePct",
-                "abbreviation": null,
-                "displayValue": "0.6",
-                "value": null
-              },
-              {
-                "name": "effectiveClearance",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "totalClearance",
-                "abbreviation": null,
-                "displayValue": "18",
-                "value": null
-              }
-            ]
-          }
-        ]
-      },
-      "lastUpdatedAt": "2026-12-06T16:11:49.462Z",
-      "mackolikId": "4534819",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik",
-      "sourceProviders": [
-        "Maçkolik"
-      ]
-    },
-    {
-      "id": "mackolik-4476620",
-      "eventId": null,
-      "league": "Fransa · Ligue 1",
-      "country": "Fransa",
-      "leagueName": "Ligue 1",
-      "leagueSlug": "fra.1",
-      "home": "Troyes",
-      "away": "Lyon",
-      "homeTeamId": "170",
-      "awayTeamId": "167",
-      "date": "2026-12-06T14:00:00.000Z",
-      "completedAt": "2026-12-06T16:11:47.575Z",
-      "archivedAt": "2026-12-06T16:11:47.575Z",
-      "status": "FT",
-      "completed": true,
-      "homeScore": 0,
-      "awayScore": 1,
-      "winner": "away",
-      "archived": true,
-      "statistics": {
-        "available": true,
-        "statisticsStatus": "available",
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:15.149Z",
-        "teamStatistics": [
-          {
-            "teamId": "170",
-            "team": "Troyes",
-            "statistics": [
-              {
-                "name": "foulsCommitted",
-                "abbreviation": null,
-                "displayValue": "12",
-                "value": null
-              },
-              {
-                "name": "yellowCards",
-                "abbreviation": null,
-                "displayValue": "1",
-                "value": null
-              },
-              {
-                "name": "redCards",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "offsides",
-                "abbreviation": null,
-                "displayValue": "1",
-                "value": null
-              },
-              {
-                "name": "wonCorners",
-                "abbreviation": null,
-                "displayValue": "7",
-                "value": null
-              },
-              {
-                "name": "saves",
-                "abbreviation": null,
-                "displayValue": "2",
-                "value": null
-              },
-              {
-                "name": "possessionPct",
-                "abbreviation": null,
-                "displayValue": "38.3",
-                "value": null
-              },
-              {
-                "name": "totalShots",
-                "abbreviation": null,
-                "displayValue": "16",
-                "value": null
-              },
-              {
-                "name": "shotsOnTarget",
-                "abbreviation": null,
-                "displayValue": "5",
-                "value": null
-              },
-              {
-                "name": "shotPct",
-                "abbreviation": null,
-                "displayValue": "0.3",
-                "value": null
-              },
-              {
-                "name": "penaltyKickGoals",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "penaltyKickShots",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "accuratePasses",
-                "abbreviation": null,
-                "displayValue": "321",
-                "value": null
-              },
-              {
-                "name": "totalPasses",
-                "abbreviation": null,
-                "displayValue": "395",
-                "value": null
-              },
-              {
-                "name": "passPct",
-                "abbreviation": null,
-                "displayValue": "0.8",
-                "value": null
-              },
-              {
-                "name": "accurateCrosses",
-                "abbreviation": null,
-                "displayValue": "10",
-                "value": null
-              },
-              {
-                "name": "totalCrosses",
-                "abbreviation": null,
-                "displayValue": "27",
-                "value": null
-              },
-              {
-                "name": "crossPct",
-                "abbreviation": null,
-                "displayValue": "0.4",
-                "value": null
-              },
-              {
-                "name": "totalLongBalls",
-                "abbreviation": null,
-                "displayValue": "48",
-                "value": null
-              },
-              {
-                "name": "accurateLongBalls",
-                "abbreviation": null,
-                "displayValue": "23",
-                "value": null
-              },
-              {
-                "name": "longballPct",
-                "abbreviation": null,
-                "displayValue": "0.5",
-                "value": null
-              },
-              {
-                "name": "blockedShots",
-                "abbreviation": null,
-                "displayValue": "3",
-                "value": null
-              },
-              {
-                "name": "effectiveTackles",
-                "abbreviation": null,
-                "displayValue": "8",
-                "value": null
-              },
-              {
-                "name": "totalTackles",
-                "abbreviation": null,
-                "displayValue": "10",
-                "value": null
-              },
-              {
-                "name": "tacklePct",
-                "abbreviation": null,
-                "displayValue": "0.8",
-                "value": null
-              },
-              {
-                "name": "interceptions",
-                "abbreviation": null,
-                "displayValue": "8",
-                "value": null
-              },
-              {
-                "name": "effectiveClearance",
-                "abbreviation": null,
-                "displayValue": "23",
-                "value": null
-              },
-              {
-                "name": "totalClearance",
-                "abbreviation": null,
-                "displayValue": "23",
-                "value": null
-              }
-            ]
-          },
-          {
-            "teamId": "167",
-            "team": "Lyon",
-            "statistics": [
-              {
-                "name": "foulsCommitted",
-                "abbreviation": null,
-                "displayValue": "15",
-                "value": null
-              },
-              {
-                "name": "yellowCards",
-                "abbreviation": null,
-                "displayValue": "2",
-                "value": null
-              },
-              {
-                "name": "redCards",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "offsides",
-                "abbreviation": null,
-                "displayValue": "1",
-                "value": null
-              },
-              {
-                "name": "wonCorners",
-                "abbreviation": null,
-                "displayValue": "1",
-                "value": null
-              },
-              {
-                "name": "saves",
-                "abbreviation": null,
-                "displayValue": "4",
-                "value": null
-              },
-              {
-                "name": "possessionPct",
-                "abbreviation": null,
-                "displayValue": "61.7",
-                "value": null
-              },
-              {
-                "name": "totalShots",
-                "abbreviation": null,
-                "displayValue": "9",
-                "value": null
-              },
-              {
-                "name": "shotsOnTarget",
-                "abbreviation": null,
-                "displayValue": "4",
-                "value": null
-              },
-              {
-                "name": "shotPct",
-                "abbreviation": null,
-                "displayValue": "0.4",
-                "value": null
-              },
-              {
-                "name": "penaltyKickGoals",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "penaltyKickShots",
-                "abbreviation": null,
-                "displayValue": "0",
-                "value": null
-              },
-              {
-                "name": "accuratePasses",
-                "abbreviation": null,
-                "displayValue": "584",
-                "value": null
-              },
-              {
-                "name": "totalPasses",
-                "abbreviation": null,
-                "displayValue": "666",
-                "value": null
-              },
-              {
-                "name": "passPct",
-                "abbreviation": null,
-                "displayValue": "0.9",
-                "value": null
-              },
-              {
-                "name": "accurateCrosses",
-                "abbreviation": null,
-                "displayValue": "3",
-                "value": null
-              },
-              {
-                "name": "totalCrosses",
-                "abbreviation": null,
-                "displayValue": "18",
-                "value": null
-              },
-              {
-                "name": "crossPct",
-                "abbreviation": null,
-                "displayValue": "0.2",
-                "value": null
-              },
-              {
-                "name": "totalLongBalls",
-                "abbreviation": null,
-                "displayValue": "48",
-                "value": null
-              },
-              {
-                "name": "accurateLongBalls",
-                "abbreviation": null,
-                "displayValue": "23",
-                "value": null
-              },
-              {
-                "name": "longballPct",
-                "abbreviation": null,
-                "displayValue": "0.5",
-                "value": null
-              },
-              {
-                "name": "blockedShots",
-                "abbreviation": null,
-                "displayValue": "2",
-                "value": null
-              },
-              {
-                "name": "effectiveTackles",
-                "abbreviation": null,
-                "displayValue": "10",
-                "value": null
-              },
-              {
-                "name": "totalTackles",
-                "abbreviation": null,
-                "displayValue": "12",
-                "value": null
-              },
-              {
-                "name": "tacklePct",
-                "abbreviation": null,
-                "displayValue": "0.8",
-                "value": null
-              },
-              {
-                "name": "interceptions",
-                "abbreviation": null,
-                "displayValue": "9",
-                "value": null
-              },
-              {
-                "name": "effectiveClearance",
-                "abbreviation": null,
-                "displayValue": "17",
-                "value": null
-              },
-              {
-                "name": "totalClearance",
-                "abbreviation": null,
-                "displayValue": "17",
-                "value": null
-              }
-            ]
-          }
-        ]
-      },
-      "lastUpdatedAt": "2026-12-06T16:11:49.462Z",
-      "mackolikId": "4476620",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik",
-      "sourceProviders": [
-        "Maçkolik"
-      ]
-    },
-    {
       "id": "mackolik-4475177",
       "eventId": null,
       "league": "İtalya · Serie A",
@@ -27734,7 +27061,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.900Z",
+        "fetchedAt": "2026-12-08T21:25:50.859Z",
         "teamStatistics": [
           {
             "teamId": "112",
@@ -28088,6 +27415,722 @@
       },
       "lastUpdatedAt": "2026-12-06T16:11:49.462Z",
       "mackolikId": "4475177",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "sourceProvider": "Maçkolik",
+      "sourceProviders": [
+        "Maçkolik"
+      ]
+    },
+    {
+      "id": "mackolik-4534819",
+      "eventId": null,
+      "league": "İtalya · Serie B",
+      "country": "İtalya",
+      "leagueName": "Serie B",
+      "leagueSlug": "ita.2",
+      "home": "Cremonese",
+      "away": "Catanzaro",
+      "homeTeamId": "4050",
+      "awayTeamId": "3257",
+      "date": "2026-12-06T14:00:00.000Z",
+      "completedAt": "2026-12-06T16:11:47.575Z",
+      "archivedAt": "2026-12-06T16:11:47.575Z",
+      "status": "FT",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 0,
+      "winner": "draw",
+      "archived": true,
+      "statistics": {
+        "available": true,
+        "statisticsStatus": "available",
+        "source": "ESPN public soccer summary API",
+        "fetchedAt": "2026-12-08T21:25:50.877Z",
+        "teamStatistics": [
+          {
+            "teamId": "4050",
+            "team": "Cremonese",
+            "statistics": [
+              {
+                "name": "foulsCommitted",
+                "abbreviation": null,
+                "displayValue": "11",
+                "value": null
+              },
+              {
+                "name": "yellowCards",
+                "abbreviation": null,
+                "displayValue": "1",
+                "value": null
+              },
+              {
+                "name": "redCards",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "offsides",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "wonCorners",
+                "abbreviation": null,
+                "displayValue": "3",
+                "value": null
+              },
+              {
+                "name": "saves",
+                "abbreviation": null,
+                "displayValue": "2",
+                "value": null
+              },
+              {
+                "name": "possessionPct",
+                "abbreviation": null,
+                "displayValue": "54",
+                "value": null
+              },
+              {
+                "name": "totalShots",
+                "abbreviation": null,
+                "displayValue": "21",
+                "value": null
+              },
+              {
+                "name": "shotsOnTarget",
+                "abbreviation": null,
+                "displayValue": "4",
+                "value": null
+              },
+              {
+                "name": "shotPct",
+                "abbreviation": null,
+                "displayValue": "0.2",
+                "value": null
+              },
+              {
+                "name": "penaltyKickGoals",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "penaltyKickShots",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "accuratePasses",
+                "abbreviation": null,
+                "displayValue": "487",
+                "value": null
+              },
+              {
+                "name": "totalPasses",
+                "abbreviation": null,
+                "displayValue": "555",
+                "value": null
+              },
+              {
+                "name": "passPct",
+                "abbreviation": null,
+                "displayValue": "0.9",
+                "value": null
+              },
+              {
+                "name": "crossPct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null
+              },
+              {
+                "name": "longballPct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null
+              },
+              {
+                "name": "blockedShots",
+                "abbreviation": null,
+                "displayValue": "7",
+                "value": null
+              },
+              {
+                "name": "effectiveTackles",
+                "abbreviation": null,
+                "displayValue": "7",
+                "value": null
+              },
+              {
+                "name": "totalTackles",
+                "abbreviation": null,
+                "displayValue": "13",
+                "value": null
+              },
+              {
+                "name": "tacklePct",
+                "abbreviation": null,
+                "displayValue": "0.5",
+                "value": null
+              },
+              {
+                "name": "effectiveClearance",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "totalClearance",
+                "abbreviation": null,
+                "displayValue": "23",
+                "value": null
+              }
+            ]
+          },
+          {
+            "teamId": "3257",
+            "team": "Catanzaro",
+            "statistics": [
+              {
+                "name": "foulsCommitted",
+                "abbreviation": null,
+                "displayValue": "10",
+                "value": null
+              },
+              {
+                "name": "yellowCards",
+                "abbreviation": null,
+                "displayValue": "4",
+                "value": null
+              },
+              {
+                "name": "redCards",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "offsides",
+                "abbreviation": null,
+                "displayValue": "1",
+                "value": null
+              },
+              {
+                "name": "wonCorners",
+                "abbreviation": null,
+                "displayValue": "6",
+                "value": null
+              },
+              {
+                "name": "saves",
+                "abbreviation": null,
+                "displayValue": "3",
+                "value": null
+              },
+              {
+                "name": "possessionPct",
+                "abbreviation": null,
+                "displayValue": "46",
+                "value": null
+              },
+              {
+                "name": "totalShots",
+                "abbreviation": null,
+                "displayValue": "10",
+                "value": null
+              },
+              {
+                "name": "shotsOnTarget",
+                "abbreviation": null,
+                "displayValue": "3",
+                "value": null
+              },
+              {
+                "name": "shotPct",
+                "abbreviation": null,
+                "displayValue": "0.3",
+                "value": null
+              },
+              {
+                "name": "penaltyKickGoals",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "penaltyKickShots",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "accuratePasses",
+                "abbreviation": null,
+                "displayValue": "395",
+                "value": null
+              },
+              {
+                "name": "totalPasses",
+                "abbreviation": null,
+                "displayValue": "469",
+                "value": null
+              },
+              {
+                "name": "passPct",
+                "abbreviation": null,
+                "displayValue": "0.8",
+                "value": null
+              },
+              {
+                "name": "crossPct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null
+              },
+              {
+                "name": "longballPct",
+                "abbreviation": null,
+                "displayValue": "0.0",
+                "value": null
+              },
+              {
+                "name": "blockedShots",
+                "abbreviation": null,
+                "displayValue": "3",
+                "value": null
+              },
+              {
+                "name": "effectiveTackles",
+                "abbreviation": null,
+                "displayValue": "8",
+                "value": null
+              },
+              {
+                "name": "totalTackles",
+                "abbreviation": null,
+                "displayValue": "14",
+                "value": null
+              },
+              {
+                "name": "tacklePct",
+                "abbreviation": null,
+                "displayValue": "0.6",
+                "value": null
+              },
+              {
+                "name": "effectiveClearance",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "totalClearance",
+                "abbreviation": null,
+                "displayValue": "18",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      "lastUpdatedAt": "2026-12-06T16:11:49.462Z",
+      "mackolikId": "4534819",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "sourceProvider": "Maçkolik",
+      "sourceProviders": [
+        "Maçkolik"
+      ]
+    },
+    {
+      "id": "mackolik-4476620",
+      "eventId": null,
+      "league": "Fransa · Ligue 1",
+      "country": "Fransa",
+      "leagueName": "Ligue 1",
+      "leagueSlug": "fra.1",
+      "home": "Troyes",
+      "away": "Lyon",
+      "homeTeamId": "170",
+      "awayTeamId": "167",
+      "date": "2026-12-06T14:00:00.000Z",
+      "completedAt": "2026-12-06T16:11:47.575Z",
+      "archivedAt": "2026-12-06T16:11:47.575Z",
+      "status": "FT",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 1,
+      "winner": "away",
+      "archived": true,
+      "statistics": {
+        "available": true,
+        "statisticsStatus": "available",
+        "source": "ESPN public soccer summary API",
+        "fetchedAt": "2026-12-08T21:25:50.870Z",
+        "teamStatistics": [
+          {
+            "teamId": "170",
+            "team": "Troyes",
+            "statistics": [
+              {
+                "name": "foulsCommitted",
+                "abbreviation": null,
+                "displayValue": "12",
+                "value": null
+              },
+              {
+                "name": "yellowCards",
+                "abbreviation": null,
+                "displayValue": "1",
+                "value": null
+              },
+              {
+                "name": "redCards",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "offsides",
+                "abbreviation": null,
+                "displayValue": "1",
+                "value": null
+              },
+              {
+                "name": "wonCorners",
+                "abbreviation": null,
+                "displayValue": "7",
+                "value": null
+              },
+              {
+                "name": "saves",
+                "abbreviation": null,
+                "displayValue": "2",
+                "value": null
+              },
+              {
+                "name": "possessionPct",
+                "abbreviation": null,
+                "displayValue": "38.3",
+                "value": null
+              },
+              {
+                "name": "totalShots",
+                "abbreviation": null,
+                "displayValue": "16",
+                "value": null
+              },
+              {
+                "name": "shotsOnTarget",
+                "abbreviation": null,
+                "displayValue": "5",
+                "value": null
+              },
+              {
+                "name": "shotPct",
+                "abbreviation": null,
+                "displayValue": "0.3",
+                "value": null
+              },
+              {
+                "name": "penaltyKickGoals",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "penaltyKickShots",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "accuratePasses",
+                "abbreviation": null,
+                "displayValue": "321",
+                "value": null
+              },
+              {
+                "name": "totalPasses",
+                "abbreviation": null,
+                "displayValue": "395",
+                "value": null
+              },
+              {
+                "name": "passPct",
+                "abbreviation": null,
+                "displayValue": "0.8",
+                "value": null
+              },
+              {
+                "name": "accurateCrosses",
+                "abbreviation": null,
+                "displayValue": "10",
+                "value": null
+              },
+              {
+                "name": "totalCrosses",
+                "abbreviation": null,
+                "displayValue": "27",
+                "value": null
+              },
+              {
+                "name": "crossPct",
+                "abbreviation": null,
+                "displayValue": "0.4",
+                "value": null
+              },
+              {
+                "name": "totalLongBalls",
+                "abbreviation": null,
+                "displayValue": "48",
+                "value": null
+              },
+              {
+                "name": "accurateLongBalls",
+                "abbreviation": null,
+                "displayValue": "23",
+                "value": null
+              },
+              {
+                "name": "longballPct",
+                "abbreviation": null,
+                "displayValue": "0.5",
+                "value": null
+              },
+              {
+                "name": "blockedShots",
+                "abbreviation": null,
+                "displayValue": "3",
+                "value": null
+              },
+              {
+                "name": "effectiveTackles",
+                "abbreviation": null,
+                "displayValue": "8",
+                "value": null
+              },
+              {
+                "name": "totalTackles",
+                "abbreviation": null,
+                "displayValue": "10",
+                "value": null
+              },
+              {
+                "name": "tacklePct",
+                "abbreviation": null,
+                "displayValue": "0.8",
+                "value": null
+              },
+              {
+                "name": "interceptions",
+                "abbreviation": null,
+                "displayValue": "8",
+                "value": null
+              },
+              {
+                "name": "effectiveClearance",
+                "abbreviation": null,
+                "displayValue": "23",
+                "value": null
+              },
+              {
+                "name": "totalClearance",
+                "abbreviation": null,
+                "displayValue": "23",
+                "value": null
+              }
+            ]
+          },
+          {
+            "teamId": "167",
+            "team": "Lyon",
+            "statistics": [
+              {
+                "name": "foulsCommitted",
+                "abbreviation": null,
+                "displayValue": "15",
+                "value": null
+              },
+              {
+                "name": "yellowCards",
+                "abbreviation": null,
+                "displayValue": "2",
+                "value": null
+              },
+              {
+                "name": "redCards",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "offsides",
+                "abbreviation": null,
+                "displayValue": "1",
+                "value": null
+              },
+              {
+                "name": "wonCorners",
+                "abbreviation": null,
+                "displayValue": "1",
+                "value": null
+              },
+              {
+                "name": "saves",
+                "abbreviation": null,
+                "displayValue": "4",
+                "value": null
+              },
+              {
+                "name": "possessionPct",
+                "abbreviation": null,
+                "displayValue": "61.7",
+                "value": null
+              },
+              {
+                "name": "totalShots",
+                "abbreviation": null,
+                "displayValue": "9",
+                "value": null
+              },
+              {
+                "name": "shotsOnTarget",
+                "abbreviation": null,
+                "displayValue": "4",
+                "value": null
+              },
+              {
+                "name": "shotPct",
+                "abbreviation": null,
+                "displayValue": "0.4",
+                "value": null
+              },
+              {
+                "name": "penaltyKickGoals",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "penaltyKickShots",
+                "abbreviation": null,
+                "displayValue": "0",
+                "value": null
+              },
+              {
+                "name": "accuratePasses",
+                "abbreviation": null,
+                "displayValue": "584",
+                "value": null
+              },
+              {
+                "name": "totalPasses",
+                "abbreviation": null,
+                "displayValue": "666",
+                "value": null
+              },
+              {
+                "name": "passPct",
+                "abbreviation": null,
+                "displayValue": "0.9",
+                "value": null
+              },
+              {
+                "name": "accurateCrosses",
+                "abbreviation": null,
+                "displayValue": "3",
+                "value": null
+              },
+              {
+                "name": "totalCrosses",
+                "abbreviation": null,
+                "displayValue": "18",
+                "value": null
+              },
+              {
+                "name": "crossPct",
+                "abbreviation": null,
+                "displayValue": "0.2",
+                "value": null
+              },
+              {
+                "name": "totalLongBalls",
+                "abbreviation": null,
+                "displayValue": "48",
+                "value": null
+              },
+              {
+                "name": "accurateLongBalls",
+                "abbreviation": null,
+                "displayValue": "23",
+                "value": null
+              },
+              {
+                "name": "longballPct",
+                "abbreviation": null,
+                "displayValue": "0.5",
+                "value": null
+              },
+              {
+                "name": "blockedShots",
+                "abbreviation": null,
+                "displayValue": "2",
+                "value": null
+              },
+              {
+                "name": "effectiveTackles",
+                "abbreviation": null,
+                "displayValue": "10",
+                "value": null
+              },
+              {
+                "name": "totalTackles",
+                "abbreviation": null,
+                "displayValue": "12",
+                "value": null
+              },
+              {
+                "name": "tacklePct",
+                "abbreviation": null,
+                "displayValue": "0.8",
+                "value": null
+              },
+              {
+                "name": "interceptions",
+                "abbreviation": null,
+                "displayValue": "9",
+                "value": null
+              },
+              {
+                "name": "effectiveClearance",
+                "abbreviation": null,
+                "displayValue": "17",
+                "value": null
+              },
+              {
+                "name": "totalClearance",
+                "abbreviation": null,
+                "displayValue": "17",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      "lastUpdatedAt": "2026-12-06T16:11:49.462Z",
+      "mackolikId": "4476620",
       "halfTimeScore": {
         "home": 0,
         "away": 0,
@@ -32635,7 +32678,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.733Z",
+        "fetchedAt": "2026-12-08T21:25:50.788Z",
         "teamStatistics": [
           {
             "teamId": "97",
@@ -33023,7 +33066,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.799Z",
+        "fetchedAt": "2026-12-08T21:25:50.803Z",
         "teamStatistics": [
           {
             "teamId": "1895",
@@ -33351,7 +33394,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.827Z",
+        "fetchedAt": "2026-12-08T21:25:50.829Z",
         "teamStatistics": [
           {
             "teamId": "996",
@@ -34798,7 +34841,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.859Z",
+        "fetchedAt": "2026-12-08T21:25:50.798Z",
         "teamStatistics": [
           {
             "teamId": "379",
@@ -35504,7 +35547,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.740Z",
+        "fetchedAt": "2026-12-08T21:25:50.807Z",
         "teamStatistics": [
           {
             "teamId": "3263",
@@ -38322,7 +38365,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.633Z",
+        "fetchedAt": "2026-12-08T21:25:50.751Z",
         "teamStatistics": [
           {
             "teamId": "337",
@@ -38710,7 +38753,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.677Z",
+        "fetchedAt": "2026-12-08T21:25:50.755Z",
         "teamStatistics": [
           {
             "teamId": "83",
@@ -39098,7 +39141,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.706Z",
+        "fetchedAt": "2026-12-08T21:25:50.760Z",
         "teamStatistics": [
           {
             "teamId": "143",
@@ -41349,7 +41392,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.641Z",
+        "fetchedAt": "2026-12-08T21:25:50.714Z",
         "teamStatistics": [
           {
             "teamId": "114",
@@ -41902,7 +41945,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.623Z",
+        "fetchedAt": "2026-12-08T21:25:50.699Z",
         "teamStatistics": [
           {
             "teamId": "2428",
@@ -42230,7 +42273,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.590Z",
+        "fetchedAt": "2026-12-08T21:25:50.680Z",
         "teamStatistics": [
           {
             "teamId": "140",
@@ -42936,7 +42979,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.586Z",
+        "fetchedAt": "2026-12-08T21:25:50.657Z",
         "teamStatistics": [
           {
             "teamId": "3975",
@@ -43814,7 +43857,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.649Z",
+        "fetchedAt": "2026-12-08T21:25:50.653Z",
         "teamStatistics": [
           {
             "teamId": "151",
@@ -44904,7 +44947,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.515Z",
+        "fetchedAt": "2026-12-08T21:25:50.610Z",
         "teamStatistics": [
           {
             "teamId": "393",
@@ -45292,7 +45335,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.570Z",
+        "fetchedAt": "2026-12-08T21:25:50.745Z",
         "teamStatistics": [
           {
             "teamId": "102",
@@ -45680,7 +45723,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.545Z",
+        "fetchedAt": "2026-12-08T21:25:50.637Z",
         "teamStatistics": [
           {
             "teamId": "125",
@@ -46512,7 +46555,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.507Z",
+        "fetchedAt": "2026-12-08T21:25:50.597Z",
         "teamStatistics": [
           {
             "teamId": "2791",
@@ -50752,7 +50795,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.492Z",
+        "fetchedAt": "2026-12-08T21:25:50.603Z",
         "teamStatistics": [
           {
             "teamId": "101",
@@ -55126,7 +55169,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.286Z",
+        "fetchedAt": "2026-12-08T21:25:50.458Z",
         "teamStatistics": [
           {
             "teamId": "362",
@@ -55514,7 +55557,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.298Z",
+        "fetchedAt": "2026-12-08T21:25:50.506Z",
         "teamStatistics": [
           {
             "teamId": "357",
@@ -55902,7 +55945,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.333Z",
+        "fetchedAt": "2026-12-08T21:25:50.473Z",
         "teamStatistics": [
           {
             "teamId": "347",
@@ -56290,7 +56333,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.339Z",
+        "fetchedAt": "2026-12-08T21:25:50.482Z",
         "teamStatistics": [
           {
             "teamId": "381",
@@ -56678,7 +56721,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.364Z",
+        "fetchedAt": "2026-12-08T21:25:50.500Z",
         "teamStatistics": [
           {
             "teamId": "336",
@@ -57496,7 +57539,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.407Z",
+        "fetchedAt": "2026-12-08T21:25:50.522Z",
         "teamStatistics": [
           {
             "teamId": "263",
@@ -57824,7 +57867,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.386Z",
+        "fetchedAt": "2026-12-08T21:25:50.549Z",
         "teamStatistics": [
           {
             "teamId": "256",
@@ -58152,7 +58195,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.418Z",
+        "fetchedAt": "2026-12-08T21:25:50.554Z",
         "teamStatistics": [
           {
             "teamId": "266",
@@ -58480,7 +58523,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.442Z",
+        "fetchedAt": "2026-12-08T21:25:50.561Z",
         "teamStatistics": [
           {
             "teamId": "247",
@@ -58856,7 +58899,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.455Z",
+        "fetchedAt": "2026-12-08T21:25:50.559Z",
         "teamStatistics": [
           {
             "teamId": "422",
@@ -59232,7 +59275,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.497Z",
+        "fetchedAt": "2026-12-08T21:25:50.588Z",
         "teamStatistics": [
           {
             "teamId": "405",
@@ -62344,7 +62387,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.305Z",
+        "fetchedAt": "2026-12-08T21:25:50.414Z",
         "teamStatistics": [
           {
             "teamId": "4007",
@@ -62732,7 +62775,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.232Z",
+        "fetchedAt": "2026-12-08T21:25:50.445Z",
         "teamStatistics": [
           {
             "teamId": "3337",
@@ -63060,7 +63103,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.276Z",
+        "fetchedAt": "2026-12-08T21:25:50.432Z",
         "teamStatistics": [
           {
             "teamId": "3991",
@@ -63388,7 +63431,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.260Z",
+        "fetchedAt": "2026-12-08T21:25:50.428Z",
         "teamStatistics": [
           {
             "teamId": "2573",
@@ -64961,7 +65004,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.185Z",
+        "fetchedAt": "2026-12-08T21:25:50.393Z",
         "teamStatistics": [
           {
             "teamId": "7732",
@@ -65904,7 +65947,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.112Z",
+        "fetchedAt": "2026-12-08T21:25:50.344Z",
         "teamStatistics": [
           {
             "teamId": "363",
@@ -66292,7 +66335,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.107Z",
+        "fetchedAt": "2026-12-08T21:25:50.329Z",
         "teamStatistics": [
           {
             "teamId": "358",
@@ -66680,7 +66723,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.178Z",
+        "fetchedAt": "2026-12-08T21:25:50.385Z",
         "teamStatistics": [
           {
             "teamId": "333",
@@ -67068,7 +67111,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.174Z",
+        "fetchedAt": "2026-12-08T21:25:50.372Z",
         "teamStatistics": [
           {
             "teamId": "369",
@@ -67456,7 +67499,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.167Z",
+        "fetchedAt": "2026-12-08T21:25:50.379Z",
         "teamStatistics": [
           {
             "teamId": "395",
@@ -68831,7 +68874,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.120Z",
+        "fetchedAt": "2026-12-08T21:25:50.338Z",
         "teamStatistics": [
           {
             "teamId": "4471",
@@ -69753,7 +69796,7 @@
         "available": true,
         "statisticsStatus": "available",
         "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-12-08T20:28:14.100Z",
+        "fetchedAt": "2026-12-08T21:25:50.333Z",
         "teamStatistics": [
           {
             "teamId": "7648",
@@ -93974,14 +94017,7 @@
         "fetchedAt": null,
         "teamStatistics": []
       },
-      "lastUpdatedAt": null,
-      "mackolikId": "4481135",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": null
     },
     {
       "id": "eng.3-401880718",
@@ -101025,14 +101061,7 @@
           }
         ]
       },
-      "lastUpdatedAt": "2026-12-01T22:34:01.489Z",
-      "mackolikId": "4480365",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": "2026-12-01T22:34:01.489Z"
     },
     {
       "id": "eng.3-401880712",
@@ -101376,14 +101405,7 @@
         "fetchedAt": null,
         "teamStatistics": []
       },
-      "lastUpdatedAt": null,
-      "mackolikId": "4540522",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": null
     },
     {
       "id": "mackolik-4542389",
@@ -101409,14 +101431,7 @@
         "fetchedAt": null,
         "teamStatistics": []
       },
-      "lastUpdatedAt": null,
-      "mackolikId": "4542389",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": null
     },
     {
       "id": "mackolik-4583727",
@@ -101442,14 +101457,7 @@
         "fetchedAt": null,
         "teamStatistics": []
       },
-      "lastUpdatedAt": null,
-      "mackolikId": "4583727",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": null
     },
     {
       "id": "mackolik-4583728",
@@ -101475,14 +101483,7 @@
         "fetchedAt": null,
         "teamStatistics": []
       },
-      "lastUpdatedAt": null,
-      "mackolikId": "4583728",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": null
     },
     {
       "id": "mackolik-4583726",
@@ -101508,14 +101509,7 @@
         "fetchedAt": null,
         "teamStatistics": []
       },
-      "lastUpdatedAt": null,
-      "mackolikId": "4583726",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": null
     },
     {
       "id": "mackolik-4583724",
@@ -101541,14 +101535,7 @@
         "fetchedAt": null,
         "teamStatistics": []
       },
-      "lastUpdatedAt": null,
-      "mackolikId": "4583724",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": null
     },
     {
       "id": "mackolik-4583723",
@@ -101574,14 +101561,7 @@
         "fetchedAt": null,
         "teamStatistics": []
       },
-      "lastUpdatedAt": null,
-      "mackolikId": "4583723",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": null
     },
     {
       "id": "mackolik-4542574",
@@ -101607,14 +101587,7 @@
         "fetchedAt": null,
         "teamStatistics": []
       },
-      "lastUpdatedAt": null,
-      "mackolikId": "4542574",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": null
     },
     {
       "id": "mackolik-4583722",
@@ -101640,14 +101613,7 @@
         "fetchedAt": null,
         "teamStatistics": []
       },
-      "lastUpdatedAt": null,
-      "mackolikId": "4583722",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": null
     },
     {
       "id": "mackolik-4583721",
@@ -101673,14 +101639,7 @@
         "fetchedAt": null,
         "teamStatistics": []
       },
-      "lastUpdatedAt": null,
-      "mackolikId": "4583721",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": null
     },
     {
       "id": "mackolik-4550105",
@@ -101706,14 +101665,7 @@
         "fetchedAt": null,
         "teamStatistics": []
       },
-      "lastUpdatedAt": null,
-      "mackolikId": "4550105",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": null
     },
     {
       "id": "mackolik-4550106",
@@ -101739,14 +101691,7 @@
         "fetchedAt": null,
         "teamStatistics": []
       },
-      "lastUpdatedAt": null,
-      "mackolikId": "4550106",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": null
     },
     {
       "id": "mackolik-4550107",
@@ -101772,14 +101717,7 @@
         "fetchedAt": null,
         "teamStatistics": []
       },
-      "lastUpdatedAt": null,
-      "mackolikId": "4550107",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": null
     },
     {
       "id": "mackolik-4550104",
@@ -101805,14 +101743,7 @@
         "fetchedAt": null,
         "teamStatistics": []
       },
-      "lastUpdatedAt": null,
-      "mackolikId": "4550104",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": null
     },
     {
       "id": "mackolik-4550103",
@@ -101838,14 +101769,7 @@
         "fetchedAt": null,
         "teamStatistics": []
       },
-      "lastUpdatedAt": null,
-      "mackolikId": "4550103",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": null
     },
     {
       "id": "mackolik-4550102",
@@ -101871,14 +101795,7 @@
         "fetchedAt": null,
         "teamStatistics": []
       },
-      "lastUpdatedAt": null,
-      "mackolikId": "4550102",
-      "halfTimeScore": {
-        "home": 0,
-        "away": 0,
-        "source": "Maçkolik"
-      },
-      "sourceProvider": "Maçkolik"
+      "lastUpdatedAt": null
     },
     {
       "id": "por.1-401885386",
@@ -576422,6 +576339,237 @@
       "archived": true,
       "statistics": null,
       "lastUpdatedAt": "2026-11-29T23:43:13.756Z"
+    },
+    {
+      "id": "mackolik-4584362",
+      "eventId": null,
+      "mackolikId": "4584362",
+      "league": "İngiltere · EFL Trophy",
+      "country": "İngiltere",
+      "leagueName": "EFL Trophy",
+      "leagueSlug": "eng.trophy",
+      "home": "Wigan Athletic",
+      "away": "Doncaster Rovers",
+      "date": "2026-12-08T19:00:00.000Z",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 1,
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "sourceProvider": "Maçkolik"
+    },
+    {
+      "id": "mackolik-4584366",
+      "eventId": null,
+      "mackolikId": "4584366",
+      "league": "İngiltere · EFL Trophy",
+      "country": "İngiltere",
+      "leagueName": "EFL Trophy",
+      "leagueSlug": "eng.trophy",
+      "home": "Stevenage",
+      "away": "Gillingham",
+      "date": "2026-12-08T19:00:00.000Z",
+      "completed": true,
+      "homeScore": 1,
+      "awayScore": 1,
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "sourceProvider": "Maçkolik"
+    },
+    {
+      "id": "mackolik-4584370",
+      "eventId": null,
+      "mackolikId": "4584370",
+      "league": "İngiltere · EFL Trophy",
+      "country": "İngiltere",
+      "leagueName": "EFL Trophy",
+      "leagueSlug": "eng.trophy",
+      "home": "Chesterfield",
+      "away": "Oldham Athletic",
+      "date": "2026-12-08T19:00:00.000Z",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 1,
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "sourceProvider": "Maçkolik"
+    },
+    {
+      "id": "mackolik-4584365",
+      "eventId": null,
+      "mackolikId": "4584365",
+      "league": "İngiltere · EFL Trophy",
+      "country": "İngiltere",
+      "leagueName": "EFL Trophy",
+      "leagueSlug": "eng.trophy",
+      "home": "Stockport County",
+      "away": "Port Vale",
+      "date": "2026-12-08T19:00:00.000Z",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 1,
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "sourceProvider": "Maçkolik"
+    },
+    {
+      "id": "mackolik-4584367",
+      "eventId": null,
+      "mackolikId": "4584367",
+      "league": "İngiltere · EFL Trophy",
+      "country": "İngiltere",
+      "leagueName": "EFL Trophy",
+      "leagueSlug": "eng.trophy",
+      "home": "Oxford United",
+      "away": "Brentford U21",
+      "date": "2026-12-08T19:00:00.000Z",
+      "completed": true,
+      "homeScore": 4,
+      "awayScore": 1,
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "sourceProvider": "Maçkolik"
+    },
+    {
+      "id": "mackolik-4584363",
+      "eventId": null,
+      "mackolikId": "4584363",
+      "league": "İngiltere · EFL Trophy",
+      "country": "İngiltere",
+      "leagueName": "EFL Trophy",
+      "leagueSlug": "eng.trophy",
+      "home": "Accrington Stanley",
+      "away": "Tranmere Rovers",
+      "date": "2026-12-08T19:00:00.000Z",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 2,
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "sourceProvider": "Maçkolik"
+    },
+    {
+      "id": "mackolik-4584369",
+      "eventId": null,
+      "mackolikId": "4584369",
+      "league": "İngiltere · EFL Trophy",
+      "country": "İngiltere",
+      "leagueName": "EFL Trophy",
+      "leagueSlug": "eng.trophy",
+      "home": "Cambridge United",
+      "away": "Exeter City",
+      "date": "2026-12-08T19:00:00.000Z",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 0,
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "sourceProvider": "Maçkolik"
+    },
+    {
+      "id": "mackolik-4584368",
+      "eventId": null,
+      "mackolikId": "4584368",
+      "league": "İngiltere · EFL Trophy",
+      "country": "İngiltere",
+      "leagueName": "EFL Trophy",
+      "leagueSlug": "eng.trophy",
+      "home": "Milton Keynes Dons",
+      "away": "Chelsea U21",
+      "date": "2026-12-08T19:00:00.000Z",
+      "completed": true,
+      "homeScore": 3,
+      "awayScore": 1,
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "sourceProvider": "Maçkolik"
+    },
+    {
+      "id": "mackolik-4584364",
+      "eventId": null,
+      "mackolikId": "4584364",
+      "league": "İngiltere · EFL Trophy",
+      "country": "İngiltere",
+      "leagueName": "EFL Trophy",
+      "leagueSlug": "eng.trophy",
+      "home": "Huddersfield Town",
+      "away": "Newcastle United U21",
+      "date": "2026-12-08T19:00:00.000Z",
+      "completed": true,
+      "homeScore": 1,
+      "awayScore": 0,
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "sourceProvider": "Maçkolik"
+    },
+    {
+      "id": "mackolik-4540414",
+      "eventId": null,
+      "mackolikId": "4540414",
+      "league": "İngiltere · Premier League",
+      "country": "İngiltere",
+      "leagueName": "Premier League",
+      "leagueSlug": "eng.1",
+      "home": "Bolton Wanderers U21",
+      "away": "Blackburn Rovers U21",
+      "date": "2026-12-08T19:00:00.000Z",
+      "completed": true,
+      "homeScore": 3,
+      "awayScore": 1,
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "sourceProvider": "Maçkolik"
+    },
+    {
+      "id": "mackolik-4540461",
+      "eventId": null,
+      "mackolikId": "4540461",
+      "league": "İngiltere · Premier League",
+      "country": "İngiltere",
+      "leagueName": "Premier League",
+      "leagueSlug": "eng.1",
+      "home": "Fleetwood Town U21",
+      "away": "Wolverhampton U21",
+      "date": "2026-12-08T19:00:00.000Z",
+      "completed": true,
+      "homeScore": 1,
+      "awayScore": 1,
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "sourceProvider": "Maçkolik"
     }
   ]
 }
