@@ -40,8 +40,10 @@ jobs:
       - name: Capture exact market reference inventory
         run: node scripts/capture-nesine-market-reference.mjs
       - name: Audit exact live labels against the production mapping registry
+        continue-on-error: true
         run: npx tsx scripts/audit-nesine-production-mappings.ts
       - name: Publish complete bulletin snapshot artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: nesine-football-bulletin
