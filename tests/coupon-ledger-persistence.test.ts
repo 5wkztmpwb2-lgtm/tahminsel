@@ -40,7 +40,7 @@ describe("PostgreSQL coupon ledger persistence", () => {
     });
     expect(fake.statements).toHaveLength(5);
     expect(fake.statements[0]!.sql).toContain("INSERT INTO tahminsel_coupons");
-    expect(fake.statements[1]!.sql).toContain("INSERT INTO tahminsel_coupon_legs");
+    expect(fake.statements[2]!.sql).toContain("INSERT INTO tahminsel_coupon_legs");
     expect(fake.statements[4]!.sql).toContain("DELETE FROM tahminsel_coupon_legs");
   });
 
