@@ -437,7 +437,7 @@ describe("canonical market settlement dispatcher", () => {
       ],
     };
     expect(settleCanonicalMarketSelection({
-      marketId: "goal-in-time-window", selectionId: "yes", matchId: "match-1",
+      marketId: "goal-in-time-window", selectionId: "at-least", matchId: "match-1", threshold: 1,
       timeWindow: { startMinute: 0, endMinute: 5 }, goals,
     })).toMatchObject({ status: "won", observedValue: 1 });
     expect(settleCanonicalMarketSelection({
@@ -461,7 +461,7 @@ describe("canonical market settlement dispatcher", () => {
       ],
     };
     expect(settleCanonicalMarketSelection({
-      marketId: "corner-in-time-window", selectionId: "yes", matchId: "match-1",
+      marketId: "corner-in-time-window", selectionId: "at-least", matchId: "match-1",
       threshold: 2, timeWindow: { startMinute: 0, endMinute: 15 }, cornerEvents,
     })).toMatchObject({ status: "won", observedValue: 2 });
     expect(settleCanonicalMarketSelection({
@@ -472,10 +472,10 @@ describe("canonical market settlement dispatcher", () => {
 
   it("keeps time-window special markets pending when the interval or official events are missing", () => {
     expect(settleCanonicalMarketSelection({
-      marketId: "goal-in-time-window", selectionId: "yes", matchId: "match-1",
+      marketId: "goal-in-time-window", selectionId: "at-least", matchId: "match-1", threshold: 1,
     })).toMatchObject({ status: "pending", reason: "published_time_window_missing_or_invalid" });
     expect(settleCanonicalMarketSelection({
-      marketId: "corner-in-time-window", selectionId: "yes", matchId: "match-1",
+      marketId: "corner-in-time-window", selectionId: "at-least", matchId: "match-1", threshold: 1,
       timeWindow: { startMinute: 0, endMinute: 15 },
       cornerEvents: { status: "unknown", reason: "No complete official corner feed" },
     })).toMatchObject({ status: "pending", reason: "No complete official corner feed" });
