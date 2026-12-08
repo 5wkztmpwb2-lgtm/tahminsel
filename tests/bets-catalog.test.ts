@@ -86,24 +86,31 @@ describe("canonical betting vocabulary",()=>{
  });
  it("gives every dynamic market reusable semantic templates without inventing static threshold options",()=>{
   const ids=["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","team-shots","team-shots-on-target","first-half-throw-ins","first-half-fouls-committed","total-fouls","first-half-team-possession","second-half-team-possession","team-possession"];
+  const nesineRule56Verified=new Set(["team-tackles","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","total-offsides-over-under","total-shots-over-under","total-shots-on-target-over-under","team-shots","team-shots-on-target","total-fouls","team-possession"]);
   for(const id of ids){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.selectionModel).toBeDefined();
    expect(market.selections).toEqual([]);
    expect(market.selectionTemplates?.length).toBeGreaterThan(0);
-   expect(market.selectionTemplates?.every(x=>x.verification==="unverified" && x.evidence.length===0)).toBe(true);
+   if(nesineRule56Verified.has(id)){
+    expect(market.verification).toBe("verified");
+    expect(market.selectionTemplates?.every(x=>x.verification==="verified" && x.evidence.some(e=>e.bookmaker==="nesine"))).toBe(true);
+   }else{
+    expect(market.verification).toBe("unverified");
+    expect(market.selectionTemplates?.every(x=>x.verification==="unverified" && x.evidence.length===0)).toBe(true);
+   }
   }
   expect(auditCanonicalMarketCatalog(INITIAL_MARKET_CATALOG).filter(x=>x.code==="dynamic_market_missing_selection_templates")).toEqual([]);
  });
- it("keeps official completed-pass markets as at-least thresholds and half variants unverified",()=>{
+ it("verifies team and match completed-pass markets as dynamic at-least thresholds while half variants stay unverified",()=>{
   for(const id of ["team-passes-completed","total-passes-completed"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market.verification).toBe(id==="total-passes-completed"?"verified":"unverified");
+   expect(market.verification).toBe("verified");
    expect(market.selectionModel).toBe(id==="team-passes-completed"?"team_threshold":"match_threshold");
    expect(market.thresholdPolicy).toBe("integer_at_least");
    expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["at-least"]);
    expect(market.timeScope).toBe("regulation_90_plus_stoppage");
-   expect(market.evidence?.some(e=>e.bookmaker===(id==="total-passes-completed"?"nesine":"iddaa"))).toBe(true);
+   expect(market.evidence?.some(e=>e.bookmaker==="nesine")).toBe(true);
    expect(market.selections).toEqual([]);
   }
   for(const id of ["first-half-passes-completed","second-half-passes-completed"]){
@@ -690,20 +697,22 @@ describe("canonical betting vocabulary",()=>{
  });
 
 
- it("attaches direct iddaa definitions to statistical markets without promoting unsupported lines",()=>{
-  const directlyDocumented=["team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","home-team-fouls","away-team-fouls","total-fouls","team-offsides","total-offsides-over-under","team-throw-ins","team-possession","woodwork-count"];
+ it("verifies Nesine rulebook-defined team and match statistical market meanings without inventing source lines",()=>{
+  const directlyDocumented=["team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","home-team-fouls","away-team-fouls","total-fouls","team-offsides","total-offsides-over-under","team-throw-ins","team-possession","team-tackles","team-passes-completed"];
   for(const id of directlyDocumented){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
    expect(market).toBeDefined();
-   expect(market?.verification).toBe("unverified");
-   expect(market?.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.startsWith("https://www.iddaa.com/yardim/futbol/"))).toBe(true);
+   expect(market?.verification).toBe("verified");
+   expect(market?.evidence?.some(e=>e.bookmaker==="nesine" && e.sourceUrl.includes("Iddaa_Oyun_Kurallari.pdf"))).toBe(true);
   }
+  const woodwork=INITIAL_MARKET_CATALOG.find(x=>x.id==="woodwork-count")!;
+  expect(woodwork.verification).toBe("unverified");
   for(const id of ["team-goal-kicks","total-goal-kicks"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market).toMatchObject({verification:"unverified",timeScope:"regulation_90_plus_stoppage",selectionModel:id==="team-goal-kicks"?"team_or_total_threshold":"match_threshold",thresholdPolicy:"integer_at_least",selections:[]});
    expect(market.evidence?.some(e=>e.sourceUrl.includes("takim-kale-vurusu"))).toBe(true);
   }
-  const indexOnly=["team-tackles","team-interceptions"];
+  const indexOnly=["team-interceptions"];
   for(const id of indexOnly){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
    expect(market?.verification).toBe("unverified");
@@ -736,7 +745,7 @@ describe("canonical betting vocabulary",()=>{
   ] as const;
   for(const [id,selectionModel,thresholdPolicy] of cases){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market).toMatchObject({verification:"unverified",selectionModel,thresholdPolicy,selections:[]});
+   expect(market).toMatchObject({verification:["team-offsides","team-throw-ins","team-passes-completed"].includes(id)?"verified":"unverified",selectionModel,thresholdPolicy,selections:[]});
   }
  });
  it("blocks dynamic threshold markets that carry guessed static selections or omit their threshold policy",()=>{
