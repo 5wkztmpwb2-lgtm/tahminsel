@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(352);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(376);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -30,6 +30,31 @@ describe("production bookmaker mapping registry", () => {
     expect(createProductionBettingMappingRegistry()
       .resolve("nesine", "1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y X & Var"))
       .toMatchObject({ status: "matched", marketId: "first-half-result-and-btts", selectionId: "X-yes" });
+  });
+
+  it("maps dynamic Nesine player and team selections from source names and thresholds", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "Oyuncu Gol Atar", "Erling Haaland"))
+      .toMatchObject({ status: "matched", marketId: "player-to-score", selectionId: "player" });
+    expect(registry.resolve("nesine", "Oyuncu Asist Yapar (Uzt. Dahil)", "Adeyemi, Karim 2+"))
+      .toMatchObject({ status: "matched", marketId: "player-to-assist", selectionId: "player", threshold: 2 });
+    expect(registry.resolve("nesine", "Oyuncu Asist Yapar (Uzt. Dahil)", "Adeyemi, Karim 1.5+").status).toBe("unknown");
+    expect(registry.resolve("nesine", "Takım Şut", "Aston Villa 14+"))
+      .toMatchObject({ status: "matched", marketId: "team-shots", selectionId: "at-least", threshold: 14 });
+    expect(registry.resolve("nesine", "Takım Şut", "Aston Villa").status).toBe("unknown");
+  });
+
+  it("maps exact score and live team-corner lines without default selections", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "Maç Skoru", "1:0"))
+      .toMatchObject({ status: "matched", marketId: "match-score", selectionId: "score" });
+    expect(registry.resolve("nesine", "Maç Skoru", "diğer"))
+      .toMatchObject({ status: "matched", marketId: "match-score", selectionId: "score" });
+    expect(registry.resolve("nesine", "Maç Skoru", "1.5").status).toBe("unknown");
+    expect(registry.resolve("nesine", "Ev Sahibi {{handicap}} Korner Alt/Üst", "Alt", 3.5))
+      .toMatchObject({ status: "matched", marketId: "home-team-corners-over-under", selectionId: "under", line: 3.5 });
+    expect(registry.resolve("nesine", "Deplasman {{handicap}} Korner Alt/Üst", "Üst", 4.5))
+      .toMatchObject({ status: "matched", marketId: "away-team-corners-over-under", selectionId: "over", line: 4.5 });
   });
 
   it("maps every observed Nesine Goller selection to its canonical meaning", () => {
