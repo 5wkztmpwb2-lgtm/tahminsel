@@ -90,6 +90,9 @@ const markets = supportedMarkets.map((market) => {
     requiredSelectionCount: blocked?.selectionCount ?? readiness?.requiredSelectionIds.length ?? 0,
     mappedSelectionCount: readiness?.mappedSelectionIds.length ?? 0,
     missingSelectionCount: blocked?.selectionCount ?? readiness?.missingSelectionIds.length ?? 0,
+    missingSelectionIds: blocked ? [] : readiness?.missingSelectionIds ?? [],
+    invalidMappingCount: readiness?.invalidMappingCount ?? 0,
+    conflictCount: readiness?.conflictCount ?? 0,
   };
 });
 summary.productionReady =
@@ -113,6 +116,6 @@ const report = {
 writeFileSync("market-readiness.json", JSON.stringify(report, null, 2) + "\n");
 console.log(JSON.stringify(report.summary, null, 2));
 console.log("NESINE_MARKETS_BLOCKED=" + JSON.stringify(markets.filter((market) => market.status === "blocked").map(({ id, label, categoryLabel, reason }) => ({ id, label, categoryLabel, reason }))));
-console.log("NESINE_MARKETS_MISSING=" + JSON.stringify(markets.filter((market) => market.status === "missing").map(({ id, label, categoryLabel, requiredSelectionCount }) => ({ id, label, categoryLabel, requiredSelectionCount }))));
+console.log("NESINE_MARKETS_MISSING=" + JSON.stringify(markets.filter((market) => market.status === "missing" || market.status === "partial").map(({ id, label, categoryLabel, requiredSelectionCount, mappedSelectionCount, missingSelectionIds, invalidMappingCount, conflictCount }) => ({ id, label, categoryLabel, requiredSelectionCount, mappedSelectionCount, missingSelectionIds, invalidMappingCount, conflictCount }))));
 console.log("NESINE_MARKETS_UNVERIFIED=" + JSON.stringify(markets.filter((market) => ["unverified", "catalog_unverified", "conflicted", "partial"].includes(market.status)).map(({ id, label, categoryLabel, status }) => ({ id, label, categoryLabel, status }))));
 console.log("NESINE_MARKETS_NOT_OFFERED_HIDDEN=" + report.hiddenNotOfferedMarketCount);
