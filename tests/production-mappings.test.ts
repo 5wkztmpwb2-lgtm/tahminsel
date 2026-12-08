@@ -40,18 +40,22 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ status: "matched", marketId: "player-to-assist", selectionId: "player", threshold: 2 });
     expect(registry.resolve("nesine", "Oyuncu Asist Yapar (Uzt. Dahil)", "Adeyemi, Karim 1.5+").status).toBe("unknown");
     expect(registry.resolve("nesine", "Takım Şut", "Aston Villa 14+"))
-      .toMatchObject({ status: "matched", marketId: "team-shots", selectionId: "at-least", threshold: 14 });
+      .toMatchObject({ status: "matched", marketId: "team-shots", selectionId: "at-least", teamName: "Aston Villa", threshold: 14 });
+    expect(registry.resolve("nesine", "Takım Şut", "Toplam 29+"))
+      .toMatchObject({ status: "matched", marketId: "team-shots", selectionId: "at-least", teamName: "Toplam", threshold: 29 });
+    expect(registry.resolve("nesine", "Takım Şut", "İY AEK Athens 7+").status).toBe("unknown");
+    expect(registry.resolve("nesine", "Takım Şut", "İY Toplam 13+").status).toBe("unknown");
     expect(registry.resolve("nesine", "Takım Şut", "Aston Villa").status).toBe("unknown");
   });
 
   it("maps exact score and live team-corner lines without default selections", () => {
     const registry = createProductionBettingMappingRegistry();
     expect(registry.resolve("nesine", "Maç Skoru", "1:0"))
-      .toMatchObject({ status: "matched", marketId: "match-score", selectionId: "score" });
+      .toMatchObject({ status: "matched", marketId: "match-score", selectionId: "score", scoreline: "1:0" });
     expect(registry.resolve("nesine", "Maç Skoru", "diğer"))
       .toMatchObject({ status: "matched", marketId: "match-score", selectionId: "score" });
     expect(registry.resolve("nesine", "1. Yarı Skoru", "1:0"))
-      .toMatchObject({ status: "matched", marketId: "first-half-score", selectionId: "score" });
+      .toMatchObject({ status: "matched", marketId: "first-half-score", selectionId: "score", scoreline: "1:0" });
     expect(registry.resolve("nesine", "Maç Skoru", "1.5").status).toBe("unknown");
     expect(registry.resolve("nesine", "Ev Sahibi {{handicap}} Korner Alt/Üst", "Alt", 3.5))
       .toMatchObject({ status: "matched", marketId: "home-team-corners-over-under", selectionId: "under", line: 3.5 });
