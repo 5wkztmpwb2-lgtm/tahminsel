@@ -62,6 +62,7 @@ function resolveGroup(market, groups) {
 function oddsState(value) {
   if (value === "-" || value === null || value === undefined || value === "") return "not_opened";
   const number = Number(value);
+  if (number === 1) return "not_opened";
   return Number.isFinite(number) && number > 1 ? "open" : "invalid";
 }
 
@@ -97,7 +98,8 @@ const fixtures = footballEvents.map(event => {
         sourceSelectionId: outcomeId,
         name: rawName || null,
         odds: rawOdds,
-        oddsAvailability: oddsState(rawOdds)
+        oddsAvailability: oddsState(rawOdds),
+        rawProviderSelection: selection
       };
     });
     marketCount++;
