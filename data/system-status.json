@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-08T02:33:34.797Z",
+  "generatedAt": "2026-12-08T02:52:57.486Z",
   "overallStatus": "warning",
   "freshness": [
     {
@@ -9,7 +9,7 @@
       "updatedAt": "2026-12-08T02:32:25.572Z",
       "maxAgeHours": 0.5,
       "status": "success",
-      "ageMinutes": 1
+      "ageMinutes": 21
     },
     {
       "id": "odds",
@@ -17,7 +17,7 @@
       "updatedAt": "2026-12-08T02:32:30.778Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 1
+      "ageMinutes": 20
     },
     {
       "id": "bot",
@@ -25,7 +25,7 @@
       "updatedAt": "2026-12-08T02:33:15.596Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 0
+      "ageMinutes": 20
     },
     {
       "id": "coupons",
@@ -33,7 +33,7 @@
       "updatedAt": "2026-12-08T02:33:24.470Z",
       "maxAgeHours": 26,
       "status": "success",
-      "ageMinutes": 0
+      "ageMinutes": 20
     }
   ],
   "sources": [
@@ -68,17 +68,41 @@
   ],
   "operations": [
     {
+      "id": 47974270569,
+      "name": "Tahminsel Maçkolik Canlı Maç Güncelleme",
+      "label": "Tahminsel Maçkolik Canlı Maç Güncelleme",
+      "branch": "main",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-08T02:52:07Z",
+      "updatedAt": "2026-12-08T02:52:37Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47974270569"
+    },
+    {
+      "id": 47973503652,
+      "name": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
+      "label": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
+      "branch": "main",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-08T02:46:19Z",
+      "updatedAt": "2026-12-08T02:46:48Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47973503652"
+    },
+    {
       "id": 47971456156,
       "name": "Tahminsel Otomatik Veri Güncelleme",
       "label": "Maç verileri ve arşiv",
       "branch": "main",
       "event": "schedule",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "createdAt": "2026-12-08T02:31:03Z",
-      "updatedAt": "2026-12-08T02:31:06Z",
+      "updatedAt": "2026-12-08T02:33:55Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/47971456156"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-08T02:32:25.572Z\",\"success\"],[\"odds\",\"2026-12-08T02:32:30.778Z\",\"success\"],[\"bot\",\"2026-12-08T02:33:15.596Z\",\"success\"],[\"coupons\",\"2026-12-08T02:33:24.470Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-08T02:32:25.572Z\",\"976 maç eşleştirildi.\"],[\"espn\",\"success\",\"2026-12-08T02:31:25.588Z\",\"ESPN: 506 istekte 0 hata\"],[\"bsd\",\"warning\",\"2026-12-06T01:52:53.913Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-08T02:32:33.405Z\",\"2069 maç · 61067 pazar · 290304 seçenek · 241 beklenen maç · çalışma: success\"]],\"operations\":[[47971456156,\"in_progress\",null,\"2026-12-08T02:31:06Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-08T02:32:25.572Z\",\"success\"],[\"odds\",\"2026-12-08T02:32:30.778Z\",\"success\"],[\"bot\",\"2026-12-08T02:33:15.596Z\",\"success\"],[\"coupons\",\"2026-12-08T02:33:24.470Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-08T02:32:25.572Z\",\"976 maç eşleştirildi.\"],[\"espn\",\"success\",\"2026-12-08T02:31:25.588Z\",\"ESPN: 506 istekte 0 hata\"],[\"bsd\",\"warning\",\"2026-12-06T01:52:53.913Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-08T02:32:33.405Z\",\"2069 maç · 61067 pazar · 290304 seçenek · 241 beklenen maç · çalışma: success\"]],\"operations\":[[47974270569,\"completed\",\"success\",\"2026-12-08T02:52:37Z\"],[47973503652,\"completed\",\"success\",\"2026-12-08T02:46:48Z\"],[47971456156,\"completed\",\"success\",\"2026-12-08T02:33:55Z\"]]}"
 }
