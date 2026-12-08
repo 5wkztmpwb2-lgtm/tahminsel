@@ -47,6 +47,27 @@ const extraTimeOccursEvidence = [{
   sourceVersion:"Official CCAll.min.js OutcomeGroups[1][203,226,227]",
   notes:"Official Uzatma Oynanır outcomes are 1=Evet and 2=Hayır. MarketTypeInfo(227) describes a tied match going to extra time; this is distinct from in-match penalties.",
 }];
+const homeCardPointsEvidence = [{
+  bookmaker:"nesine" as const,
+  sourceUrl:nesineMarketDictionaryUrl,
+  checkedAt,
+  sourceVersion:"Official CCAll.min.js OutcomeGroups[1][526] and BetListConstants.min.js MarketTypeInfo(526)",
+  notes:"Official Ev Sahibi Kart Puanı Alt/Üst market. Yellow card=1 point; red or second-yellow red=2 points; regulation 90 minutes only.",
+}];
+const awayCardPointsEvidence = [{
+  bookmaker:"nesine" as const,
+  sourceUrl:nesineMarketDictionaryUrl,
+  checkedAt,
+  sourceVersion:"Official CCAll.min.js OutcomeGroups[1][527] and BetListConstants.min.js MarketTypeInfo(527)",
+  notes:"Official Deplasman Kart Puanı Alt/Üst market. Yellow card=1 point; red or second-yellow red=2 points; regulation 90 minutes only.",
+}];
+const mostCardPointsEvidence = [{
+  bookmaker:"nesine" as const,
+  sourceUrl:nesineMarketDictionaryUrl,
+  checkedAt,
+  sourceVersion:"Official CCAll.min.js OutcomeGroups[1][761] and BetListConstants.min.js MarketTypeInfo(761)",
+  notes:"Official Hangi Takım Daha Çok Kart Görür? outcomes are 1, Eşit, 2; MarketTypeInfo(761) confirms card-points settlement, not card-count settlement.",
+}];
 const penaltyShootoutEvidence = [{
   bookmaker:"nesine" as const,
   sourceUrl:nesineMarketDictionaryUrl,
@@ -115,6 +136,55 @@ export const NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS: readonly SourceMarke
     verification:"verified",
     evidence:totalThrowInsEvidence,
   },
+  ...([
+    ["1","1"],
+    ["Eşit","X"],
+    ["2","2"],
+  ] as const).map(([rawSelectionName,selectionId])=>({
+    bookmaker:"nesine" as const,
+    rawMarketName:"Hangi Takım Daha Çok Kart Görür?",
+    rawSelectionName,
+    marketId:"team-most-card-points",
+    selectionId,
+    verification:"verified" as const,
+    evidence:mostCardPointsEvidence,
+  })),
+  ...([0.5,1.5,2.5,3.5] as const).flatMap(line=>{
+    const sourceLine=String(line).replace(".",",");
+    return ([
+      {
+        rawMarketName:`Ev Sahibi ${sourceLine} Kart Puanı Alt/Üst`,
+        marketId:"home-team-card-points-over-under",
+        evidence:homeCardPointsEvidence,
+      },
+      {
+        rawMarketName:`Deplasman ${sourceLine} Kart Puanı Alt/Üst`,
+        marketId:"away-team-card-points-over-under",
+        evidence:awayCardPointsEvidence,
+      },
+    ] as const).flatMap(market=>[
+      {
+        bookmaker:"nesine" as const,
+        rawMarketName:market.rawMarketName,
+        rawSelectionName:"Alt",
+        marketId:market.marketId,
+        selectionId:"under",
+        line,
+        verification:"verified" as const,
+        evidence:market.evidence,
+      },
+      {
+        bookmaker:"nesine" as const,
+        rawMarketName:market.rawMarketName,
+        rawSelectionName:"Üst",
+        marketId:market.marketId,
+        selectionId:"over",
+        line,
+        verification:"verified" as const,
+        evidence:market.evidence,
+      },
+    ]);
+  }),
   ...goalTimeSelections.map(([selectionId, rawSelectionName]) => ({
     bookmaker: "nesine" as const,
     rawMarketName: "Gol Hangi Aralıkta Olur?",
