@@ -15,7 +15,10 @@ function text(value) {
   return value === undefined || value === null ? null : String(value).trim() || null;
 }
 function clean(value) {
-  return String(value ?? "").replace(/\s*\(\{\{\s*SOV\s*\}\}\)\s*/gi, "").replace(/\{\{\s*SOV\s*\}\}/gi, "").trim();
+  return String(value ?? "")
+    .replace(/\s*\(\{\{\s*(?:SOV|AH)\s*\}\}\)\s*/gi, "")
+    .replace(/\{\{\s*(?:SOV|AH)\s*\}\}/gi, "")
+    .trim();
 }
 async function getJson(url) {
   let lastError;
