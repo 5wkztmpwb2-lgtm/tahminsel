@@ -37,7 +37,7 @@ async function getJson(url) {
 }
 
 async function getText(url) {
-  const response = await fetch(url, { headers: { ...HEADERS, Accept: "text/html,application/javascript,*/*" }, signal: AbortSignal.timeout(45000) });
+  const response = await fetch(url, { headers: { ...HEADERS, Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "User-Agent": "Mozilla/5.0 (compatible; TahminselMarketCatalogAudit/1.0)" }, signal: AbortSignal.timeout(45000) });
   if (!response.ok) throw new Error("Nesine catalog HTTP " + response.status + " for " + url);
   return response.text();
 }
