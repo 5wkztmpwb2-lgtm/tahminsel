@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 273 exact source mappings across 55 canonical markets.
+ * Live reference set: 301 exact source mappings across 62 canonical markets.
  * Only source labels with verified canonical meaning enter this registry; card-points settlement remains blocked pending its scoring contract.
  * The mapping gate still requires verified bookmaker-specific catalog and
  * outcome evidence; unsupported markets and unobserved labels remain closed.
@@ -34,8 +34,9 @@ const nesineRulesEvidence = [{
 const nesineOfficialBothHalvesBttsPageEvidence = [{
   bookmaker: "nesine" as const,
   sourceUrl: "https://www.nesine.com/iddaa/futbol",
-  checkedAt: "2026-12-08T20:00:00Z",
-  notes: "Official Nesine football program displays the exact 1st-half/2nd-half BTTS market and the four Evet/Evet, Evet/Hayır, Hayır/Evet, Hayır/Hayır selections (public page event code 3356109)."
+  checkedAt: "2026-12-08T01:51:27.196Z",
+  sourceVersion: "CCAll.min.js build 10982625400",
+  notes: "Official Nesine CCAll.min.js OutcomeGroups[1][801]: 1. Yarı / 2. Yarı Karşılıklı Gol; ID 1=Hayır/Hayır, 2=Evet/Hayır, 3=Evet/Evet, 4=Hayır/Evet. Four outcomes are ordered first half / second half."
 }];
 const nesineOfficialBothHalvesGoalsOutcomeEvidence = [{
   bookmaker: "nesine" as const,
@@ -43,6 +44,20 @@ const nesineOfficialBothHalvesGoalsOutcomeEvidence = [{
   checkedAt: "2026-12-08T01:29:57Z",
   notes: "Official Nesine CCAll.min.js OutcomeGroups[1] entries 528 and 529 define the exact both-halves Alt/Üst market titles and map provider outcome ID 1 to Evet and ID 2 to Hayır. The live bulletin exposes the corresponding exact labels İki Yarı da 1,5 Alt and İki Yarı da 1,5 Üst."
 }];
+
+const nesineOfficialOutcomeGroupEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: "https://www.nesine.com/iddaa/futbol",
+  checkedAt: "2026-12-08T01:51:27.196Z",
+  sourceVersion: "CCAll.min.js + BetListConstants.min.js build 10982625400",
+  notes: "Official Nesine football market dictionary capture: exact OutcomeGroups[1] titles and Value IDs were extracted from the CCAll and BetListConstants bundles linked by the official football bulletin page."
+}];
+const nesineSecondHalfGoalsOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence[0],notes:"Official Nesine CCAll OutcomeGroups[1][280-283]: second-half goal Alt/Üst titles for 0.5, 1.5, 2.5 and the {{handicap}} dynamic line; ID 1=Alt, ID 2=Üst."}];
+const nesineGoalMethodOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence[0],notes:"Official Nesine CCAll OutcomeGroups[1][451]: {{handicap}}. Gol Nasıl Atılır?; ID 1=Şut, 2=Kafa, 3=K.K., 4=Penaltı, 5=Frikik, 6=Olmaz. Official MarketTypeInfo describes the normal-time next-goal method; handicap is a positive goal ordinal."}];
+const nesineLastGoalTeamOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence[0],notes:"Official Nesine CCAll OutcomeGroups[1][293]: Son Golü Hangi Takım Atar?; ID 1=1, ID 2=Olmaz, ID 3=2."}];
+const nesineNextGoalTeamOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence[0],notes:"Official Nesine CCAll OutcomeGroups[1][95]: Sıradaki Gol ({{handicap}}.Gol); ID 1=Ev., ID 2=Olmaz, ID 3=Dep. Official MarketTypeInfo confirms next-goal team semantics; handicap is a positive goal ordinal."}];
+const nesineExtraTimeGoalsOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence[0],notes:"Official Nesine CCAll OutcomeGroups[1][210,211,259]: extra-time goals Alt/Üst titles for 0.5, 1.5 and the {{handicap}} dynamic line; ID 1=Alt, ID 2=Üst. MarketTypeInfo describes extra-time-only goals."}];
+const nesineFirstHalfCornersOddEvenOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence[0],notes:"Official Nesine CCAll OutcomeGroups[1][300]: 1. Yarı Korner Tek/Çift; ID 1=Tek, ID 2=Çift."}];
 
 const nesineOfficialPenaltyPageEvidence = [{
   bookmaker: "nesine" as const,
@@ -114,10 +129,10 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("2. Yarı Karşılıklı Gol", "Yok", "second-half-btts", "no"),
 
   // First-half / second-half BTTS combination.
-  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Evet", "both-halves-btts", "yes-yes", undefined, nesineOfficialBothHalvesBttsPageEvidence),
-  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Hayır", "both-halves-btts", "yes-no", undefined, nesineOfficialBothHalvesBttsPageEvidence),
-  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Evet", "both-halves-btts", "no-yes", undefined, nesineOfficialBothHalvesBttsPageEvidence),
-  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Hayır", "both-halves-btts", "no-no", undefined, nesineOfficialBothHalvesBttsPageEvidence),
+  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Evet", "first-second-half-btts-combination", "yes-yes", undefined, nesineOfficialBothHalvesBttsPageEvidence),
+  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Evet/Hayır", "first-second-half-btts-combination", "yes-no", undefined, nesineOfficialBothHalvesBttsPageEvidence),
+  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Evet", "first-second-half-btts-combination", "no-yes", undefined, nesineOfficialBothHalvesBttsPageEvidence),
+  nesineMapping("1. Yarı / 2. Yarı Karşılıklı Gol", "Hayır/Hayır", "first-second-half-btts-combination", "no-no", undefined, nesineOfficialBothHalvesBttsPageEvidence),
 
   // Both halves over/under: exact provider IDs are resolved by Nesine's official OutcomeGroups dictionary.
   nesineBothHalvesMapping("İki Yarı da 1,5 Alt", "Evet", "both-halves-under", "yes", 1.5, nesineOfficialBothHalvesGoalsOutcomeEvidence),
@@ -265,6 +280,34 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
 
   // Card-points market intentionally has no production mapping: the available rulebook evidence defines card COUNT (yellow=1, red=2), not a separate points formula or settlement contract. Keep this market blocked until its own Nesine scoring rule and exact bulletin outcomes are verified.
 
+  // Additional official Nesine dictionary markets
+  ...[
+    ["2.Yarı 0,5 Gol Alt/Üst","Alt","under",0.5],["2.Yarı 0,5 Gol Alt/Üst","Üst","over",0.5],
+    ["2.Yarı 1,5 Gol Alt/Üst","Alt","under",1.5],["2.Yarı 1,5 Gol Alt/Üst","Üst","over",1.5],
+    ["2.Yarı 2,5 Gol Alt/Üst","Alt","under",2.5],["2.Yarı 2,5 Gol Alt/Üst","Üst","over",2.5],
+  ].map(([market,selection,outcome,line])=>nesineMapping(market as string,selection as string,"second-half-goals-over-under",outcome as string,Number(line),nesineSecondHalfGoalsOutcomeEvidence)),
+  nesineMapping("2. Yarı {{handicap}} Alt/Üst","Alt","second-half-goals-over-under","under",undefined,nesineSecondHalfGoalsOutcomeEvidence),
+  nesineMapping("2. Yarı {{handicap}} Alt/Üst","Üst","second-half-goals-over-under","over",undefined,nesineSecondHalfGoalsOutcomeEvidence),
+  nesineMapping("{{handicap}}. Gol Nasıl Atılır?","Şut","goal-method","shot",undefined,nesineGoalMethodOutcomeEvidence),
+  nesineMapping("{{handicap}}. Gol Nasıl Atılır?","Kafa","goal-method","header",undefined,nesineGoalMethodOutcomeEvidence),
+  nesineMapping("{{handicap}}. Gol Nasıl Atılır?","K.K.","goal-method","own-goal",undefined,nesineGoalMethodOutcomeEvidence),
+  nesineMapping("{{handicap}}. Gol Nasıl Atılır?","Penaltı","goal-method","penalty",undefined,nesineGoalMethodOutcomeEvidence),
+  nesineMapping("{{handicap}}. Gol Nasıl Atılır?","Frikik","goal-method","free-kick",undefined,nesineGoalMethodOutcomeEvidence),
+  nesineMapping("{{handicap}}. Gol Nasıl Atılır?","Olmaz","goal-method","none",undefined,nesineGoalMethodOutcomeEvidence),
+  nesineMapping("Son Golü Hangi Takım Atar?","1","last-goal-team","1",undefined,nesineLastGoalTeamOutcomeEvidence),
+  nesineMapping("Son Golü Hangi Takım Atar?","Olmaz","last-goal-team","none",undefined,nesineLastGoalTeamOutcomeEvidence),
+  nesineMapping("Son Golü Hangi Takım Atar?","2","last-goal-team","2",undefined,nesineLastGoalTeamOutcomeEvidence),
+  nesineMapping("Sıradaki Gol ({{handicap}}.Gol)","Ev.","next-goal-team","home",undefined,nesineNextGoalTeamOutcomeEvidence),
+  nesineMapping("Sıradaki Gol ({{handicap}}.Gol)","Olmaz","next-goal-team","no-goal",undefined,nesineNextGoalTeamOutcomeEvidence),
+  nesineMapping("Sıradaki Gol ({{handicap}}.Gol)","Dep.","next-goal-team","away",undefined,nesineNextGoalTeamOutcomeEvidence),
+  ...[
+    ["Uzt. 0,5 Gol Alt/Üst","Alt","under",0.5],["Uzt. 0,5 Gol Alt/Üst","Üst","over",0.5],
+    ["Uzt. 1,5 Gol Alt/Üst","Alt","under",1.5],["Uzt. 1,5 Gol Alt/Üst","Üst","over",1.5],
+  ].map(([market,selection,outcome,line])=>nesineMapping(market as string,selection as string,"extra-time-goals-over-under",outcome as string,Number(line),nesineExtraTimeGoalsOutcomeEvidence)),
+  nesineMapping("Uzt. {{handicap}} Alt/Üst","Alt","extra-time-goals-over-under","under",undefined,nesineExtraTimeGoalsOutcomeEvidence),
+  nesineMapping("Uzt. {{handicap}} Alt/Üst","Üst","extra-time-goals-over-under","over",undefined,nesineExtraTimeGoalsOutcomeEvidence),
+  nesineMapping("1. Yarı Korner Tek/Çift","Tek","first-half-corners-odd-even","odd",undefined,nesineFirstHalfCornersOddEvenOutcomeEvidence),
+  nesineMapping("1. Yarı Korner Tek/Çift","Çift","first-half-corners-odd-even","even",undefined,nesineFirstHalfCornersOddEvenOutcomeEvidence),
   // Both-halves Alt/Üst is mapped above from official OutcomeGroups IDs 528/529; only the line remains bulletin-driven, never hard-coded.
 
   // Home and away team total goals: the rulebook explicitly covers both sides.
