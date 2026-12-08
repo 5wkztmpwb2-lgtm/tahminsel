@@ -16,7 +16,7 @@ export function extractNesineMarketPeriodLine(market) {
   const labelLine = rawLabel?.match(/(?:^|\s)(\d+[,.]\d+)(?=\s|$)/)?.[1]?.replace(",", ".") ?? null;
   const line = Number.isFinite(sov3Number) && sov3Number > 0
     ? sov3
-    : Number.isFinite(sovNumber) && sovNumber > 0 ? sov : labelLine;
+    : Number.isFinite(sovNumber) && sovNumber > 0 ? sov : labelLine ?? sov;
 
   const period = textValue(
     market?.PERIOD ??
