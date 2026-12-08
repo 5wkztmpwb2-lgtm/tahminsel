@@ -147,14 +147,45 @@ function parseNesineOutcomeGroups(script) {
   if (result.size < 150) throw new Error("Nesine OutcomeGroups dictionary unexpectedly small: " + result.size);
   return result;
 }
+function parseMarketTypeCategories(script) {
+  const markerAt = script.indexOf("MoreOddsTabs:");
+  if (markerAt < 0) throw new Error("BetListConstants bundle has no MoreOddsTabs dictionary");
+  const groupsAt = script.indexOf("Groups:[", markerAt);
+  if (groupsAt < 0) throw new Error("Nesine football MoreOddsTabs.Groups is missing");
+  const arrayStart = script.indexOf("[", groupsAt);
+  const groupsArray = extractBalanced(script, arrayStart, "[", "]");
+  if (!groupsArray) throw new Error("Could not parse Nesine MoreOddsTabs.Groups");
+  const result = new Map();
+  const pattern = /Title:"((?:\\.|[^"\\])*)",Id:\d+,TypeIds:\[([^\]]*)\]/g;
+  for (const match of groupsArray.value.matchAll(pattern)) {
+    const title = readJsString(match[0], "Title");
+    if (!title) continue;
+    for (const id of match[2].match(/\d+/g) ?? []) {
+      const existing = result.get(id);
+      if (existing === undefined) result.set(id, title);
+      else if (existing !== title) result.set(id, null);
+    }
+  }
+  if (result.size < 100) throw new Error("Nesine market category dictionary unexpectedly small: " + result.size);
+  return result;
+}
 async function fetchNesineOutcomeGroups() {
   const pageUrl = "https://www.nesine.com/iddaa/futbol";
   const html = await getText(pageUrl);
-  const match = html.match(/<script\b[^>]*src=["']([^"']*CCAll\.min\.js[^"']*)["'][^>]*>/i);
-  if (!match?.[1]) throw new Error("Could not find official Nesine CCAll.min.js URL");
-  const scriptUrl = new URL(match[1], pageUrl).href;
-  const script = await getText(scriptUrl);
-  return { groups: parseNesineOutcomeGroups(script), scriptUrl, sha256: createHash("sha256").update(script).digest("hex") };
+  const ccMatch = html.match(/<script\b[^>]*src=["']([^"']*CCAll\.min\.js[^"']*)["'][^>]*>/i);
+  const constantsMatch = html.match(/<script\b[^>]*src=["']([^"']*BetListConstants\.min\.js[^"']*)["'][^>]*>/i);
+  if (!ccMatch?.[1]) throw new Error("Could not find official Nesine CCAll.min.js URL");
+  if (!constantsMatch?.[1]) throw new Error("Could not find official Nesine BetListConstants.min.js URL");
+  const scriptUrl = new URL(ccMatch[1], pageUrl).href;
+  const constantsUrl = new URL(constantsMatch[1], pageUrl).href;
+  const [script, constantsScript] = await Promise.all([getText(scriptUrl), getText(constantsUrl)]);
+  return {
+    groups: parseNesineOutcomeGroups(script),
+    categories: parseMarketTypeCategories(constantsScript),
+    scriptUrl,
+    constantsUrl,
+    sha256: createHash("sha256").update(script + constantsScript).digest("hex")
+  };
 }
 function formatMarketName(value, line) {
   if (!value) return null;
@@ -293,6 +324,7 @@ const fixtures = footballEvents.map(event => {
       marketCouponTitle: formatMarketName(typeInfo?.couponTitle ?? null, line),
       marketBultenTitle: formatMarketName(typeInfo?.bultenTitle ?? null, line),
       marketNameSource: typeInfo ? "nesine_coupon_constants" : market?.MN ? "nesine_event_market" : group ? "nesine_outcome_group_filter" : "unresolved",
+      marketTypeGroup: marketDictionary.categories.get(marketTypeId ?? "") ?? null,
       rawMarketName: clean(market?.MN) || null,
       outcomeGroupName: clean(group?.title ?? group?.name ?? group?.marketName ?? group?.label) || null,
       outcomeGroupAliases: Array.isArray(group?.aliases) ? group.aliases : [],
@@ -326,7 +358,7 @@ const fixtures = footballEvents.map(event => {
 const snapshot = {
   schemaVersion: 1,
   source: "Nesine public football bulletin",
-  sourceEndpoints: { bulletin: BULLETIN_URL, outcomeGroupFilters: FILTERS_URL, marketDictionary: marketDictionary.scriptUrl },
+  sourceEndpoints: { bulletin: BULLETIN_URL, outcomeGroupFilters: FILTERS_URL, marketDictionary: marketDictionary.scriptUrl, marketTypeGroups: marketDictionary.constantsUrl },
   capturedAt: new Date().toISOString(),
   bulletinFetchedAt: bulletin.fetchedAt,
   filtersFetchedAt: filters.fetchedAt,
@@ -334,6 +366,7 @@ const snapshot = {
   filtersPayloadSha256: createHash("sha256").update(JSON.stringify(filters.data)).digest("hex"),
   marketDictionarySha256: marketDictionary.sha256,
   marketTypeCount: marketDictionary.groups.size,
+  marketTypeGroupCount: marketDictionary.categories.size,
   outcomeGroupFilters: filters.data,
   fixtureCount: fixtures.length,
   marketCount,
