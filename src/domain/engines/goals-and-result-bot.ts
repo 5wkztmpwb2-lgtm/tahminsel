@@ -1,4 +1,5 @@
 import { isRuntimeIssuedMeaningSelection } from "./meaning-verified-selection.js";
+import { GOALS_AND_RESULT_MARKET_IDS } from "./market-ownership.js";
 import {
   meaningSelectionIdentityFields,
   validateExpertBotOutput,
@@ -40,22 +41,7 @@ export interface GoalsAndResultBotOptions {
   model?: GoalResultModel;
 }
 
-const SUPPORTED_MARKETS = new Set([
-  "match-result",
-  "double-chance",
-  "half-time-full-time",
-  "first-half-result-and-btts",
-  "both-teams-to-score",
-  "first-half-btts",
-  "second-half-btts",
-  "first-second-half-btts-combination",
-  "both-halves-btts",
-  "first-half-score",
-  "total-goals-over-under",
-  "total-goals-range",
-  "first-half-goals-over-under",
-  "second-half-goals-over-under",
-]);
+const SUPPORTED_MARKETS = GOALS_AND_RESULT_MARKET_IDS;
 
 function blockedForecast(
   selection: MeaningSelectionIdentityFields,
@@ -126,8 +112,7 @@ export function runGoalsAndResultBot(
     }
 
     if (!model.supportedMarketIds.includes(selection.marketId)) {
-      forecasts.push(blockedForecast(selection, "market_not_supported_by_model",
-      ));
+      forecasts.push(insufficientForecast(selection, "model_market_not_implemented"));
       continue;
     }
 
