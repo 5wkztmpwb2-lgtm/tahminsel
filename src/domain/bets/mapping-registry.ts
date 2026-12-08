@@ -81,8 +81,8 @@ export class BettingMappingRegistry {
    ...mapping,
    ...(line!==undefined && market.selectionModel!=="both_halves_over_under"?{line}:{}),
    ...(threshold!==undefined?{threshold}:{}),
-   ...(market.selectionModel==="both_halves_over_under"
-    ? {firstHalfLine:halfLines?.firstHalf ?? mapping.firstHalfLine ?? line,secondHalfLine:halfLines?.secondHalf ?? mapping.secondHalfLine ?? line}
+   ...(market.selectionModel==="both_halves_over_under" && resolvedHalfLines
+    ? {firstHalfLine:resolvedHalfLines.firstHalf,secondHalfLine:resolvedHalfLines.secondHalf}
     : halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{})
   };
   const gate=validateProductionMapping(resolvedMapping,this.catalog);
