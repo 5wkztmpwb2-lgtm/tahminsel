@@ -170,14 +170,12 @@ describe("market mapping readiness audit", () => {
       });
     }
   });
-  it("keeps five verified first-half result/BTTS outcomes ready while excluding the conflicted 2-no outcome",()=>{
+  it("blocks the complete first-half result/BTTS market while any canonical outcome remains conflicted",()=>{
     const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG,PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
     const row=report.find(item=>item.marketId==="first-half-result-and-btts");
     expect(row).toMatchObject({
-      bookmaker:"nesine",marketId:"first-half-result-and-btts",status:"ready",catalogVerified:true,
-      requiredSelectionIds:["1-no","1-yes","2-yes","X-no","X-yes"],
-      mappedSelectionIds:["1-no","1-yes","2-yes","X-no","X-yes"],
-      missingSelectionIds:[],invalidMappingCount:0,
+      bookmaker:"nesine",marketId:"first-half-result-and-btts",status:"conflicted",catalogVerified:false,
+      requiredSelectionIds:[],mappedSelectionIds:[],missingSelectionIds:[],
     });
   });
   it("readies only the four officially listed 0.5 home/away team-goal markets",()=>{
