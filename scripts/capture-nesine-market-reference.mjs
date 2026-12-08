@@ -103,9 +103,19 @@ let eventMarketRows = 0;
 
 for (const event of events) {
   if (Number(event?.TYPE) !== 1) continue;
-  const sourceMarkets = Array.isArray(event?.MA) && event.MA.length
-    ? event.MA
-    : Array.isArray(event?.MSA) ? event.MSA : [];
+  const combinedMarkets = [
+    ...(Array.isArray(event?.MSA) ? event?.MSA : []),
+    ...(Array.isArray(event?.MA) ? event?.MA : []),
+  ];
+  const uniqueMarkets = new Map();
+  for (const market of combinedMarkets) {
+    if (!market || typeof market !== "object") continue;
+    const record = market;
+    const fallbackKey = [record.MTID, record.MN, record.SOV, record.SOV2, record.SOV3].map(value => String(value ?? "")).join("|");
+    const marketKey = String(record.ID ?? record.id ?? record.MV ?? record.NO ?? fallbackKey);
+    uniqueMarkets.set(marketKey, market);
+  }
+  const sourceMarkets = [...uniqueMarkets.values()];
 
   for (const market of sourceMarkets) {
     const providerMarketId = positiveText(market?.MTID ?? market?.MSTID ?? market?.GROUPID ?? market?.GROUP_ID ?? market?.MST ?? market?.MT ?? market?.NO ?? market?.ID);
