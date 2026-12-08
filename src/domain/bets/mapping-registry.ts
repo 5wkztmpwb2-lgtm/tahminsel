@@ -13,7 +13,7 @@ function key(bookmaker:string,market:string,selection:string):string {
 function escapeRegExp(value:string):string {
  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
-export export function matchDynamicSelectionTemplate(template:string,actual:string,marketId?:string):{threshold?:number;participantName?:string;teamName?:string;scoreline?:string;comboConditions?:readonly ComboCondition[];timeWindow?:{startMinute:number;endMinute:number}}|null {
+export function matchDynamicSelectionTemplate(template:string,actual:string,marketId?:string):{threshold?:number;participantName?:string;teamName?:string;scoreline?:string;comboConditions?:readonly ComboCondition[];timeWindow?:{startMinute:number;endMinute:number}}|null {
  const tokenPattern=/\{\{(player|team|threshold|score|combo|time_window)\}\}/g;
  const tokens=[...template.matchAll(tokenPattern)];
  if(tokens.length===0)return null;
