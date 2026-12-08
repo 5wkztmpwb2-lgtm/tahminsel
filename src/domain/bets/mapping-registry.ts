@@ -85,7 +85,7 @@ function matchDynamicMarketNameOrdinalTemplate(template:string,actual:string):nu
  const token="{{ordinal}}";
  const index=template.indexOf(token);
  if(index<0 || template.indexOf(token,index+token.length)>=0)return null;
- const pattern="^"+escapeRegExp(template.slice(0,index))+"(\\\\d+)"+escapeRegExp(template.slice(index+token.length))+"$";
+ const pattern="^"+escapeRegExp(template.slice(0,index))+"(\\d+)"+escapeRegExp(template.slice(index+token.length))+"$";
  const match=actual.trim().match(new RegExp(pattern,"i"));
  if(!match)return null;
  const ordinal=Number(match[1]);
