@@ -53,6 +53,8 @@ describe("pre-bot market classification", () => {
       market.selectionModel === "match_yes_no" &&
       market.selectionTemplates?.length,
     );
+    const allPlayerMarkets = INITIAL_MARKET_CATALOG.filter(market => market.family === "player_stats");
+    expect(dynamicPlayerMarkets.length + fixtureEventMarkets.length).toBe(allPlayerMarkets.length);
     const selections = [...dynamicPlayerMarkets, ...fixtureEventMarkets].map(market => {
       const outcome = market.selectionTemplates![0]!;
       return issueMeaningSelectionForTests({
