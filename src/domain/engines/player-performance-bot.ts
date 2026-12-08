@@ -153,7 +153,7 @@ export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: Pl
     }
   }
   const duplicateTeamSquads = [...squadTeamCounts.values()].some(count => count !== 1);
-  if (validSquads.length === 0 || duplicateTeamSquads) return skipped(input, options.generatedAt, "selected_player_not_in_verified_match_squad");
+  if (validSquads.length === 0 || duplicateTeamSquads) return skipped(input, options.generatedAt, "verified_match_squad_unavailable");
   const playerIdBySelection = new Map(mappedSelections.map(selection => [meaningSelectionIdentityKey(selection), resolvePlayerId(selection, validSquads)] as const));
   const selectedPlayerIds = [...new Set([...playerIdBySelection.values()].filter((id): id is string => Boolean(id)))];
   if (selectedPlayerIds.length === 0 || selectedPlayerIds.some(id => squadPlayerCounts.get(id) !== 1)) {
