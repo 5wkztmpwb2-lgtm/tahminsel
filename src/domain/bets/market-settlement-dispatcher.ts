@@ -193,6 +193,68 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
       sourceIds: request.cornerEvents.sourceIds, observedValue };
   }
 
+  if (request.marketId === "comeback-win" || request.marketId === "any-half-draw" ||
+      request.marketId === "both-teams-goals-threshold") {
+    if (!score) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: "official_match_score_evidence_missing" };
+    }
+    if (request.marketId === "comeback-win") {
+      const homeComeback = score.halfTimeHome < score.halfTimeAway && score.fullTimeHome > score.fullTimeAway;
+      const awayComeback = score.halfTimeAway < score.halfTimeHome && score.fullTimeAway > score.fullTimeHome;
+      const outcome = homeComeback || awayComeback;
+      return { status: outcome ? "won" : "lost", marketId: request.marketId, selectionId: request.selectionId,
+        reason: "official_score_comeback_evaluated", sourceIds: [request.scoreEvidence!.sourceId] };
+    }
+    if (request.marketId === "any-half-draw") {
+      const firstHalfDraw = score.halfTimeHome === score.halfTimeAway;
+      const secondHalfDraw = score.fullTimeHome - score.halfTimeHome === score.fullTimeAway - score.halfTimeAway;
+      const outcome = firstHalfDraw || secondHalfDraw;
+      return { status: outcome ? "won" : "lost", marketId: request.marketId, selectionId: request.selectionId,
+        reason: "official_score_any_half_draw_evaluated", sourceIds: [request.scoreEvidence!.sourceId] };
+    }
+    const threshold = request.threshold;
+    if (!Number.isSafeInteger(threshold) || threshold! < 1) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: "published_goal_threshold_missing_or_invalid" };
+    }
+    const outcome = score.fullTimeHome >= threshold! && score.fullTimeAway >= threshold!;
+    return { status: outcome ? "won" : "lost", marketId: request.marketId, selectionId: request.selectionId,
+      reason: "official_both_teams_goal_threshold_evaluated", sourceIds: [request.scoreEvidence!.sourceId],
+      observedValue: `home=${score.fullTimeHome},away=${score.fullTimeAway}` };
+  }
+
+  if (request.marketId === "both-teams-corners-threshold" ||
+      request.marketId === "both-teams-corners-each-half-threshold") {
+    const threshold = request.threshold;
+    if (!Number.isSafeInteger(threshold) || threshold! < 1) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: "published_corner_threshold_missing_or_invalid" };
+    }
+    if (request.cornerEvents?.status !== "accepted") {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: request.cornerEvents?.reason ?? "official_corner_event_reconciliation_missing",
+        ...(request.cornerEvents?.status === "conflicted" ? { sourceIds: request.cornerEvents.sourceIds } : {}) };
+    }
+    const events = request.cornerEvents.events.filter(event =>
+      event.occurredDuringMarketPeriod && !event.afterFinalWhistle);
+    const count = (team: "home" | "away", period?: "first_half" | "second_half") =>
+      events.filter(event => event.team === team && (period === undefined || event.period === period)).length;
+    const home = count("home"), away = count("away");
+    const firstHalfHome = count("home", "first_half"), firstHalfAway = count("away", "first_half");
+    const secondHalfHome = count("home", "second_half"), secondHalfAway = count("away", "second_half");
+    const outcome = request.marketId === "both-teams-corners-threshold"
+      ? home >= threshold! && away >= threshold!
+      : firstHalfHome >= threshold! && firstHalfAway >= threshold! &&
+        secondHalfHome >= threshold! && secondHalfAway >= threshold!;
+    const observedValue = request.marketId === "both-teams-corners-threshold"
+      ? `home=${home},away=${away}`
+      : `1H home=${firstHalfHome},away=${firstHalfAway};2H home=${secondHalfHome},away=${secondHalfAway}`;
+    return { status: outcome ? "won" : "lost", marketId: request.marketId, selectionId: request.selectionId,
+      reason: "official_both_teams_corner_threshold_evaluated",
+      sourceIds: request.cornerEvents.sourceIds, observedValue };
+  }
+
   if (request.marketId === "match-combo") {
     if (!request.matchId?.trim() || !request.homeTeamName?.trim() || !request.awayTeamName?.trim() ||
         !request.comboConditions || !request.comboEvidence) {
