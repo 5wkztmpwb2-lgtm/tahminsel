@@ -177,14 +177,17 @@ async function fetchNesineOutcomeGroups() {
 
 const [filters, officialOutcomeGroups] = await Promise.all([getJson(FILTERS_URL), fetchNesineOutcomeGroups()]);
 let capturedSnapshot: Record<string, unknown> | undefined;
-try {
-  const snapshotText = await readFile("nesine-football-bulletin.json", "utf8");
-  const parsedSnapshot: unknown = JSON.parse(snapshotText);
-  if (parsedSnapshot && typeof parsedSnapshot === "object" && Array.isArray((parsedSnapshot as Record<string, unknown>).fixtures)) {
-    capturedSnapshot = parsedSnapshot as Record<string, unknown>;
+for (const snapshotPath of ["artifacts/nesine-football-bulletin.json", "nesine-football-bulletin.json"]) {
+  try {
+    const snapshotText = await readFile(snapshotPath, "utf8");
+    const parsedSnapshot: unknown = JSON.parse(snapshotText);
+    if (parsedSnapshot && typeof parsedSnapshot === "object" && Array.isArray((parsedSnapshot as Record<string, unknown>).fixtures)) {
+      capturedSnapshot = parsedSnapshot as Record<string, unknown>;
+      break;
+    }
+  } catch {
+    // Try the next known snapshot path; standalone audits may use the live fallback.
   }
-} catch {
-  // Standalone audits may run without the capture workflow's local snapshot.
 }
 const capturedFixtures = Array.isArray(capturedSnapshot?.fixtures) ? capturedSnapshot!.fixtures as Array<Record<string, unknown>> : [];
 const snapshotEvents: Array<Record<string, unknown>> = capturedFixtures.map(fixture => ({
