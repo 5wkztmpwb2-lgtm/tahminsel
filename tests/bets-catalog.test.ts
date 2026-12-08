@@ -661,7 +661,7 @@ const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
       ["team-fouls","team_or_total_threshold","integer_at_least","verified"],
       ["team-throw-ins","team_or_total_threshold","integer_at_least","verified"],
       ["total-throw-ins","match_threshold","integer_at_least","verified"],
-      ["team-tackles","team_threshold","integer_at_least","verified"],
+      ["team-tackles","team_or_total_threshold","integer_at_least","verified"],
       ["team-shots","team_or_total_threshold","integer_at_least","verified"],
       ["team-shots-on-target","team_or_total_threshold","integer_at_least","verified"],
       ["team-goal-kicks","team_or_total_threshold","integer_at_least","unverified"],
