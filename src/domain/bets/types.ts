@@ -59,6 +59,8 @@ export interface MarketMappingResult {
   teamName?: string;
   /** Exact score captured from a verified dynamic score template. */
   scoreline?: string;
+  /** Parsed minute interval from an exact Nesine special-market label. */
+  timeWindow?: { startMinute: number; endMinute: number };
   /** Parsed conjunction of verified conditions in a Nesine match-combo selection. */
   comboConditions?: readonly ComboCondition[];
   reason?: string;
