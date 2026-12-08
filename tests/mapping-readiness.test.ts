@@ -160,6 +160,15 @@ describe("market mapping readiness audit", () => {
     const report=buildMarketMappingReadiness([market],mappings,["nesine"]);
     expect(report[0]).toMatchObject({status:"ready",catalogVerified:true,mappedSelectionIds:["over","under"],missingSelectionIds:[]});
   });
+  it("readies verified Nesine team-corner and extra-time goal templates while runtime lines remain mandatory",()=>{
+    const ids=["home-team-corners-over-under","away-team-corners-over-under","extra-time-goals-over-under"];
+    const rows=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG,PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]).filter(row=>ids.includes(row.marketId));
+    expect(rows).toHaveLength(3);
+    for(const row of rows) expect(row).toMatchObject({
+      bookmaker:"nesine",status:"ready",catalogVerified:true,
+      requiredSelectionIds:["over","under"],mappedSelectionIds:["over","under"],missingSelectionIds:[],invalidMappingCount:0,
+    });
+  });
   it("marks exact Nesine team first-half and full-time goal lines ready",()=>{
     const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG,PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
     for(const marketId of ["home-team-first-half-goals-over-under","away-team-first-half-goals-over-under","home-full_time-goals-over-under","away-full_time-goals-over-under"]){
