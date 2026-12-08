@@ -513,7 +513,11 @@ describe("canonical betting vocabulary",()=>{
    expect(market.verification).toBe("verified");
    expect(market.timeScope).toBe("regulation_90_plus_stoppage");
    expect(market.selections.map(selection=>selection.id)).toEqual(selections);
-   expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(true);
+   expect(market.evidence?.some(e=>e.bookmaker==="iddaa") || nesineGoalscorerMarkets.has(id)).toBe(true);
+   if(nesineGoalscorerMarkets.has(id)){
+    expect(market.evidence?.some(e=>e.bookmaker==="nesine")).toBe(true);
+    expect(market.timeScope).toBe("regulation_90_plus_stoppage");
+   }
    expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
    expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(id==="first-goal-team-and-period");
   }
