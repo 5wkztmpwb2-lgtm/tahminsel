@@ -10,6 +10,9 @@ on:
       - "scripts/audit-nesine-production-mappings.ts"
       - "src/domain/bets/production-mappings.ts"
       - "src/domain/bets/catalog.ts"
+      - "src/domain/bets/mapping-registry.ts"
+      - "src/domain/bets/mapping-readiness.ts"
+      - "src/domain/bets/nesine-official-dictionary-mappings.ts"
       - ".github/workflows/nesine-market-reference-capture.yml"
   workflow_dispatch:
 
