@@ -92,20 +92,6 @@ function nesineMapping(
   };
 }
 
-function nesineThresholdMapping(
-  rawMarketName: string,
-  rawSelectionName: string,
-  marketId: string,
-  selectionId: string,
-  threshold: number,
-  extraEvidence: SourceMarketLabel["evidence"] = [],
-): SourceMarketLabel {
-  return {
-    ...nesineMapping(rawMarketName, rawSelectionName, marketId, selectionId, undefined, extraEvidence),
-    threshold,
-  };
-}
-
 function nesineBothHalvesMapping(
   rawMarketName: string,
   rawSelectionName: string,
@@ -572,7 +558,7 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Oyuncu Kaleyi Bulan Şut Çeker (Uzt. Dahil)", "{{player}} {{threshold}}+", "player-shots-on-target", "player"),
   nesineMapping("Oyuncu Şut Çeker (Uzt. Dahil)", "{{player}} {{threshold}}+", "player-shots", "player"),
   nesineMapping("Oyuncu Top Çalar (Uzt. Dahil)", "{{player}} {{threshold}}+", "player-tackles", "player"),
-  nesineThresholdMapping("Oyuncu 2+ Gol Atar (Uzt. Dahil)", "{{player}}", "player-two-plus-goals", "player", 2),
+  nesineMapping("Oyuncu 2+ Gol Atar (Uzt. Dahil)", "{{player}}", "player-two-plus-goals", "player"),
   nesineMapping("Oyuncu Asist Yapar Çifte Şans (Uzt. Dahil)", "{{player}}", "either-player-assists", "player", undefined),
   nesineMapping("Oyuncu Ceza Sahası Dışından Gol Atar (Uzt. Dahil)", "{{player}}", "player-outside-box-goal", "player", undefined),
   nesineMapping("Oyuncu Frikikten Gol Atar (Uzt. Dahil)", "{{player}}", "player-free-kick-goal", "player", undefined),
