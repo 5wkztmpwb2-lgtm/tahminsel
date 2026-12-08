@@ -21,6 +21,8 @@ import type { CardEventReconciliation } from "./card-event-reconciliation.js";
 import type { GoalEventReconciliation } from "./goal-event-reconciliation.js";
 import type { CornerEventReconciliation } from "./corner-event-reconciliation.js";
 import type { KnockoutResultReconciliation } from "./knockout-result-reconciliation.js";
+import { settleGoalKickThreshold } from "./goal-kick-reconciliation.js";
+import type { GoalKickReconciliation } from "./goal-kick-reconciliation.js";
 import { MATCH_LEVEL_PLAYER_MARKETS, settlePlayerMarket, type PlayerMarketSettlementInput } from "./player-market-settlement.js";
 import { settleVerifiedFirstOrLastGoalTeam, settleVerifiedTeamGoalsOverUnder, settleVerifiedTeamToScore } from "./verified-goal-settlement.js";
 import { settleEuropeanOverUnder } from "./numeric-settlement.js";
@@ -44,6 +46,7 @@ export interface MarketSettlementRequest {
   goals?: GoalEventReconciliation;
   cornerEvents?: CornerEventReconciliation;
   knockout?: KnockoutResultReconciliation;
+  goalKicks?: GoalKickReconciliation;
   player?: PlayerMarketSettlementInput;
 }
 export interface MarketSettlementResult {
@@ -413,6 +416,34 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
       observedValue: value };
   }
 
+  const goalKickMarketPeriods: Readonly<Record<string, "first_half" | "full_time">> = {
+    "team-goal-kicks": "full_time",
+    "total-goal-kicks": "full_time",
+    "first-half-team-goal-kicks": "first_half",
+    "first-half-total-goal-kicks": "first_half",
+  };
+  const goalKickPeriod = goalKickMarketPeriods[request.marketId];
+  if (goalKickPeriod) {
+    if (!request.goalKicks) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: "official_goal_kick_count_reconciliation_missing" };
+    }
+    if (request.threshold === undefined ||
+      (request.marketId.includes("team-goal-kicks") && request.team === undefined) ||
+      (request.marketId.includes("total-goal-kicks") && request.team !== undefined)) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: "goal_kick_market_threshold_or_scope_mismatch" };
+    }
+    const result = settleGoalKickThreshold(request.goalKicks, goalKickPeriod, request.threshold, request.team);
+    if (result.status === "blocked") {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: result.reason, ...(result.sourceIds ? { sourceIds: result.sourceIds } : {}) };
+    }
+    return { status: result.outcome === "win" ? "won" : "lost", marketId: request.marketId,
+      selectionId: request.selectionId, reason: "official_goal_kick_threshold_evaluated",
+      sourceIds: result.sourceIds, observedValue: result.observedValue };
+  }
+
   const expectedMetric = statMetricForMarket(request.marketId);
   if (expectedMetric && request.statistics) {
     if (request.statistics.status !== "accepted") {
@@ -468,10 +499,10 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
     return finish(request, { status: "settled", outcome: settled.outcome }, request.cards.sourceIds);
   }
 
-  if (request.statistics?.status === "unknown" || request.cards?.status === "unknown" || request.goals?.status === "unknown" || request.cornerEvents?.status === "unknown" || request.knockout?.status === "unknown") {
+  if (request.statistics?.status === "unknown" || request.cards?.status === "unknown" || request.goals?.status === "unknown" || request.cornerEvents?.status === "unknown" || request.knockout?.status === "unknown" || request.goalKicks?.status === "unknown") {
     return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "official_settlement_data_not_available" };
   }
-  if (request.statistics?.status === "conflicted" || request.cards?.status === "conflicted" || request.goals?.status === "conflicted" || request.cornerEvents?.status === "conflicted" || request.knockout?.status === "conflicted") {
+  if (request.statistics?.status === "conflicted" || request.cards?.status === "conflicted" || request.goals?.status === "conflicted" || request.cornerEvents?.status === "conflicted" || request.knockout?.status === "conflicted" || request.goalKicks?.status === "conflicted") {
     return { status: "pending", marketId: request.marketId, selectionId: request.selectionId, reason: "official_sources_conflict" };
   }
   return { status: "unsupported", marketId: request.marketId, selectionId: request.selectionId, reason: "no_verified_settlement_contract_for_market" };
