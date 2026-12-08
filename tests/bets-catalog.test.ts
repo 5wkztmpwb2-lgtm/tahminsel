@@ -248,7 +248,7 @@ describe("canonical betting vocabulary",()=>{
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="home-team-scores-both-halves")?.selections.map(x=>x.id)).toEqual(["yes","no"]);
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="away-team-scores-both-halves")?.selections.map(x=>x.id)).toEqual(["yes","no"]);
  });
- it("preserves four distinct first-half and second-half BTTS outcomes",()=>expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="first-second-half-btts-combination")?.selections.map(x=>x.id)).toEqual(["no-no","yes-no","yes-yes","no-yes"]));
+ it("preserves four distinct first-half and second-half BTTS outcomes",()=>expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="both-halves-btts")?.selections.map(x=>x.id)).toEqual(["no-no","yes-no","yes-yes","no-yes"]));
  it("verifies only markets backed by official operator sources",()=>{
   expect(HALF_TIME_FULL_TIME_MARKET.verification).toBe("verified");
   expect(HALF_TIME_FULL_TIME_MARKET.selections.every(x=>x.verification==="verified" && x.evidence.length>=2)).toBe(true);
@@ -279,7 +279,7 @@ describe("canonical betting vocabulary",()=>{
    expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"nesine","2-no")).toBe(false);
   expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"iddaa","1-yes")).toBe(false);
   expect(hasVerifiedCatalogEvidence(FIRST_HALF_RESULT_AND_BTTS,"iddaa","2-no")).toBe(false);
-  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="first-second-half-btts-combination")?.selections.map(x=>x.id)).toEqual(["no-no","yes-no","yes-yes","no-yes"]);
+  expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="both-halves-btts")?.selections.map(x=>x.id)).toEqual(["no-no","yes-no","yes-yes","no-yes"]);
  });
  it("scopes evidence to official sources and supports multiple bookmakers",()=>{
   const match=INITIAL_MARKET_CATALOG.find(x=>x.id==="match-result")!;
@@ -762,7 +762,7 @@ describe("canonical betting vocabulary",()=>{
   expect(halfMarkets.every(m=>m.timeScope!==undefined)).toBe(true);
  });
  it("assigns regulation, live-remaining, extra-time and shootout scopes explicitly",()=>{
-  const regulation=["match-result","double-chance","both-teams-to-score","first-second-half-btts-combination","both-halves-btts","both-halves-over","both-halves-under","total-goals-over-under","total-goals-range","total-corners-over-under","total-corner-handicap","goal-method","corner-odd-even","total-goals-odd-even","home-team-win-to-nil","away-team-win-to-nil","match-result-and-total-goals","home-team-total-goals-over-under","away-team-total-goals-over-under","match-result-and-btts","most-goals-half","home-team-most-goals-half","away-team-most-goals-half","home-team-wins-both-halves","away-team-wins-both-halves","home-team-wins-a-half","away-team-wins-a-half","penalty-occurs","draw-no-bet","home-team-goals-odd-even","away-team-goals-odd-even","home-team-corners-odd-even","away-team-corners-odd-even","extra-time-occurs"];
+  const regulation=["match-result","double-chance","both-teams-to-score","both-halves-btts","both-halves-over","both-halves-under","total-goals-over-under","total-goals-range","total-corners-over-under","total-corner-handicap","goal-method","corner-odd-even","total-goals-odd-even","home-team-win-to-nil","away-team-win-to-nil","match-result-and-total-goals","home-team-total-goals-over-under","away-team-total-goals-over-under","match-result-and-btts","most-goals-half","home-team-most-goals-half","away-team-most-goals-half","home-team-wins-both-halves","away-team-wins-both-halves","home-team-wins-a-half","away-team-wins-a-half","penalty-occurs","draw-no-bet","home-team-goals-odd-even","away-team-goals-odd-even","home-team-corners-odd-even","away-team-corners-odd-even","extra-time-occurs"];
   for(const id of regulation)expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("regulation_90_plus_stoppage");
   for(const id of ["next-corner-team","remaining-match-result"])expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("remaining_match_only");
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="extra-time-result")?.timeScope).toBe("extra_time_only");
