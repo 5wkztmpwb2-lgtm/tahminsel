@@ -104,6 +104,10 @@ const STAT_METRIC_BY_MARKET: Readonly<Record<string, string>> = {
   "first-half-shots-on-target-over-under": "shots_on_target",
   "team-shots": "shots",
   "team-shots-on-target": "shots_on_target",
+  "team-fouls": "fouls",
+  "team-offsides": "offsides",
+  "home-team-fouls": "fouls",
+  "away-team-fouls": "fouls",
   "total-offsides-over-under": "offsides",
   "first-half-offsides-over-under": "offsides",
   "total-fouls": "fouls",
@@ -144,9 +148,7 @@ function runObservationBot(
     return {
       contractVersion: "1", botId, matchId: input.match.matchId,
       generatedAt: options.generatedAt, status: "blocked",
-      forecasts: input.selections.map((selection) => blocked(
-        selection.marketId, selection.selectionId, "selection_not_runtime_issued",
-      )),
+      forecasts: input.selections.map((selection) => blocked(selection, "selection_not_runtime_issued")),
       warnings: ["meaning_selection_provenance_failed"],
     };
   }
@@ -191,7 +193,9 @@ function runObservationBot(
     }
     const normalizedTeam = selection.teamName ? normalizeTeamIdentity(selection.teamName) : "";
     const isTotalTeamSelection = normalizedTeam === "toplam" || normalizedTeam === "genel toplam";
-    const selectedTeamId = !selection.teamName || isTotalTeamSelection ? undefined
+    const selectedTeamId = selection.marketId === "home-team-fouls" ? input.match.homeTeamId
+      : selection.marketId === "away-team-fouls" ? input.match.awayTeamId
+      : !selection.teamName || isTotalTeamSelection ? undefined
       : normalizedTeam === normalizeTeamIdentity(input.match.homeTeamName) ? input.match.homeTeamId
       : normalizedTeam === normalizeTeamIdentity(input.match.awayTeamName) ? input.match.awayTeamId
       : undefined;
@@ -301,7 +305,7 @@ function runObservationBot(
   if (validation.valid) return output;
   return {
     ...output, status: "blocked",
-    forecasts: forecasts.map((item) => blocked(item.marketId, item.selectionId, validation.errors.join(","))),
+    forecasts: forecasts.map((item) => blocked(item, validation.errors.join(",")),
     warnings: ["engine_output_validation_failed"],
   };
 }
