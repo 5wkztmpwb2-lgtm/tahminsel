@@ -189,6 +189,7 @@ describe("whole canonical market catalog audit", () => {
     const withoutLine: SourceMarketLabel = { ...valid };
     delete withoutLine.line;
     expect(validateProductionMapping(withoutLine, [dynamic]).ready).toBe(false);
+    expect(validateProductionMapping(withoutLine, [dynamic], { allowReusableDynamicParameters: true })).toEqual({ ready: true });
   });
 
   it("requires an explicit numeric threshold for every threshold-based market mapping", () => {
@@ -201,6 +202,7 @@ describe("whole canonical market catalog audit", () => {
       ...mapping, rawMarketName: "Toplam Şut", rawSelectionName: "En az", marketId: dynamic.id, selectionId: "at-least",
     };
     expect(validateProductionMapping(base, [dynamic])).toMatchObject({ ready: false });
+    expect(validateProductionMapping(base, [dynamic], { allowReusableDynamicParameters: true })).toEqual({ ready: true });
     expect(validateProductionMapping({ ...base, threshold: 18 }, [dynamic])).toEqual({ ready: true });
     expect(validateProductionMapping({ ...base, threshold: -1 }, [dynamic]).ready).toBe(false);
     expect(validateProductionMapping({ ...base, threshold: 18.5 }, [dynamic]).ready).toBe(false);
