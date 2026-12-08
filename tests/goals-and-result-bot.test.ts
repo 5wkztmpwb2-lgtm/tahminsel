@@ -271,7 +271,7 @@ describe("goals and result bot", () => {
 
   it("filters goal evidence to team goal metrics and the selection period", () => {
     const selection = {
-      marketId: "home-first_half-goals-over-under", selectionId: "over", line: 0.5,
+      marketId: "home-team-first-half-goals-over-under", selectionId: "over", line: 0.5,
       marketLabelTr: "Ev Sahibi İlk Yarı Gol Alt/Üst", selectionLabelTr: "Üst 0.5",
       semanticVersion: "1", period: "first_half" as const,
     };
