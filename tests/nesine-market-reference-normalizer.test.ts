@@ -17,6 +17,13 @@ describe("Nesine period market normalization", () => {
       .toEqual({ line: "3.5", period: null });
   });
 
+  it("preserves signed SOV values for corner handicap markets", () => {
+    expect(extractNesineMarketPeriodLine({ MN: "Korner Handikap", SOV: "-1.5" }))
+      .toEqual({ line: "-1.5", period: null });
+    expect(extractNesineMarketPeriodLine({ MN: "1. Yarı Korner Handikap", SOV: "2.5" }))
+      .toEqual({ line: "2.5", period: null });
+  });
+
   it("does not treat zero SOV3 as a usable line", () => {
     expect(extractNesineMarketPeriodLine({ SOV: "0", SOV2: "1", SOV3: "0" }))
       .toEqual({ line: "0", period: "1" });
