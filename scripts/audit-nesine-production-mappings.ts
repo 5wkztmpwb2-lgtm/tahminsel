@@ -1,5 +1,6 @@
 import { createProductionBettingMappingRegistry, getProductionMarketMappingReadiness } from "../src/domain/bets/index.js";
 import { INITIAL_MARKET_CATALOG } from "../src/domain/bets/catalog.js";
+import { extractNesineMarketPeriodLine } from "./nesine-market-reference-normalizer.mjs";
 
 const HEADERS = {
   Accept: "application/json, text/plain, */*",
@@ -200,13 +201,22 @@ for (const eventValue of events) {
     if (!marketValue || typeof marketValue !== "object") continue;
     const market = marketValue as Record<string, unknown>;
     const group = resolveMarketGroup(market, groups);
-    const rawMarketName = clean(market.MN) || clean(officialOutcomeGroups.get(String(market.MTID))?.title) || groupTitle(group);
-    if (!rawMarketName) continue;
+    const officialMarket = officialOutcomeGroups.get(String(market.MTID));
+    const sourceMarketTitle = [market.MN, officialMarket?.title, groupTitle(group)]
+      .find(value => typeof value === "string" && value.trim()) as string | undefined;
+    const templateMarketTitle = [market.MN, officialMarket?.title, groupTitle(group)]
+      .find(value => typeof value === "string" && /\\{\\{\\s*(?:SOV|AH|handicap)\\s*\\}\\}/i.test(value)) as string | undefined;
+    const mappingMarketName = templateMarketTitle
+      ? templateMarketTitle.replace(/\\{\\{\\s*(?:SOV|AH|handicap)\\s*\\}\\}/gi, "{{handicap}}").replace(/\\s+/g, " ").trim()
+      : clean(sourceMarketTitle);
+    const rawMarketName = clean(sourceMarketTitle);
+    if (!mappingMarketName || !rawMarketName) continue;
 
-    const lineValue = market.SOV;
-    const parsedLine = lineValue === undefined || lineValue === null || lineValue === ""
-      ? null
-      : Number(String(lineValue).replace(",", "."));
+    // Nesine's period-market feed may place the actual line in SOV3 rather than SOV.
+    // Preserve the official {{handicap}} template for exact mapping and pass the source line separately.
+    const sourceLine = extractNesineMarketPeriodLine(market).line;
+    const parsedLine = sourceLine === null ? null : Number(String(sourceLine).replace(",", "."));
+    const hasDynamicLineTemplate = templateMarketTitle !== undefined;
     const hasExplicitGoalLine = rawMarketName.endsWith(" Gol Alt/Üst") &&
       rawMarketName.charCodeAt(0) >= 48 && rawMarketName.charCodeAt(0) <= 57;
     const hasTeamGoalLine = (rawMarketName.startsWith("Ev Sahibi ") || rawMarketName.startsWith("Deplasman ")) &&
@@ -222,7 +232,7 @@ for (const eventValue of events) {
     const hasTotalGoalsBttsLine = /^\d+[,.]\d+\s*Alt\/Üst ve Karşılıklı Gol$/.test(rawMarketName);
     const labelLineMatch = /(?:^|\s)(\d+[,.]\d+)\s*(?:Gol Alt\/Üst|Alt\s*\/\s*Üst(?:\s+ve\s+Karşılıklı\s+Gol)?|Alt|Üst)$/.exec(rawMarketName);
     const labelLine = labelLineMatch ? Number(labelLineMatch[1].replace(",", ".")) : undefined;
-    const line = (hasExplicitGoalLine || hasTeamGoalLine || hasExplicitCornerLine || hasExplicitCardLine ||
+    const line = (hasDynamicLineTemplate || hasExplicitGoalLine || hasTeamGoalLine || hasExplicitCornerLine || hasExplicitCardLine ||
       hasExplicitHandicapLine || hasExplicitCombinedGoalLine || hasExplicitFirstHalfGoalLine || hasExplicitBothHalvesLine ||
       hasFirstHalfResultTotalLine || hasTotalGoalsBttsLine) &&
       ((parsedLine !== null && Number.isFinite(parsedLine) &&
@@ -240,7 +250,6 @@ for (const eventValue of events) {
     for (const selectionValue of selections) {
       if (!selectionValue || typeof selectionValue !== "object") continue;
       const selection = selectionValue as Record<string, unknown>;
-      const officialMarket = officialOutcomeGroups.get(String(market.MTID));
       const officialOutcome = officialMarket?.bultenValues.find(option => option.id === String(selection.N)) ??
         officialMarket?.values.find(option => option.id === String(selection.N));
       const rawSelectionName = clean(selection.ON ?? officialOutcome?.title ?? maskMap.get(String(selection.N))?.title ?? selection.N);
@@ -255,7 +264,7 @@ for (const eventValue of events) {
         });
       }
       sourceSelectionRows++;
-      const result = registry.resolve("nesine", rawMarketName, rawSelectionName, line);
+      const result = registry.resolve("nesine", mappingMarketName, rawSelectionName, line);
       const key = [rawMarketName, rawSelectionName, line ?? ""].join("::");
       const item = { rawMarketName, rawSelectionName, ...(line !== undefined ? { line } : {}) };
       if (result.status === "matched" && result.marketId && result.selectionId) {
