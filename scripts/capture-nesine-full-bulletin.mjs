@@ -367,6 +367,15 @@ const snapshot = {
   marketDictionarySha256: marketDictionary.sha256,
   marketTypeCount: marketDictionary.groups.size,
   marketTypeGroupCount: marketDictionary.categories.size,
+  marketTypeCoverage: (() => {
+    const activeTypes = new Set(fixtures.flatMap(fixture => fixture.markets.map(market => String(market.sourceMarketId))));
+    const coveredTypes = new Set(fixtures.flatMap(fixture => fixture.markets.filter(market => market.marketTypeGroup).map(market => String(market.sourceMarketId))));
+    return {
+      activeTypeCount: activeTypes.size,
+      coveredTypeCount: coveredTypes.size,
+      missingTypeIds: [...activeTypes].filter(id => !coveredTypes.has(id)).sort((a, b) => Number(a) - Number(b)),
+    };
+  })(),
   outcomeGroupFilters: filters.data,
   fixtureCount: fixtures.length,
   marketCount,
