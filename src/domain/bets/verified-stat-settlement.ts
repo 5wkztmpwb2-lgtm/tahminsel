@@ -8,7 +8,7 @@ export type VerifiedStatSettlement =
   | {
       status: "settled";
       outcome: "win" | "loss";
-      metric: "corners" | "shots" | "shots_on_target" | "fouls" | "yellow_cards" | "red_cards" | "offsides";
+      metric: "corners" | "shots" | "shots_on_target" | "fouls" | "yellow_cards" | "red_cards" | "offsides" | "goal_kicks";
       period: VerifiedStatPeriod;
       sourceIds: string[];
       confidence: "single_official_source" | "multi_source_agreement";
