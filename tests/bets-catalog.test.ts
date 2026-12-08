@@ -189,7 +189,8 @@ describe("canonical betting vocabulary",()=>{
   for(const market of [first,second]){
     expect(market.selections.map(selection=>selection.id)).toEqual(["yes","no"]);
     expect(market.selections.every(selection=>selection.verification==="verified")).toBe(true);
-    expect(market.evidence?.every(evidence=>evidence.bookmaker==="iddaa")).toBe(true);
+    expect(market.evidence?.some(evidence=>evidence.bookmaker==="iddaa")).toBe(true);
+   expect(market.evidence?.some(evidence=>evidence.bookmaker==="nesine")).toBe(true);
   }
  });
  it("catalogs remaining official player and match special markets without inventing options",()=>{
