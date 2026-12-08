@@ -68,7 +68,7 @@ const nesineFirstHalfCornersOddEvenOutcomeEvidence = [{...nesineOfficialOutcomeG
 
 const nesineOfficialTeamMostGoalsHalfEvidence = [{
   bookmaker: "nesine" as const,
-  sourceUrl: "https://www.nesine.com/iddaa/futbol?code=3356109",
+  sourceUrl: "https://www.nesine.com/iddaa/futbol",
   checkedAt: "2026-12-08T04:20:49.678Z",
   sourceVersion: "CCAll.min.js build 10982625400",
   notes: "Official Nesine bulletin exposes Ev Sahibi Hangi Yarıda Daha Çok Gol Atar? and Deplasman Hangi Yarıda Daha Çok Gol Atar? with selections 1., Eşit, 2.; MarketTypeInfo[586]/[587] identify the home-team and away-team market types respectively."
