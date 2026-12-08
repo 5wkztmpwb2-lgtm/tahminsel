@@ -32,6 +32,54 @@ const input: SharedExpertBotInput = {
 };
 
 describe("player performance bot", () => {
+  it("resolves a dynamic Nesine player name only through the exact verified match squad", () => {
+    const dynamicSelection = {
+      marketId: "player-to-score",
+      selectionId: "player",
+      participantName: "Karim Adeyemi",
+      marketLabelTr: "Oyuncu gol atar",
+      selectionLabelTr: "Karim Adeyemi",
+      semanticVersion: "test-v1",
+      period: "match" as const,
+    };
+    issueTestSelections([dynamicSelection]);
+    const playerObservation = {
+      observationId: "dynamic-player-goal-history", matchId: "past-match-player",
+      subjectId: "player-17", metricDefinitionId: "player-goals-v1",
+      metric: "player_goals", value: 1, unit: "goals", period: "full_time" as const,
+      authority: "official" as const, completeness: "complete" as const,
+      sourceId: "official-source", evidenceId: "dynamic-player-goal-evidence",
+      observedAt: "2026-12-04T10:00:00Z",
+    };
+    const result = runPlayerPerformanceBot({
+      ...input, selections: [dynamicSelection], observations: [...input.observations, playerObservation],
+    }, {
+      generatedAt: "2026-12-04T12:00:00Z",
+      squads: [{
+        matchId: "match-next", teamId: "home", playerIds: ["player-17"],
+        players: [{ playerId: "player-17", name: "Adeyemi, Karim" }],
+        sourceId: "official-source", checkedAt: "2026-12-04T11:30:00Z",
+        status: "confirmed", authority: "official",
+      }],
+      model: {
+        modelId: "dynamic-player-model", modelVersion: "1", calibrationStatus: "validated",
+        supportedMarketIds: ["player-to-score"],
+        predict: ({ playerId, selection, observations }) => {
+          expect(playerId).toBe("player-17");
+          expect(selection.participantName).toBe("Karim Adeyemi");
+          expect(observations.map(row => row.evidenceId)).toEqual(["dynamic-player-goal-evidence"]);
+          return { probability: 0.29, confidence: "medium", rationaleCodes: ["verified_player_goal_history"],
+            evidenceIds: ["dynamic-player-goal-evidence"] };
+        },
+      },
+    });
+    expect(result).toMatchObject({ status: "complete", botId: "player-performance" });
+    expect(result.forecasts[0]).toMatchObject({
+      marketId: "player-to-score", selectionId: "player", participantName: "Karim Adeyemi",
+      status: "priced", probability: 0.29, evidenceIds: ["dynamic-player-goal-evidence"],
+    });
+  });
+
   it("skips with a mandatory reason and no forecasts when verified player data is absent", () => {
     const result = runPlayerPerformanceBot(input, { generatedAt: "2026-12-04T12:00:00Z" });
     expect(result).toMatchObject({
