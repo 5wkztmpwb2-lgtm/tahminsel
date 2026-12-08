@@ -247,6 +247,13 @@ for (const eventValue of events) {
           (hasExplicitHandicapLine || parsedLine > 0) ? parsedLine : labelLine)
       : undefined;
 
+    const lineLabel = line === undefined
+      ? undefined
+      : (Number.isInteger(line) ? String(line) : String(line).replace(".", ","));
+    const formattedMappingMarketName = templateMarketTitle && lineLabel
+      ? templateMarketTitle.replace(/\\{\\{\\s*(?:SOV|AH|handicap)\\s*\\}\\}/gi, lineLabel).replace(/\\s+/g, " ").trim()
+      : rawMarketName;
+
     const selections = Array.isArray(market.OCA) ? market.OCA : [];
     const masks = Array.isArray(group?.outcomeMasks) ? group!.outcomeMasks as Array<Record<string, unknown>> : [];
     const maskMap = new Map(masks
@@ -269,7 +276,12 @@ for (const eventValue of events) {
         });
       }
       sourceSelectionRows++;
-      const result = registry.resolve("nesine", mappingMarketName, rawSelectionName, line);
+      const resolutionNames = [...new Set([mappingMarketName, formattedMappingMarketName, rawMarketName])];
+      let result = registry.resolve("nesine", resolutionNames[0], rawSelectionName, line);
+      for (const candidateName of resolutionNames.slice(1)) {
+        if (result.status !== "unknown") break;
+        result = registry.resolve("nesine", candidateName, rawSelectionName, line);
+      }
       const key = [rawMarketName, rawSelectionName, line ?? ""].join("::");
       const item = { rawMarketName, rawSelectionName, ...(line !== undefined ? { line } : {}) };
       if (result.status === "matched" && result.marketId && result.selectionId) {
