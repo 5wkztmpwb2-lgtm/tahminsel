@@ -2,12 +2,17 @@ name: Nesine-only market reference capture
 
 on:
   push:
-    branches: ["v2-clean-start"]
+    branches:
+      - "v2-clean-start"
+      - "fix/nesine-market-readiness-diagnostics-20261208"
     paths:
       - "scripts/capture-nesine-market-reference.mjs"
       - "scripts/audit-nesine-production-mappings.ts"
+      - "scripts/publish-market-readiness.ts"
       - "src/domain/bets/production-mappings.ts"
       - "src/domain/bets/catalog.ts"
+      - "src/domain/bets/mapping-readiness.ts"
+      - "tests/mapping-readiness.test.ts"
       - ".github/workflows/nesine-market-reference-capture.yml"
   workflow_dispatch:
 
@@ -17,17 +22,52 @@ permissions:
 jobs:
   capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - name: Checkout V2 branch
+      - name: Checkout triggering branch
         uses: actions/checkout@v4
         with:
-          ref: v2-clean-start
+          ref: ${{ github.ref }}
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
       - name: Capture exact Nesine market and selection labels
-        run: node scripts/capture-nesine-market-reference.mjs
+        run: node scripts/capture-nesine-market-reference.mjs > nesine-market-reference.log
       - name: Audit exact live labels against the production mapping registry
-        run: npx tsx scripts/audit-nesine-production-mappings.ts
+        run: npx tsx scripts/audit-nesine-production-mappings.ts > nesine-production-audit.log
+      - name: Publish raw Nesine audit artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nesine-market-audit
+          path: |
+            nesine-market-reference.log
+            nesine-production-audit.log
+          if-no-files-found: warn
+          retention-days: 7
+
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout triggering branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Run test suite
+        run: npm test
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: Publish canonical market readiness report
+        run: npm run report:market-readiness
