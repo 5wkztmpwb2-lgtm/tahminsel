@@ -535,6 +535,7 @@ it("keeps official completed-pass markets as at-least thresholds and half varian
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
+   expect(market.linePolicy).toBeUndefined();
    expect(market.evidence?.some(e=>e.bookmaker==="nesine" && e.notes?.includes("OutcomeGroups[1][798,799]")===true)).toBe(true);
   }
  });
