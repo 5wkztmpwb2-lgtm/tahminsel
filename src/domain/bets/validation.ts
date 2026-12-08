@@ -107,8 +107,9 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
       return { ready: false, reason: "Player-name selections do not accept numeric thresholds or lines" };
     }
   } else if (market.selectionModel === "over_under_line") {
-    if (mapping.threshold !== undefined || mapping.line === undefined || market.linePolicy !== "european_half") {
-      return { ready: false, reason: "Over/under line mappings require a European half line and no separate threshold" };
+    const reusableLineTemplate = mapping.line === undefined && mapping.rawMarketName.includes("{{handicap}}");
+    if (mapping.threshold !== undefined || (!reusableLineTemplate && mapping.line === undefined) || market.linePolicy !== "european_half") {
+      return { ready: false, reason: "Over/under line mappings require a European half line, or an explicit source handicap template, and no separate threshold" };
     }
   } else if (market.selectionModel === "both_halves_over_under") {
     const first = mapping.firstHalfLine;
