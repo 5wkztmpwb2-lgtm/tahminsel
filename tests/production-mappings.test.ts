@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(464);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(467);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -764,17 +764,17 @@ describe("production bookmaker mapping registry", () => {
     const registry = createProductionBettingMappingRegistry();
     expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "00:00-05:00 Dakika Aralığında Gol Olur"))
       .toMatchObject({
-        status: "matched", marketId: "goal-in-time-window", selectionId: "yes",
+        status: "matched", marketId: "goal-in-time-window", selectionId: "at-least", threshold: 1,
         timeWindow: { startMinute: 0, endMinute: 5 },
       });
     expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "00:00-05:00 Dk. Ara. Korner Kullanılır"))
       .toMatchObject({
-        status: "matched", marketId: "corner-in-time-window", selectionId: "yes",
+        status: "matched", marketId: "corner-in-time-window", selectionId: "at-least", threshold: 1,
         timeWindow: { startMinute: 0, endMinute: 5 },
       });
     expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "00:00-15:00 Dk. Ara. 2+Korner Kullanılır"))
       .toMatchObject({
-        status: "matched", marketId: "corner-in-time-window", selectionId: "yes", threshold: 2,
+        status: "matched", marketId: "corner-in-time-window", selectionId: "at-least", threshold: 2,
         timeWindow: { startMinute: 0, endMinute: 15 },
       });
     expect(getProductionMarketMappingReadiness(["nesine"]).filter(row =>
