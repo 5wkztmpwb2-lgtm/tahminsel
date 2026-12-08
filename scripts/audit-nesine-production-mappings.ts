@@ -271,9 +271,14 @@ for (const eventValue of events) {
       const selection = selectionValue as Record<string, unknown>;
       const officialOutcome = officialMarket?.bultenValues.find(option => option.id === String(selection.N)) ??
         officialMarket?.values.find(option => option.id === String(selection.N));
-      // Filter-group outcome masks carry the exact UI selection label; the CCAll
-      // dictionary is only a fallback because its coupon labels can differ.
-      const rawSelectionName = clean(selection.ON ?? maskMap.get(String(selection.N))?.title ?? officialOutcome?.title ?? selection.N);
+      // Filter-group masks carry the UI label in most markets. When a mask is only
+      // the numeric code 1/2, prefer a descriptive official CCAll outcome label (e.g. Alt/Üst).
+      const maskSelectionName = clean(maskMap.get(String(selection.N))?.title);
+      const officialSelectionName = clean(officialOutcome?.title);
+      const numericMask = maskSelectionName !== null && /^[12]$/.test(maskSelectionName);
+      const descriptiveOfficial = officialSelectionName !== null && !/^[12]$/.test(officialSelectionName);
+      const rawSelectionName = clean(selection.ON ??
+        (numericMask && descriptiveOfficial ? officialSelectionName : maskSelectionName ?? officialSelectionName ?? selection.N));
       if (!rawSelectionName) continue;
       if (rawMarketName === "Kart Puanı Alt/Üst" && blockedRawSelectionDiagnostics.length < 120) {
         blockedRawSelectionDiagnostics.push({
