@@ -81,7 +81,9 @@ let marketCount = 0;
 let selectionCount = 0;
 const fixtures = footballEvents.map(event => {
   const league = leagueById.get(String(event?.LC)) ?? null;
-  const sourceMarkets = Array.isArray(event?.MA) && event.MA.length\n    ? event.MA\n    : Array.isArray(event?.MSA) ? event.MSA : [];
+  const sourceMarkets = Array.isArray(event?.MA) && event.MA.length
+    ? event.MA
+    : Array.isArray(event?.MSA) ? event.MSA : [];
   const markets = sourceMarkets.map(market => {
     const group = resolveGroup(market, groups);
     const sourceSelections = Array.isArray(market?.OCA) ? market.OCA : [];
