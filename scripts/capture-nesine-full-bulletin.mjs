@@ -357,7 +357,7 @@ const fixtures = footballEvents.map(event => {
 
 const snapshot = {
   schemaVersion: 1,
-  source: "Nesine public football bulletin",
+  source: "Nesine public football bulletin with official CCAll OutcomeGroups and BetListConstants MoreOddsTabs dictionaries",
   sourceEndpoints: { bulletin: BULLETIN_URL, outcomeGroupFilters: FILTERS_URL, marketDictionary: marketDictionary.scriptUrl, marketTypeGroups: marketDictionary.constantsUrl },
   capturedAt: new Date().toISOString(),
   bulletinFetchedAt: bulletin.fetchedAt,
