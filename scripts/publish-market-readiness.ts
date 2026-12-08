@@ -4,6 +4,14 @@ import { PRODUCTION_SOURCE_MARKET_MAPPINGS } from "../src/domain/bets/production
 import { buildMarketMappingReadiness } from "../src/domain/bets/mapping-readiness.js";
 import { getMarketUiCategory, MARKET_UI_CATEGORY_LABELS } from "../src/domain/bets/market-ui-category.js";
 
+const isPlayerMarket = (market: (typeof INITIAL_MARKET_CATALOG)[number]): boolean =>
+  market.id.startsWith("player-") ||
+  market.family === "player_stats" ||
+  market.selectionModel === "player_selection" ||
+  market.selectionModel === "player_threshold";
+
+const appMarkets = INITIAL_MARKET_CATALOG.filter((market) => !isPlayerMarket(market));
+const appMarketIds = new Set(appMarkets.map((market) => market.id));
 const rows = buildMarketMappingReadiness(
   INITIAL_MARKET_CATALOG,
   PRODUCTION_SOURCE_MARKET_MAPPINGS,
@@ -16,7 +24,7 @@ const blockedMarkets = new Map<string, { reason: string; selectionCount: number 
 // not be quarantined for lacking equivalence to card-count settlement.
 const mappedMarketIds = new Set(
   PRODUCTION_SOURCE_MARKET_MAPPINGS
-    .filter((mapping) => mapping.bookmaker === "nesine")
+    .filter((mapping) => mapping.bookmaker === "nesine" && appMarketIds.has(mapping.marketId))
     .map((mapping) => mapping.marketId),
 );
 // Include every Nesine-verified catalog market, even when no production label
@@ -25,21 +33,21 @@ const mappedMarketIds = new Set(
 // Unverified catalog rows remain out of selectable market rows; only the explicit
 // quarantine list below is surfaced as a blocked, non-selectable status row.
 const catalogVerifiedMarketIds = new Set(
-  rows.filter((row) => row.catalogVerified).map((row) => row.marketId),
+  rows.filter((row) => row.catalogVerified && appMarketIds.has(row.marketId)).map((row) => row.marketId),
 );
 const supportedMarketIds = new Set([
   ...mappedMarketIds,
   ...catalogVerifiedMarketIds,
   ...blockedMarkets.keys(),
 ]);
-const supportedMarkets = INITIAL_MARKET_CATALOG.filter((market) => supportedMarketIds.has(market.id));
+const supportedMarkets = appMarkets.filter((market) => supportedMarketIds.has(market.id));
 const verifiedMappedMarketCount = rows.filter((row) =>
-  row.catalogVerified && row.mappedSelectionIds.length > 0,
+  appMarketIds.has(row.marketId) && row.catalogVerified && row.mappedSelectionIds.length > 0,
 ).length;
 const verifiedUnmappedMarketCount = rows.filter((row) =>
-  row.catalogVerified && row.mappedSelectionIds.length === 0,
+  appMarketIds.has(row.marketId) && row.catalogVerified && row.mappedSelectionIds.length === 0,
 ).length;
-const quarantinedMarketCount = INITIAL_MARKET_CATALOG.length -
+const quarantinedMarketCount = appMarkets.length -
   verifiedMappedMarketCount - verifiedUnmappedMarketCount;
 const summary = {
   bookmaker: "nesine",
@@ -97,7 +105,9 @@ const report = {
   updatedAt: new Date().toISOString(),
   summary: [summary],
   totalCatalogMarkets: INITIAL_MARKET_CATALOG.length,
-  hiddenNotOfferedMarketCount: INITIAL_MARKET_CATALOG.length - supportedMarkets.length,
+  appScopeMarketCount: appMarkets.length,
+  excludedPlayerMarketCount: INITIAL_MARKET_CATALOG.length - appMarkets.length,
+  hiddenNotOfferedMarketCount: appMarkets.length - supportedMarkets.length,
   markets,
 };
 writeFileSync("market-readiness.json", JSON.stringify(report, null, 2) + "\n");
