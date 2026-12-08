@@ -60,7 +60,7 @@ export function reconcileStatCountFeeds(
         !validTimestamp(feed.fetchedAt) ||
         (feed.authority !== "official" && feed.authority !== "secondary") ||
         (feed.completeness !== "complete" && feed.completeness !== "incomplete") ||
-        !["corners","shots","shots_on_target","fouls","yellow_cards","red_cards","offsides"].includes(feed.metric) ||
+        !["corners","shots","shots_on_target","fouls","yellow_cards","red_cards","offsides","goal_kicks"].includes(feed.metric) ||
         typeof feed.definitionId !== "string" || !feed.definitionId.trim() ||
         feed.unit !== "count" || !validCount(feed.firstHalf) ||
         !validCount(feed.fullTime) || feed.fullTime < feed.firstHalf)
