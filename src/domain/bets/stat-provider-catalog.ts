@@ -8,7 +8,7 @@ const bsdEvidence = {
   sourceUrl: "https://sports.bzzoiro.com/api/schema/?format=json",
   checkedAt: "2026-12-05T00:00:00Z",
   schemaVersion: "BSD OpenAPI 3.0.3 / Bzzoiro Sports Data API 1.0.0 / EventStatsV2Schema",
-  notes: "BSD Football v2 stats documentation and OpenAPI define per-side count fields for corner_kicks, goal_kicks, total_shots, shots_on_target, fouls, yellow_cards, red_cards and offsides. Values may be null when unreported; runtime null/missing values remain blocked."
+  notes: "BSD Football v2 stats documentation and OpenAPI define per-side count fields for corner_kicks, goal_kicks, hit_woodwork, total_shots, shots_on_target, fouls, yellow_cards, red_cards and offsides. Values may be null when unreported; runtime null/missing values remain blocked."
 } as const;
 
 export const BSD_STAT_MAPPINGS: readonly StatProviderMapping[] = [
@@ -33,6 +33,18 @@ export const BSD_STAT_MAPPINGS: readonly StatProviderMapping[] = [
     fields: {
       firstHalf: ["stats.first_half.home.goal_kicks", "stats.first_half.away.goal_kicks"],
       fullTime: ["stats.home.goal_kicks", "stats.away.goal_kicks"]
+    },
+    evidence: bsdEvidence
+  },
+  {
+    providerId: "sports_bzzoiro",
+    metric: "woodwork",
+    definitionId: "bsd-hit-woodwork-count-v2",
+    authority: "secondary",
+    verification: "verified",
+    fields: {
+      firstHalf: ["stats.first_half.home.hit_woodwork", "stats.first_half.away.hit_woodwork"],
+      fullTime: ["stats.home.hit_woodwork", "stats.away.hit_woodwork"]
     },
     evidence: bsdEvidence
   },
