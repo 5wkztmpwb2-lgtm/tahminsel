@@ -9,7 +9,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(467);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(473);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -759,6 +759,24 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ status: "unknown" });
     expect(getProductionMarketMappingReadiness(["nesine"]).find(row => row.marketId === "match-combo"))
       .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
+  });
+
+  it("maps score and corner-count propositions from Nesine match special markets", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "Herhangi Bir Takım Geriden Gelip Kazanır"))
+      .toMatchObject({ status: "matched", marketId: "comeback-win", selectionId: "yes" });
+    expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "Herhangi Bir Yarı Berabere Biter"))
+      .toMatchObject({ status: "matched", marketId: "any-half-draw", selectionId: "yes" });
+    expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "İki Takım da En Az 2 Gol Atar"))
+      .toMatchObject({ status: "matched", marketId: "both-teams-goals-threshold", selectionId: "at-least", threshold: 2 });
+    expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "İki Takım da En Az 4 Korner Kullanır"))
+      .toMatchObject({ status: "matched", marketId: "both-teams-corners-threshold", selectionId: "at-least", threshold: 4 });
+    expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "İki Takım da En Az 6 Korner Kullanır"))
+      .toMatchObject({ status: "matched", marketId: "both-teams-corners-threshold", selectionId: "at-least", threshold: 6 });
+    expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "İki Takım da Her Yarı 3+ Korner Kullanır"))
+      .toMatchObject({ status: "matched", marketId: "both-teams-corners-each-half-threshold", selectionId: "at-least", threshold: 3 });
+    expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "İki Takım da Her Yarı Korner Kullanır"))
+      .toMatchObject({ status: "matched", marketId: "both-teams-corners-each-half-threshold", selectionId: "at-least", threshold: 1 });
   });
 
   it("maps exact Nesine goal and corner time-window special selections", () => {
