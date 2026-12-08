@@ -11,7 +11,7 @@ function key(bookmaker:string,market:string,selection:string):string {
 function escapeRegExp(value:string):string {
  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
-function matchDynamicSelectionTemplate(template:string,actual:string):{threshold?:number;participantName?:string;teamName?:string}|null {
+function matchDynamicSelectionTemplate(template:string,actual:string):{threshold?:number;participantName?:string;teamName?:string;scoreline?:string}|null {
  const tokenPattern=/\{\{(player|team|threshold|score)\}\}/g;
  const tokens=[...template.matchAll(tokenPattern)];
  if(tokens.length===0)return null;
@@ -30,6 +30,7 @@ function matchDynamicSelectionTemplate(template:string,actual:string):{threshold
  let threshold:number|undefined;
  let participantName:string|undefined;
  let teamName:string|undefined;
+ let scoreline:string|undefined;
  for(const token of tokens){
   const captured=match[group++]!.trim();
   if(token[1]==="threshold"){
@@ -45,7 +46,8 @@ function matchDynamicSelectionTemplate(template:string,actual:string):{threshold
  return {
   ...(threshold!==undefined?{threshold}:{}),
   ...(participantName?{participantName}:{}),
-  ...(teamName?{teamName}:{})
+  ...(teamName?{teamName}:{}),
+  ...(scoreline?{scoreline}:{})
  };
 }
 
@@ -76,17 +78,19 @@ export class BettingMappingRegistry {
   let templateThreshold:number|undefined;
   let templateParticipantName:string|undefined;
   let templateTeamName:string|undefined;
+  let templateScoreline:string|undefined;
   if(candidates.length===0){
    const templates=this.marketIndex.get(key(bookmaker,rawMarketName,"")) ?? [];
    const matches=templates
     .map(mapping=>({mapping,capture:matchDynamicSelectionTemplate(mapping.rawSelectionName,rawSelectionName)}))
-    .filter((entry):entry is {mapping:SourceMarketLabel;capture:{threshold?:number;participantName?:string;teamName?:string}}=>entry.capture!==null);
+    .filter((entry):entry is {mapping:SourceMarketLabel;capture:{threshold?:number;participantName?:string;teamName?:string;scoreline?:string}}=>entry.capture!==null);
    if(matches.length===0)return {status:"unknown",reason:"No exact or verified dynamic source-specific mapping exists"};
    if(matches.length>1)return {status:"conflicted",reason:"Multiple dynamic source templates match the same operator selection"};
    candidates=[matches[0]!.mapping];
    templateThreshold=matches[0]!.capture.threshold;
    templateParticipantName=matches[0]!.capture.participantName;
    templateTeamName=matches[0]!.capture.teamName;
+   templateScoreline=matches[0]!.capture.scoreline;
   }
   if(findConflictingRawLabels(candidates).length>0)return {status:"conflicted",reason:"The same raw operator label points to conflicting canonical destinations"};
   if(threshold!==undefined && templateThreshold!==undefined && threshold!==templateThreshold)return {status:"unknown",reason:"Parsed source threshold conflicts with the supplied threshold"};
@@ -157,6 +161,7 @@ export class BettingMappingRegistry {
    ...(resolvedThreshold!==undefined?{threshold:resolvedThreshold}:{}),
    ...(templateParticipantName?{participantName:templateParticipantName}:{}),
    ...(templateTeamName?{teamName:templateTeamName}:{}),
+   ...(templateScoreline?{scoreline:templateScoreline}:{}),
    ...(market.selectionModel==="both_halves_over_under" && resolvedHalfLines
     ? {firstHalfLine:resolvedHalfLines.firstHalf,secondHalfLine:resolvedHalfLines.secondHalf}
     : halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{})
