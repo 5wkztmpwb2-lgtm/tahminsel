@@ -47,7 +47,7 @@ export function matchDynamicSelectionTemplate(template:string,actual:string,mark
   } else if(token[1]==="team"){
    const periodPrefix=captured.toLocaleLowerCase("tr-TR").replace(/\s+/g," ").trim();
    if(/^(?:iy|1\.?\s*y(?:arı)?|2\.?\s*y(?:arı)?|ilk\s*yarı|ikinci\s*yarı)\b/.test(periodPrefix)) return null;
-    if((marketId==="team-goal-kicks" || marketId==="first-half-team-goal-kicks" || marketId==="team-tackles" || marketId==="team-possession") && /^toplam\b/.test(periodPrefix)) return null;
+    if((marketId==="team-goal-kicks" || marketId==="first-half-team-goal-kicks" || marketId==="team-tackles" || marketId==="team-possession" || marketId==="team-interceptions" || marketId==="team-successful-dribbles" || marketId==="team-aerial-duels-won") && /^toplam\b/.test(periodPrefix)) return null;
    teamName=captured.trim().replace(/[’'](?:nin|nın|nun|nün|in|ın|un|ün|s)$/i,"").trim();
   } else if(token[1]==="score"){
    scoreline=captured;
