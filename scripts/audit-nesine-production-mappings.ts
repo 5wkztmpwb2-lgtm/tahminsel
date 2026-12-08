@@ -213,14 +213,14 @@ for (const eventValue of events) {
       rawMarketName.endsWith(" Gol Alt/Üst");
     const hasExplicitCornerLine = rawMarketName.endsWith("Korner Alt/Üst");
     const hasExplicitCardLine = rawMarketName.endsWith("Kart Puanı Alt/Üst");
-    const hasExplicitBothHalvesLine = /^İki Yarı da \\d+[,.]\\d+ (?:Alt|Üst)$/.test(rawMarketName);
+    const hasExplicitBothHalvesLine = /^İki Yarı da \d+[,.]\d+ (?:Alt|Üst)$/.test(rawMarketName);
     const hasExplicitHandicapLine = rawMarketName === "Handikaplı Maç Sonucu";
     const hasExplicitCombinedGoalLine = rawMarketName.startsWith("Maç Sonucu ve ") &&
       /\d+[,.]\d+\s*Alt\/Üst$/.test(rawMarketName);
     const hasExplicitFirstHalfGoalLine = /^1\.Y\s+\d+[,.]\d+\s+Alt\s*\/\s*Üst$/.test(rawMarketName);
     const hasFirstHalfResultTotalLine = /^1\.Y Sonucu ve 1\.Y \d+[,.]\d+\s*Alt\/Üst$/.test(rawMarketName);
     const hasTotalGoalsBttsLine = /^\d+[,.]\d+\s*Alt\/Üst ve Karşılıklı Gol$/.test(rawMarketName);
-    const labelLineMatch = /(?:^|\s)(\d+[,.]\d+)\s*(?:Gol Alt\/Üst|Alt\s*\/\s*Üst(?:\s+ve\s+Karşılıklı\s+Gol)?)$/.exec(rawMarketName);
+    const labelLineMatch = /(?:^|\s)(\d+[,.]\d+)\s*(?:Gol Alt\/Üst|Alt\s*\/\s*Üst(?:\s+ve\s+Karşılıklı\s+Gol)?|Alt|Üst)$/.exec(rawMarketName);
     const labelLine = labelLineMatch ? Number(labelLineMatch[1].replace(",", ".")) : undefined;
     const line = (hasExplicitGoalLine || hasTeamGoalLine || hasExplicitCornerLine || hasExplicitCardLine ||
       hasExplicitHandicapLine || hasExplicitCombinedGoalLine || hasExplicitFirstHalfGoalLine || hasExplicitBothHalvesLine ||
