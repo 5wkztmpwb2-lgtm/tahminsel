@@ -45,7 +45,7 @@ export function classifyMeaningVerifiedMarkets(
         : market.family === "player_stats" &&
             (market.selectionModel === "player_selection" || market.selectionModel === "player_threshold")
           ? "player_performance"
-          : classifyBetMarketFamily(market.family);
+          : classifyBetMarketFamily(market.family) ?? undefined;
     if (!group) {
       rejected.push({ marketId: selection.marketId, reason: "market_family_not_allowed" });
       continue;
