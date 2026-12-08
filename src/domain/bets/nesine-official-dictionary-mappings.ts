@@ -68,6 +68,20 @@ const mostCardPointsEvidence = [{
   sourceVersion:"Official CCAll.min.js OutcomeGroups[1][761] and BetListConstants.min.js MarketTypeInfo(761)",
   notes:"Official Hangi Takım Daha Çok Kart Görür? outcomes are 1, Eşit, 2; MarketTypeInfo(761) confirms card-points settlement, not card-count settlement.",
 }];
+const remainingMatchResultEvidence = [{
+  bookmaker:"nesine" as const,
+  sourceUrl:nesineMarketDictionaryUrl,
+  checkedAt,
+  sourceVersion:"Official CCAll.min.js OutcomeGroups[1][56,686]",
+  notes:"Official Kalan Süreyi Kim Kazanır? outcomes are 1=home, X=draw, 2=away; settlement applies only to the remaining match time.",
+}];
+const remainingFirstHalfResultEvidence = [{
+  bookmaker:"nesine" as const,
+  sourceUrl:nesineMarketDictionaryUrl,
+  checkedAt,
+  sourceVersion:"Official CCAll.min.js OutcomeGroups[1][413,793]",
+  notes:"Official 1.Y Kalan Süreyi Kim Kazanır? outcomes are 1=home, X=draw, 2=away; settlement applies only to the remaining first-half time.",
+}];
 const penaltyShootoutEvidence = [{
   bookmaker:"nesine" as const,
   sourceUrl:nesineMarketDictionaryUrl,
@@ -185,6 +199,43 @@ export const NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS: readonly SourceMarke
       },
     ]);
   }),
+  ...([
+    ["1","1"],
+    ["X","X"],
+    ["2","2"],
+  ] as const).flatMap(([rawSelectionName,selectionId])=>[
+    {
+      bookmaker:"nesine" as const,
+      rawMarketName:"Kalan Süreyi Kim Kazanır?",
+      rawSelectionName,
+      marketId:"remaining-match-result",
+      selectionId,
+      verification:"verified" as const,
+      evidence:remainingMatchResultEvidence,
+    },
+    {
+      bookmaker:"nesine" as const,
+      rawMarketName:"1.Y Kalan Süreyi Kim Kazanır?",
+      rawSelectionName,
+      marketId:"remaining-first-half-result",
+      selectionId,
+      verification:"verified" as const,
+      evidence:remainingFirstHalfResultEvidence,
+    },
+  ]),
+  ...([
+    ["1.Y 1","1"],
+    ["1.Y X","X"],
+    ["1.Y 2","2"],
+  ] as const).map(([rawSelectionName,selectionId])=>({
+    bookmaker:"nesine" as const,
+    rawMarketName:"1.Y Kalan Süreyi Kim Kazanır?",
+    rawSelectionName,
+    marketId:"remaining-first-half-result",
+    selectionId,
+    verification:"verified" as const,
+    evidence:remainingFirstHalfResultEvidence,
+  })),
   ...goalTimeSelections.map(([selectionId, rawSelectionName]) => ({
     bookmaker: "nesine" as const,
     rawMarketName: "Gol Hangi Aralıkta Olur?",
