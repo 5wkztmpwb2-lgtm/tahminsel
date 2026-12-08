@@ -57,8 +57,8 @@ function resolveMarketGroup(market: Record<string, unknown>, groups: Map<string,
 
 function clean(value: unknown): string {
   return String(value ?? "")
-    .replace(/\s*\(\{\{\s*SOV\s*\}\}\)\s*/gi, "")
-    .replace(/\{\{\s*SOV\s*\}\}/gi, "")
+    .replace(/\s*\(\{\{\s*(?:SOV|AH|handicap)\s*\}\}\)\s*/gi, "")
+    .replace(/\{\{\s*(?:SOV|AH|handicap)\s*\}\}/gi, "")
     .trim();
 }
 
