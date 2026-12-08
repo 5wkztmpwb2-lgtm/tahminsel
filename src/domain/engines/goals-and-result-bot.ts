@@ -12,6 +12,9 @@ export interface GoalResultModelContext {
   observations: readonly ExpertDataObservation[];
   marketId: string;
   selectionId: string;
+  line?: number;
+  threshold?: number;
+  scoreline?: string;
 }
 
 export interface GoalResultModelPrediction {
@@ -213,6 +216,9 @@ export function runGoalsAndResultBot(
         observations: acceptedObservations,
         marketId: selection.marketId,
         selectionId: selection.selectionId,
+        ...(selection.line !== undefined ? { line: selection.line } : {}),
+        ...(selection.threshold !== undefined ? { threshold: selection.threshold } : {}),
+        ...(selection.scoreline ? { scoreline: selection.scoreline } : {}),
       });
     } catch {
       forecasts.push(blockedForecast(selection, "model_execution_failed",
