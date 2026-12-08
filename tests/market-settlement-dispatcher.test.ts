@@ -357,4 +357,41 @@ describe("canonical market settlement dispatcher", () => {
     expect(result).toMatchObject({ status: "pending", reason: "no official shootout feed" });
   });
 
+  it("settles team and total goal-kick thresholds for full-time and first-half scopes", () => {
+    const goalKicks = {
+      status: "accepted" as const,
+      confidence: "single_official_source" as const,
+      counts: { homeFirstHalf: 4, awayFirstHalf: 3, homeFullTime: 9, awayFullTime: 7 },
+      sourceIds: ["official-goal-kick-feed"],
+    };
+    expect(settleCanonicalMarketSelection({
+      marketId: "team-goal-kicks", selectionId: "at-least", threshold: 9, team: "home", goalKicks,
+    })).toMatchObject({ status: "won", observedValue: 9 });
+    expect(settleCanonicalMarketSelection({
+      marketId: "total-goal-kicks", selectionId: "at-least", threshold: 17, goalKicks,
+    })).toMatchObject({ status: "lost", observedValue: 16 });
+    expect(settleCanonicalMarketSelection({
+      marketId: "first-half-team-goal-kicks", selectionId: "at-least", threshold: 3, team: "away", goalKicks,
+    })).toMatchObject({ status: "won", observedValue: 3 });
+    expect(settleCanonicalMarketSelection({
+      marketId: "first-half-total-goal-kicks", selectionId: "at-least", threshold: 8, goalKicks,
+    })).toMatchObject({ status: "lost", observedValue: 7 });
+  });
+
+  it("keeps goal-kick markets pending when source evidence, team scope, or threshold is missing", () => {
+    expect(settleCanonicalMarketSelection({
+      marketId: "team-goal-kicks", selectionId: "at-least", threshold: 8,
+    })).toMatchObject({ status: "pending", reason: "official_goal_kick_count_reconciliation_missing" });
+    expect(settleCanonicalMarketSelection({
+      marketId: "team-goal-kicks", selectionId: "at-least", threshold: 8,
+      goalKicks: { status: "unknown", reason: "no complete official source" },
+    })).toMatchObject({ status: "pending", reason: "no complete official source" });
+    expect(settleCanonicalMarketSelection({
+      marketId: "team-goal-kicks", selectionId: "at-least", threshold: 8,
+      goalKicks: { status: "accepted", confidence: "single_official_source",
+        counts: { homeFirstHalf: 4, awayFirstHalf: 3, homeFullTime: 9, awayFullTime: 7 },
+        sourceIds: ["official-goal-kick-feed"] },
+    })).toMatchObject({ status: "pending", reason: "goal_kick_market_threshold_or_scope_mismatch" });
+  });
+
 });
