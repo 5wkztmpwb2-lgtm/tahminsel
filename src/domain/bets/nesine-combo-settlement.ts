@@ -93,6 +93,10 @@ export function settleNesineComboConditions(
   const conditionOutcomes: Array<{ sourceLabel: string; outcome: "win" | "loss"; observedValue: number }> = [];
   const sourceIds = new Set<string>();
   let blocked: Extract<ComboSettlementResult, { status: "blocked" }> | undefined;
+  const recordBlocked = (next: Extract<ComboSettlementResult, { status: "blocked" }>) => {
+    const priority = { unknown: 1, conflicted: 2, invalid: 3 } as const;
+    if (!blocked || priority[next.cause] > priority[blocked.cause]) blocked = next;
+  };
 
   for (const condition of conditions) {
     if (!condition || !validMetric(condition.metric) ||
@@ -110,7 +114,7 @@ export function settleNesineComboConditions(
       teamSide = team === normalizeTeamName(homeTeamName) ? "home"
         : team === normalizeTeamName(awayTeamName) ? "away" : undefined;
       if (!teamSide) {
-        blocked ??= { status: "blocked", cause: "unknown", reason: "Combo team prefix does not match either fixture participant" };
+        recordBlocked({ status: "blocked", cause: "unknown", reason: "Combo team prefix does not match either fixture participant" });
         continue;
       }
     }
@@ -119,17 +123,17 @@ export function settleNesineComboConditions(
       feed.scope === condition.scope && feed.teamSide === teamSide && feed.completeness === "complete");
     const official = matching.filter(feed => feed.authority === "official");
     if (official.length === 0) {
-      blocked ??= { status: "blocked", cause: "unknown", reason: `No complete official evidence for combo metric: ${condition.metric}` };
+      recordBlocked({ status: "blocked", cause: "unknown", reason: `No complete official evidence for combo metric: ${condition.metric}` });
       continue;
     }
     const baseline = official[0]!;
     if (matching.some(feed => feed.definitionId !== baseline.definitionId)) {
-      blocked ??= { status: "blocked", cause: "invalid", reason: `Combo metric definitions are not comparable: ${condition.metric}` };
+      recordBlocked({ status: "blocked", cause: "invalid", reason: `Combo metric definitions are not comparable: ${condition.metric}` });
       continue;
     }
     if (matching.some(feed => feed.value !== baseline.value)) {
-      blocked ??= { status: "blocked", cause: "conflicted", reason: `Complete combo metric feeds disagree: ${condition.metric}`,
-        sourceIds: matching.map(feed => feed.sourceId) };
+      recordBlocked({ status: "blocked", cause: "conflicted", reason: `Complete combo metric feeds disagree: ${condition.metric}`,
+        sourceIds: matching.map(feed => feed.sourceId) });
       continue;
     }
     for (const feed of official) sourceIds.add(feed.sourceId);
@@ -143,7 +147,10 @@ export function settleNesineComboConditions(
   if (conditionOutcomes.some(item => item.outcome === "loss")) {
     return { status: "settled", outcome: "loss", conditionOutcomes, sourceIds: [...sourceIds] };
   }
-  if (blocked) return { ...blocked, ...(sourceIds.size ? { sourceIds: [...sourceIds] } : {}) };
+  if (blocked) {
+    const combinedSourceIds = [...new Set([...(blocked.sourceIds ?? []), ...sourceIds])];
+    return { ...blocked, ...(combinedSourceIds.length ? { sourceIds: combinedSourceIds } : {}) };
+  }
   if (conditionOutcomes.length !== conditions.length)
     return { status: "blocked", cause: "unknown", reason: "Combo condition evidence is incomplete" };
   return { status: "settled", outcome: "win", conditionOutcomes, sourceIds: [...sourceIds] };
