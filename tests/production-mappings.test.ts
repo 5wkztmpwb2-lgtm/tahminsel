@@ -686,8 +686,8 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ catalogVerified: true, status: "ready", invalidMappingCount: 0 });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "second-half-goals-over-under"))
       .toMatchObject({ catalogVerified: true, status: "ready", missingSelectionIds: [] });
-    expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "both-halves-btts"))
-      .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
+    expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "first-second-half-btts-combination"))
+      .toMatchObject({ catalogVerified: true, status: "ready", missingSelectionIds: [] });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "penalty-occurs"))
       .toMatchObject({ catalogVerified: true, status: "ready", missingSelectionIds: [] });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "total-cards-over-under"))
