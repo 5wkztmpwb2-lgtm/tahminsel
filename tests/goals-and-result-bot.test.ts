@@ -140,8 +140,8 @@ describe("goals and result bot", () => {
 
     expect(unsupported.predict).not.toHaveBeenCalled();
     expect(result.forecasts[0]).toMatchObject({
-      status: "blocked",
-      blockedReason: "market_not_supported_by_model",
+      status: "insufficient_data",
+      rationaleCodes: ["model_market_not_implemented"],
     });
   });
 
