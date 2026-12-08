@@ -52,6 +52,13 @@ const nesineOfficialOutcomeGroupEvidence = {
   sourceVersion: "CCAll.min.js + BetListConstants.min.js build 10982625400",
   notes: "Official Nesine football market dictionary capture: exact OutcomeGroups[1] titles and Value IDs were extracted from the CCAll and BetListConstants bundles linked by the official football bulletin page."
 };
+const nesineOfficialTeamAdvanceOutcomeEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: "https://www.nesine.com/iddaa/futbol",
+  checkedAt: "2026-12-08T04:18:34.289Z",
+  sourceVersion: "CCAll.min.js build 10982625400",
+  notes: "Official Nesine CCAll MarketTypeInfo[461]/[462]: Turu Kim Geçer?; ID 1=1 (home side), ID 2=2 (away side). The official game plan Article 46 defines qualification through the relevant elimination/play-off tie."
+}];
 const nesineSecondHalfGoalsOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence,notes:"Official Nesine CCAll OutcomeGroups[1][280-283]: second-half goal Alt/Üst titles for 0.5, 1.5, 2.5 and the {{handicap}} dynamic line; ID 1=Alt, ID 2=Üst."}];
 const nesineGoalMethodOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence,notes:"Official Nesine CCAll OutcomeGroups[1][451]: {{handicap}}. Gol Nasıl Atılır?; ID 1=Şut, 2=Kafa, 3=K.K., 4=Penaltı, 5=Frikik, 6=Olmaz. Official MarketTypeInfo describes the normal-time next-goal method; handicap is a positive goal ordinal."}];
 const nesineLastGoalTeamOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence,notes:"Official Nesine CCAll OutcomeGroups[1][293]: Son Golü Hangi Takım Atar?; ID 1=1, ID 2=Olmaz, ID 3=2."}];
@@ -62,8 +69,9 @@ const nesineFirstHalfCornersOddEvenOutcomeEvidence = [{...nesineOfficialOutcomeG
 const nesineOfficialPenaltyPageEvidence = [{
   bookmaker: "nesine" as const,
   sourceUrl: "https://www.nesine.com/iddaa/futbol",
-  checkedAt: "2026-12-08T20:00:00Z",
-  notes: "Official Nesine football program displays Penaltı Olur Mu? with Evet and Hayır outcomes (public page event code 3356813); official game plan Article 36 defines the settlement period and unused-penalty exclusion."
+  checkedAt: "2026-12-08T04:18:34.289Z",
+  sourceVersion: "CCAll.min.js build 10982625400",
+  notes: "Official Nesine CCAll MarketTypeInfo[593]: Penaltı Olur Mu?; ID 1=Evet, ID 2=Hayır. Official game plan Article 36 defines the settlement period and unused-penalty exclusion."
 }];
 
 function nesineMapping(
@@ -360,6 +368,8 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Hangi Takım Tur Atlar", "Deplasman Takım", "which-team-advances", "away"),
   nesineMapping("Hangi Takım Tur Atlar?", "Ev Sahibi Takım", "which-team-advances", "home"),
   nesineMapping("Hangi Takım Tur Atlar?", "Deplasman Takım", "which-team-advances", "away"),
+  nesineMapping("Turu Kim Geçer?", "1", "which-team-advances", "home", undefined, nesineOfficialTeamAdvanceOutcomeEvidence),
+  nesineMapping("Turu Kim Geçer?", "2", "which-team-advances", "away", undefined, nesineOfficialTeamAdvanceOutcomeEvidence),
   nesineMapping("1. Yarı Çifte Şans", "1.Y 1-X", "first-half-double-chance", "1x"),
   nesineMapping("1. Yarı Çifte Şans", "1.Y 1-2", "first-half-double-chance", "12"),
   nesineMapping("1. Yarı Çifte Şans", "1.Y X-2", "first-half-double-chance", "x2"),
