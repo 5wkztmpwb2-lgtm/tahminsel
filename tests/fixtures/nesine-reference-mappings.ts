@@ -32,7 +32,7 @@ export const NESINE_REFERENCE_MAPPINGS:readonly SourceMarketLabel[]=[
  row("Maç Sonucu ve Karşılıklı Gol","MS1 & Yok","match-result-and-btts","1-no"),
  row("Maç Sonucu ve Karşılıklı Gol","MSX & Yok","match-result-and-btts","X-no"),
  row("Maç Sonucu ve Karşılıklı Gol","MS2 & Yok","match-result-and-btts","2-no"),
- row("1. Yarı / 2. Yarı Karşılıklı Gol","Evet/Evet","both-halves-btts","yes-yes"),
+ row("1. Yarı / 2. Yarı Karşılıklı Gol","Evet/Evet","first-second-half-btts-combination","yes-yes"),
  row("1. Yarı / 2. Yarı Karşılıklı Gol","Evet/Hayır","both-halves-btts","yes-no"),
  row("1. Yarı / 2. Yarı Karşılıklı Gol","Hayır/Evet","both-halves-btts","no-yes"),
  row("1. Yarı / 2. Yarı Karşılıklı Gol","Hayır/Hayır","both-halves-btts","no-no"),
