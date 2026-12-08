@@ -292,7 +292,7 @@ for (const eventValue of events) {
     const hasExplicitCornerLine = rawMarketName.endsWith("Korner Alt/Üst");
     const hasExplicitCardLine = rawMarketName.endsWith("Kart Puanı Alt/Üst");
     const hasExplicitBothHalvesLine = /^İki Yarı da \d+[,.]\d+ (?:Alt|Üst)$/.test(rawMarketName);
-    const hasExplicitHandicapLine = rawMarketName === "Handikaplı Maç Sonucu";
+    const hasExplicitHandicapLine = rawMarketName === "Handikaplı Maç Sonucu" || /Korner Handikap/.test(rawMarketName);
     const hasExplicitCombinedGoalLine = rawMarketName.startsWith("Maç Sonucu ve ") &&
       /\d+[,.]\d+\s*Alt\/Üst$/.test(rawMarketName);
     const hasExplicitFirstHalfGoalLine = /^1\.Y\s+\d+[,.]\d+\s+Alt\s*\/\s*Üst$/.test(rawMarketName);
