@@ -37,23 +37,23 @@ export interface ObservationBotOptions {
 
 const CARD_MARKET_RULES = {
   "total-card-points-over-under": {
-    metric:"card_points", metricDefinitionId:"nesine_card_points_v1",
+    metric:"nesine_card_points", metricDefinitionId:"nesine_card_points_v1",
     unit:"points", scope:"paired",
   },
   "first-half-card-points-over-under": {
-    metric:"card_points", metricDefinitionId:"nesine_card_points_v1",
+    metric:"nesine_card_points", metricDefinitionId:"nesine_card_points_v1",
     unit:"points", scope:"paired",
   },
   "team-most-card-points": {
-    metric:"card_points", metricDefinitionId:"nesine_card_points_v1",
+    metric:"nesine_card_points", metricDefinitionId:"nesine_card_points_v1",
     unit:"points", scope:"paired",
   },
   "home-team-card-points-over-under": {
-    metric:"card_points", metricDefinitionId:"nesine_card_points_v1",
+    metric:"nesine_card_points", metricDefinitionId:"nesine_card_points_v1",
     unit:"points", scope:"team", teamId:"home",
   },
   "away-team-card-points-over-under": {
-    metric:"card_points", metricDefinitionId:"nesine_card_points_v1",
+    metric:"nesine_card_points", metricDefinitionId:"nesine_card_points_v1",
     unit:"points", scope:"team", teamId:"away",
   },
 } as const;;
