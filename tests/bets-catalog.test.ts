@@ -630,7 +630,11 @@ const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
       const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
       expect(market.verification).toBe("verified");
       expect(market.evidence?.some(e=>e.bookmaker==="nesine")).toBe(true);
-      expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.startsWith("https://www.iddaa.com/yardim/futbol/"))).toBe(true);
+      if (["total-card-points-over-under","first-half-card-points-over-under","team-most-card-points"].includes(id)) {
+        expect(market.evidence?.some(e=>e.bookmaker==="iddaa")).toBe(false);
+      } else {
+        expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.startsWith("https://www.iddaa.com/yardim/futbol/"))).toBe(true);
+      }
       expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
     }
     for(const id of ["team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks"]){
