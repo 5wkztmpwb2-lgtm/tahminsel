@@ -1,6 +1,7 @@
 import type { CanonicalMarket, MarketMappingResult, SourceMarketLabel } from "./types.js";
 import { findConflictingRawLabels, hasVerifiedCatalogEvidence, isEuropeanHalfLine, isEuropeanHandicapLine, validateProductionMapping } from "./validation.js";
 import { parseNesineComboSelection } from "./nesine-combo-parser.js";
+import { NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS } from "./nesine-official-dictionary-mappings.js";
 import type { ComboCondition } from "./types.js";
 
 function validText(value: unknown): value is string {
@@ -84,8 +85,14 @@ export function matchDynamicSelectionTemplate(template:string,actual:string,mark
 export class BettingMappingRegistry {
  private readonly exactIndex = new Map<string, SourceMarketLabel[]>();
  private readonly marketIndex = new Map<string, SourceMarketLabel[]>();
- constructor(private readonly mappings:readonly SourceMarketLabel[],private readonly catalog:readonly CanonicalMarket[]) {
-  if(Array.isArray(mappings)) for(const mapping of mappings) {
+ private readonly mappings: readonly SourceMarketLabel[];
+ private readonly catalog: readonly CanonicalMarket[];
+ private readonly validRegistryInput: boolean;
+ constructor(mappings:readonly SourceMarketLabel[],catalog:readonly CanonicalMarket[]) {
+  this.validRegistryInput = Array.isArray(mappings) && Array.isArray(catalog);
+  this.mappings = Array.isArray(mappings) ? [...mappings,...NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS] : [];
+  this.catalog = Array.isArray(catalog) ? catalog : [];
+  if(this.validRegistryInput) for(const mapping of this.mappings) {
    if(!mapping || typeof mapping!=="object" || !validText(mapping.bookmaker) || !validText(mapping.rawMarketName) || !validText(mapping.rawSelectionName)) continue;
    const mappingKey=key(mapping.bookmaker,mapping.rawMarketName,mapping.rawSelectionName);
    const existing=this.exactIndex.get(mappingKey);
@@ -99,7 +106,7 @@ export class BettingMappingRegistry {
  }
  resolve(bookmaker:SourceMarketLabel["bookmaker"],rawMarketName:string,rawSelectionName:string,line?:number,threshold?:number,halfLines?:{firstHalf:number;secondHalf:number}):MarketMappingResult {
   if (!validText(bookmaker) || !validText(rawMarketName) || !validText(rawSelectionName) ||
-      !Array.isArray(this.mappings) || !Array.isArray(this.catalog)) {
+      !this.validRegistryInput) {
    return {status:"unknown",reason:"Source identity or registry data is malformed"};
   }
   const exactCandidates=this.exactIndex.get(key(bookmaker,rawMarketName,rawSelectionName)) ?? [];
