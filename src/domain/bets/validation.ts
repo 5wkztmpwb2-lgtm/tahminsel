@@ -139,8 +139,8 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
   }
   const selection = matchingSelections[0]!;
   if (!isEvidenceList(selection.evidence)) return { ready: false, reason: "Canonical selection does not exist or is malformed" };
-  if (mapping.verification !== "verified" || market.verification === "unverified" || selection.verification !== "verified") {
-    return { ready: false, reason: "Mapping and selected outcome must be verified; market must not be unverified" };
+  if (mapping.verification !== "verified" || market.verification !== "verified" || selection.verification !== "verified") {
+    return { ready: false, reason: "Mapping, market, and selected outcome must all be verified" };
   }
   if (market.evidence !== undefined && !isEvidenceList(market.evidence)) {
     return { ready: false, reason: "Canonical market evidence is malformed" };
