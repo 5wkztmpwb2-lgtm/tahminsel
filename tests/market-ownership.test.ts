@@ -5,6 +5,7 @@ import {
   NESINE_NOT_OFFERED_MARKET_IDS,
   isPlayerMarket,
 } from "../src/domain/bets/nesine-market-scope.js";
+import { CARD_MARKET_RULES, STAT_METRIC_BY_MARKET } from "../src/domain/engines/observation-specialist-bots.js";
 import {
   GOALS_AND_RESULT_MARKET_IDS,
   MATCH_STATISTICS_MARKET_IDS,
@@ -24,6 +25,12 @@ describe("Nesine specialist market ownership", () => {
       expect(goalOwner !== statsOwner, market.id).toBe(true);
       expect(isPlayerMarket(market), market.id).toBe(false);
       expect(NESINE_APP_SCOPE_MARKET_IDS.has(market.id)).toBe(true);
+    }
+  });
+
+  it("has an explicit observation metric contract for every statistics market", () => {
+    for (const marketId of MATCH_STATISTICS_MARKET_IDS) {
+      expect(Boolean(CARD_MARKET_RULES[marketId] || STAT_METRIC_BY_MARKET[marketId]), marketId).toBe(true);
     }
   });
 
