@@ -176,15 +176,47 @@ function parseNesineOutcomeGroups(script: string) {
   if (result.size < 150) throw new Error("Nesine OutcomeGroups dictionary unexpectedly small: " + result.size);
   return result;
 }
+function parseMarketTypeCategories(script: string) {
+  const markerAt = script.indexOf("MoreOddsTabs:");
+  if (markerAt < 0) throw new Error("BetListConstants bundle has no MoreOddsTabs dictionary");
+  const groupsAt = script.indexOf("Groups:[", markerAt);
+  if (groupsAt < 0) throw new Error("Nesine football MoreOddsTabs.Groups is missing");
+  const arrayStart = script.indexOf("[", groupsAt);
+  const groupsArray = extractBalanced(script, arrayStart, "[", "]");
+  if (!groupsArray) throw new Error("Could not parse Nesine MoreOddsTabs.Groups");
+  const result = new Map<string, string | null>();
+  const pattern = /Title:"((?:\\.|[^"\\])*)",Id:\d+,TypeIds:\[([^\]]*)\]/g;
+  for (const match of groupsArray.value.matchAll(pattern)) {
+    const title = readJsString(match[0], "Title");
+    if (!title) continue;
+    for (const id of match[2].match(/\d+/g) ?? []) {
+      const existing = result.get(id);
+      if (existing === undefined) result.set(id, title);
+      else if (existing !== title) result.set(id, null);
+    }
+  }
+  if (result.size < 100) throw new Error("Nesine market category dictionary unexpectedly small: " + result.size);
+  return result;
+}
 async function fetchNesineOutcomeGroups() {
   const pageUrl = "https://www.nesine.com/iddaa/futbol";
   const html = await getText(pageUrl);
-  const match = html.match(/<script\b[^>]*src=["']([^"']*CCAll\.min\.js[^"']*)["'][^>]*>/i);
-  if (!match?.[1]) throw new Error("Could not find official Nesine CCAll.min.js URL");
-  const scriptUrl = new URL(match[1], pageUrl).href;
-  const script = await getText(scriptUrl);
+  const ccMatch = html.match(/<script\\b[^>]*src=["']([^"']*CCAll\\.min\\.js[^"']*)["'][^>]*>/i);
+  const constantsMatch = html.match(/<script\\b[^>]*src=["']([^"']*BetListConstants\\.min\\.js[^"']*)["'][^>]*>/i);
+  if (!ccMatch?.[1]) throw new Error("Could not find official Nesine CCAll.min.js URL");
+  if (!constantsMatch?.[1]) throw new Error("Could not find official Nesine BetListConstants.min.js URL");
+  const scriptUrl = new URL(ccMatch[1], pageUrl).href;
+  const constantsUrl = new URL(constantsMatch[1], pageUrl).href;
+  const [script, constantsScript] = await Promise.all([getText(scriptUrl), getText(constantsUrl)]);
   const groups = parseNesineOutcomeGroups(script);
-  return { groups, scriptUrl, sha256: await sha256(script) };
+  const categories = parseMarketTypeCategories(constantsScript);
+  return {
+    groups,
+    categories,
+    scriptUrl,
+    constantsUrl,
+    sha256: await sha256(script + constantsScript)
+  };
 }
 function formatMarketName(value: string | null, line: string | null) {
   if (!value) return null;
@@ -358,6 +390,7 @@ Deno.serve(async (req: Request) => {
           outcome_group_name: groupTitle(group),
           outcome_group_aliases: Array.isArray(group?.aliases) ? group!.aliases : [],
           category: clean(group?.ctitle),
+          market_type_group: marketDictionary.categories.get(marketTypeId ?? "") ?? null,
           period,
           line,
           raw_sov: text(market.SOV),
@@ -445,7 +478,9 @@ Deno.serve(async (req: Request) => {
       invalidSelections: selectionRows.filter(row => row.odds_availability === "invalid").length,
       marketTypeCount: marketDictionary.groups.size,
       marketDictionaryUrl: marketDictionary.scriptUrl,
+      marketCategoryDictionaryUrl: marketDictionary.constantsUrl,
       marketDictionarySha256: marketDictionary.sha256,
+      marketTypeGroupCount: marketDictionary.categories.size,
       bsdApiCalls: 0
     }), { status: 200, headers: corsHeaders });
   } catch (error) {
