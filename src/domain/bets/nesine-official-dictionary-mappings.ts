@@ -82,6 +82,13 @@ const firstLastGoalPeriodEvidence = [{
   sourceVersion:"Official CCAll.min.js OutcomeGroups[1][674,676] and BetListConstants.min.js MarketTypeInfo(674,676)",
   notes:"Official first/last goal in a specified period markets. Period number is a dynamic market parameter; outcomes are 1=home, 2=does not happen, 3=away.",
 }];
+const nextCornerOrdinalEvidence = [{
+  bookmaker:"nesine" as const,
+  sourceUrl:nesineMarketDictionaryUrl,
+  checkedAt,
+  sourceVersion:"Official CCAll.min.js OutcomeGroups[1][454,773] and BetListConstants.min.js MarketTypeInfo(454,773)",
+  notes:"Official {{ordinal}}. Korneri Hangi Takım Kullanır? market. The market name carries the exact corner ordinal; outcomes are 1=Ev., 2=Dep., 3=Olmaz.",
+}];
 const secondHalfGoalsOddEvenEvidence = [{
   bookmaker:"nesine" as const,
   sourceUrl:nesineMarketDictionaryUrl,
@@ -290,6 +297,19 @@ export const NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS: readonly SourceMarke
     selectionId,
     verification:"verified" as const,
     evidence:secondHalfGoalsOddEvenEvidence,
+  })),
+  ...([
+    ["Ev.","home"],
+    ["Dep.","away"],
+    ["Olmaz","no-corner"],
+  ] as const).map(([rawSelectionName,selectionId])=>({
+    bookmaker:"nesine" as const,
+    rawMarketName:"{{ordinal}}. Korneri Hangi Takım Kullanır?",
+    rawSelectionName,
+    marketId:"next-corner-team",
+    selectionId,
+    verification:"verified" as const,
+    evidence:nextCornerOrdinalEvidence,
   })),
   ...goalTimeSelections.map(([selectionId, rawSelectionName]) => ({
     bookmaker: "nesine" as const,
