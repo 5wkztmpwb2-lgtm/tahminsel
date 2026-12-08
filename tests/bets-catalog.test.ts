@@ -702,7 +702,7 @@ const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
       ["first-half-team-goal-kicks","team_or_total_threshold","integer_at_least","verified"],
       ["first-half-total-goal-kicks","match_threshold","integer_at_least","verified"],
       ["total-goalkeeper-saves","match_threshold","integer_at_least","verified"],
-      ["team-possession","team_or_total_threshold","percentage_point","verified"],
+      ["team-possession","team_threshold","percentage_point","verified"],
       ["total-passes-completed","match_threshold","integer_at_least","unverified"],
       ["team-passes-completed","team_threshold","integer_at_least","unverified"],
     ] as const;
