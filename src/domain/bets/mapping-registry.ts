@@ -23,9 +23,9 @@ export class BettingMappingRegistry {
    if(key(m.bookmaker,m.rawMarketName,m.rawSelectionName)===key(bookmaker,rawMarketName,rawSelectionName)) return true;
    // Player markets carry a changing player-name selection. Permit a wildcard
    // only for an exact bookmaker market label whose canonical market explicitly
-   // declares the player_selection model; never fuzzy-match other outcomes.
+   // declares a dynamic player model; the actual player name and (when required) threshold are supplied from the match bulletin.
    return m.rawSelectionName==="*" &&
-    this.catalog.some((market)=>market.id===m.marketId && market.selectionModel==="player_selection");
+    this.catalog.some((market)=>market.id===m.marketId && (market.selectionModel==="player_selection" || market.selectionModel==="player_threshold"));
   });
   if(candidates.length===0)return {status:"unknown",reason:"No exact source-specific mapping exists"};
   if(findConflictingRawLabels(candidates).length>0)return {status:"conflicted",reason:"The same raw operator label points to conflicting canonical destinations"};
