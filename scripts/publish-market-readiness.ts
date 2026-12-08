@@ -15,6 +15,7 @@ const productionReady = summary.length === 1 && summary.every((item) => item.pro
 const report = {
   // "audit_complete" means the report was generated; it does not imply production readiness.
   status: "audit_complete",
+  reportSchemaVersion: 2,
   productionStatus: productionReady ? "production_ready" : "blocked",
   source: "canonical catalog + production source mappings",
   evidenceScope: "official rule/catalog evidence only; not a live Nesine feed-capture attestation",
