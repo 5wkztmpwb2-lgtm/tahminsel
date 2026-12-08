@@ -152,7 +152,7 @@ function parseNesineOutcomeGroups(script: string) {
 async function fetchNesineOutcomeGroups() {
   const pageUrl = "https://www.nesine.com/iddaa/futbol";
   const html = await getText(pageUrl);
-  const match = html.match(/<script\\b[^>]*src=["']([^"']*CCAll\\.min\\.js[^"']*)["'][^>]*>/i);
+  const match = html.match(/<script\b[^>]*src=["']([^"']*CCAll\.min\.js[^"']*)["'][^>]*>/i);
   if (!match?.[1]) throw new Error("Could not find official Nesine CCAll.min.js URL");
   return parseNesineOutcomeGroups(await getText(new URL(match[1], pageUrl).href));
 }
