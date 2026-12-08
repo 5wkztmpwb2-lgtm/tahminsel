@@ -187,37 +187,39 @@ try {
   // Standalone audits may run without the capture workflow's local snapshot.
 }
 const capturedFixtures = Array.isArray(capturedSnapshot?.fixtures) ? capturedSnapshot!.fixtures as Array<Record<string, unknown>> : [];
-const events: Array<Record<string, unknown>> = capturedFixtures.length
-  ? capturedFixtures.map(fixture => ({
-      TYPE: 1,
-      MA: (Array.isArray(fixture.markets) ? fixture.markets : []).map(marketValue => {
-        const market = marketValue as Record<string, unknown>;
-        const rawProviderMarket = market.rawProviderMarket && typeof market.rawProviderMarket === "object"
-          ? market.rawProviderMarket as Record<string, unknown>
+const snapshotEvents: Array<Record<string, unknown>> = capturedFixtures.map(fixture => ({
+  TYPE: 1,
+  MA: (Array.isArray(fixture.markets) ? fixture.markets : []).map(marketValue => {
+    const market = marketValue as Record<string, unknown>;
+    const rawProviderMarket = market.rawProviderMarket && typeof market.rawProviderMarket === "object"
+      ? market.rawProviderMarket as Record<string, unknown>
+      : {};
+    const selections = Array.isArray(market.selections) ? market.selections as Array<Record<string, unknown>> : [];
+    return {
+      ...rawProviderMarket,
+      MN: market.rawMarketName ?? market.name ?? rawProviderMarket.MN,
+      MTID: rawProviderMarket.MTID ?? market.sourceMarketTypeId,
+      SOV: rawProviderMarket.SOV ?? market.rawSOV ?? market.line,
+      OCA: selections.map(selection => {
+        const rawProviderSelection = selection.rawProviderSelection && typeof selection.rawProviderSelection === "object"
+          ? selection.rawProviderSelection as Record<string, unknown>
           : {};
-        const selections = Array.isArray(market.selections) ? market.selections as Array<Record<string, unknown>> : [];
         return {
-          ...rawProviderMarket,
-          MN: market.rawMarketName ?? market.name ?? rawProviderMarket.MN,
-          MTID: rawProviderMarket.MTID ?? market.sourceMarketTypeId,
-          SOV: rawProviderMarket.SOV ?? market.rawSOV ?? market.line,
-          OCA: selections.map(selection => {
-            const rawProviderSelection = selection.rawProviderSelection && typeof selection.rawProviderSelection === "object"
-              ? selection.rawProviderSelection as Record<string, unknown>
-              : {};
-            return {
-              ...rawProviderSelection,
-              N: selection.sourceSelectionId ?? rawProviderSelection.N,
-              O: selection.odds ?? rawProviderSelection.O,
-              ON: selection.name ?? rawProviderSelection.ON,
-            };
-          }),
+          ...rawProviderSelection,
+          N: selection.sourceSelectionId ?? rawProviderSelection.N,
+          O: selection.odds ?? rawProviderSelection.O,
+          ON: selection.name ?? rawProviderSelection.ON,
         };
       }),
-    }))
-  : (() => {
-      throw new Error("Captured Nesine snapshot is missing or contains no fixtures; rerun the official capture step before auditing");
-    })();
+    };
+  }),
+}));
+const liveFeedValue = snapshotEvents.length ? null : await getJson(BULLETIN_URL);
+const liveFeed = liveFeedValue && typeof liveFeedValue === "object"
+  ? liveFeedValue as { sg?: { EA?: unknown[] } }
+  : undefined;
+const liveEvents = Array.isArray(liveFeed?.sg?.EA) ? liveFeed!.sg!.EA as Array<Record<string, unknown>> : [];
+const events = snapshotEvents.length ? snapshotEvents : liveEvents;
 if (events.length === 0) throw new Error("Nesine football bulletin returned no events");
 
 const groups = buildMarketGroupIndex(filters);
@@ -555,7 +557,7 @@ const unknownMarketSummary = [...unknownMarketGroups.values()].map(group => ({
 const report = {
   status: missingExpectedMarketIds.length === 0 && unexpectedUnknownSelections.length === 0 && conflicted.size === 0 && blockedSourceCoverageComplete ? "success" : "review_required",
   source: "Nesine captured football bulletin snapshot, official outcome-group filters, and official CCAll OutcomeGroups dictionary",
-  feedSource: capturedFixtures.length ? "same-run captured snapshot" : "none",
+  feedSource: snapshotEvents.length ? "same-run captured snapshot" : "live fallback",
   mappingReadinessSummary: readinessSummary,
   catalogUnverifiedMarketCount: readinessSummary.catalog_unverified ?? 0,
   missingMarketMappingCount: readinessSummary.missing ?? 0,
