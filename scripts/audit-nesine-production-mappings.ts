@@ -214,7 +214,11 @@ for (const eventValue of events) {
 
     // Nesine's period-market feed may place the actual line in SOV3 rather than SOV.
     // Preserve the official {{handicap}} template for exact mapping and pass the source line separately.
-    const sourceLine = extractNesineMarketPeriodLine(market).line;
+    const sourceLine = extractNesineMarketPeriodLine({
+      SOV: typeof market.SOV === "string" || typeof market.SOV === "number" ? market.SOV : null,
+      SOV2: typeof market.SOV2 === "string" || typeof market.SOV2 === "number" ? market.SOV2 : null,
+      SOV3: typeof market.SOV3 === "string" || typeof market.SOV3 === "number" ? market.SOV3 : null,
+    }).line;
     const parsedLine = sourceLine === null ? null : Number(String(sourceLine).replace(",", "."));
     const hasDynamicLineTemplate = templateMarketTitle !== undefined;
     const hasExplicitGoalLine = rawMarketName.endsWith(" Gol Alt/Üst") &&
