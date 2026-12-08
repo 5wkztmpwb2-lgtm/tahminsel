@@ -434,7 +434,13 @@ describe("production bookmaker mapping registry", () => {
       "both-teams-to-score",
       "first-half-btts",
       "second-half-btts",
-      "both-halves-btts",
+      "first-second-half-btts-combination",
+      "second-half-goals-over-under",
+      "goal-method",
+      "last-goal-team",
+      "next-goal-team",
+      "extra-time-goals-over-under",
+      "first-half-corners-odd-even",
       "home-team-scores-both-halves",
       "away-team-scores-both-halves",
       "first-half-result-and-btts",
@@ -449,9 +455,9 @@ describe("production bookmaker mapping registry", () => {
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "match-result-and-total-goals"))
       .toMatchObject({ catalogVerified: true, status: "ready", invalidMappingCount: 0 });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "second-half-goals-over-under"))
-      .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
-    expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "both-halves-btts"))
       .toMatchObject({ catalogVerified: true, status: "ready", missingSelectionIds: [] });
+    expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "both-halves-btts"))
+      .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
     for (const marketId of ["penalty-occurs", "total-cards-over-under"]) {
       expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === marketId))
         .toMatchObject({ catalogVerified: true, status: "ready", missingSelectionIds: [] });
