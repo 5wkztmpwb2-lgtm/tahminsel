@@ -103,7 +103,7 @@ function readJsString(source: string, key: string): string | null {
   let value = "", escaped = false;
   for (let i = at + marker.length; i < source.length; i++) {
     const ch = source[i];
-    if (escaped) { value += ch === "n" ? "\\n" : ch === "t" ? "\\t" : ch; escaped = false; continue; }
+    if (escaped) { value += ch === "n" ? "\n" : ch === "t" ? "\t" : ch; escaped = false; continue; }
     if (ch === "\\") { escaped = true; continue; }
     if (ch === '"') return value;
     value += ch;
@@ -117,8 +117,8 @@ function parseOfficialOutcomeOptions(entry: string, key: string) {
   const array = extractBalanced(entry, start, "[", "]");
   if (!array) return [] as Array<{ id: string; title: string | null }>;
   const result: Array<{ id: string; title: string | null }> = [];
-  for (const match of array.value.slice(1, -1).matchAll(/\\{[^{}]*\\}/g)) {
-    const object = match[0], id = object.match(/\\bid:([^,}]+)/)?.[1]?.trim().replace(/^["']|["']$/g, "");
+  for (const match of array.value.slice(1, -1).matchAll(/\{[^{}]*\}/g)) {
+    const object = match[0], id = object.match(/\bid:([^,}]+)/)?.[1]?.trim().replace(/^["']|["']$/g, "");
     if (id) result.push({ id, title: readJsString(object, "title") });
   }
   return result;
@@ -137,8 +137,8 @@ function parseNesineOutcomeGroups(script: string) {
   const result = new Map<string, { title: string | null; values: Array<{ id: string; title: string | null }> }>();
   let cursor = 1;
   while (cursor < sport.value.length - 1) {
-    while (cursor < sport.value.length && /[,\\s]/.test(sport.value[cursor])) cursor++;
-    const keyMatch = /^(\\d+):\\{/.exec(sport.value.slice(cursor));
+    while (cursor < sport.value.length && /[,\s]/.test(sport.value[cursor])) cursor++;
+    const keyMatch = /^(\d+):\{/.exec(sport.value.slice(cursor));
     if (!keyMatch) break;
     const id = keyMatch[1], entryStart = cursor + keyMatch[0].length - 1;
     const entry = extractBalanced(sport.value, entryStart);
