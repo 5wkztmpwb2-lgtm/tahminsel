@@ -35,6 +35,15 @@ async function getJson(url) {
 function indexGroups(root) {
   const byKey = new Map();
   const byLiveKey = new Map();
+  const add = (map, id, group) => {
+    if (id === undefined || id === null || !String(id).trim() || String(id) === "-1") return;
+    const key = String(id);
+    const existing = map.get(key);
+    if (!existing) map.set(key, group);
+    else if (String(existing.key) !== String(group.key) ||
+             String(existing.title) !== String(group.title) ||
+             String(existing.liveKey) !== String(group.liveKey)) map.set(key, null);
+  };
   const queue = [root];
   const seen = new Set();
   while (queue.length) {
@@ -45,12 +54,8 @@ function indexGroups(root) {
     if (Array.isArray(item.outcomeGroups)) {
       for (const group of item.outcomeGroups) {
         if (!group || typeof group !== "object") continue;
-        for (const id of [group.key, group.id, group.ID, group.marketId, group.marketID, group.outcomeGroupId, group.outcomeGroupID, group.code, group.value]) {
-          if (id !== undefined && id !== null && String(id).trim()) byKey.set(String(id), group);
-        }
-        if (group.liveKey !== undefined && group.liveKey !== null && String(group.liveKey).trim()) {
-          byLiveKey.set(String(group.liveKey), group);
-        }
+        for (const id of [group.key, group.id, group.ID, group.marketId, group.marketID, group.outcomeGroupId, group.outcomeGroupID, group.code, group.value]) add(byKey, id, group);
+        add(byLiveKey, group.liveKey, group);
       }
     }
     queue.push(...Object.values(item).filter(value => value && typeof value === "object"));
@@ -59,11 +64,15 @@ function indexGroups(root) {
 }
 function resolveGroup(market, groups) {
   for (const id of [market?.MTID, market?.GROUPID, market?.GROUP_ID, market?.MKTID, market?.OUTCOME_GROUP_ID, market?.OUTCOMEGROUPID]) {
-    if (id !== undefined && id !== null && groups.byKey.has(String(id))) return groups.byKey.get(String(id));
+    if (id !== undefined && id !== null) {
+      const match = groups.byKey.get(String(id));
+      if (match) return match;
+    }
   }
   const liveKey = market?.MST;
-  if (liveKey !== undefined && liveKey !== null && groups.byLiveKey.has(String(liveKey))) {
-    return groups.byLiveKey.get(String(liveKey));
+  if (liveKey !== undefined && liveKey !== null) {
+    const match = groups.byLiveKey.get(String(liveKey));
+    if (match) return match;
   }
   return null;
 }
