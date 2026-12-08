@@ -85,7 +85,7 @@ describe("player performance bot", () => {
     expect(result).toMatchObject({
       botId: "player-performance",
       status: "skipped",
-      reason: "selected_player_not_in_verified_match_squad",
+      reason: "verified_match_squad_unavailable",
       forecasts: [],
     });
   });
@@ -99,7 +99,7 @@ describe("player performance bot", () => {
     });
     expect(result).toMatchObject({
       status: "skipped",
-      reason: "selected_player_not_in_verified_match_squad",
+      reason: "verified_match_squad_unavailable",
       forecasts: [],
     });
   });
