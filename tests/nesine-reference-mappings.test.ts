@@ -118,6 +118,9 @@ describe("Nesine official UI reference mappings",()=>{
     });
   }
   expect(production.resolve("nesine","İlk Yarı Sonucu ve Karşılıklı Gol","2 ve Yok")).toMatchObject({status:"matched",marketId:"first-half-result-and-btts",selectionId:"2-no"});
+  expect(production.resolve("nesine","Uzatmalar Alt / Üst","Üst",1.5)).toMatchObject({status:"matched",marketId:"extra-time-goals-over-under",selectionId:"over",line:1.5});
+  expect(production.resolve("nesine","Ev Sahibi Takımı Toplam Korner Alt / Üst","Alt",8.5)).toMatchObject({status:"matched",marketId:"home-team-corners-over-under",selectionId:"under",line:8.5});
+  expect(production.resolve("nesine","Deplasman Takımı Toplam Korner Alt / Üst","Üst",9.5)).toMatchObject({status:"matched",marketId:"away-team-corners-over-under",selectionId:"over",line:9.5});
   expect(production.resolve("nesine","Ev Sahibi 1.Y 0,5 Gol Alt/Üst","Üst")).toMatchObject({status:"unknown"});
   expect(production.resolve("nesine","Ev Sahibi 1.Y 0,5 Gol Alt/Üst","Üst",0.5)).toMatchObject({status:"matched",marketId:"home-team-first-half-goals-over-under",selectionId:"over",line:0.5});
   expect(production.resolve("nesine","Ev Sahibi 1.Y 0,5 Gol Alt/Üst","Alt",0.5)).toMatchObject({status:"matched",marketId:"home-team-first-half-goals-over-under",selectionId:"under",line:0.5});
