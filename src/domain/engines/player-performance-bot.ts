@@ -1,6 +1,6 @@
 import { isRuntimeIssuedMeaningSelection } from "./meaning-verified-selection.js";
 import { INITIAL_MARKET_CATALOG } from "../bets/catalog.js";
-import { validateExpertBotOutput, type ExpertBotOutput, type ExpertForecast, type SharedExpertBotInput, type ExpertDataObservation } from "./bot-contracts.js";
+import { meaningSelectionIdentityFields, meaningSelectionIdentityKey, validateExpertBotOutput, type ExpertBotOutput, type ExpertForecast, type SharedExpertBotInput, type ExpertDataObservation, type MeaningSelectionIdentityFields } from "./bot-contracts.js";
 
 /** Canonical player-market to player-observation metric contract. */
 export const PLAYER_MARKET_METRICS: Readonly<Record<string, string>> = {
@@ -42,6 +42,8 @@ export interface VerifiedMatchSquad {
   matchId: string;
   teamId: string;
   playerIds: readonly string[];
+  /** Exact official match-squad names paired with stable player IDs. */
+  players?: readonly { playerId: string; name: string }[];
   sourceId: string;
   checkedAt: string;
   status: "confirmed";
@@ -57,12 +59,32 @@ function skipped(input: SharedExpertBotInput, generatedAt: string, reason: strin
   return { contractVersion: "1", botId: "player-performance", matchId: input.match.matchId,
     generatedAt, status: "skipped", reason, forecasts: [], warnings: ["player_data_not_prediction_ready"] };
 }
-function blocked(marketId: string, selectionId: string, reason: string): ExpertForecast {
-  return { marketId, selectionId, status: "blocked", rationaleCodes: [], sourceIds: [], evidenceIds: [], blockedReason: reason };
+function blocked(selection: MeaningSelectionIdentityFields, reason: string): ExpertForecast {
+  return { ...meaningSelectionIdentityFields(selection), status: "blocked", rationaleCodes: [], sourceIds: [], evidenceIds: [], blockedReason: reason };
 }
-function insufficient(marketId: string, selectionId: string, reason: string): ExpertForecast {
-  return { marketId, selectionId, status: "insufficient_data", rationaleCodes: [reason], sourceIds: [], evidenceIds: [] };
+function insufficient(selection: MeaningSelectionIdentityFields, reason: string): ExpertForecast {
+  return { ...meaningSelectionIdentityFields(selection), status: "insufficient_data", rationaleCodes: [reason], sourceIds: [], evidenceIds: [] };
 }
+function normalizePlayerName(value: string): string {
+  return value.toLocaleLowerCase("tr-TR").normalize("NFD").replace(/\p{M}/gu, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+function playerNameKeys(value: string): Set<string> {
+  const variants = [value];
+  const comma = value.split(",");
+  if (comma.length === 2) variants.push(comma[1] + " " + comma[0]);
+  return new Set(variants.map(normalizePlayerName).filter(Boolean));
+}
+function resolvePlayerId(selection: MeaningSelectionIdentityFields, squads: readonly VerifiedMatchSquad[]): string | undefined {
+  if (!selection.participantName) return squads.some(squad => squad.playerIds.includes(selection.selectionId)) ? selection.selectionId : undefined;
+  const wanted = playerNameKeys(selection.participantName);
+  const matches = squads.flatMap(squad => (squad.players ?? [])
+    .filter(player => squad.playerIds.includes(player.playerId) && [...playerNameKeys(player.name)].some(name => wanted.has(name)))
+    .map(player => player.playerId));
+  const unique = [...new Set(matches)];
+  return unique.length === 1 ? unique[0] : undefined;
+}
+
 function verifiedPlayerRows(input: SharedExpertBotInput, generatedAt: string): ExpertDataObservation[] {
   const kickoff = Date.parse(input.match.kickoffAt), generated = Date.parse(generatedAt);
   const sourceCounts = new Map<string, number>();
@@ -97,7 +119,7 @@ export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: Pl
   if (selections.some(selection => !isRuntimeIssuedMeaningSelection(selection))) {
     return { contractVersion: "1", botId: "player-performance", matchId: input.match.matchId,
       generatedAt: options.generatedAt, status: "blocked",
-      forecasts: selections.map(selection => blocked(selection.marketId, selection.selectionId, "selection_not_runtime_issued")),
+      forecasts: selections.map(selection => blocked(selection, "selection_not_runtime_issued")),
       warnings: ["meaning_selection_provenance_failed"] };
   }
   if (selections.length === 0) return skipped(input, options.generatedAt, "no_supported_player_markets");
@@ -114,6 +136,10 @@ export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: Pl
       [input.match.homeTeamId, input.match.awayTeamId].includes(squad.teamId) &&
       squad.playerIds.length > 0 && new Set(squad.playerIds).size === squad.playerIds.length &&
       squad.playerIds.every(id => typeof id === "string" && id.trim().length > 0) &&
+      (squad.players === undefined || (Array.isArray(squad.players) &&
+        squad.players.every(player => player && typeof player.playerId === "string" && player.playerId.trim().length > 0 &&
+          typeof player.name === "string" && player.name.trim().length > 0 && squad.playerIds.includes(player.playerId)) &&
+        new Set(squad.players.map(player => player.playerId)).size === squad.players.length)) &&
       Number.isFinite(checked) && checked <= generatedMs &&
       sourceCounts.get(squad.sourceId) === 1 && source?.status === "available" &&
       Number.isFinite(Date.parse(source.checkedAt)) && Date.parse(source.checkedAt) <= generatedMs;
@@ -127,15 +153,17 @@ export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: Pl
     }
   }
   const duplicateTeamSquads = [...squadTeamCounts.values()].some(count => count !== 1);
-  const selectedPlayerIds = [...new Set(selections.map(selection => selection.selectionId))];
-  if (validSquads.length === 0 || duplicateTeamSquads ||
-      selectedPlayerIds.some(id => squadPlayerCounts.get(id) !== 1)) {
+  if (validSquads.length === 0 || duplicateTeamSquads) return skipped(input, options.generatedAt, "verified_match_squad_unavailable");
+  const playerIdBySelection = new Map(mappedSelections.map(selection => [meaningSelectionIdentityKey(selection), resolvePlayerId(selection, validSquads)] as const));
+  const selectedPlayerIds = [...new Set([...playerIdBySelection.values()].filter((id): id is string => Boolean(id)))];
+  if (selectedPlayerIds.length === 0 || selectedPlayerIds.some(id => squadPlayerCounts.get(id) !== 1)) {
     return skipped(input, options.generatedAt, "selected_player_not_in_verified_match_squad");
   }
   const rows = verifiedPlayerRows(input, options.generatedAt);
   const hasSelectedPlayerMetricEvidence = mappedSelections.some(selection => {
     const metric = PLAYER_MARKET_METRICS[selection.marketId];
-    return Boolean(metric && rows.some(row => row.metric === metric && row.subjectId === selection.selectionId));
+    const playerId = playerIdBySelection.get(meaningSelectionIdentityKey(selection));
+    return Boolean(metric && playerId && rows.some(row => row.metric === metric && row.subjectId === playerId));
   });
   if (!hasSelectedPlayerMetricEvidence) {
     return skipped(input, options.generatedAt, "verified_selected_player_metric_unavailable");
@@ -148,37 +176,40 @@ export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: Pl
   for (const selection of selections) {
     const metric = PLAYER_MARKET_METRICS[selection.marketId];
     if (!metric) {
-      forecasts.push(insufficient(selection.marketId, selection.selectionId, "player_market_metric_mapping_missing"));
+      forecasts.push(insufficient(selection, "player_market_metric_mapping_missing"));
       continue;
     }
-    // selectionId is the canonical selected player identity. Never treat
-    // another player's matching metric as evidence for this selection.
-    const marketRows = rows.filter(row => row.metric === metric && row.subjectId === selection.selectionId);
+    const playerId = playerIdBySelection.get(meaningSelectionIdentityKey(selection));
+    if (!playerId) {
+      forecasts.push(insufficient(selection, "selected_player_not_in_verified_match_squad"));
+      continue;
+    }
+    // Resolve the source player name only through the official match roster.
+    const marketRows = rows.filter(row => row.metric === metric && row.subjectId === playerId);
     if (!marketRows.length) {
-      forecasts.push(insufficient(selection.marketId, selection.selectionId, "verified_selected_player_metric_unavailable"));
+      forecasts.push(insufficient(selection, "verified_selected_player_metric_unavailable"));
       continue;
     }
     if (!model.supportedMarketIds.includes(selection.marketId)) {
-      forecasts.push(insufficient(selection.marketId, selection.selectionId, "player_market_not_supported_by_model"));
+      forecasts.push(insufficient(selection, "player_market_not_supported_by_model"));
       continue;
     }
-    const playerId = selection.selectionId;
     const playerRows = marketRows;
     let prediction: PlayerPerformancePrediction | null;
     try { prediction = model.predict({ match: input.match, selection, playerId, observations: playerRows }); }
-    catch { forecasts.push(blocked(selection.marketId, selection.selectionId, "player_model_execution_failed")); continue; }
+    catch { forecasts.push(blocked(selection, "player_model_execution_failed")); continue; }
     if (!prediction) {
-      forecasts.push(insufficient(selection.marketId, selection.selectionId, "player_model_declined_insufficient_features"));
+      forecasts.push(insufficient(selection, "player_model_declined_insufficient_features"));
       continue;
     }
     const allowed = new Set(playerRows.map(row => row.evidenceId));
     const evidenceIds = [...new Set(prediction.evidenceIds)];
     if (!evidenceIds.length || evidenceIds.some(id => !allowed.has(id))) {
-      forecasts.push(blocked(selection.marketId, selection.selectionId, "player_model_evidence_not_in_input"));
+      forecasts.push(blocked(selection, "player_model_evidence_not_in_input"));
       continue;
     }
     const cited = playerRows.filter(row => evidenceIds.includes(row.evidenceId));
-    forecasts.push({ marketId: selection.marketId, selectionId: selection.selectionId, status: "priced",
+    forecasts.push({ ...meaningSelectionIdentityFields(selection), status: "priced",
       probability: prediction.probability, confidence: prediction.confidence, rationaleCodes: prediction.rationaleCodes,
       sourceIds: [...new Set(cited.map(row => row.sourceId))], evidenceIds });
   }
@@ -196,6 +227,6 @@ export function runPlayerPerformanceBot(input: SharedExpertBotInput, options: Pl
   const validation = validateExpertBotOutput(input, output);
   if (validation.valid) return output;
   return { contractVersion: "1", botId: "player-performance", matchId: input.match.matchId, generatedAt: options.generatedAt,
-    status: "blocked", forecasts: forecasts.map(row => blocked(row.marketId, row.selectionId, validation.errors.join(","))),
+    status: "blocked", forecasts: forecasts.map(row => blocked(row, validation.errors.join(","))),
     warnings: ["engine_output_validation_failed"] };
 }
