@@ -451,6 +451,14 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Karşılaşma Özel Bahisleri", "{{time_window}} Dk. Ara. Korner Kullanılır", "corner-in-time-window", "at-least", undefined, nesineOfficialSpecialMarketEvidence, 1),
   nesineMapping("Karşılaşma Özel Bahisleri", "{{time_window}} Dk. Ara. {{threshold}}+Korner Kullanılır", "corner-in-time-window", "at-least", undefined, nesineOfficialSpecialMarketEvidence),
 
+  // Higher European half-point card-points lines published in the live Nesine bulletin.
+  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-card-points-over-under", "under", 4.5, nesineOfficialCardPointsEvidence),
+  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-card-points-over-under", "over", 4.5, nesineOfficialCardPointsEvidence),
+  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-card-points-over-under", "under", 5.5, nesineOfficialCardPointsEvidence),
+  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-card-points-over-under", "over", 5.5, nesineOfficialCardPointsEvidence),
+  nesineMapping("Kart Puanı Alt/Üst", "Alt", "total-card-points-over-under", "under", 6.5, nesineOfficialCardPointsEvidence),
+  nesineMapping("Kart Puanı Alt/Üst", "Üst", "total-card-points-over-under", "over", 6.5, nesineOfficialCardPointsEvidence),
+
   // Score- and corner-event special markets with direct official settlement evidence.
   nesineMapping("Karşılaşma Özel Bahisleri", "Herhangi Bir Takım Geriden Gelip Kazanır", "comeback-win", "yes", undefined, nesineOfficialSpecialMarketEvidence),
   nesineMapping("Karşılaşma Özel Bahisleri", "Herhangi Bir Yarı Berabere Biter", "any-half-draw", "yes", undefined, nesineOfficialSpecialMarketEvidence),
