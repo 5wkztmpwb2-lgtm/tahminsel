@@ -66,6 +66,14 @@ const nesineNextGoalTeamOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidenc
 const nesineExtraTimeGoalsOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence,notes:"Official Nesine CCAll OutcomeGroups[1][210,211,259]: extra-time goals Alt/Üst titles for 0.5, 1.5 and the {{handicap}} dynamic line; ID 1=Alt, ID 2=Üst. MarketTypeInfo describes extra-time-only goals."}];
 const nesineFirstHalfCornersOddEvenOutcomeEvidence = [{...nesineOfficialOutcomeGroupEvidence,notes:"Official Nesine CCAll OutcomeGroups[1][300]: 1. Yarı Korner Tek/Çift; ID 1=Tek, ID 2=Çift."}];
 
+const nesineOfficialTeamMostGoalsHalfEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: "https://www.nesine.com/iddaa/futbol?code=3356109",
+  checkedAt: "2026-12-08T04:20:49.678Z",
+  sourceVersion: "CCAll.min.js build 10982625400",
+  notes: "Official Nesine bulletin exposes Ev Sahibi Hangi Yarıda Daha Çok Gol Atar? and Deplasman Hangi Yarıda Daha Çok Gol Atar? with selections 1., Eşit, 2.; MarketTypeInfo[586]/[587] identify the home-team and away-team market types respectively."
+}];
+
 const nesineOfficialPenaltyPageEvidence = [{
   bookmaker: "nesine" as const,
   sourceUrl: "https://www.nesine.com/iddaa/futbol",
@@ -233,6 +241,13 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("En Çok Gol Olacak Yarı", "1.Y", "most-goals-half", "first_half"),
   nesineMapping("En Çok Gol Olacak Yarı", "Eşit", "most-goals-half", "equal"),
   nesineMapping("En Çok Gol Olacak Yarı", "2.Y", "most-goals-half", "second_half"),
+  // Team-specific half with the most goals: exact Nesine labels and outcomes from the official bulletin.
+  nesineMapping("Ev Sahibi Hangi Yarıda Daha Çok Gol Atar?", "1.", "home-team-most-goals-half", "first_half", undefined, nesineOfficialTeamMostGoalsHalfEvidence),
+  nesineMapping("Ev Sahibi Hangi Yarıda Daha Çok Gol Atar?", "Eşit", "home-team-most-goals-half", "equal", undefined, nesineOfficialTeamMostGoalsHalfEvidence),
+  nesineMapping("Ev Sahibi Hangi Yarıda Daha Çok Gol Atar?", "2.", "home-team-most-goals-half", "second_half", undefined, nesineOfficialTeamMostGoalsHalfEvidence),
+  nesineMapping("Deplasman Hangi Yarıda Daha Çok Gol Atar?", "1.", "away-team-most-goals-half", "first_half", undefined, nesineOfficialTeamMostGoalsHalfEvidence),
+  nesineMapping("Deplasman Hangi Yarıda Daha Çok Gol Atar?", "Eşit", "away-team-most-goals-half", "equal", undefined, nesineOfficialTeamMostGoalsHalfEvidence),
+  nesineMapping("Deplasman Hangi Yarıda Daha Çok Gol Atar?", "2.", "away-team-most-goals-half", "second_half", undefined, nesineOfficialTeamMostGoalsHalfEvidence),
 
   // First-half total goals, verified against the official first-half rule.
   nesineMapping("1.Y 0,5 Alt / Üst", "Alt", "first-half-goals-over-under", "under", 0.5, [nesineOfficialOutcomeGroupEvidence]),
