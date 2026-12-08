@@ -9,7 +9,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(473);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(479);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -759,6 +759,16 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ status: "unknown" });
     expect(getProductionMarketMappingReadiness(["nesine"]).find(row => row.marketId === "match-combo"))
       .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
+  });
+
+  it("maps all published higher European half-point card-points lines", () => {
+    const registry = createProductionBettingMappingRegistry();
+    for (const line of [4.5, 5.5, 6.5]) {
+      expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Alt", line))
+        .toMatchObject({ status: "matched", marketId: "total-card-points-over-under", selectionId: "under", line });
+      expect(registry.resolve("nesine", "Kart Puanı Alt/Üst", "Üst", line))
+        .toMatchObject({ status: "matched", marketId: "total-card-points-over-under", selectionId: "over", line });
+    }
   });
 
   it("maps score and corner-count propositions from Nesine match special markets", () => {
