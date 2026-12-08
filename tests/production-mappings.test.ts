@@ -777,6 +777,16 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ status: "matched", marketId: "both-teams-corners-each-half-threshold", selectionId: "at-least", threshold: 3 });
     expect(registry.resolve("nesine", "Karşılaşma Özel Bahisleri", "İki Takım da Her Yarı Korner Kullanır"))
       .toMatchObject({ status: "matched", marketId: "both-teams-corners-each-half-threshold", selectionId: "at-least", threshold: 1 });
+    expect(getProductionMarketMappingReadiness(["nesine"]).filter(row =>
+      ["comeback-win", "any-half-draw", "both-teams-goals-threshold", "both-teams-corners-threshold",
+        "both-teams-corners-each-half-threshold"].includes(row.marketId)))
+      .toMatchObject([
+        { status: "ready", missingSelectionIds: [] },
+        { status: "ready", missingSelectionIds: [] },
+        { status: "ready", missingSelectionIds: [] },
+        { status: "ready", missingSelectionIds: [] },
+        { status: "ready", missingSelectionIds: [] },
+      ]);
   });
 
   it("maps exact Nesine goal and corner time-window special selections", () => {
