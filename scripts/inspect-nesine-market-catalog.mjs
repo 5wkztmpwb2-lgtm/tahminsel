@@ -60,6 +60,20 @@ try {
   for (const match of html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)) refs.add(match[1]);
   for (const match of html.matchAll(/<link\b[^>]*\bas=["']script["'][^>]*\bhref=["']([^"']+)["'][^>]*>/gi)) refs.add(match[1]);
   report.scriptUrls = [...refs].map(value => new URL(value, PAGE_URL).href).filter(url => /\.m?js(?:\?|$)/i.test(url));
+  const inlineBlocks = [...html.matchAll(/<script\\b(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]).filter(value => value.trim());
+  report.inlineScripts = inlineBlocks.map((source, index) => {
+    const hits = {};
+    for (const token of TOKENS) {
+      const found = occurrences(source, token, 8);
+      if (found.length) hits[token] = found;
+    }
+    const dictionaries = {};
+    for (const marker of ["MobileBulten:", "MobileOtherOutcomeMasks:", "MarketMappinigTable:", "LiveDisplayGroupMap:", "CouponConstants:", "BetListConstants=", "BetListConstants:", "MarketTypeInfo:function", "GetCouponMarketName:function", "OutcomeGroups:"]) {
+      const object = extractObject(source, marker);
+      if (object) dictionaries[marker] = object;
+    }
+    return { index, bytes: Buffer.byteLength(source), hits, dictionaries };
+  });
   const queue = [...new Set(report.scriptUrls)].slice(0, 40);
   for (let start = 0; start < queue.length; start += 4) {
     const batch = await Promise.all(queue.slice(start, start + 4).map(async url => {
