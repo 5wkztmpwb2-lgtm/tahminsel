@@ -170,12 +170,12 @@ describe("market mapping readiness audit", () => {
       });
     }
   });
-  it("blocks the complete first-half result/BTTS market while any canonical outcome remains conflicted",()=>{
+  it("readies the Nesine first-half result/BTTS market while keeping the conflicting Iddaa outcome source-scoped",()=>{
     const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG,PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
     const row=report.find(item=>item.marketId==="first-half-result-and-btts");
     expect(row).toMatchObject({
-      bookmaker:"nesine",marketId:"first-half-result-and-btts",status:"conflicted",catalogVerified:false,
-      requiredSelectionIds:[],mappedSelectionIds:[],missingSelectionIds:[],
+      bookmaker:"nesine",marketId:"first-half-result-and-btts",status:"ready",catalogVerified:true,
+      requiredSelectionIds:["1-no","1-yes","2-no","2-yes","X-no","X-yes"],mappedSelectionIds:["1-no","1-yes","2-no","2-yes","X-no","X-yes"],missingSelectionIds:[],
     });
   });
   it("readies only the four officially listed 0.5 home/away team-goal markets",()=>{
