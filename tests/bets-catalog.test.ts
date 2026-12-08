@@ -36,7 +36,7 @@ describe("canonical betting vocabulary",()=>{
     expect(market.selectionTemplates?.length).toBeGreaterThan(0);
     if(market.selectionModel==="player_selection" || market.selectionModel==="over_under_line" || market.selectionModel==="handicap_result" || market.selectionModel==="both_halves_over_under" || market.selectionModel==="match_yes_no") expect(market.thresholdPolicy).toBeUndefined();
     else expect(market.thresholdPolicy).toBeDefined();
-    if(market.selectionModel==="over_under_line") expect(market.linePolicy).toBeUndefined();
+    if(market.selectionModel==="over_under_line") expect(market.linePolicy).toBe("european_half");
    }
    if(market.linePolicy!==undefined) expect(market.linePolicy).toBe(market.selectionModel==="handicap_result"?"european_handicap":"european_half");
   }
@@ -283,7 +283,7 @@ describe("canonical betting vocabulary",()=>{
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("verified");
    expect(market.selectionModel).toBe("both_halves_over_under");
-    expect(market.linePolicy).toBe("european_half");
+    expect(market.linePolicy).toBeUndefined();
     expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["yes","no"]);
    expect(market.selectionTemplates?.map(x=>x.labelTr)).toEqual(["Evet","Hayır"]);
    expect(market.evidence?.some(e=>e.bookmaker==="nesine" && e.notes?.includes("OutcomeGroups[1]")===true)).toBe(true);
