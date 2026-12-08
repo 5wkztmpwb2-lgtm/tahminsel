@@ -4,7 +4,7 @@ on:
   push:
     branches: ["v2-clean-start"]
     paths:
-      - "scripts/capture-nesine-market-reference.mjs"
+      - "scripts/capture-nesine-market-reference.mjs"\n      - "scripts/capture-nesine-full-bulletin.mjs"
       - "scripts/audit-nesine-production-mappings.ts"
       - "src/domain/bets/production-mappings.ts"
       - "src/domain/bets/catalog.ts"
