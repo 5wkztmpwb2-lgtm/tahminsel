@@ -1,4 +1,4 @@
-export type ReconciledStatMetric = "corners" | "shots" | "shots_on_target" | "fouls" | "yellow_cards" | "red_cards" | "offsides" | "goal_kicks";
+export type ReconciledStatMetric = "corners" | "shots" | "shots_on_target" | "fouls" | "yellow_cards" | "red_cards" | "offsides" | "goal_kicks" | "woodwork";
 
 export interface StatCountFeed {
   sourceId: string;
@@ -48,7 +48,7 @@ export function reconcileStatCountFeeds(
   if (typeof expectedMatchId !== "string" || !expectedMatchId.trim() ||
       typeof expectedDefinitionId !== "string" || !expectedDefinitionId.trim())
     return { status: "invalid", reason: "Expected match ID and metric definition are required" };
-  if (!["corners","shots","shots_on_target","fouls","yellow_cards","red_cards","offsides","goal_kicks"].includes(expectedMetric))
+  if (!["corners","shots","shots_on_target","fouls","yellow_cards","red_cards","offsides","goal_kicks","woodwork"].includes(expectedMetric))
     return { status: "invalid", reason: "Unsupported statistic metric" };
   if (!Array.isArray(feeds))
     return { status: "invalid", reason: "Statistic feeds must be an array" };
@@ -60,7 +60,7 @@ export function reconcileStatCountFeeds(
         !validTimestamp(feed.fetchedAt) ||
         (feed.authority !== "official" && feed.authority !== "secondary") ||
         (feed.completeness !== "complete" && feed.completeness !== "incomplete") ||
-        !["corners","shots","shots_on_target","fouls","yellow_cards","red_cards","offsides","goal_kicks"].includes(feed.metric) ||
+        !["corners","shots","shots_on_target","fouls","yellow_cards","red_cards","offsides","goal_kicks","woodwork"].includes(feed.metric) ||
         typeof feed.definitionId !== "string" || !feed.definitionId.trim() ||
         feed.unit !== "count" || !validCount(feed.firstHalf) ||
         !validCount(feed.fullTime) || feed.fullTime < feed.firstHalf)
