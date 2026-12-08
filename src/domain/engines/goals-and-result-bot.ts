@@ -95,8 +95,7 @@ export function runGoalsAndResultBot(
     return {
       contractVersion: "1", botId: "goals-and-result", matchId: input.match.matchId,
       generatedAt: options.generatedAt, status: "blocked",
-      forecasts: input.selections.map((selection) => blockedForecast(
-        selection.marketId, selection.selectionId, "selection_not_runtime_issued",
+      forecasts: input.selections.map((selection) => blockedForecast(selection, "selection_not_runtime_issued",
       )),
       warnings: ["meaning_selection_provenance_failed"],
     };
@@ -110,35 +109,25 @@ export function runGoalsAndResultBot(
   for (const selection of input.selections) {
     if (!SUPPORTED_MARKETS.has(selection.marketId)) continue;
     if (selection.period === "unknown") {
-      forecasts.push(blockedForecast(
-        selection.marketId, selection.selectionId, "unsupported_settlement_time_scope",
+      forecasts.push(blockedForecast(selection, "unsupported_settlement_time_scope",
       ));
       continue;
     }
 
     if (!model || model.calibrationStatus === "unavailable") {
-      forecasts.push(insufficientForecast(
-        selection.marketId,
-        selection.selectionId,
-        "validated_model_unavailable",
+      forecasts.push(insufficientForecast(selection, "validated_model_unavailable",
       ));
       continue;
     }
 
     if (!model.supportedMarketIds.includes(selection.marketId)) {
-      forecasts.push(blockedForecast(
-        selection.marketId,
-        selection.selectionId,
-        "market_not_supported_by_model",
+      forecasts.push(blockedForecast(selection, "market_not_supported_by_model",
       ));
       continue;
     }
 
     if (model.calibrationStatus !== "validated") {
-      forecasts.push(blockedForecast(
-        selection.marketId,
-        selection.selectionId,
-        "model_not_calibrated",
+      forecasts.push(blockedForecast(selection, "model_not_calibrated",
       ));
       continue;
     }
@@ -200,10 +189,7 @@ export function runGoalsAndResultBot(
       observationCounts.get(observation.observationId) === 1,
     );
     if (acceptedObservations.length === 0) {
-      forecasts.push(insufficientForecast(
-        selection.marketId,
-        selection.selectionId,
-        "no_complete_official_observations",
+      forecasts.push(insufficientForecast(selection, "no_complete_official_observations",
       ));
       continue;
     }
@@ -214,10 +200,7 @@ export function runGoalsAndResultBot(
       const hasFirstHalf = acceptedObservations.some((item) => item.period === "first_half");
       const hasSecondHalf = acceptedObservations.some((item) => item.period === "second_half");
       if (!hasFirstHalf || !hasSecondHalf) {
-        forecasts.push(insufficientForecast(
-          selection.marketId,
-          selection.selectionId,
-          "both_halves_evidence_required",
+        forecasts.push(insufficientForecast(selection, "both_halves_evidence_required",
         ));
         continue;
       }
@@ -232,19 +215,13 @@ export function runGoalsAndResultBot(
         selectionId: selection.selectionId,
       });
     } catch {
-      forecasts.push(blockedForecast(
-        selection.marketId,
-        selection.selectionId,
-        "model_execution_failed",
+      forecasts.push(blockedForecast(selection, "model_execution_failed",
       ));
       continue;
     }
 
     if (prediction === null) {
-      forecasts.push(insufficientForecast(
-        selection.marketId,
-        selection.selectionId,
-        "model_declined_insufficient_features",
+      forecasts.push(insufficientForecast(selection, "model_declined_insufficient_features",
       ));
       continue;
     }
@@ -252,10 +229,7 @@ export function runGoalsAndResultBot(
     const validEvidenceIds = new Set(acceptedObservations.map((item) => item.evidenceId));
     const evidenceIds = [...new Set(prediction.evidenceIds)];
     if (evidenceIds.length === 0 || evidenceIds.some((id) => !validEvidenceIds.has(id))) {
-      forecasts.push(blockedForecast(
-        selection.marketId,
-        selection.selectionId,
-        "model_evidence_not_in_input",
+      forecasts.push(blockedForecast(selection, "model_evidence_not_in_input",
       ));
       continue;
     }
@@ -267,10 +241,7 @@ export function runGoalsAndResultBot(
       const citedFirstHalf = citedObservations.some((item) => item.period === "first_half");
       const citedSecondHalf = citedObservations.some((item) => item.period === "second_half");
       if (!citedFirstHalf || !citedSecondHalf) {
-        forecasts.push(blockedForecast(
-          selection.marketId,
-          selection.selectionId,
-          "both_halves_evidence_not_cited",
+        forecasts.push(blockedForecast(selection, "both_halves_evidence_not_cited",
         ));
         continue;
       }
@@ -317,7 +288,7 @@ export function runGoalsAndResultBot(
       generatedAt: options.generatedAt,
       status: "blocked",
       forecasts: forecasts.map((forecast) =>
-        blockedForecast(forecast.marketId, forecast.selectionId, validation.errors.join(",")),
+        blockedForecast(forecast, validation.errors.join(",")),
       ),
       warnings: ["engine_output_validation_failed"],
     };
