@@ -53,13 +53,11 @@ const SUPPORTED_MARKETS = new Set([
 ]);
 
 function blockedForecast(
-  marketId: string,
-  selectionId: string,
+  selection: MeaningSelectionIdentityFields,
   reason: string,
 ): ExpertForecast {
   return {
-    marketId,
-    selectionId,
+    ...meaningSelectionIdentityFields(selection),
     status: "blocked",
     rationaleCodes: [],
     sourceIds: [],
@@ -69,13 +67,11 @@ function blockedForecast(
 }
 
 function insufficientForecast(
-  marketId: string,
-  selectionId: string,
+  selection: MeaningSelectionIdentityFields,
   reason: string,
 ): ExpertForecast {
   return {
-    marketId,
-    selectionId,
+    ...meaningSelectionIdentityFields(selection),
     status: "insufficient_data",
     rationaleCodes: [reason],
     sourceIds: [],
@@ -282,8 +278,7 @@ export function runGoalsAndResultBot(
     const sourceIds = [...new Set(citedObservations.map((item) => item.sourceId))];
 
     forecasts.push({
-      marketId: selection.marketId,
-      selectionId: selection.selectionId,
+      ...meaningSelectionIdentityFields(selection),
       status: "priced",
       probability: prediction.probability,
       confidence: prediction.confidence,
