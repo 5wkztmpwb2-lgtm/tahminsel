@@ -408,6 +408,8 @@ describe("canonical betting vocabulary",()=>{
   expect(market.selections.map(x=>x.id)).toEqual(["yes","no"]);
   expect(market.evidence?.some(e=>e.sourceUrl.includes("karsilasma-ozel-bahisleri-20393"))).toBe(true);
   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
+  expect(market.evidence?.some(e=>e.bookmaker==="nesine" && (e.notes ?? "").includes("sıfır veya en az bir"))).toBe(true);
+  expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
  });
  it("verifies red-card yes/no and its regulation-time scope from iddaa",()=>{
   const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="red-card-occurs")!;
