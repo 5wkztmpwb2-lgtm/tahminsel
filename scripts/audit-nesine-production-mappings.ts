@@ -439,6 +439,6 @@ const report = {
   conflictedSamples: [...conflicted.values()].slice(0, 20),
 };
 mkdirSync("artifacts", { recursive: true });
-writeFileSync("artifacts/nesine-production-mapping-audit.json", JSON.stringify(report, null, 2) + "\\n");
+writeFileSync("artifacts/nesine-production-mapping-audit.json", JSON.stringify(report, null, 2) + "\n");
 console.log("NESINE_PRODUCTION_MAPPING_AUDIT=" + JSON.stringify(report));
 if (report.status !== "success") process.exitCode = 1;
