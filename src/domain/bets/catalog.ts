@@ -58,6 +58,13 @@ const nesineMatchScoreEvidence = [{
  sourceVersion:"Nesine resmî futbol oyun planı, Madde 11",
  notes:"Madde 11 Maç Skoru pazarını tanımlar; skor normal sürenin bitimindeki ve Risk Yönetim Merkezi tarafından ilan edilen sonuçtur. Uzatma devreleri ve seri penaltılar dahil değildir."
 }];
+const nesineFirstHalfScoreEvidence = [{
+ bookmaker:"nesine" as const,
+ sourceUrl:"https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf",
+ checkedAt:"2026-12-08T00:00:00Z",
+ sourceVersion:"Nesine resmî futbol oyun planı, Madde 11(b) ve Madde 14(3)",
+ notes:"Madde 11(b), Maç Skoru pazarının yalnızca ilk yarı için de sunulabileceğini açıkça belirtir; Madde 14(3) ilk yarı sonucunu hakemin ilave süresi dahil ilk yarı sonunda resmi ilan edilen sonuç olarak tanımlar. Kaynak bültendeki 0:0, 0:1 vb. skorlar ve Diğer seçeneği bu dönem skoruna uygulanır."
+}];
 const nesineCornerRulesEvidence = [{
  bookmaker:"nesine" as const,
  sourceUrl:"https://sc.nesine.com/10911828458/www/docs/Iddaa_Oyun_Kurallari.pdf",
@@ -306,7 +313,7 @@ export const INITIAL_MARKET_CATALOG:CanonicalMarket[]=[
  {id:"both-halves-btts",family:"both_teams_to_score",timeScope:"regulation_90_plus_stoppage",labelTr:"İlk Yarıda / İkinci Yarıda Karşılıklı Gol",verification:"verified",evidence:[...iddaaBothHalvesBttsEvidence,...nesineFootballProgramEvidence,...nesineGoalMarketRulesEvidence],selections:selections([["yes-yes","Evet / Evet"],["yes-no","Evet / Hayır"],["no-no","Hayır / Hayır"],["no-yes","Hayır / Evet"]]).map(selection=>({...selection,verification:"verified" as const,evidence:[...iddaaBothHalvesBttsEvidence,...nesineFootballProgramEvidence,...nesineGoalMarketRulesEvidence]}))},
  {id:"home-team-scores-both-halves",family:"goals",labelTr:"Ev Sahibi Her İki Yarıda da Gol Atar mı?",verification:"verified",timeScope:"regulation_90_plus_stoppage",evidence:[...nesineFootballProgramEvidence,...iddaaHomeBothHalvesScoreEvidence],selections:selections([["yes","Evet"],["no","Hayır"]]).map(selection=>({...selection,verification:"verified" as const,evidence:[...nesineFootballProgramEvidence,...iddaaHomeBothHalvesScoreEvidence]}))},
  {id:"away-team-scores-both-halves",family:"goals",labelTr:"Deplasman Her İki Yarıda da Gol Atar mı?",verification:"verified",timeScope:"regulation_90_plus_stoppage",evidence:[...nesineFootballProgramEvidence,...iddaaAwayBothHalvesScoreEvidence],selections:selections([["yes","Evet"],["no","Hayır"]]).map(selection=>({...selection,verification:"verified" as const,evidence:[...nesineFootballProgramEvidence,...iddaaAwayBothHalvesScoreEvidence]}))},
- {id:"first-half-score",family:"other_score",labelTr:"İlk Yarı Skoru (Diğer: listelenmeyen skorlar ve taraflardan en az biri 3+ gol)",verification:"unverified",timeScope:"first_half_plus_stoppage",evidence:iddaaFirstHalfScoreEvidence,selections:[]},
+ {id:"first-half-score",family:"other_score",labelTr:"İlk Yarı Skoru (Diğer: listelenmeyen skorlar ve taraflardan en az biri 3+ gol)",verification:"verified",timeScope:"first_half_plus_stoppage",evidence:nesineFirstHalfScoreEvidence,selections:[{id:"score",labelTr:"Kaynakta belirtilen ilk yarı skoru",verification:"verified",evidence:nesineFirstHalfScoreEvidence}]},
  {id:"total-goals-over-under",family:"goals",timeScope:"regulation_90_plus_stoppage",labelTr:"Toplam Gol Alt/Üst (Avrupa yarım gol çizgileri)",verification:"verified",linePolicy:"european_half",evidence:verifiedFootballEvidence,selections:verifiedFootballSelections([["under","Alt"],["over","Üst"]])},
  {id:"total-goals-range",family:"goals",timeScope:"regulation_90_plus_stoppage",labelTr:"Toplam Gol Sayısı (Aralığı)",verification:"verified",evidence:verifiedFootballEvidence,selections:verifiedFootballSelections([["0-1","0–1 Gol"],["2-3","2–3 Gol"],["4-5","4–5 Gol"],["6-plus","6+ Gol"]])},
  {id:"first-half-goals-over-under",family:"half_goals",timeScope:"first_half_plus_stoppage",labelTr:"İlk Yarı Gol Alt/Üst (Avrupa yarım gol çizgileri)",verification:"verified",linePolicy:"european_half",evidence:[...nesineFootballRulesEvidence,...iddaaBulletinEvidence,...iddaaFirstHalfTotalGoalsEvidence],selections:selections([["under","Alt"],["over","Üst"]]).map(selection=>({...selection,verification:"verified" as const,evidence:[...nesineFootballRulesEvidence,...iddaaBulletinEvidence,...iddaaFirstHalfTotalGoalsEvidence]}))},
