@@ -34,7 +34,18 @@ export function classifyMeaningVerifiedMarkets(
       rejected.push({ marketId: selection.marketId, reason: "canonical_market_or_selection_missing" });
       continue;
     }
-    const group = classifyBetMarketFamily(market.family);
+    // The catalog family "player_stats" also contains fixture-level events
+    // (for example, a halftime substitution or a penalty shootout goalkeeper
+    // market). Route those yes/no match events to the match-statistics expert;
+    // only selections whose identity is an individual player go to the
+    // player-performance expert.
+    const group: ExpertMarketGroup | undefined =
+      market.family === "player_stats" && market.selectionModel === "match_yes_no"
+        ? "match_statistics"
+        : market.family === "player_stats" &&
+            (market.selectionModel === "player_selection" || market.selectionModel === "player_threshold")
+          ? "player_performance"
+          : classifyBetMarketFamily(market.family);
     if (!group) {
       rejected.push({ marketId: selection.marketId, reason: "market_family_not_allowed" });
       continue;
