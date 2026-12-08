@@ -1,4 +1,5 @@
 import { runGoalsAndResultBot, type GoalsAndResultBotOptions } from "./goals-and-result-bot.js";
+import { INITIAL_MARKET_CATALOG } from "../bets/catalog.js";
 import { GOALS_AND_RESULT_MARKET_IDS, MATCH_STATISTICS_MARKET_IDS, PLAYER_PERFORMANCE_MARKET_IDS } from "./market-ownership.js";
 import {
   runMatchStatisticsBot,
