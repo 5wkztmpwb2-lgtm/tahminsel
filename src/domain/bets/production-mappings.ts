@@ -92,6 +92,20 @@ function nesineMapping(
   };
 }
 
+function nesineThresholdMapping(
+  rawMarketName: string,
+  rawSelectionName: string,
+  marketId: string,
+  selectionId: string,
+  threshold: number,
+  extraEvidence: SourceMarketLabel["evidence"] = [],
+): SourceMarketLabel {
+  return {
+    ...nesineMapping(rawMarketName, rawSelectionName, marketId, selectionId, undefined, extraEvidence),
+    threshold,
+  };
+}
+
 function nesineBothHalvesMapping(
   rawMarketName: string,
   rawSelectionName: string,
@@ -558,6 +572,21 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Oyuncu Kaleyi Bulan Şut Çeker (Uzt. Dahil)", "{{player}} {{threshold}}+", "player-shots-on-target", "player"),
   nesineMapping("Oyuncu Şut Çeker (Uzt. Dahil)", "{{player}} {{threshold}}+", "player-shots", "player"),
   nesineMapping("Oyuncu Top Çalar (Uzt. Dahil)", "{{player}} {{threshold}}+", "player-tackles", "player"),
+  nesineThresholdMapping("Oyuncu 2+ Gol Atar (Uzt. Dahil)", "{{player}}", "player-two-plus-goals", "player", 2, [...nesinePlayerGoalRulesEvidence, ...nesineOfficialMarketDictionaryEvidence]),
+  nesineMapping("Oyuncu Asist Yapar Çifte Şans (Uzt. Dahil)", "{{player}}", "either-player-assists", "player", undefined, [...nesinePlayerStatisticsRulesEvidence, ...nesineOfficialMarketDictionaryEvidence]),
+  nesineMapping("Oyuncu Ceza Sahası Dışından Gol Atar (Uzt. Dahil)", "{{player}}", "player-outside-box-goal", "player", undefined, [...nesinePlayerGoalRulesEvidence, ...nesineOfficialMarketDictionaryEvidence]),
+  nesineMapping("Oyuncu Frikikten Gol Atar (Uzt. Dahil)", "{{player}}", "player-free-kick-goal", "player", undefined, [...nesinePlayerGoalRulesEvidence, ...nesineGoalMethodEvidence, ...nesineGoalMethodDictionaryEvidence]),
+  nesineMapping("Oyuncu Gol Atar Çifte Şans (Uzt. Dahil)", "{{player}}", "either-player-scores", "player", undefined, [...nesinePlayerGoalRulesEvidence, ...nesineOfficialMarketDictionaryEvidence]),
+  nesineMapping("Oyuncu Gol Atar ve Asist Yapar (Uzt. Dahil)", "{{player}}", "player-combo", "player", undefined, [...nesinePlayerGoalRulesEvidence, ...nesinePlayerStatisticsRulesEvidence]),
+  nesineMapping("Oyuncu Gol Atar ve Takımı Kazanır (Uzt. Dahil)", "{{player}}", "player-to-score-and-team-win", "player", undefined, [...nesinePlayerGoalRulesEvidence, ...nesineFootballRulesEvidence]),
+  nesineMapping("Oyuncu Gol Atar veya Asist Yapar (Uzt. Dahil)", "{{player}}", "player-to-score-or-assist", "player", undefined, [...nesinePlayerGoalRulesEvidence, ...nesinePlayerStatisticsRulesEvidence]),
+  nesineMapping("Oyuncu Gol Atar veya Kart Görür (Uzt. Dahil)", "{{player}}", "player-to-score-or-carded", "player", undefined, [...nesinePlayerGoalRulesEvidence, ...nesineCardPointsRulesEvidence]),
+  nesineMapping("Oyuncu Hat-trick Yapar (Uzt. Dahil)", "{{player}}", "player-hat-trick", "player", undefined, [...nesinePlayerGoalRulesEvidence, ...nesineOfficialMarketDictionaryEvidence]),
+  nesineMapping("Oyuncu Her İki Yarıda da Gol Atar (Uzt. Dahil)", "{{player}}", "player-scores-both-halves", "player", undefined, [...nesinePlayerGoalRulesEvidence, ...nesineFirstHalfScoreEvidence]),
+  nesineMapping("Oyuncu Kafa ile Gol Atar (Uzt. Dahil)", "{{player}}", "player-header-goal", "player", undefined, [...nesinePlayerGoalRulesEvidence, ...nesineGoalMethodEvidence, ...nesineGoalMethodDictionaryEvidence]),
+  nesineMapping("Oyuncu Kart Görür (Uzt. Dahil)", "{{player}} {{threshold}}+", "player-to-be-carded", "player", undefined, [...nesineCardPointsRulesEvidence, ...nesineOfficialMarketDictionaryEvidence]),
+  nesineMapping("Oyuncu Kart Görür Çifte Şans (Uzt. Dahil)", "{{player}}", "either-player-carded", "player", undefined, [...nesineCardPointsRulesEvidence, ...nesineOfficialMarketDictionaryEvidence]),
+  nesineMapping("Oyuncu Kırmızı Kart Görür (Uzt. Dahil)", "{{player}}", "player-to-be-sent-off", "player", undefined, [...nesineCardPointsRulesEvidence, ...nesineOfficialMarketDictionaryEvidence]),
   nesineMapping("Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)", "{{player}} {{threshold}}+", "player-goalkeeper-saves", "player"),
 
   // Team names and thresholds are taken verbatim from the live bulletin selection.
