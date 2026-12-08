@@ -85,8 +85,8 @@ describe("canonical betting vocabulary",()=>{
   }
  });
  it("gives every dynamic market reusable semantic templates without inventing static threshold options",()=>{
-  const ids=["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","team-shots","team-shots-on-target","first-half-throw-ins","first-half-fouls-committed","total-fouls","first-half-team-possession","second-half-team-possession","team-possession","team-passes-completed"];
-  const nesineRule56Verified=new Set(["team-tackles","team-offsides","team-throw-ins","team-passes-completed","home-team-fouls","away-team-fouls","total-offsides-over-under","total-shots-over-under","total-shots-on-target-over-under","team-shots","team-shots-on-target","total-fouls","team-possession"]);
+  const ids=["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","home-team-fouls","away-team-fouls","first-half-offsides-over-under","second-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","second-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","second-half-shots-on-target-over-under","team-shots","team-shots-on-target","first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed","total-fouls","first-half-team-possession","second-half-team-possession","team-possession","first-half-passes-completed","second-half-passes-completed","team-passes-completed"];
+  const nesineRule56Verified=new Set(["team-tackles","team-offsides","team-throw-ins","first-half-offsides-over-under","second-half-offsides-over-under","first-half-shots-over-under","second-half-shots-over-under","first-half-shots-on-target-over-under","second-half-shots-on-target-over-under","first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed","first-half-passes-completed","second-half-passes-completed","first-half-team-possession","second-half-team-possession","team-passes-completed","home-team-fouls","away-team-fouls","total-offsides-over-under","total-shots-over-under","total-shots-on-target-over-under","team-shots","team-shots-on-target","total-fouls","team-possession"]);
   for(const id of ids){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.selectionModel).toBeDefined();
@@ -102,7 +102,7 @@ describe("canonical betting vocabulary",()=>{
   }
   expect(auditCanonicalMarketCatalog(INITIAL_MARKET_CATALOG).filter(x=>x.code==="dynamic_market_missing_selection_templates")).toEqual([]);
  });
- it("verifies team and match completed-pass markets as dynamic at-least thresholds while half variants stay unverified",()=>{
+ it("verifies team, match and period completed-pass markets with dynamic bulletin lines",()=>{
   for(const id of ["team-passes-completed","total-passes-completed"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("verified");
@@ -115,10 +115,13 @@ describe("canonical betting vocabulary",()=>{
   }
   for(const id of ["first-half-passes-completed","second-half-passes-completed"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market.verification).toBe("unverified");
+   expect(market.verification).toBe("verified");
+   expect(market.selectionModel).toBe("over_under_line");
+   expect(market.linePolicy).toBe("european_half");
+   expect(market.selectionTemplates?.map(selection=>selection.id)).toEqual(["under","over"]);
+   expect(market.timeScope).toBe(id==="first-half-passes-completed"?"first_half_plus_stoppage":"second_half_plus_stoppage");
+   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
    expect(market.selections).toEqual([]);
-   expect(market.evidence?.some(e=>(e.notes ?? "").includes("yarı başarılı pas marketi"))).toBe(true);
-   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(false);
   }
  });
  it("models every dynamic Alt/Üst market as a European half line, not an integer threshold",()=>{
@@ -698,7 +701,7 @@ describe("canonical betting vocabulary",()=>{
 
 
  it("verifies Nesine rulebook-defined team and match statistical market meanings without inventing source lines",()=>{
-  const directlyDocumented=["team-tackles","team-offsides","team-throw-ins","team-passes-completed","team-possession","home-team-fouls","away-team-fouls","total-fouls","team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","total-offsides-over-under","total-passes-completed","total-goalkeeper-saves","total-throw-ins"];
+  const directlyDocumented=["first-half-offsides-over-under","second-half-offsides-over-under","first-half-shots-over-under","second-half-shots-over-under","first-half-shots-on-target-over-under","second-half-shots-on-target-over-under","first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed","first-half-passes-completed","second-half-passes-completed","first-half-team-possession","second-half-team-possession","team-tackles","team-offsides","team-throw-ins","team-passes-completed","team-possession","home-team-fouls","away-team-fouls","total-fouls","team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","total-offsides-over-under","total-passes-completed","total-goalkeeper-saves","total-throw-ins"];
   for(const id of directlyDocumented){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
    expect(market).toBeDefined();
