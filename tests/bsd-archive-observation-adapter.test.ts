@@ -71,7 +71,7 @@ describe("BSD archive observation adapter", () => {
     const after = mapBsdArchiveRecordToObservations(record);
 
     expect(after).toEqual(before);
-    expect(after).toHaveLength(40);
+    expect(after).toHaveLength(44);
     expect(after.every(item => item.metric !== "goals" && item.metric !== "odds")).toBe(true);
   });
 
@@ -85,7 +85,7 @@ describe("BSD archive observation adapter", () => {
       }
     });
     const observations = mapBsdArchiveRecordToObservations(record);
-    expect(observations).toHaveLength(40);
+    expect(observations).toHaveLength(44);
     expect(observations.every(item => !String(item.metric).includes("odds"))).toBe(true);
     expect(observations.every(item => item.sourceId === "bsd-archive")).toBe(true);
   });
