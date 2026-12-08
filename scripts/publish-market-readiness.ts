@@ -10,16 +10,10 @@ const rows = buildMarketMappingReadiness(
   ["nesine"],
 );
 const readinessByMarket = new Map(rows.map((row) => [row.marketId, row]));
-const blockedMarkets = new Map([
-  // Both-halves outcomes are no longer quarantined: the official Nesine
-  // OutcomeGroups dictionary verifies provider IDs 1=Evet and 2=Hayır.
-  // Keep card-points separate from card-count markets until settlement
-  // equivalence and supported line semantics are independently verified.
-  ["total-cards-points", {
-    reason: "Nesine kaynağı kart sayısını değil kart puanını sunuyor. Resmî kart sayım kuralı puan hesabını doğrulamadığı için 1,5–6,5 çizgilerindeki Alt/Üst seçenekleri gizli tutuluyor.",
-    selectionCount: 12,
-  }],
-]);
+const blockedMarkets = new Map<string, { reason: string; selectionCount: number }>();
+// Card-points markets have their own canonical settlement policy and
+// Nesine-specific evidence. They must remain distinct from card-count markets,
+// not be quarantined for lacking equivalence to card-count settlement.
 const mappedMarketIds = new Set(
   PRODUCTION_SOURCE_MARKET_MAPPINGS
     .filter((mapping) => mapping.bookmaker === "nesine")
