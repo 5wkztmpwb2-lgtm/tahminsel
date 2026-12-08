@@ -32,6 +32,7 @@ const teamPossessionEvidence = teamStatisticsEvidence("809","Official MarketType
 const teamInterceptionsEvidence = teamStatisticsEvidence("874","Official MarketTypeInfo(874) defines each team's minimum interceptions or the match total interceptions; 90-minute regulation only, extra time excluded. OutcomeGroups[1][874] title is Takım Pas Arası.");
 const teamDribblesEvidence = teamStatisticsEvidence("888","Official MarketTypeInfo(888) defines the team and match-total successful dribbles market. OutcomeGroups[1][888] title is Takım Başarılı Dripling.");
 const teamAerialDuelsEvidence = teamStatisticsEvidence("889","Official MarketTypeInfo(889) defines the team and match-total won aerial duels market. OutcomeGroups[1][889] title is Takım Kazanılan Hava Topu Mücadelesi.");
+const totalThrowInsEvidence = teamStatisticsEvidence("872","Official MarketTypeInfo(872) defines both each team's minimum throw-ins and the match-total throw-ins market. OutcomeGroups[1][872] title is Takım Taç Atışı; cancelled/re-taken throw-ins are excluded and extra time is excluded.");
 const whichTeamScoresEvidence = [{
   bookmaker:"nesine" as const,
   sourceUrl:nesineMarketDictionaryUrl,
@@ -105,6 +106,15 @@ export const NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS: readonly SourceMarke
       evidence:penaltyShootoutEvidence,
     },
   ]),
+  {
+    bookmaker:"nesine",
+    rawMarketName:"Takım Taç Atışı",
+    rawSelectionName:"Toplam {{threshold}}+",
+    marketId:"total-throw-ins",
+    selectionId:"at-least",
+    verification:"verified",
+    evidence:totalThrowInsEvidence,
+  },
   ...goalTimeSelections.map(([selectionId, rawSelectionName]) => ({
     bookmaker: "nesine" as const,
     rawMarketName: "Gol Hangi Aralıkta Olur?",
