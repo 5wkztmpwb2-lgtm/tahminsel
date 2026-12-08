@@ -608,7 +608,7 @@ describe("production bookmaker mapping registry", () => {
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "goal-method"))
       .toMatchObject({ catalogVerified: true, status: "ready", mappedSelectionIds: ["free-kick", "header", "none", "own-goal", "penalty", "shot"] });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "total-cards-over-under"))
-      .toMatchObject({ catalogVerified: true, status: "missing", mappedSelectionIds: [] });
+      .toMatchObject({ catalogVerified: false, status: "catalog_unverified", mappedSelectionIds: [] });
     const readinessTargets = [
       "first-half-goals-over-under",
       "total-corners-over-under",
@@ -691,7 +691,7 @@ describe("production bookmaker mapping registry", () => {
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "penalty-occurs"))
       .toMatchObject({ catalogVerified: true, status: "ready", missingSelectionIds: [] });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "total-cards-over-under"))
-      .toMatchObject({ catalogVerified: true, status: "missing", missingSelectionIds: ["over", "under"] });
+      .toMatchObject({ catalogVerified: false, status: "catalog_unverified", missingSelectionIds: ["over", "under"] });
     for (const marketId of [
       "home-team-first-half-goals-over-under",
       "away-team-first-half-goals-over-under",
