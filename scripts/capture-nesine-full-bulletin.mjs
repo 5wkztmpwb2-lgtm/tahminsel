@@ -35,6 +35,139 @@ async function getJson(url) {
   }
   throw lastError;
 }
+
+async function getText(url) {
+  let lastError;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const response = await fetch(url, {
+        headers: { ...HEADERS, Accept: "text/html,application/javascript,*/*" },
+        signal: AbortSignal.timeout(45000)
+      });
+      if (!response.ok) throw new Error("Nesine catalog HTTP " + response.status);
+      return await response.text();
+    } catch (error) {
+      lastError = error;
+      if (attempt === 3) throw error;
+      await new Promise(resolve => setTimeout(resolve, attempt * 1200));
+    }
+  }
+  throw lastError;
+}
+function extractBalanced(source, start, openChar = "{", closeChar = "}") {
+  let depth = 0, quote = null, escaped = false;
+  let lineComment = false, blockComment = false;
+  for (let i = start; i < source.length; i++) {
+    const ch = source[i], next = source[i + 1];
+    if (lineComment) { if (ch === "\n") lineComment = false; continue; }
+    if (blockComment) { if (ch === "*" && next === "/") { blockComment = false; i++; } continue; }
+    if (quote) {
+      if (escaped) { escaped = false; continue; }
+      if (ch === "\\") { escaped = true; continue; }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === "/" && next === "/") { lineComment = true; i++; continue; }
+    if (ch === "/" && next === "*") { blockComment = true; i++; continue; }
+    if (ch === "'" || ch === '"' || ch === String.fromCharCode(96)) { quote = ch; continue; }
+    if (ch === openChar) depth++;
+    else if (ch === closeChar) {
+      depth--;
+      if (depth === 0) return { value: source.slice(start, i + 1), end: i + 1 };
+    }
+  }
+  return null;
+}
+function readJsString(source, key) {
+  const marker = key + ':"';
+  const at = source.indexOf(marker);
+  if (at < 0) return null;
+  let value = "", escaped = false;
+  for (let i = at + marker.length; i < source.length; i++) {
+    const ch = source[i];
+    if (escaped) {
+      value += ch === "n" ? "\n" : ch === "t" ? "\t" : ch;
+      escaped = false;
+      continue;
+    }
+    if (ch === "\\") { escaped = true; continue; }
+    if (ch === '"') return value;
+    value += ch;
+  }
+  return null;
+}
+function parseOutcomeOptions(entry, key) {
+  const marker = key + ":[";
+  const at = entry.indexOf(marker);
+  if (at < 0) return [];
+  const start = entry.indexOf("[", at);
+  const array = extractBalanced(entry, start, "[", "]");
+  if (!array) return [];
+  const result = [];
+  for (const match of array.value.slice(1, -1).matchAll(/\{[^{}]*\}/g)) {
+    const object = match[0];
+    const idMatch = object.match(/\bid:([^,}]+)/);
+    if (!idMatch) continue;
+    const id = idMatch[1].trim().replace(/^["']|["']$/g, "");
+    result.push({ id, title: readJsString(object, "title"), couponTitle: readJsString(object, "couponTitle") });
+  }
+  return result;
+}
+function parseNesineOutcomeGroups(script) {
+  const marker = "OutcomeGroups:";
+  const markerAt = script.indexOf(marker);
+  if (markerAt < 0) throw new Error("CCAll bundle has no OutcomeGroups dictionary");
+  const objectStart = script.indexOf("{", markerAt + marker.length);
+  const allGroups = extractBalanced(script, objectStart);
+  if (!allGroups) throw new Error("Could not parse Nesine OutcomeGroups object");
+  const sportMarker = allGroups.value.indexOf("1:");
+  if (sportMarker < 0) throw new Error("Nesine football OutcomeGroups[1] is missing");
+  const sportStart = allGroups.value.indexOf("{", sportMarker + 2);
+  const sportGroups = extractBalanced(allGroups.value, sportStart);
+  if (!sportGroups) throw new Error("Could not parse Nesine football OutcomeGroups[1]");
+  const result = new Map();
+  let cursor = 1;
+  while (cursor < sportGroups.value.length - 1) {
+    while (cursor < sportGroups.value.length && /[,\s]/.test(sportGroups.value[cursor])) cursor++;
+    const keyMatch = /^(\d+):\{/.exec(sportGroups.value.slice(cursor));
+    if (!keyMatch) break;
+    const marketId = keyMatch[1];
+    const entryStart = cursor + keyMatch[0].length - 1;
+    const entry = extractBalanced(sportGroups.value, entryStart);
+    if (!entry) throw new Error("Could not parse Nesine market type " + marketId);
+    result.set(marketId, {
+      title: readJsString(entry.value, "Title"),
+      couponTitle: readJsString(entry.value, "CouponTitle"),
+      bultenTitle: readJsString(entry.value, "BultenTitle"),
+      values: parseOutcomeOptions(entry.value, "Value"),
+      bultenValues: parseOutcomeOptions(entry.value, "BultenValue")
+    });
+    cursor = entry.end;
+  }
+  if (result.size < 150) throw new Error("Nesine OutcomeGroups dictionary unexpectedly small: " + result.size);
+  return result;
+}
+async function fetchNesineOutcomeGroups() {
+  const pageUrl = "https://www.nesine.com/iddaa/futbol";
+  const html = await getText(pageUrl);
+  const match = html.match(/<script\b[^>]*src=["']([^"']*CCAll\.min\.js[^"']*)["'][^>]*>/i);
+  if (!match?.[1]) throw new Error("Could not find official Nesine CCAll.min.js URL");
+  const scriptUrl = new URL(match[1], pageUrl).href;
+  const script = await getText(scriptUrl);
+  return { groups: parseNesineOutcomeGroups(script), scriptUrl, sha256: createHash("sha256").update(script).digest("hex") };
+}
+function formatMarketName(value, line) {
+  if (!value) return null;
+  let result = value;
+  if (line && line !== "0") {
+    result = result.replace(/\{\{\s*(?:handicap|SOV|AH)\s*\}\}/gi, line);
+  } else {
+    result = result.replace(/\s*\(\s*\{\{\s*(?:handicap|SOV|AH)\s*\}\}\s*\)/gi, "");
+    result = result.replace(/\{\{\s*(?:handicap|SOV|AH)\s*\}\}/gi, "");
+  }
+  return result.replace(/\s{2,}/g, " ").trim();
+}
+
 function indexGroups(root) {
   const byKey = new Map();
   const byLiveKey = new Map();
@@ -107,7 +240,7 @@ function oddsState(value) {
   return Number.isFinite(number) && number > 1 ? "open" : "invalid";
 }
 
-const [bulletin, filters] = await Promise.all([getJson(BULLETIN_URL), getJson(FILTERS_URL)]);
+const [bulletin, filters, marketDictionary] = await Promise.all([getJson(BULLETIN_URL), getJson(FILTERS_URL), fetchNesineOutcomeGroups()]);
 const feed = bulletin.data;
 const allEvents = Array.isArray(feed?.sg?.EA) ? feed.sg.EA : [];
 const leagues = Array.isArray(feed?.sg?.LA) ? feed.sg.LA : [];
@@ -127,6 +260,8 @@ const fixtures = footballEvents.map(event => {
     : Array.isArray(event?.MSA) ? event.MSA : [];
   const markets = sourceMarkets.map(market => {
     const group = resolveGroup(market, groups);
+    const marketTypeId = text(market?.MTID);
+    const typeInfo = marketTypeId ? marketDictionary.groups.get(marketTypeId) ?? null : null;
     const sourceSelections = Array.isArray(market?.OCA) ? market.OCA : [];
     const masks = new Map((Array.isArray(group?.outcomeMasks) ? group.outcomeMasks : [])
       .filter(mask => mask?.outcomeID !== undefined && mask?.outcomeID !== null)
@@ -134,7 +269,9 @@ const fixtures = footballEvents.map(event => {
     const { line, period } = extractNesineMarketPeriodLine(market);
     const selections = sourceSelections.map(selection => {
       const outcomeId = text(selection?.N ?? selection?.ID ?? selection?.OID);
-      const rawName = clean(selection?.ON ?? masks.get(String(selection?.N))?.title ?? selection?.N ?? "");
+      const outcomeOption = typeInfo?.bultenValues.find(option => option.id === String(selection?.N)) ??
+        typeInfo?.values.find(option => option.id === String(selection?.N)) ?? null;
+      const rawName = clean(selection?.ON ?? outcomeOption?.title ?? masks.get(String(selection?.N))?.title ?? selection?.N ?? "");
       const rawOdds = selection?.O ?? selection?.OD ?? null;
       selectionCount++;
       return {
@@ -151,7 +288,11 @@ const fixtures = footballEvents.map(event => {
       sourceMarketTypeId: text(market?.MST),
       sourceMarketRecordId: text(market?.ID),
       sourceMarketNumber: text(market?.NO),
-      name: clean(group?.title ?? group?.name ?? group?.marketName ?? group?.label ?? market?.MN ?? group?.ctitle) || null,
+      name: clean(typeInfo?.title ?? market?.MN ?? group?.title ?? group?.name ?? group?.marketName ?? group?.label ?? group?.ctitle) || null,
+      marketDisplayName: formatMarketName(clean(typeInfo?.title ?? market?.MN ?? group?.title ?? group?.name ?? group?.marketName ?? group?.label ?? group?.ctitle), line),
+      marketCouponTitle: formatMarketName(typeInfo?.couponTitle ?? null, line),
+      marketBultenTitle: formatMarketName(typeInfo?.bultenTitle ?? null, line),
+      marketNameSource: typeInfo ? "nesine_coupon_constants" : market?.MN ? "nesine_event_market" : group ? "nesine_outcome_group_filter" : "unresolved",
       rawMarketName: clean(market?.MN) || null,
       outcomeGroupName: clean(group?.title ?? group?.name ?? group?.marketName ?? group?.label) || null,
       outcomeGroupAliases: Array.isArray(group?.aliases) ? group.aliases : [],
@@ -185,16 +326,20 @@ const fixtures = footballEvents.map(event => {
 const snapshot = {
   schemaVersion: 1,
   source: "Nesine public football bulletin",
-  sourceEndpoints: { bulletin: BULLETIN_URL, outcomeGroupFilters: FILTERS_URL },
+  sourceEndpoints: { bulletin: BULLETIN_URL, outcomeGroupFilters: FILTERS_URL, marketDictionary: marketDictionary.scriptUrl },
   capturedAt: new Date().toISOString(),
   bulletinFetchedAt: bulletin.fetchedAt,
   filtersFetchedAt: filters.fetchedAt,
   bulletinPayloadSha256: createHash("sha256").update(JSON.stringify(feed)).digest("hex"),
   filtersPayloadSha256: createHash("sha256").update(JSON.stringify(filters.data)).digest("hex"),
+  marketDictionarySha256: marketDictionary.sha256,
+  marketTypeCount: marketDictionary.groups.size,
   outcomeGroupFilters: filters.data,
   fixtureCount: fixtures.length,
   marketCount,
   selectionCount,
+  namedMarketCount: fixtures.reduce((sum, fixture) => sum + fixture.markets.filter(market => market.name).length, 0),
+  namedSelectionCount: fixtures.reduce((sum, fixture) => sum + fixture.markets.reduce((marketSum, market) => marketSum + market.selections.filter(selection => selection.name).length, 0), 0),
   leagueCount: new Set(fixtures.map(fixture => fixture.league.sourceLeagueId).filter(Boolean)).size,
   fixtures
 };
