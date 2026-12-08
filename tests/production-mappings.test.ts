@@ -76,6 +76,18 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({status:"matched",marketId:"team-tackles",selectionId:"at-least",threshold:8,teamName:"Arsenal"});
     expect(registry.resolve("nesine", "Takım Top Çalma", "Toplam 25+"))
       .toMatchObject({status:"matched",marketId:"team-tackles",selectionId:"at-least",threshold:25});
+    expect(registry.resolve("nesine", "Takım Pas Arası", "Arsenal 4+"))
+      .toMatchObject({status:"matched",marketId:"team-interceptions",selectionId:"at-least",threshold:4,teamName:"Arsenal"});
+    expect(registry.resolve("nesine", "Takım Pas Arası", "Toplam 12+"))
+      .toMatchObject({status:"matched",marketId:"team-interceptions",selectionId:"at-least",threshold:12});
+    expect(registry.resolve("nesine", "Takım Başarılı Dripling", "Arsenal 8+"))
+      .toMatchObject({status:"matched",marketId:"team-successful-dribbles",selectionId:"at-least",threshold:8,teamName:"Arsenal"});
+    expect(registry.resolve("nesine", "Takım Başarılı Dripling", "Toplam 20+"))
+      .toMatchObject({status:"matched",marketId:"team-successful-dribbles",selectionId:"at-least",threshold:20});
+    expect(registry.resolve("nesine", "Takım Kazanılan Hava Topu Mücadelesi", "Arsenal 15+"))
+      .toMatchObject({status:"matched",marketId:"team-aerial-duels-won",selectionId:"at-least",threshold:15,teamName:"Arsenal"});
+    expect(registry.resolve("nesine", "Takım Kazanılan Hava Topu Mücadelesi", "Toplam 30+"))
+      .toMatchObject({status:"matched",marketId:"team-aerial-duels-won",selectionId:"at-least",threshold:30});
     expect(registry.resolve("nesine", "Takım Topa Sahip Olma Yüzdesi", "Arsenal 55%+"))
       .toMatchObject({status:"matched",marketId:"team-possession",selectionId:"at-least",threshold:55,teamName:"Arsenal"});
     expect(registry.resolve("nesine", "Takım Topa Sahip Olma Yüzdesi", "Toplam 55%+").status).toBe("unknown");
