@@ -198,6 +198,24 @@ describe("canonical market settlement dispatcher", () => {
     ],
   };
 
+  it("settles signed two-way full-time and first-half corner handicaps from official events", () => {
+    const fullTimeAway = settleCanonicalMarketSelection({
+      marketId: "nesine-two-way-corner-handicap", selectionId: "2", line: -0.5,
+      cornerEvents: officialCornerEvents,
+    });
+    const fullTimeHome = settleCanonicalMarketSelection({
+      marketId: "nesine-two-way-corner-handicap", selectionId: "1", line: 1.5,
+      cornerEvents: officialCornerEvents,
+    });
+    const firstHalfHome = settleCanonicalMarketSelection({
+      marketId: "nesine-first-half-two-way-corner-handicap", selectionId: "1", line: 0.5,
+      cornerEvents: officialCornerEvents,
+    });
+    expect(fullTimeAway).toMatchObject({ status: "won", sourceIds: ["official-corner-events"] });
+    expect(fullTimeHome).toMatchObject({ status: "won", sourceIds: ["official-corner-events"] });
+    expect(firstHalfHome).toMatchObject({ status: "won", sourceIds: ["official-corner-events"] });
+  });
+
   it("settles full-time and first-half most-corners team from reconciled official corner events", () => {
     const fullTime = settleCanonicalMarketSelection({
       marketId: "most-corners-team", selectionId: "2", cornerEvents: officialCornerEvents,

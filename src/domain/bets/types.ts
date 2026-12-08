@@ -14,7 +14,7 @@ export interface CanonicalSelection {
 export interface CanonicalMarket {
   id: string; family: MarketFamily; labelTr: string; selections: CanonicalSelection[]; verification: VerificationStatus; evidence?: RuleEvidence[];
   /** Dynamic market value: European half lines, European handicaps, or exact integer ordinals (e.g. Nth goal). */
-  linePolicy?: "european_half" | "european_handicap" | "integer";
+  linePolicy?: "european_half" | "european_handicap" | "european_half_handicap" | "integer";
   /** Explicit operator settlement semantics; never inferred from a market label. */
   settlementPolicy?: "iddaa_card_count";
   /** Reusable semantic outcomes for dynamic thresholds or player-name selections; numeric thresholds arrive separately only for threshold models. */

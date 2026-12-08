@@ -129,9 +129,11 @@ export class BettingMappingRegistry {
   }
   if(market.linePolicy==="european_half" && line===undefined && !(market.selectionModel==="both_halves_over_under" && halfLines!==undefined))return {status:"unknown",reason:"Dynamic European half-line value is required"};
   if(market.linePolicy==="european_handicap" && line===undefined)return {status:"unknown",reason:"Dynamic integer/half handicap value is required"};
+  if(market.linePolicy==="european_half_handicap" && line===undefined)return {status:"unknown",reason:"Signed European half-point handicap value is required"};
   if(market.linePolicy==="integer" && line===undefined)return {status:"unknown",reason:"Exact integer market ordinal is required"};
   if(line!==undefined && market.linePolicy==="european_half" && !isEuropeanHalfLine(line))return {status:"unknown",reason:"Only European half-point lines are supported"};
   if(line!==undefined && market.linePolicy==="european_handicap" && !isEuropeanHandicapLine(line))return {status:"unknown",reason:"Handicap must be an integer or European half-point line"};
+  if(line!==undefined && market.linePolicy==="european_half_handicap" && ![0.5,1.5,2.5,3.5].includes(Math.abs(line)))return {status:"unknown",reason:"Two-way corner handicap supports only signed 0.5, 1.5, 2.5 and 3.5 European lines"};
   if(line!==undefined && market.linePolicy==="integer" && (!Number.isInteger(line) || line<1))return {status:"unknown",reason:"Market ordinal must be a positive integer"};
   if(line!==undefined && market.linePolicy===undefined && market.selectionModel!=="both_halves_over_under")return {status:"unknown",reason:"This market does not accept a dynamic line"};
   if(market.selectionModel==="player_selection" && resolvedThreshold!==undefined)return {status:"unknown",reason:"Player-name selections do not accept numeric thresholds"};

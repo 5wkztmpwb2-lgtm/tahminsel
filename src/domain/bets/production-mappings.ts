@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 442 exact source mappings across 62 canonical markets.
+ * Live reference set: 446 exact source mappings across 64 canonical markets.
  * Only source labels with verified canonical meaning enter this registry; card-points settlement remains blocked pending its scoring contract.
  * The mapping gate still requires verified bookmaker-specific catalog and
  * outcome evidence; unsupported markets and unobserved labels remain closed.
@@ -102,6 +102,13 @@ function nesineMapping(
   };
 }
 
+const nesineOfficialCornerHandicapEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: "https://www.nesine.com/iddaa/futbol",
+  checkedAt: "2026-12-08T04:41:55.240Z",
+  sourceVersion: "CCAll.min.js build 10982625400",
+  notes: "MarketTypeInfo[798]=Football_KornerHandikapSOV and [799]=Football_1YariKornerHandikapSOV. Official bulletin market records carry the signed home-side SOV line and exact outcome IDs 1=home, 2=away."
+}];
 const nesineOfficialFirstHalfMatchScoreEvidence = [{
   bookmaker: "nesine" as const,
   sourceUrl: "https://www.nesine.com/iddaa/futbol",
@@ -664,6 +671,11 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Ev Sahibi {{handicap}} Korner Alt/Üst", "2", "home-team-corners-over-under", "over"),
   nesineMapping("Deplasman {{handicap}} Korner Alt/Üst", "1", "away-team-corners-over-under", "under"),
   nesineMapping("Deplasman {{handicap}} Korner Alt/Üst", "2", "away-team-corners-over-under", "over"),
+  // Nesine's two-way corner handicaps use signed home-side SOV lines and 1/2 home/away outcomes.
+  nesineMapping("Korner Handikap ({{handicap}})", "1", "nesine-two-way-corner-handicap", "1", undefined, nesineOfficialCornerHandicapEvidence),
+  nesineMapping("Korner Handikap ({{handicap}})", "2", "nesine-two-way-corner-handicap", "2", undefined, nesineOfficialCornerHandicapEvidence),
+  nesineMapping("1. Yarı Korner Handikap ({{handicap}})", "1", "nesine-first-half-two-way-corner-handicap", "1", undefined, nesineOfficialCornerHandicapEvidence),
+  nesineMapping("1. Yarı Korner Handikap ({{handicap}})", "2", "nesine-first-half-two-way-corner-handicap", "2", undefined, nesineOfficialCornerHandicapEvidence),
   nesineMapping("Ev Sahibi 1.Y {{handicap}} Gol Alt/Üst", "1", "home-team-first-half-goals-over-under", "under"),
   nesineMapping("Ev Sahibi 1.Y {{handicap}} Gol Alt/Üst", "2", "home-team-first-half-goals-over-under", "over"),
   nesineMapping("Deplasman 1.Y {{handicap}} Gol Alt/Üst", "1", "away-team-first-half-goals-over-under", "under"),

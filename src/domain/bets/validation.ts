@@ -87,10 +87,10 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
       : "Canonical market ID is ambiguous" };
   }
   const market = matchingMarkets[0]!;
-  if (market.linePolicy !== undefined && market.linePolicy !== "european_half" && market.linePolicy !== "european_handicap" && market.linePolicy !== "integer") {
+  if (market.linePolicy !== undefined && market.linePolicy !== "european_half" && market.linePolicy !== "european_handicap" && market.linePolicy !== "european_half_handicap" && market.linePolicy !== "integer") {
     return { ready: false, reason: "Canonical market line policy is unsupported" };
   }
-  if (mapping.line !== undefined && !(market.linePolicy === "european_half" ? isEuropeanHalfLine(mapping.line) : market.linePolicy === "european_handicap" ? isEuropeanHandicapLine(mapping.line) : market.linePolicy === "integer" ? Number.isInteger(mapping.line) && mapping.line >= 1 : false)) {
+  if (mapping.line !== undefined && !(market.linePolicy === "european_half" ? isEuropeanHalfLine(mapping.line) : market.linePolicy === "european_handicap" ? isEuropeanHandicapLine(mapping.line) : market.linePolicy === "european_half_handicap" ? [0.5, 1.5, 2.5, 3.5].includes(Math.abs(mapping.line)) : market.linePolicy === "integer" ? Number.isInteger(mapping.line) && mapping.line >= 1 : false)) {
     return { ready: false, reason: "Mapping line must follow the canonical market line policy" };
   }
   // Goal markets are deliberately restricted to the four supported European

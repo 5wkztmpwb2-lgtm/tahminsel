@@ -315,6 +315,27 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
     const result = settleRedCardOccurs(request.cards.events);
     return finish(request, result, request.cards.sourceIds);
   }
+  if (["nesine-two-way-corner-handicap", "nesine-first-half-two-way-corner-handicap"].includes(request.marketId)) {
+    if (request.line === undefined || ![0.5, 1.5, 2.5, 3.5].includes(Math.abs(request.line))) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: "two_way_corner_handicap_requires_published_signed_european_half_line" };
+    }
+    if (request.cornerEvents?.status !== "accepted") {
+      const unavailable = request.cornerEvents;
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: unavailable?.reason ?? "official_corner_event_reconciliation_missing",
+        ...(unavailable?.status === "conflicted" ? { sourceIds: unavailable.sourceIds } : {}) };
+    }
+    const firstHalf = request.marketId === "nesine-first-half-two-way-corner-handicap";
+    const events = request.cornerEvents.events.filter(event =>
+      event.occurredDuringMarketPeriod && !event.afterFinalWhistle &&
+      (!firstHalf || event.period === "first_half"));
+    const home = events.filter(event => event.team === "home").length;
+    const away = events.filter(event => event.team === "away").length;
+    const result = settleEuropeanHandicapResult(home, away, request.line);
+    return finish(request, result, request.cornerEvents.sourceIds);
+  }
+
   if (["most-corners-team", "first-half-most-corners-team"].includes(request.marketId)) {
     if (request.cornerEvents?.status !== "accepted") {
       const unavailable = request.cornerEvents;
