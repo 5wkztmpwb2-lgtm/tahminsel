@@ -24,7 +24,7 @@ The player bot may analyze only player-identified observations with explicit met
 - BSD archive ingestion with availability-gated sections, durable checkpoints and quota guards.
 - PostgreSQL persistence, idempotent event writes, checkpoint compare-and-swap and shared quota ledger.
 - Bounded archive repair for failed sections.
-- Three isolated specialist bot contracts (goals/result, match statistics, player performance) and central decision integration.
+- Three isolated specialist bot contracts (goals/result, match statistics, player performance) and central decision integration. The BSD-backed pipeline now routes verified player selections to the player bot and loads history only for the selected player IDs; player predictions require an official squad tied to the exact fixture, with duplicate/conflicting squad identities rejected.
 - Four-tab dashboard with live archive counts, per-market readiness by Nesine-style category, all three specialist bots represented, and separate coupon-settlement readiness vs coupon-generation gating.
 - Fixed-odds coupon settlement domain engine for singles, system combinations, banker selections, misli, void legs at 1.00, pending/unsupported legs, total return and net profit/loss; bridged directly from canonical market settlement results.
 - Durable PostgreSQL coupon ledger migration and transaction-safe persistence adapter for coupon headers, legs, official evidence references, immutable settlement revisions, columns, returns and net profit/loss. This is separate from the BSD archive and does not call the BSD API.
@@ -35,7 +35,7 @@ The player bot may analyze only player-identified observations with explicit met
 2. Verify production Supabase connectivity and reconcile archived counts against checkpoints and league-season coverage.
 3. Complete match-statistics model validation using metric-specific, complete and source-backed history.
 4. Calibrate the goals/result model and validate probabilities out of sample.
-5. Validate the player-performance model only where player identities and metric-level historical evidence are complete.
+5. Connect an official fixture-specific lineup/squad provider, then validate the player-performance model only where selected-player identities, market-specific metrics and historical evidence are complete. A squad from another fixture must never authorize a player market.
 6. Finish operator-specific market labels, settlement evidence and void/interruption rules before enabling affected markets.
 7. Review and apply `docs/storage/005_tahminsel_coupon_ledger.sql` through the approved Supabase migration process; do not apply schema changes through the read-only audit workflow.
 8. Connect the coupon ledger adapter to the actual bot-generated coupon lifecycle and expose prepared/completed coupon history and P/L in the dashboard.
