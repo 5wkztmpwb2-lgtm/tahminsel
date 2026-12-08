@@ -183,7 +183,12 @@ if (events.length === 0) throw new Error("Nesine football bulletin returned no e
 const groups = buildMarketGroupIndex(filters);
 const registry = createProductionBettingMappingRegistry();
 const matched = new Map<string, { marketId: string; selectionId: string; rawMarketName: string; rawSelectionName: string; line?: number }>();
-const unknown = new Map<string, { rawMarketName: string; rawSelectionName: string; mappingMarketName?: string; formattedMappingMarketName?: string; sourceMarketTypeId?: string; sourceMarketName?: string; line?: number; reason?: string }>();
+const unknown = new Map<string, {
+  rawMarketName: string; rawSelectionName: string; mappingMarketName?: string; formattedMappingMarketName?: string;
+  sourceMarketTypeId?: string; sourceMarketName?: string; sourceOutcomeId?: string; sourceOutcomeLabel?: string;
+  filterGroupTitle?: string; officialMarketTitle?: string; officialMarketCouponTitle?: string; officialMarketBultenTitle?: string;
+  line?: number; reason?: string
+}>();
 const conflicted = new Map<string, { rawMarketName: string; rawSelectionName: string; line?: number; reason?: string }>();
 const blockedRawSelectionDiagnostics: Array<Record<string, unknown>> = [];
 let fixtureCount = 0;
@@ -289,7 +294,18 @@ for (const eventValue of events) {
       const sourceMarketTypeId = market.MTID === undefined || market.MTID === null ? undefined : String(market.MTID);
       const sourceMarketName = typeof market.MN === "string" ? clean(market.MN) : undefined;
       const key = [sourceMarketTypeId ?? "", rawMarketName, rawSelectionName, line ?? ""].join("::");
-      const item = { rawMarketName, rawSelectionName, mappingMarketName, formattedMappingMarketName, ...(sourceMarketTypeId ? { sourceMarketTypeId } : {}), ...(sourceMarketName ? { sourceMarketName } : {}), ...(line !== undefined ? { line } : {}) };
+      const item = {
+        rawMarketName, rawSelectionName, mappingMarketName, formattedMappingMarketName,
+        ...(sourceMarketTypeId ? { sourceMarketTypeId } : {}),
+        ...(sourceMarketName ? { sourceMarketName } : {}),
+        ...(typeof selection.N !== "undefined" ? { sourceOutcomeId: String(selection.N) } : {}),
+        ...(typeof selection.ON === "string" ? { sourceOutcomeLabel: clean(selection.ON) } : {}),
+        ...(groupTitle(group) ? { filterGroupTitle: groupTitle(group) } : {}),
+        ...(officialMarket?.title ? { officialMarketTitle: officialMarket.title } : {}),
+        ...(officialMarket?.couponTitle ? { officialMarketCouponTitle: officialMarket.couponTitle } : {}),
+        ...(officialMarket?.bultenTitle ? { officialMarketBultenTitle: officialMarket.bultenTitle } : {}),
+        ...(line !== undefined ? { line } : {})
+      };
       if (result.status === "matched" && result.marketId && result.selectionId) {
         matched.set(key, { ...item, marketId: result.marketId, selectionId: result.selectionId });
       } else if (result.status === "conflicted") {
@@ -408,17 +424,34 @@ const unknownMarketGroups = unexpectedUnknownSelections.reduce((groups, row) => 
   const key = [row.sourceMarketTypeId ?? "", row.rawMarketName].join("::");
   let group = groups.get(key);
   if (!group) {
-    group = { rawMarketName: row.rawMarketName, sourceMarketTypeId: row.sourceMarketTypeId, sourceMarketNames: new Set<string>(), mappingMarketNames: new Set<string>(), formattedMappingMarketNames: new Set<string>(), selections: new Set<string>(), reasons: new Set<string>(), lines: new Set<string>() };
+    group = {
+      rawMarketName: row.rawMarketName, sourceMarketTypeId: row.sourceMarketTypeId,
+      sourceMarketNames: new Set<string>(), mappingMarketNames: new Set<string>(), formattedMappingMarketNames: new Set<string>(),
+      sourceOutcomeIds: new Set<string>(), sourceOutcomeLabels: new Set<string>(), filterGroupTitles: new Set<string>(),
+      officialMarketTitles: new Set<string>(), officialMarketCouponTitles: new Set<string>(), officialMarketBultenTitles: new Set<string>(),
+      selections: new Set<string>(), reasons: new Set<string>(), lines: new Set<string>()
+    };
     groups.set(key, group);
   }
   if (row.sourceMarketName) group.sourceMarketNames.add(row.sourceMarketName);
   if (row.mappingMarketName) group.mappingMarketNames.add(row.mappingMarketName);
   if (row.formattedMappingMarketName) group.formattedMappingMarketNames.add(row.formattedMappingMarketName);
+  if (row.sourceOutcomeId) group.sourceOutcomeIds.add(row.sourceOutcomeId);
+  if (row.sourceOutcomeLabel) group.sourceOutcomeLabels.add(row.sourceOutcomeLabel);
+  if (row.filterGroupTitle) group.filterGroupTitles.add(row.filterGroupTitle);
+  if (row.officialMarketTitle) group.officialMarketTitles.add(row.officialMarketTitle);
+  if (row.officialMarketCouponTitle) group.officialMarketCouponTitles.add(row.officialMarketCouponTitle);
+  if (row.officialMarketBultenTitle) group.officialMarketBultenTitles.add(row.officialMarketBultenTitle);
   group.selections.add(row.rawSelectionName);
   group.reasons.add(row.reason ?? "unspecified");
   if (row.line !== undefined) group.lines.add(String(row.line));
   return groups;
-}, new Map<string, { rawMarketName: string; sourceMarketTypeId?: string; sourceMarketNames: Set<string>; mappingMarketNames: Set<string>; formattedMappingMarketNames: Set<string>; selections: Set<string>; reasons: Set<string>; lines: Set<string> }>());
+}, new Map<string, {
+  rawMarketName: string; sourceMarketTypeId?: string; sourceMarketNames: Set<string>; mappingMarketNames: Set<string>; formattedMappingMarketNames: Set<string>;
+  sourceOutcomeIds: Set<string>; sourceOutcomeLabels: Set<string>; filterGroupTitles: Set<string>;
+  officialMarketTitles: Set<string>; officialMarketCouponTitles: Set<string>; officialMarketBultenTitles: Set<string>;
+  selections: Set<string>; reasons: Set<string>; lines: Set<string>
+}>());
 // Preserve unique raw source labels so unresolved selections can be classified without guessing.
 const unknownMarketSummary = [...unknownMarketGroups.values()].map(group => ({
   rawMarketName: group.rawMarketName,
@@ -426,6 +459,12 @@ const unknownMarketSummary = [...unknownMarketGroups.values()].map(group => ({
   sourceMarketNames: [...group.sourceMarketNames].sort((a, b) => a.localeCompare(b, "tr")),
   mappingMarketNames: [...group.mappingMarketNames].sort((a, b) => a.localeCompare(b, "tr")),
   formattedMappingMarketNames: [...group.formattedMappingMarketNames].sort((a, b) => a.localeCompare(b, "tr")),
+  sourceOutcomeIds: [...group.sourceOutcomeIds].sort(),
+  sourceOutcomeLabels: [...group.sourceOutcomeLabels].sort((a, b) => a.localeCompare(b, "tr")),
+  filterGroupTitles: [...group.filterGroupTitles].sort((a, b) => a.localeCompare(b, "tr")),
+  officialMarketTitles: [...group.officialMarketTitles].sort((a, b) => a.localeCompare(b, "tr")),
+  officialMarketCouponTitles: [...group.officialMarketCouponTitles].sort((a, b) => a.localeCompare(b, "tr")),
+  officialMarketBultenTitles: [...group.officialMarketBultenTitles].sort((a, b) => a.localeCompare(b, "tr")),
   selectionCount: group.selections.size,
   selections: [...group.selections].sort((a, b) => a.localeCompare(b, "tr")),
   reasons: [...group.reasons],
