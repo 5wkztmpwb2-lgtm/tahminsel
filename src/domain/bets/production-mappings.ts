@@ -577,12 +577,12 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Oyuncu Ceza Sahası Dışından Gol Atar (Uzt. Dahil)", "{{player}}", "player-outside-box-goal", "player", undefined),
   nesineMapping("Oyuncu Frikikten Gol Atar (Uzt. Dahil)", "{{player}}", "player-free-kick-goal", "player", undefined),
   nesineMapping("Oyuncu Gol Atar Çifte Şans (Uzt. Dahil)", "{{player}}", "either-player-scores", "player", undefined),
-  nesineMapping("Oyuncu Gol Atar ve Asist Yapar (Uzt. Dahil)", "{{player}}", "player-combo", "player")
-  nesineMapping("Oyuncu Gol Atar ve Takımı Kazanır (Uzt. Dahil)", "{{player}}", "player-to-score-and-team-win", "player")
-  nesineMapping("Oyuncu Gol Atar veya Asist Yapar (Uzt. Dahil)", "{{player}}", "player-to-score-or-assist", "player")
+  nesineMapping("Oyuncu Gol Atar ve Asist Yapar (Uzt. Dahil)", "{{player}}", "player-combo", "player"),
+  nesineMapping("Oyuncu Gol Atar ve Takımı Kazanır (Uzt. Dahil)", "{{player}}", "player-to-score-and-team-win", "player"),
+  nesineMapping("Oyuncu Gol Atar veya Asist Yapar (Uzt. Dahil)", "{{player}}", "player-to-score-or-assist", "player"),
   nesineMapping("Oyuncu Gol Atar veya Kart Görür (Uzt. Dahil)", "{{player}}", "player-to-score-or-carded", "player", undefined),
   nesineMapping("Oyuncu Hat-trick Yapar (Uzt. Dahil)", "{{player}}", "player-hat-trick", "player", undefined),
-  nesineMapping("Oyuncu Her İki Yarıda da Gol Atar (Uzt. Dahil)", "{{player}}", "player-scores-both-halves", "player")
+  nesineMapping("Oyuncu Her İki Yarıda da Gol Atar (Uzt. Dahil)", "{{player}}", "player-scores-both-halves", "player"),
   nesineMapping("Oyuncu Kafa ile Gol Atar (Uzt. Dahil)", "{{player}}", "player-header-goal", "player", undefined),
   nesineMapping("Oyuncu Kart Görür (Uzt. Dahil)", "{{player}} {{threshold}}+", "player-to-be-carded", "player", undefined),
   nesineMapping("Oyuncu Kart Görür Çifte Şans (Uzt. Dahil)", "{{player}}", "either-player-carded", "player", undefined),
