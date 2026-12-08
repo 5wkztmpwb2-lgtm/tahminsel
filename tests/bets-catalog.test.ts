@@ -445,7 +445,7 @@ it("keeps official completed-pass markets as at-least thresholds and half varian
   expect(market.selections.every(selection=>selection.verification==="verified" && selection.evidence.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.endsWith("ilk-yarida-ikinci-yarida-karsilikli-gol-olur-35346")))).toBe(true);
   expect(hasVerifiedCatalogEvidence(market,"iddaa")).toBe(true);
   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
-  expect(INITIAL_MARKET_CATALOG.filter(x=>x.family==="both_teams_to_score" && x.labelTr.includes("İlk Yarıda / İkinci Yarıda Karşılıklı Gol")).toHaveLength(1);
+  expect(INITIAL_MARKET_CATALOG.filter(x=>x.family==="both_teams_to_score" && x.labelTr.includes("İlk Yarıda / İkinci Yarıda Karşılıklı Gol"))).toHaveLength(1);
  });
  it("uses the six defined first-half result + BTTS outcomes without an unresolved duplicate",()=>{
   expect(FIRST_HALF_RESULT_AND_BTTS.selections.map(x=>x.id)).toEqual(["1-yes","1-no","X-yes","X-no","2-yes","2-no"]);
