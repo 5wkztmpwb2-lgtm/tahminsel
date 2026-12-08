@@ -98,7 +98,7 @@ export class BettingMappingRegistry {
   }
   if(findConflictingRawLabels(candidates).length>0)return {status:"conflicted",reason:"The same raw operator label points to conflicting canonical destinations"};
   if(threshold!==undefined && templateThreshold!==undefined && threshold!==templateThreshold)return {status:"unknown",reason:"Parsed source threshold conflicts with the supplied threshold"};
-  const resolvedThreshold=threshold??templateThreshold;
+  const resolvedThreshold=threshold??templateThreshold??(candidates.length===1?candidates[0]?.threshold:undefined);
   const exactLine=line===undefined?[]:candidates.filter(m=>m.line===line);
   const generic=candidates.filter(m=>m.line===undefined);
   const lineMatching=exactLine.length>0?exactLine:generic;
