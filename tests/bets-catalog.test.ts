@@ -838,7 +838,7 @@ describe("canonical betting vocabulary",()=>{
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market).toBeDefined();
    expect(market.family).toBe("player_stats");
-   const numericPlayerMarkets=new Set(["player-shots","player-shots-on-target","player-goalkeeper-saves","player-passes-completed","player-passes","player-tackles","player-two-plus-goals"]);
+   const numericPlayerMarkets=new Set(["player-shots","player-shots-on-target","player-goalkeeper-saves","player-passes-completed","player-passes","player-tackles","player-two-plus-goals","player-fouls-committed","player-offside","player-fouls-won"]);
    expect(market.selectionModel).toBe(numericPlayerMarkets.has(id)?"player_threshold":"player_selection");
    expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["player"]);
    if(numericPlayerMarkets.has(id)) expect(market.thresholdPolicy).toBe("integer_at_least");
@@ -859,9 +859,9 @@ describe("canonical betting vocabulary",()=>{
   expect(playerPasses.labelTr).toContain("Orta, Kale Vuruşu ve Taç Hariç");
   expect(playerPassesTotal.labelTr).toContain("Başarılı + Başarısız");
   expect(playerTackles.labelTr).toContain("Pas Arası Hariç");
-  expect(playerFoulsCommitted.selectionModel).toBe("player_selection");
-  expect(playerFoulsWon.selectionModel).toBe("player_selection");
-  expect(playerOffside.selectionModel).toBe("player_selection");
+  expect(playerFoulsCommitted.selectionModel).toBe("player_threshold");
+  expect(playerFoulsWon.selectionModel).toBe("player_threshold");
+  expect(playerOffside.selectionModel).toBe("player_threshold");
   expect(playerPasses.evidence?.some(e=>(e.notes ?? "").includes("orta, kale vuruşu ve taç atışı") && (e.notes ?? "").includes("pas arası sayılmaz"))).toBe(true);
   expect(playerFoulsCommitted.evidence?.some(e=>(e.notes ?? "").includes("serbest vuruş veya penaltıyla sonuçlanan") && (e.notes ?? "").includes("ofsayt faul değildir"))).toBe(true);
   expect(playerOffside.evidence?.some(e=>(e.notes ?? "").includes("en aktif pozisyona dahil olan oyuncu"))).toBe(true);
