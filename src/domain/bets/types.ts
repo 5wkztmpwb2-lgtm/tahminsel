@@ -48,5 +48,7 @@ export interface MarketMappingResult {
   participantName?: string;
   /** Exact team captured from a verified dynamic team-threshold template. */
   teamName?: string;
+  /** Exact score captured from a verified dynamic score template. */
+  scoreline?: string;
   reason?: string;
 }
