@@ -216,7 +216,7 @@ describe("attachBsdArchiveObservations", () => {
     expect(queryCount).toBe(1);
     expect(result.classification.accepted.goals_and_result).toHaveLength(1);
     expect(result.classification.accepted.player_performance).toHaveLength(1);
-    expect(result.decision.warnings).toContain("player-performance:no_usable_forecasts");
+    expect(result.decision.warnings).toContain("player-performance:skipped:selected_player_not_in_verified_match_squad");
     expect(result.archive.input.selections).toEqual(selections);
     expect(result.archive.input.observations.length).toBeGreaterThan(0);
     expect(result.archive.input.observations.every(row => row.authority === "secondary")).toBe(true);
