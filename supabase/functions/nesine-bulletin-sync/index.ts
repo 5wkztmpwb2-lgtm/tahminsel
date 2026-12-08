@@ -61,16 +61,37 @@ async function getJson(url: string) {
 function buildGroupIndex(root: unknown) {
   const byKey = new Map<string, Record<string, unknown> | null>();
   const byLiveKey = new Map<string, Record<string, unknown> | null>();
+  const signature = (group: Record<string, unknown>) => JSON.stringify({
+    key: String(group.key ?? ""),
+    liveKey: String(group.liveKey ?? ""),
+    masks: (Array.isArray(group.outcomeMasks) ? group.outcomeMasks as Record<string, unknown>[] : [])
+      .map(mask => [String(mask.outcomeID ?? ""), Boolean(mask.handicap), mask.handicapType ?? null])
+      .sort((a, b) => String(a[0]).localeCompare(String(b[0])))
+  });
   const add = (map: Map<string, Record<string, unknown> | null>, id: unknown, group: Record<string, unknown>) => {
     if (id === undefined || id === null || !String(id).trim() || String(id) === "-1") return;
     const key = String(id);
     const existing = map.get(key);
-    if (existing === undefined) map.set(key, group);
-    else if (existing && (
-      String(existing.key) !== String(group.key) ||
-      String(existing.title) !== String(group.title) ||
-      String(existing.liveKey) !== String(group.liveKey)
-    )) map.set(key, null);
+    if (existing === undefined) {
+      map.set(key, { ...group, aliases: group.title ? [group.title] : [] });
+      return;
+    }
+    if (!existing) return;
+    if (signature(existing) !== signature(group)) {
+      map.set(key, null);
+      return;
+    }
+    const aliases = [...new Set([...(Array.isArray(existing.aliases) ? existing.aliases as string[] : []), group.title].filter(Boolean))];
+    const title = [existing.title, group.title].filter(Boolean).sort((a, b) => String(b).length - String(a).length)[0];
+    const category = [existing.ctitle, group.ctitle].filter(Boolean).sort((a, b) => String(b).length - String(a).length)[0];
+    const outcomeMasks = (Array.isArray(existing.outcomeMasks) ? existing.outcomeMasks as Record<string, unknown>[] : []).map(mask => {
+      const peer = (Array.isArray(group.outcomeMasks) ? group.outcomeMasks as Record<string, unknown>[] : [])
+        .find(candidate => String(candidate.outcomeID ?? "") === String(mask.outcomeID ?? ""));
+      if (!peer) return mask;
+      const maskTitle = [mask.title, peer.title].filter(Boolean).sort((a, b) => String(b).length - String(a).length)[0];
+      return { ...mask, title: maskTitle };
+    });
+    map.set(key, { ...existing, title, ctitle: category, aliases, outcomeMasks });
   };
   const queue: unknown[] = [root];
   const visited = new Set<object>();
@@ -84,7 +105,7 @@ function buildGroupIndex(root: unknown) {
       for (const value of row.outcomeGroups) {
         if (!value || typeof value !== "object") continue;
         const group = value as Record<string, unknown>;
-        for (const id of [group.key, group.id, group.ID, group.marketId, group.marketID, group.outcomeGroupId, group.outcomeGroupID, group.code, group.value]) add(byKey, id, group);
+        add(byKey, group.key, group);
         add(byLiveKey, group.liveKey, group);
       }
     }
@@ -93,11 +114,10 @@ function buildGroupIndex(root: unknown) {
   return { byKey, byLiveKey };
 }
 function resolveGroup(market: Record<string, unknown>, groups: ReturnType<typeof buildGroupIndex>) {
-  for (const id of [market.MTID, market.GROUPID, market.GROUP_ID, market.MKTID, market.OUTCOME_GROUP_ID, market.OUTCOMEGROUPID]) {
-    if (id !== undefined && id !== null) {
-      const match = groups.byKey.get(String(id));
-      if (match) return match;
-    }
+  const marketTypeId = market.MTID;
+  if (marketTypeId !== undefined && marketTypeId !== null) {
+    const match = groups.byKey.get(String(marketTypeId));
+    if (match) return match;
   }
   const liveKey = market.MST;
   if (liveKey !== undefined && liveKey !== null) {
