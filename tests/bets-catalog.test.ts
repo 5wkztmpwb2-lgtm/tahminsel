@@ -657,13 +657,13 @@ const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
   });
   it("keeps bookmaker threshold markets dynamic instead of fabricating Alt/Üst selections",()=>{
     const cases=[
-      ["team-offsides","team_threshold","integer_at_least","verified"],
-      ["team-fouls","team_threshold","integer_at_least","verified"],
+      ["team-offsides","team_or_total_threshold","integer_at_least","verified"],
+      ["team-fouls","team_or_total_threshold","integer_at_least","verified"],
       ["team-throw-ins","team_or_total_threshold","integer_at_least","verified"],
       ["total-throw-ins","match_threshold","integer_at_least","verified"],
       ["team-tackles","team_threshold","integer_at_least","verified"],
-      ["team-shots","team_threshold","integer_at_least","verified"],
-      ["team-shots-on-target","team_threshold","integer_at_least","verified"],
+      ["team-shots","team_or_total_threshold","integer_at_least","verified"],
+      ["team-shots-on-target","team_or_total_threshold","integer_at_least","verified"],
       ["team-goal-kicks","team_or_total_threshold","integer_at_least","unverified"],
       ["total-goal-kicks","match_threshold","integer_at_least","unverified"],
       ["total-goalkeeper-saves","match_threshold","integer_at_least","verified"],
