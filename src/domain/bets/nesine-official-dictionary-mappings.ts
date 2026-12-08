@@ -19,6 +19,17 @@ const goalkeeperTotalEvidence = [{
   notes: "The official Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil) market contains player-specific thresholds and separate Toplam 6+, Toplam 7+ match-total selections. Only the Toplam subset maps to the match-total goalkeeper-saves market; player selections remain separate and are not redirected.",
 }];
 
+const teamStatisticsEvidence = (marketTypeId:string,notes:string) => [{
+  bookmaker:"nesine" as const,
+  sourceUrl:nesineMarketDictionaryUrl,
+  checkedAt,
+  sourceVersion:`Official CCAll.min.js OutcomeGroups[1][${marketTypeId}] and BetListConstants.min.js MarketTypeInfo(${marketTypeId})`,
+  notes,
+}];
+
+const teamTacklesEvidence = teamStatisticsEvidence("873","Official MarketTypeInfo(873) states that each team's minimum tackles or the match total tackles are predicted; 90-minute regulation only, extra time excluded. OutcomeGroups[1][873] title is Takım Top Çalma.");
+const teamPossessionEvidence = teamStatisticsEvidence("809","Official MarketTypeInfo(809) states that the market predicts which team will have at least the stated possession percentage. OutcomeGroups[1][809] title is Takım Topa Sahip Olma Yüzdesi.");
+
 const goalTimeSelections = [
   ["1-10", "1-10"],
   ["11-20", "11-20"],
@@ -42,6 +53,42 @@ export const NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS: readonly SourceMarke
     verification: "verified" as const,
     evidence: goalTimeEvidence,
   })),
+  {
+    bookmaker:"nesine",
+    rawMarketName:"Takım Top Çalma",
+    rawSelectionName:"{{team}} {{threshold}}+",
+    marketId:"team-tackles",
+    selectionId:"at-least",
+    verification:"verified",
+    evidence:teamTacklesEvidence,
+  },
+  {
+    bookmaker:"nesine",
+    rawMarketName:"Takım Top Çalma",
+    rawSelectionName:"Toplam {{threshold}}+",
+    marketId:"team-tackles",
+    selectionId:"at-least",
+    verification:"verified",
+    evidence:teamTacklesEvidence,
+  },
+  {
+    bookmaker:"nesine",
+    rawMarketName:"Takım Topa Sahip Olma Yüzdesi",
+    rawSelectionName:"{{team}} {{threshold}}+",
+    marketId:"team-possession",
+    selectionId:"at-least",
+    verification:"verified",
+    evidence:teamPossessionEvidence,
+  },
+  {
+    bookmaker:"nesine",
+    rawMarketName:"Takım Topa Sahip Olma Yüzdesi",
+    rawSelectionName:"{{team}} {{threshold}}%+",
+    marketId:"team-possession",
+    selectionId:"at-least",
+    verification:"verified",
+    evidence:teamPossessionEvidence,
+  },
   {
     bookmaker: "nesine",
     rawMarketName: "Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)",
