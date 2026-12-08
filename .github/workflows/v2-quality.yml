@@ -35,7 +35,7 @@ jobs:
       - run: npm install
       - run: npm test
       - run: npm run typecheck
-      - name: Publish current Nesine market readiness report
+      - name: Publish app-scope Nesine readiness report
         run: npx --yes tsx@4.19.2 scripts/publish-market-readiness.ts
 
   supabase-smoke-test:
