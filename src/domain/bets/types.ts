@@ -13,8 +13,8 @@ export interface CanonicalSelection {
 }
 export interface CanonicalMarket {
   id: string; family: MarketFamily; labelTr: string; selections: CanonicalSelection[]; verification: VerificationStatus; evidence?: RuleEvidence[];
-  /** Dynamic European half-goal/corner/card/stat lines are passed separately from the selection identity. */
-  linePolicy?: "european_half" | "european_handicap";
+  /** Dynamic market value: European half lines, European handicaps, or exact integer ordinals (e.g. Nth goal). */
+  linePolicy?: "european_half" | "european_handicap" | "integer";
   /** Explicit operator settlement semantics; never inferred from a market label. */
   settlementPolicy?: "iddaa_card_count";
   /** Reusable semantic outcomes for dynamic thresholds or player-name selections; numeric thresholds arrive separately only for threshold models. */
@@ -28,7 +28,7 @@ export interface CanonicalMarket {
 export interface SourceMarketLabel {
   bookmaker: Bookmaker; rawMarketName: string; rawSelectionName: string;
   marketId: string; selectionId: string; verification: VerificationStatus; evidence: RuleEvidence[];
-  /** Optional exact European half line for line-based markets. */
+  /** Optional exact market line/ordinal, validated against the canonical linePolicy. */
   line?: number;
   /** Dynamic numeric threshold for threshold-model markets; never treated as an Asian/European line. */
   threshold?: number;
