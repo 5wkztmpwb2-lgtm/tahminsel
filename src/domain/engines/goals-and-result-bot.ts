@@ -1,6 +1,8 @@
 import { isRuntimeIssuedMeaningSelection } from "./meaning-verified-selection.js";
 import {
+  meaningSelectionIdentityFields,
   validateExpertBotOutput,
+  type MeaningSelectionIdentityFields,
   type ExpertBotOutput,
   type ExpertDataObservation,
   type ExpertForecast,
