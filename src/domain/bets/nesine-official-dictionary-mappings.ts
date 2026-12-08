@@ -82,6 +82,20 @@ const firstLastGoalPeriodEvidence = [{
   sourceVersion:"Official CCAll.min.js OutcomeGroups[1][674,676] and BetListConstants.min.js MarketTypeInfo(674,676)",
   notes:"Official first/last goal in a specified period markets. Period number is a dynamic market parameter; outcomes are 1=home, 2=does not happen, 3=away.",
 }];
+const totalCornerHandicapEvidence = [{
+  bookmaker:"nesine" as const,
+  sourceUrl:nesineMarketDictionaryUrl,
+  checkedAt,
+  sourceVersion:"Official CCAll.min.js OutcomeGroups[1][798] and captured live bulletin lines",
+  notes:"Official two-way corner handicap; outcomes 1 and 2. Only signed half-point lines with absolute values 0.5, 1.5, 2.5 and 3.5 are mapped; source lines 4.5 and above remain unsupported.",
+}];
+const firstHalfCornerHandicapEvidence = [{
+  bookmaker:"nesine" as const,
+  sourceUrl:nesineMarketDictionaryUrl,
+  checkedAt,
+  sourceVersion:"Official CCAll.min.js OutcomeGroups[1][799] and captured live bulletin lines",
+  notes:"Official first-half two-way corner handicap; outcomes 1 and 2. Only signed half-point lines with absolute values 0.5 and 1.5 are mapped from the captured bulletin.",
+}];
 const nextCornerOrdinalEvidence = [{
   bookmaker:"nesine" as const,
   sourceUrl:nesineMarketDictionaryUrl,
@@ -311,6 +325,50 @@ export const NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS: readonly SourceMarke
     verification:"verified" as const,
     evidence:nextCornerOrdinalEvidence,
   })),
+  ...([-3.5,-2.5,-1.5,-0.5,0.5,1.5,2.5,3.5] as const).flatMap(line=>[
+    {
+      bookmaker:"nesine" as const,
+      rawMarketName:"Korner Handikap ({{handicap}})",
+      rawSelectionName:"1",
+      marketId:"nesine-two-way-corner-handicap",
+      selectionId:"1",
+      line,
+      verification:"verified" as const,
+      evidence:totalCornerHandicapEvidence,
+    },
+    {
+      bookmaker:"nesine" as const,
+      rawMarketName:"Korner Handikap ({{handicap}})",
+      rawSelectionName:"2",
+      marketId:"nesine-two-way-corner-handicap",
+      selectionId:"2",
+      line,
+      verification:"verified" as const,
+      evidence:totalCornerHandicapEvidence,
+    },
+  ]),
+  ...([-1.5,-0.5,0.5,1.5] as const).flatMap(line=>[
+    {
+      bookmaker:"nesine" as const,
+      rawMarketName:"1. Yarı Korner Handikap  ({{handicap}})",
+      rawSelectionName:"1",
+      marketId:"nesine-first-half-two-way-corner-handicap",
+      selectionId:"1",
+      line,
+      verification:"verified" as const,
+      evidence:firstHalfCornerHandicapEvidence,
+    },
+    {
+      bookmaker:"nesine" as const,
+      rawMarketName:"1. Yarı Korner Handikap  ({{handicap}})",
+      rawSelectionName:"2",
+      marketId:"nesine-first-half-two-way-corner-handicap",
+      selectionId:"2",
+      line,
+      verification:"verified" as const,
+      evidence:firstHalfCornerHandicapEvidence,
+    },
+  ]),
   ...goalTimeSelections.map(([selectionId, rawSelectionName]) => ({
     bookmaker: "nesine" as const,
     rawMarketName: "Gol Hangi Aralıkta Olur?",
