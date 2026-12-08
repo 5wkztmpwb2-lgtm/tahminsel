@@ -126,6 +126,44 @@ describe("exact bookmaker mapping registry",()=>{
   expect(registry.resolve("iddaa","Oyuncu Şut Sayısı","En az",undefined,undefined).status).toBe("unknown");
  });
 
+ it("matches a verified dynamic player-name template and rejects placeholder outcomes",()=>{
+  const player:CanonicalMarket={
+   id:"player-to-score",family:"player_stats",labelTr:"Oyuncu Gol Atar",verification:"verified",
+   evidence:[ev],selectionModel:"player_selection",selections:[],
+   selectionTemplates:[{id:"player",labelTr:"Kaynakta belirtilen oyuncu",verification:"verified",evidence:[ev]}]
+  };
+  const row:SourceMarketLabel={bookmaker:"nesine",rawMarketName:"Oyuncu Gol Atar",rawSelectionName:"{{player}}",marketId:"player-to-score",selectionId:"player",verification:"verified",evidence:[{...ev,bookmaker:"nesine"}]};
+  const registry=new BettingMappingRegistry([row],[player]);
+  expect(registry.resolve("nesine","Oyuncu Gol Atar","Erling Haaland")).toMatchObject({status:"matched",marketId:"player-to-score",selectionId:"player"});
+  expect(registry.resolve("nesine","Oyuncu Gol Atar","-").status).toBe("unknown");
+  expect(registry.resolve("nesine","Oyuncu Gol Atar","Yok").status).toBe("unknown");
+ });
+
+ it("extracts a player and integer threshold from a live player threshold selection",()=>{
+  const player:CanonicalMarket={
+   id:"player-shots",family:"player_stats",labelTr:"Oyuncu Şut Çeker",verification:"verified",
+   evidence:[{...ev,bookmaker:"nesine"}],selectionModel:"player_threshold",thresholdPolicy:"integer_at_least",selections:[],
+   selectionTemplates:[{id:"player",labelTr:"Kaynakta belirtilen oyuncu",verification:"verified",evidence:[{...ev,bookmaker:"nesine"}]}]
+  };
+  const row:SourceMarketLabel={bookmaker:"nesine",rawMarketName:"Oyuncu Şut Çeker (Uzt. Dahil)",rawSelectionName:"{{player}} {{threshold}}+",marketId:"player-shots",selectionId:"player",verification:"verified",evidence:[{...ev,bookmaker:"nesine"}]};
+  const registry=new BettingMappingRegistry([row],[player]);
+  expect(registry.resolve("nesine","Oyuncu Şut Çeker (Uzt. Dahil)","Karim Adeyemi 2+")).toMatchObject({status:"matched",marketId:"player-shots",selectionId:"player",threshold:2});
+  expect(registry.resolve("nesine","Oyuncu Şut Çeker (Uzt. Dahil)","Karim Adeyemi 1.5+").status).toBe("unknown");
+  expect(registry.resolve("nesine","Oyuncu Şut Çeker (Uzt. Dahil)","Karim Adeyemi").status).toBe("unknown");
+ });
+
+ it("extracts team identity text and threshold from a live team threshold selection",()=>{
+  const team:CanonicalMarket={
+   id:"team-shots",family:"team_stats",labelTr:"Takım Şut",verification:"verified",
+   evidence:[{...ev,bookmaker:"nesine"}],selectionModel:"team_threshold",thresholdPolicy:"integer_at_least",selections:[],
+   selectionTemplates:[{id:"at-least",labelTr:"En az belirtilen eşik",verification:"verified",evidence:[{...ev,bookmaker:"nesine"}]}]
+  };
+  const row:SourceMarketLabel={bookmaker:"nesine",rawMarketName:"Takım Şut",rawSelectionName:"{{team}} {{threshold}}+",marketId:"team-shots",selectionId:"at-least",verification:"verified",evidence:[{...ev,bookmaker:"nesine"}]};
+  const registry=new BettingMappingRegistry([row],[team]);
+  expect(registry.resolve("nesine","Takım Şut","Aston Villa 14+")).toMatchObject({status:"matched",marketId:"team-shots",selectionId:"at-least",threshold:14});
+  expect(registry.resolve("nesine","Takım Şut","Aston Villa 14.5+").status).toBe("unknown");
+ });
+
  it("maps a named player as a dynamic selection without inventing a numeric threshold",()=>{
   const player:CanonicalMarket={
    id:"player-to-score",family:"player_stats",labelTr:"Oyuncu Gol Atar",verification:"verified",
