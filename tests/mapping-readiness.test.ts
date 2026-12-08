@@ -240,7 +240,11 @@ describe("market mapping readiness audit", () => {
       expect(iddaa.mappedSelectionIds).toEqual([]);
       expect(iddaa.missingSelectionIds).toHaveLength(id==="last-goal-team"?3:5);
       const nesine=report.find(row=>row.marketId===id&&row.bookmaker==="nesine")!;
-      expect(nesine).toMatchObject({status:"catalog_unverified",catalogVerified:false,requiredSelectionIds:[],mappedSelectionIds:[]});
+      if(id==="first-goal-team-and-period"){
+        expect(nesine).toMatchObject({status:"missing",catalogVerified:true,requiredSelectionIds:["away-first_half","away-second_half","home-first_half","home-second_half","no_goal"],mappedSelectionIds:[]});
+      }else{
+        expect(nesine).toMatchObject({status:"catalog_unverified",catalogVerified:false,requiredSelectionIds:[],mappedSelectionIds:[]});
+      }
     }
   });
   it("requires exact Nesine mappings for verified goal-time intervals",()=>{
@@ -268,8 +272,8 @@ describe("market mapping readiness audit", () => {
       });
       const nesine=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id===marketId),[],["nesine"]);
       expect(nesine[0]).toMatchObject({
-        bookmaker:"nesine",marketId,status:"catalog_unverified",catalogVerified:false,
-        requiredSelectionIds:[],mappedSelectionIds:[]
+        bookmaker:"nesine",marketId,status:"missing",catalogVerified:true,
+        requiredSelectionIds:["no","yes"],mappedSelectionIds:[],missingSelectionIds:["no","yes"]
       });
     }
   });
