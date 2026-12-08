@@ -321,11 +321,13 @@ it("keeps official completed-pass markets as at-least thresholds and half varian
    expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
   }
  });
- it("attaches exact Nesine dictionary outcomes to goal and knockout markets",()=>{
+ it("attaches exact Nesine dictionary outcomes to goal, knockout, and live markets",()=>{
   const cases=[
    ["which-team-scores","41",["home-only","away-only","both","none"]],
    ["extra-time-occurs","203",["yes","no"]],
    ["penalty-shootout-occurs","274",["yes","no"]],
+   ["remaining-match-result","56",["1","X","2"]],
+   ["remaining-first-half-result","413",["1","X","2"]],
   ] as const;
   for(const [id,marketType,selectionIds] of cases){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
@@ -677,7 +679,7 @@ const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
 
 
   it("attaches direct iddaa definitions to statistical markets without promoting unsupported lines",()=>{
-    const verifiedNesine=["total-card-points-over-under","first-half-card-points-over-under","team-most-card-points","team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-shots","team-shots-on-target","team-fouls","team-offsides","team-throw-ins","team-possession","team-tackles","team-interceptions","team-successful-dribbles","team-aerial-duels-won","home-team-card-points-over-under","away-team-card-points-over-under","total-throw-ins","total-goalkeeper-saves"];
+    const verifiedNesine=["total-card-points-over-under","first-half-card-points-over-under","team-most-card-points","team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-shots","team-shots-on-target","team-fouls","team-offsides","team-throw-ins","team-possession","team-tackles","team-interceptions","team-successful-dribbles","team-aerial-duels-won","home-team-card-points-over-under","away-team-card-points-over-under","total-throw-ins","remaining-match-result","remaining-first-half-result","total-goalkeeper-saves"];
     for(const id of verifiedNesine){
       const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
       expect(market.verification).toBe("verified");
