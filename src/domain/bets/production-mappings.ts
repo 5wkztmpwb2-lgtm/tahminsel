@@ -65,12 +65,6 @@ const nesineOfficialPenaltyPageEvidence = [{
   checkedAt: "2026-12-08T20:00:00Z",
   notes: "Official Nesine football program displays Penaltı Olur Mu? with Evet and Hayır outcomes (public page event code 3356813); official game plan Article 36 defines the settlement period and unused-penalty exclusion."
 }];
-const nesineOfficialTotalCardsPageEvidence = [{
-  bookmaker: "nesine" as const,
-  sourceUrl: "https://www.nesine.com/iddaa/futbol",
-  checkedAt: "2026-12-08T20:00:00Z",
-  notes: "Official Nesine football program lists Toplam Kart Sayısı Alt / Üst (public page event code 2180290). Official game plan Article 34 defines yellow=1 and red/double-yellow red=2 card counting, excluding non-playing personnel and post-match cards."
-}];
 
 function nesineMapping(
   rawMarketName: string,
@@ -233,8 +227,8 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("En Çok Gol Olacak Yarı", "2.Y", "most-goals-half", "second_half"),
 
   // First-half total goals, verified against the official first-half rule.
-  nesineMapping("1.Y 0,5 Alt / Üst", "1.Y 0,5 Alt", "first-half-goals-over-under", "under", 0.5),
-  nesineMapping("1.Y 0,5 Alt / Üst", "1.Y 0,5 Üst", "first-half-goals-over-under", "over", 0.5),
+  nesineMapping("1.Y 0,5 Alt / Üst", "Alt", "first-half-goals-over-under", "under", 0.5, nesineOfficialOutcomeGroupEvidence),
+  nesineMapping("1.Y 0,5 Alt / Üst", "Üst", "first-half-goals-over-under", "over", 0.5, nesineOfficialOutcomeGroupEvidence),
   nesineMapping("1. Yarı 1,5 Gol Alt/Üst", "1.Y 1,5 Alt", "first-half-goals-over-under", "under", 1.5),
   nesineMapping("1. Yarı 1,5 Gol Alt/Üst", "1.Y 1,5 Üst", "first-half-goals-over-under", "over", 1.5),
 
@@ -333,8 +327,6 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Kırmızı Kart", "Yok", "red-card-occurs", "no"),
   nesineMapping("Penaltı Olur Mu?", "Evet", "penalty-occurs", "yes", undefined, nesineOfficialPenaltyPageEvidence),
   nesineMapping("Penaltı Olur Mu?", "Hayır", "penalty-occurs", "no", undefined, nesineOfficialPenaltyPageEvidence),
-  nesineMapping("Toplam Kart Sayısı Alt / Üst", "Alt", "total-cards-over-under", "under", undefined, nesineOfficialTotalCardsPageEvidence),
-  nesineMapping("Toplam Kart Sayısı Alt / Üst", "Üst", "total-cards-over-under", "over", undefined, nesineOfficialTotalCardsPageEvidence),
 
   // European three-way handicap result; all observed lines are whole numbers.
   nesineMapping("Handikaplı Maç Sonucu", "HMS 1", "handicap-match-result", "1", -1),
@@ -442,10 +434,6 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Hangi Takım Kaç Farkla Kazanır", "Dep. 3+", "winning-margin", "away-3-plus"),
 
   // Team tab: exact labels present in the official live Nesine football bulletin.
-  nesineMapping("Ev Sahibi 1.Y 0,5 Gol Alt/Üst", "Alt", "home-team-first-half-goals-over-under", "under", 0.5),
-  nesineMapping("Ev Sahibi 1.Y 0,5 Gol Alt/Üst", "Üst", "home-team-first-half-goals-over-under", "over", 0.5),
-  nesineMapping("Deplasman 1.Y 0,5 Gol Alt/Üst", "Alt", "away-team-first-half-goals-over-under", "under", 0.5),
-  nesineMapping("Deplasman 1.Y 0,5 Gol Alt/Üst", "Üst", "away-team-first-half-goals-over-under", "over", 0.5),
   nesineMapping("Ev Sahibi Her İki Yarıyı da Kazanır", "Evet", "home-team-wins-both-halves", "yes"),
   nesineMapping("Ev Sahibi Her İki Yarıyı da Kazanır", "Hayır", "home-team-wins-both-halves", "no"),
   nesineMapping("Deplasman Her İki Yarıyı da Kazanır", "Evet", "away-team-wins-both-halves", "yes"),
@@ -587,10 +575,10 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Ev Sahibi {{handicap}} Korner Alt/Üst", "Üst", "home-team-corners-over-under", "over"),
   nesineMapping("Deplasman {{handicap}} Korner Alt/Üst", "Alt", "away-team-corners-over-under", "under"),
   nesineMapping("Deplasman {{handicap}} Korner Alt/Üst", "Üst", "away-team-corners-over-under", "over"),
-  nesineMapping("Ev Sahibi 1.Y {{handicap}} Gol Alt/Üst", "Alt", "home-team-first-half-goals-over-under", "under"),
-  nesineMapping("Ev Sahibi 1.Y {{handicap}} Gol Alt/Üst", "Üst", "home-team-first-half-goals-over-under", "over"),
-  nesineMapping("Deplasman 1.Y {{handicap}} Gol Alt/Üst", "Alt", "away-team-first-half-goals-over-under", "under"),
-  nesineMapping("Deplasman 1.Y {{handicap}} Gol Alt/Üst", "Üst", "away-team-first-half-goals-over-under", "over"),
+  nesineMapping("Ev Sahibi 1.Y {{handicap}} Gol Alt/Üst", "1", "home-team-first-half-goals-over-under", "under"),
+  nesineMapping("Ev Sahibi 1.Y {{handicap}} Gol Alt/Üst", "2", "home-team-first-half-goals-over-under", "over"),
+  nesineMapping("Deplasman 1.Y {{handicap}} Gol Alt/Üst", "1", "away-team-first-half-goals-over-under", "under"),
+  nesineMapping("Deplasman 1.Y {{handicap}} Gol Alt/Üst", "2", "away-team-first-half-goals-over-under", "over"),
 
   // Exact score is a dynamic scoreline, not a fixed list of players or a fallback score.
   nesineMapping("Maç Skoru", "{{score}}", "match-score", "score"),
