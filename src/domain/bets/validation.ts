@@ -67,7 +67,16 @@ function isEvidenceList(value: unknown): value is EvidenceRecord[] {
 }
 
 /** Fail closed: malformed runtime data is rejected before any nested access. */
-export function validateProductionMapping(mapping: SourceMarketLabel, catalog: readonly CanonicalMarket[]): MappingValidation {
+export interface MappingValidationOptions {
+  /** Allow a reusable source-label template during catalog readiness audits; runtime resolution still supplies and validates the actual line/threshold. */
+  allowReusableDynamicParameters?: boolean;
+}
+
+export function validateProductionMapping(
+  mapping: SourceMarketLabel,
+  catalog: readonly CanonicalMarket[],
+  options: MappingValidationOptions = {},
+): MappingValidation {
   if (typeof mapping !== "object" || mapping === null ||
       typeof mapping.rawMarketName !== "string" || typeof mapping.rawSelectionName !== "string" ||
       typeof mapping.marketId !== "string" || typeof mapping.selectionId !== "string" ||
@@ -99,7 +108,7 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
       return { ready: false, reason: "Player-name selections do not accept numeric thresholds or lines" };
     }
   } else if (market.selectionModel === "over_under_line") {
-    if (mapping.threshold !== undefined || mapping.line === undefined || market.linePolicy !== "european_half") {
+    if (mapping.threshold !== undefined || (mapping.line === undefined && !options.allowReusableDynamicParameters) || market.linePolicy !== "european_half") {
       return { ready: false, reason: "Over/under line mappings require a European half line and no separate threshold" };
     }
   } else if (market.selectionModel === "both_halves_over_under") {
@@ -121,7 +130,7 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
       (market.thresholdPolicy === "integer_at_least" && Number.isInteger(mapping.threshold) && mapping.threshold >= 0) ||
       (market.thresholdPolicy === "percentage_point" && Number.isInteger(mapping.threshold) && mapping.threshold >= 0 && mapping.threshold <= 100)
     );
-    if (mapping.line !== undefined || market.thresholdPolicy === undefined || !thresholdIsValid) {
+    if (mapping.line !== undefined || market.thresholdPolicy === undefined || (!thresholdIsValid && !(options.allowReusableDynamicParameters && mapping.threshold === undefined))) {
       return { ready: false, reason: "Dynamic mapping requires an explicit threshold matching the market policy" };
     }
   } else if (mapping.threshold !== undefined) {
