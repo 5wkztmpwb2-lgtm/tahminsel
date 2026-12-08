@@ -453,7 +453,7 @@ it("keeps official completed-pass markets as at-least thresholds and half varian
   expect(market.selections.map(x=>x.id)).toEqual(["1-10","11-20","21-30","31-40","41-50","51-60","61-70","71-80","81-90","none"]);
   expect(market.selections.map(x=>x.labelTr)).toEqual(["1–10","11–20","21–30","31–40","41–50","51–60","61–70","71–80","81–90","Olmaz"]);
   expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
-  expect(market.selections.every(selection=>selection.verification==="verified" && selection.evidence.some(e=>e.bookmaker==="nesine" && e.notes.includes("Gol Hangi Aralıkta Olur?")))).toBe(true);
+  expect(market.selections.every(selection=>selection.verification==="verified" && selection.evidence.some(e=>e.bookmaker==="nesine" && e.notes?.includes("Gol Hangi Aralıkta Olur?") === true))).toBe(true);
  });
  it("uses the six defined first-half result + BTTS outcomes without an unresolved duplicate",()=>{
   expect(FIRST_HALF_RESULT_AND_BTTS.selections.map(x=>x.id)).toEqual(["1-yes","1-no","X-yes","X-no","2-yes","2-no"]);
