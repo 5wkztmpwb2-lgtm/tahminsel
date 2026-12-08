@@ -429,8 +429,9 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
         reason: "official_goal_kick_count_reconciliation_missing" };
     }
     if (request.threshold === undefined ||
-      (request.marketId.includes("team-goal-kicks") && request.team === undefined) ||
-      (request.marketId.includes("total-goal-kicks") && request.team !== undefined)) {
+      (request.goalKicks.status === "accepted" &&
+        ((request.marketId.includes("team-goal-kicks") && request.team === undefined) ||
+         (request.marketId.includes("total-goal-kicks") && request.team !== undefined)))) {
       return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
         reason: "goal_kick_market_threshold_or_scope_mismatch" };
     }
