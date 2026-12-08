@@ -19,17 +19,16 @@ describe("production mapping gate", () => {
   it("blocks unverified mappings", () => {
     expect(validateProductionMapping({ ...mapping, verification: "unverified" }, catalog).ready).toBe(false);
   });
-  it("quarantines Nesine both-halves outcomes while raw source IDs remain unresolved", () => {
+  it("accepts Nesine both-halves outcomes with the official shared 1.5 line", () => {
     const market = INITIAL_MARKET_CATALOG.find(item => item.id === "both-halves-over")!;
     const candidate: SourceMarketLabel = {
       bookmaker: "nesine", rawMarketName: "İki Yarı da 1,5 Üst", rawSelectionName: "Evet",
       marketId: "both-halves-over", selectionId: "yes", firstHalfLine: 1.5, secondHalfLine: 1.5, verification: "verified",
-      evidence: [{ bookmaker: "nesine", sourceUrl: "https://www.nesine.com/iddaa/futbol", checkedAt: "2026-12-07T00:00:00Z" }],
+      evidence: [{ bookmaker: "nesine", sourceUrl: "https://www.nesine.com/iddaa/futbol", checkedAt: "2026-12-08T01:29:57Z" }],
     };
-    expect(validateProductionMapping(candidate, [market])).toMatchObject({
-      ready: false,
-      reason: expect.stringContaining("outcomes remain quarantined"),
-    });
+    expect(validateProductionMapping(candidate, [market])).toEqual({ ready: true });
+    expect(validateProductionMapping({ ...candidate, firstHalfLine: 1.75 }, [market]).ready).toBe(false);
+    expect(validateProductionMapping({ ...candidate, secondHalfLine: 4.5 }, [market]).ready).toBe(false);
   });
   it("requires two independent supported European goal lines for both-halves markets", () => {
     const iddaa = { bookmaker: "iddaa" as const, sourceUrl: "https://www.iddaa.com/yardim/futbol", checkedAt: "2026-12-08T00:00:00Z" };
