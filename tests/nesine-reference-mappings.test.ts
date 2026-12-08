@@ -69,17 +69,16 @@ describe("Nesine official UI reference mappings",()=>{
  it("keeps reference mappings outside the production registry",()=>{
   expect(registry.resolve("iddaa","Maç Sonucu","1").status).toBe("unknown");
  });
- it("keeps both-halves goal outcomes quarantined while live provider IDs 1/2 are unresolved",()=>{
+ it("maps both-halves Alt/Üst using Nesine's official provider outcome IDs",()=>{
   const production=createProductionBettingMappingRegistry();
+  expect(production.resolve("nesine","İki Yarı da 1,5 Alt","Evet")).toMatchObject({status:"matched",marketId:"both-halves-under",selectionId:"yes"});
+  expect(production.resolve("nesine","İki Yarı da 1,5 Alt","Hayır")).toMatchObject({status:"matched",marketId:"both-halves-under",selectionId:"no"});
+  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet")).toMatchObject({status:"matched",marketId:"both-halves-over",selectionId:"yes"});
+  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Hayır")).toMatchObject({status:"matched",marketId:"both-halves-over",selectionId:"no"});
   for(const market of ["İki Yarı da 1,5 Alt","İki Yarı da 1,5 Üst"]){
-   for(const selection of ["Evet","Hayır","1","2","0/2"]){
-    expect(production.resolve("nesine",market,selection,1.5).status).toBe("unknown");
-   }
+   for(const rawCode of ["1","2","0/2"]) expect(production.resolve("nesine",market,rawCode).status).toBe("unknown");
   }
-  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet").status).toBe("unknown");
   expect(production.resolve("nesine","İki Yarı da 1,5 Üst","Evet",1.75).status).toBe("unknown");
-  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","1",undefined,undefined,{firstHalf:0.5,secondHalf:1.5}).status).toBe("unknown");
-  expect(production.resolve("nesine","İki Yarı da 1,5 Üst","2",undefined,undefined,{firstHalf:0.5,secondHalf:1.5}).status).toBe("unknown");
  });
 
 
