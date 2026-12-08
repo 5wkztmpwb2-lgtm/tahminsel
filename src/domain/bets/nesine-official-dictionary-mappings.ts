@@ -1,0 +1,54 @@
+import type { SourceMarketLabel } from "./types.js";
+
+const checkedAt = "2026-12-08T20:12:15.349Z";
+const nesineMarketDictionaryUrl = "https://www.nesine.com/iddaa/futbol";
+
+const goalTimeEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: nesineMarketDictionaryUrl,
+  checkedAt,
+  sourceVersion: "Official CCAll.min.js OutcomeGroups[1][567]",
+  notes: "Official Nesine market title Gol Hangi Aralıkta Olur? and all ten BultenValue outcomes (1-10 through 81-90, plus Olmaz) are captured exactly.",
+}];
+
+const goalkeeperTotalEvidence = [{
+  bookmaker: "nesine" as const,
+  sourceUrl: nesineMarketDictionaryUrl,
+  checkedAt,
+  sourceVersion: "Official CCAll.min.js OutcomeGroups[1][803] and same-run Nesine bulletin snapshot",
+  notes: "The official Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil) market contains player-specific thresholds and separate Toplam 6+, Toplam 7+ match-total selections. Only the Toplam subset maps to the match-total goalkeeper-saves market; player selections remain separate and are not redirected.",
+}];
+
+const goalTimeSelections = [
+  ["1-10", "1-10"],
+  ["11-20", "11-20"],
+  ["21-30", "21-30"],
+  ["31-40", "31-40"],
+  ["41-50", "41-50"],
+  ["51-60", "51-60"],
+  ["61-70", "61-70"],
+  ["71-80", "71-80"],
+  ["81-90", "81-90"],
+  ["none", "Olmaz"],
+] as const;
+
+export const NESINE_OFFICIAL_DICTIONARY_MAPPING_EXTENSIONS: readonly SourceMarketLabel[] = [
+  ...goalTimeSelections.map(([selectionId, rawSelectionName]) => ({
+    bookmaker: "nesine" as const,
+    rawMarketName: "Gol Hangi Aralıkta Olur?",
+    rawSelectionName,
+    marketId: "goal-time",
+    selectionId,
+    verification: "verified" as const,
+    evidence: goalTimeEvidence,
+  })),
+  {
+    bookmaker: "nesine",
+    rawMarketName: "Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)",
+    rawSelectionName: "Toplam {{threshold}}+",
+    marketId: "total-goalkeeper-saves",
+    selectionId: "at-least",
+    verification: "verified",
+    evidence: goalkeeperTotalEvidence,
+  },
+];
