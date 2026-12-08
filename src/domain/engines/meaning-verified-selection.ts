@@ -20,6 +20,8 @@ export function mapTimeScopeToObservationPeriod(scope: string | undefined): Obse
       return "second_half";
     case "regulation_90_plus_stoppage":
       return "full_time";
+    case "regulation_plus_extra_time":
+      return "match";
     default:
       return "unknown";
   }
