@@ -250,7 +250,7 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
 
   // Card-points market intentionally has no production mapping: the available rulebook evidence defines card COUNT (yellow=1, red=2), not a separate points formula or settlement contract. Keep this market blocked until its own Nesine scoring rule and exact bulletin outcomes are verified.
 
-  // Both-halves Alt/Üst: provider codes 1/2 lack authoritative outcome semantics; no production mapping until verified. The line is bulletin-driven, never hard-coded.
+  // Both-halves Alt/Üst is mapped above from official OutcomeGroups IDs 528/529; only the line remains bulletin-driven, never hard-coded.
 
   // Home and away team total goals: the rulebook explicitly covers both sides.
   nesineMapping("Ev Sahibi 0,5 Gol Alt/Üst", "Alt", "home-team-total-goals-over-under", "under", 0.5),
