@@ -148,6 +148,8 @@ const snapshot = {
   bulletinFetchedAt: bulletin.fetchedAt,
   filtersFetchedAt: filters.fetchedAt,
   bulletinPayloadSha256: createHash("sha256").update(JSON.stringify(feed)).digest("hex"),
+  filtersPayloadSha256: createHash("sha256").update(JSON.stringify(filters.data)).digest("hex"),
+  outcomeGroupFilters: filters.data,
   fixtureCount: fixtures.length,
   marketCount,
   selectionCount,
