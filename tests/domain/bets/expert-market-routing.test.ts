@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { classifyMeaningVerifiedMarkets } from "../../../src/domain/bets/expert-market-routing.js";
+import { INITIAL_MARKET_CATALOG } from "../../../src/domain/bets/catalog.js";
 import { issueMeaningSelectionForTests, issueMeaningSelectionFromBsdOddsKey } from "../../../src/domain/engines/meaning-verified-selection.js";
 
 describe("pre-bot market classification", () => {
@@ -38,6 +39,37 @@ describe("pre-bot market classification", () => {
       "three-substitutions-same-time", "goalkeepers-face-penalty",
     ]);
     expect(result.accepted.player_performance.map(item => item.marketId)).toEqual(["player-to-score"]);
+    expect(result.rejected).toHaveLength(0);
+  });
+
+  it("routes every catalogued player-selection and match-event market by its selection model", () => {
+    const dynamicPlayerMarkets = INITIAL_MARKET_CATALOG.filter(market =>
+      market.family === "player_stats" &&
+      (market.selectionModel === "player_selection" || market.selectionModel === "player_threshold") &&
+      market.selectionTemplates?.length,
+    );
+    const fixtureEventMarkets = INITIAL_MARKET_CATALOG.filter(market =>
+      market.family === "player_stats" &&
+      market.selectionModel === "match_yes_no" &&
+      market.selectionTemplates?.length,
+    );
+    const selections = [...dynamicPlayerMarkets, ...fixtureEventMarkets].map(market => {
+      const outcome = market.selectionTemplates![0]!;
+      return issueMeaningSelectionForTests({
+        marketId: market.id,
+        selectionId: outcome.id,
+        marketLabelTr: market.labelTr,
+        selectionLabelTr: outcome.labelTr,
+        semanticVersion: "test",
+        period: "match",
+      });
+    });
+    const result = classifyMeaningVerifiedMarkets(selections);
+
+    expect(result.accepted.player_performance.map(item => item.marketId).sort())
+      .toEqual(dynamicPlayerMarkets.map(item => item.id).sort());
+    expect(result.accepted.match_statistics.map(item => item.marketId).sort())
+      .toEqual(fixtureEventMarkets.map(item => item.id).sort());
     expect(result.rejected).toHaveLength(0);
   });
 
