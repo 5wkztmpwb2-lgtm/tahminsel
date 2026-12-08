@@ -22,7 +22,7 @@ describe("canonical betting vocabulary",()=>{
     expect(hasVerifiedCatalogEvidence(fullTime,"nesine")).toBe(true);
   });
 it("limits event-time markets to regulation and stoppage while keeping intervals bulletin-driven",()=>{
-  for(const id of ["goal-time","corner-time","card-time"]){
+  for(const id of ["corner-time","card-time"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.timeScope).toBe("regulation_90_plus_stoppage");
@@ -585,9 +585,9 @@ it("keeps official completed-pass markets as at-least thresholds and half varian
     }
 
 const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
-  expect(goalTime.verification).toBe("unverified");
-  expect(goalTime.selections).toEqual([]);
-  expect(hasVerifiedCatalogEvidence(goalTime,"nesine")).toBe(false);
+  expect(goalTime.verification).toBe("verified");
+  expect(goalTime.selections).toHaveLength(10);
+  expect(hasVerifiedCatalogEvidence(goalTime,"nesine")).toBe(true);
   expect(INITIAL_MARKET_CATALOG.find(x=>x.id==="next-goal-team")?.evidence?.some(e=>e.sourceUrl.endsWith("siradaki-golu-kim-atar-278"))).toBe(true);
   expect(hasVerifiedCatalogEvidence(INITIAL_MARKET_CATALOG.find(x=>x.id==="next-goal-team")!,"nesine")).toBe(true);
   const remaining=INITIAL_MARKET_CATALOG.find(x=>x.id==="remaining-match-result")!;
