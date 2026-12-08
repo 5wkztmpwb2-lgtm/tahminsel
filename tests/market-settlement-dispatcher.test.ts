@@ -481,6 +481,27 @@ describe("canonical market settlement dispatcher", () => {
     })).toMatchObject({ status: "pending", reason: "No complete official corner feed" });
   });
 
+  it("settles total woodwork thresholds from official counts and blocks unsupported team scope", () => {
+    const statistics = {
+      status: "accepted" as const,
+      metric: "woodwork" as const,
+      definitionId: "official-woodwork-count-v1",
+      firstHalf: 1,
+      fullTime: 3,
+      sourceIds: ["official-match-stats"],
+      confidence: "single_official_source" as const,
+    };
+    expect(settleCanonicalMarketSelection({
+      marketId: "woodwork-count-threshold", selectionId: "at-least", threshold: 2, statistics,
+    })).toMatchObject({ status: "won", observedValue: 3 });
+    expect(settleCanonicalMarketSelection({
+      marketId: "woodwork-count-threshold", selectionId: "at-least", threshold: 4, statistics,
+    })).toMatchObject({ status: "lost", observedValue: 3 });
+    expect(settleCanonicalMarketSelection({
+      marketId: "team-woodwork-count-threshold", selectionId: "at-least", threshold: 1, team: "home",
+    })).toMatchObject({ status: "pending", reason: "team_scoped_official_woodwork_count_reconciliation_missing" });
+  });
+
   it("settles bench red and yellow cards only from accepted official card events", () => {
     const cards = {
       status: "accepted" as const,
