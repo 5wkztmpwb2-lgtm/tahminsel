@@ -111,7 +111,7 @@ it("keeps official completed-pass markets as at-least thresholds and half varian
    "first-half-team-possession","second-half-team-possession","first-half-penalties-over-under","second-half-penalties-over-under","total-penalties-over-under","second-half-corners-over-under","extra-time-corners-over-under","extra-time-goals-over-under"
   ];
   const possession=INITIAL_MARKET_CATALOG.find(x=>x.id==="team-possession")!;
-  expect(possession).toMatchObject({selectionModel:"team_or_total_threshold",thresholdPolicy:"percentage_point",selections:[]});
+  expect(possession).toMatchObject({selectionModel:"team_threshold",thresholdPolicy:"percentage_point",selections:[]});
   expect(possession.selectionTemplates?.map(x=>x.id)).toEqual(["at-least"]);
   for(const id of ids){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
