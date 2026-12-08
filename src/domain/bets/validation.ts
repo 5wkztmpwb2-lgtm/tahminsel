@@ -117,7 +117,7 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
     if (mapping.line !== undefined || mapping.threshold !== undefined || first === undefined || second === undefined ||
         !isEuropeanHalfLine(first) || !isEuropeanHalfLine(second) ||
         !allowedGoalLines.includes(first) || !allowedGoalLines.includes(second)) {
-      return { ready: false, reason: "Both-halves goal markets require two independent supported European lines from the bulletin" };
+      return { ready: false, reason: "Both-halves goal markets require supported European lines for both halves; a shared line is accepted when the bulletin supplies one" };
     }
   } else if (market.selectionModel === "handicap_result") {
     if (mapping.threshold !== undefined || mapping.line === undefined || market.linePolicy !== "european_handicap" ||
