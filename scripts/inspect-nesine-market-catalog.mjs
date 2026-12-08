@@ -68,7 +68,7 @@ try {
       if (found.length) hits[token] = found;
     }
     const dictionaries = {};
-    for (const marker of ["MobileBulten:", "MobileOtherOutcomeMasks:", "MarketMappinigTable:", "LiveDisplayGroupMap:", "CouponConstants:", "BetListConstants=", "BetListConstants:", "MarketTypeInfo:function", "GetCouponMarketName:function", "OutcomeGroups:"]) {
+    for (const marker of ["MobileBulten:", "MobileOtherOutcomeMasks:", "MarketMappinigTable:", "LiveDisplayGroupMap:", "MoreOddsTabs:", "CouponConstants:", "BetListConstants=", "BetListConstants:", "MarketTypeInfo:function", "GetCouponMarketName:function", "OutcomeGroups:"]) {
       const object = extractObject(source, marker);
       if (object) dictionaries[marker] = object;
     }
@@ -90,7 +90,7 @@ try {
           if (found.length) targetHits[id] = found;
         }
         const dictionaries = {};
-        for (const marker of ["MobileBulten:", "MobileOtherOutcomeMasks:", "MarketMappinigTable:", "LiveDisplayGroupMap:", "CouponConstants:", "BetListConstants=", "BetListConstants:", "MarketTypeInfo:function", "GetCouponMarketName:function", "GetMobileMaskByMarketTypeId:function", "OutcomeGroups:", "CouponConstants=", "CouponConstants:"]) {
+        for (const marker of ["MobileBulten:", "MobileOtherOutcomeMasks:", "MarketMappinigTable:", "LiveDisplayGroupMap:", "MoreOddsTabs:", "CouponConstants:", "BetListConstants=", "BetListConstants:", "MarketTypeInfo:function", "GetCouponMarketName:function", "GetMobileMaskByMarketTypeId:function", "OutcomeGroups:", "CouponConstants=", "CouponConstants:"]) {
           const object = extractObject(source, marker);
           if (object) dictionaries[marker] = object;
         }
