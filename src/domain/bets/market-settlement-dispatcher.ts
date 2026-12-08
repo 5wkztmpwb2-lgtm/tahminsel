@@ -40,6 +40,7 @@ export interface MarketSettlementRequest {
   line?: number;
   handicap?: number;
   threshold?: number;
+  timeWindow?: { startMinute: number; endMinute: number };
   team?: "home" | "away";
   score?: FootballScoreSnapshot;
   statistics?: StatCountReconciliation;
@@ -154,6 +155,44 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
     }
   }
   let value: CanonicalResult | undefined;
+
+  if (request.marketId === "goal-in-time-window" || request.marketId === "corner-in-time-window") {
+    const window = request.timeWindow;
+    if (!window || !Number.isSafeInteger(window.startMinute) || !Number.isSafeInteger(window.endMinute) ||
+        window.startMinute < 0 || window.endMinute <= window.startMinute || window.endMinute > 90) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: "published_time_window_missing_or_invalid" };
+    }
+    const threshold = request.threshold ?? 1;
+    if (!Number.isSafeInteger(threshold) || threshold < 1) {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: "published_event_threshold_missing_or_invalid" };
+    }
+    if (request.marketId === "goal-in-time-window") {
+      if (request.goals?.status !== "accepted") {
+        return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+          reason: request.goals?.status === "accepted" ? "official_goal_events_missing"
+            : request.goals?.reason ?? "official_goal_event_reconciliation_missing",
+          ...(request.goals?.status === "conflicted" ? { sourceIds: request.goals.sourceIds } : {}) };
+      }
+      const observedValue = request.goals.events.filter(event =>
+        event.matchMinute > window.startMinute && event.matchMinute <= window.endMinute).length;
+      return { status: observedValue >= threshold ? "won" : "lost", marketId: request.marketId,
+        selectionId: request.selectionId, reason: "official_goal_time_window_evaluated",
+        sourceIds: request.goals.sourceIds, observedValue };
+    }
+    if (request.cornerEvents?.status !== "accepted") {
+      return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+        reason: request.cornerEvents?.reason ?? "official_corner_event_reconciliation_missing",
+        ...(request.cornerEvents?.status === "conflicted" ? { sourceIds: request.cornerEvents.sourceIds } : {}) };
+    }
+    const observedValue = request.cornerEvents.events.filter(event =>
+      event.occurredDuringMarketPeriod && !event.afterFinalWhistle &&
+      event.matchMinute > window.startMinute && event.matchMinute <= window.endMinute).length;
+    return { status: observedValue >= threshold ? "won" : "lost", marketId: request.marketId,
+      selectionId: request.selectionId, reason: "official_corner_time_window_evaluated",
+      sourceIds: request.cornerEvents.sourceIds, observedValue };
+  }
 
   if (request.marketId === "match-combo") {
     if (!request.matchId?.trim() || !request.homeTeamName?.trim() || !request.awayTeamName?.trim() ||
