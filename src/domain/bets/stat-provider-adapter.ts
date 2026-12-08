@@ -88,7 +88,7 @@ export function normalizeStatProviderSnapshot(
     return { status: "blocked", cause: "invalid_mapping", reason: "Invalid provider snapshot context" };
 
   if (!["sofascore", "livesport", "mackolik", "sports_bzzoiro", "official_match_report", "custom"].includes(mapping.providerId) ||
-      !["corners", "shots", "shots_on_target", "fouls", "yellow_cards", "red_cards", "offsides"].includes(mapping.metric) ||
+      !["corners", "shots", "shots_on_target", "fouls", "yellow_cards", "red_cards", "offsides", "goal_kicks"].includes(mapping.metric) ||
       typeof mapping.definitionId !== "string" || !mapping.definitionId.trim() ||
       (mapping.authority !== "official" && mapping.authority !== "secondary") ||
       !mapping.fields ||
