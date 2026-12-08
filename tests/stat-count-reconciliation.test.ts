@@ -78,8 +78,8 @@ describe("metric-scoped statistic reconciliation", () => {
   });
 
   it("reconciles and settles each newly supported BSD count metric independently",()=>{
-    for(const metric of ["fouls","yellow_cards","red_cards","offsides","goal_kicks"] as const){
-      const definitionId=metric === "goal_kicks" ? "bsd-goal-kicks-count-v2" : `bsd-${metric}-count-v2`;
+    for(const metric of ["fouls","yellow_cards","red_cards","offsides","goal_kicks","woodwork"] as const){
+      const definitionId=metric === "goal_kicks" ? "bsd-goal-kicks-count-v2" : metric === "woodwork" ? "bsd-hit-woodwork-count-v2" : `bsd-${metric}-count-v2`;
       const feed:StatCountFeed={...official,metric,definitionId,firstHalf:2,fullTime:5};
       const result=reconcileStatCountFeeds("match-42",metric,definitionId,[feed]);
       expect(result).toMatchObject({status:"accepted",metric,definitionId,firstHalf:2,fullTime:5});
