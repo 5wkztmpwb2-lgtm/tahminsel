@@ -15,6 +15,32 @@ describe("pre-bot market classification", () => {
     expect(result.rejected).toHaveLength(0);
   });
 
+  it("routes fixture-level yes/no events out of the individual-player expert", () => {
+    const result = classifyMeaningVerifiedMarkets([
+      issueMeaningSelectionForTests({
+        marketId: "three-substitutions-same-time", selectionId: "yes",
+        marketLabelTr: "Aynı anda üç oyuncu değişikliği", selectionLabelTr: "Evet",
+        semanticVersion: "test", period: "match",
+      }),
+      issueMeaningSelectionForTests({
+        marketId: "goalkeepers-face-penalty", selectionId: "yes",
+        marketLabelTr: "Penaltı atışında iki kaleci karşılaşır", selectionLabelTr: "Evet",
+        semanticVersion: "test", period: "match",
+      }),
+      issueMeaningSelectionForTests({
+        marketId: "player-to-score", selectionId: "player-17",
+        marketLabelTr: "Oyuncu gol atar", selectionLabelTr: "Oyuncu 17",
+        semanticVersion: "test", period: "full_time",
+      }),
+    ]);
+
+    expect(result.accepted.match_statistics.map(item => item.marketId)).toEqual([
+      "three-substitutions-same-time", "goalkeepers-face-penalty",
+    ]);
+    expect(result.accepted.player_performance.map(item => item.marketId)).toEqual(["player-to-score"]);
+    expect(result.rejected).toHaveLength(0);
+  });
+
   it("keeps distinct BSD European goal lines distinct when routing verified meanings", () => {
     const selections = ["over_15_goals", "over_25_goals", "over_35_goals"]
       .map(key => issueMeaningSelectionFromBsdOddsKey(key))
