@@ -743,7 +743,11 @@ it("blocks dynamic threshold markets that carry guessed static selections or omi
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.timeScope).toBe("regulation_90_plus_stoppage");
    expect(market.labelTr).toContain("Kendi Kalesine Gol Hariç");
-   expect(market.evidence?.some(e=>e.bookmaker==="nesine" && (e.notes ?? "").includes("Kendi kalesine goller") && (e.notes ?? "").includes("1.00"))).toBe(true);
+   const nesineEvidence=market.evidence?.find(e=>e.bookmaker==="nesine");
+   expect(nesineEvidence,`${id} Nesine goal-rule evidence`).toBeDefined();
+   expect(nesineEvidence?.sourceUrl,`${id} evidence source`).toContain("sc.nesine.com");
+   expect(nesineEvidence?.notes,`${id} own-goal rule`).toContain("Kendi kalesine goller");
+   expect(nesineEvidence?.notes,`${id} non-participation rule`).toContain("1.00");
   }
   const extraTimePlayerMarkets=["player-scores-both-halves","player-hat-trick","player-to-score-and-team-win","player-header-goal","player-outside-box-goal","player-free-kick-goal","player-to-be-carded","player-to-score-and-carded","player-to-assist","player-to-score-or-assist","player-shots-on-target","player-goalkeeper-saves","player-passes-completed","player-passes","player-tackles","player-shots","player-special-action","player-combo","player-fouls-committed","player-offside","player-right-foot-shot-on-target","player-left-foot-shot-on-target","player-header-shot-on-target","player-shot-on-target-both-halves","player-two-plus-goals","player-assist-to-player-goal","player-commits-and-wins-foul","player-perfect-hat-trick-shots","player-perfect-hat-trick-shots-on-target","player-score-and-correct-match-score","player-right-foot-goal","player-left-foot-goal","player-scores-after-missing-penalty","either-player-assists","player-man-of-the-match","player-wins-penalty","player-substituted-off","player-outside-box-shot-on-target","player-shots-and-goals-combo","player-shots-shots-on-target-goals-combo","player-shots-on-target-and-goals-combo","player-shots-on-target-and-team-win-combo","player-goals-and-team-win-combo","player-goals-team-win-and-match-over-combo"];
   for(const id of extraTimePlayerMarkets){
