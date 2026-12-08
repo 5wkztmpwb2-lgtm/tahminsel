@@ -27,11 +27,11 @@ function makeRecord() {
         event_id: eventId,
         stats: {
           first_half: {
-            home: { corner_kicks: 3, total_shots: 5, shots_on_target: 2, fouls: 4, offsides: 1, yellow_cards: 1, red_cards: 0, goal_kicks: 3 },
-            away: { corner_kicks: 2, total_shots: 4, shots_on_target: 1, fouls: 3, offsides: 0, yellow_cards: 2, red_cards: 0, goal_kicks: 2 }
+            home: { corner_kicks: 3, total_shots: 5, shots_on_target: 2, fouls: 4, offsides: 1, yellow_cards: 1, red_cards: 0, goal_kicks: 3, hit_woodwork: 1 },
+            away: { corner_kicks: 2, total_shots: 4, shots_on_target: 1, fouls: 3, offsides: 0, yellow_cards: 2, red_cards: 0, goal_kicks: 2, hit_woodwork: 0 }
           },
-          home: { corner_kicks: 6, total_shots: 10, shots_on_target: 4, fouls: 8, offsides: 2, yellow_cards: 2, red_cards: 0, goal_kicks: 6 },
-          away: { corner_kicks: 4, total_shots: 8, shots_on_target: 3, fouls: 7, offsides: 1, yellow_cards: 3, red_cards: 1, goal_kicks: 4 }
+          home: { corner_kicks: 6, total_shots: 10, shots_on_target: 4, fouls: 8, offsides: 2, yellow_cards: 2, red_cards: 0, goal_kicks: 6, hit_woodwork: 3 },
+          away: { corner_kicks: 4, total_shots: 8, shots_on_target: 3, fouls: 7, offsides: 1, yellow_cards: 3, red_cards: 1, goal_kicks: 4, hit_woodwork: 2 }
         }
       }
     },
@@ -42,7 +42,7 @@ function makeRecord() {
 describe("BSD archive observation adapter", () => {
   it("converts archived per-side counters into secondary, paired historical observations", () => {
     const observations = mapBsdArchiveRecordToObservations(makeRecord());
-    expect(observations).toHaveLength(44);
+    expect(observations).toHaveLength(48);
     expect(observations.every(item => item.authority === "secondary")).toBe(true);
     expect(observations.every(item => item.completeness === "complete")).toBe(true);
     expect(observations.filter(item => item.metric === "corners" && item.period === "full_time")
@@ -52,6 +52,10 @@ describe("BSD archive observation adapter", () => {
       .toEqual([["home", 3], ["away", 2]]);
     expect(observations.filter(item => item.metric === "goal_kicks" && item.period === "full_time").map(item => [item.teamSide, item.value]))
       .toEqual([["home", 6], ["away", 4]]);
+    expect(observations.filter(item => item.metric === "woodwork" && item.period === "first_half").map(item => [item.teamSide, item.value]))
+      .toEqual([["home", 1], ["away", 0]]);
+    expect(observations.filter(item => item.metric === "woodwork" && item.period === "full_time").map(item => [item.teamSide, item.value]))
+      .toEqual([["home", 3], ["away", 2]]);
     expect(observations.every(item => item.matchId === "bsd:event:9081")).toBe(true);
     expect(observations.filter(item => item.metric === "team_goals_scored" && item.period === "second_half").map(item => item.value)).toEqual([1, 0]);
     expect(observations.filter(item => item.metric === "team_goals_conceded" && item.period === "first_half").map(item => item.value)).toEqual([1, 1]);
