@@ -76,6 +76,19 @@ describe("Nesine combo condition settlement", () => {
     ])).toMatchObject({ status: "blocked", cause: "invalid" });
   });
 
+  it("prioritizes a later metric conflict over an earlier missing condition", () => {
+    const parsed = parseNesineComboSelection("4+Gol, 7+Korner");
+    expect(parsed.status).toBe("parsed");
+    if (parsed.status !== "parsed") return;
+    const result = settleNesineComboConditions("match-combo-1", "AEK Athens", "Panathinaikos", parsed.conditions, [
+      feed({ authority: "secondary" }),
+      feed({ sourceId: "official-corners-a", metric: "corners", definitionId: "regulation-corners-count-v1", value: 8 }),
+      feed({ sourceId: "official-corners-b", metric: "corners", definitionId: "regulation-corners-count-v1", value: 9 }),
+    ]);
+    expect(result).toMatchObject({ status: "blocked", cause: "conflicted",
+      sourceIds: ["official-corners-a", "official-corners-b"] });
+  });
+
   it("blocks unknown teams, wrong matches, duplicate metric feeds, and malformed evidence", () => {
     const parsed = parseNesineComboSelection("Unknown FC 1+Gol, 5+Korner");
     expect(parsed.status).toBe("parsed");
