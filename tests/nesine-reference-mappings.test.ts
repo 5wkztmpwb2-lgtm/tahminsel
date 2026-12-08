@@ -63,8 +63,7 @@ describe("Nesine official UI reference mappings",()=>{
    ["İlk Yarı/Maç Sonucu","0/0","half-time-full-time","X-X"],
    ["İlk Yarı/Maç Sonucu","0/2","half-time-full-time","X-2"],
    ["İlk Yarı/Maç Sonucu","2/0","half-time-full-time","2-X"],
-   ["1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol","1.Y 0 & Var","first-half-result-and-btts","X-yes"],
-   ["1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol","1.Y 0 & Yok","first-half-result-and-btts","X-no"]
+   ["İlk Yarı Sonucu","1.Y 0","first-half-result","X"]
   ];
   for(const [market,selection,marketId,selectionId] of cases) {
    expect(registry.resolve("nesine",market,selection)).toMatchObject({status:"matched",marketId,selectionId});
@@ -83,17 +82,11 @@ describe("Nesine official UI reference mappings",()=>{
   expect(production.resolve("nesine","İlk Yarı/Maç Sonucu","0/0")).toMatchObject({status:"matched",marketId:"half-time-full-time",selectionId:"X-X"});
   expect(production.resolve("nesine","1. Yarı Sonucu","1.Y 0")).toMatchObject({status:"matched",marketId:"first-half-result",selectionId:"X"});
   expect(production.resolve("nesine","Maç Sonucu","3").status).toBe("unknown");
-  const firstHalfBtts:readonly [string,string][]=[
-   ["1.Y 1 & Var","1-yes"],["1.Y 1 & Yok","1-no"],
-   ["1.Y X & Var","X-yes"],["1.Y 0 & Var","X-yes"],
-   ["1.Y X & Yok","X-no"],["1.Y 0 & Yok","X-no"],
-   ["1.Y 2 & Var","2-yes"]
-  ];
-  for(const [raw,selectionId] of firstHalfBtts) {
-   expect(production.resolve("nesine","1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol",raw)).toMatchObject({status:"matched",marketId:"first-half-result-and-btts",selectionId});
-  }
-  expect(production.resolve("nesine","1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol","1.Y 2 & Yok")).toMatchObject({status:"unknown"});
-  expect(production.resolve("nesine","Karşılıklı Gol","Var")).toMatchObject({status:"matched",marketId:"both-teams-to-score",selectionId:"yes"});
+  const firstHalfBtts=["1.Y 1 & Var","1.Y 1 & Yok","1.Y X & Var","1.Y 0 & Var","1.Y X & Yok","1.Y 0 & Yok","1.Y 2 & Var","1.Y 2 & Yok"];
+   for(const raw of firstHalfBtts) {
+    expect(production.resolve("nesine","1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol",raw)).toMatchObject({status:"unknown",marketId:"first-half-result-and-btts"});
+   }
+   expect(production.resolve("nesine","Karşılıklı Gol","Var")).toMatchObject({status:"matched",marketId:"both-teams-to-score",selectionId:"yes"});
   expect(production.resolve("nesine","Karşılıklı Gol","Yok")).toMatchObject({status:"matched",marketId:"both-teams-to-score",selectionId:"no"});
   expect(production.resolve("nesine","İlk Yarı Karşılıklı Gol","Var")).toMatchObject({status:"matched",marketId:"first-half-btts",selectionId:"yes"});
   expect(production.resolve("nesine","İkinci Yarı Karşılıklı Gol","Yok")).toMatchObject({status:"matched",marketId:"second-half-btts",selectionId:"no"});
