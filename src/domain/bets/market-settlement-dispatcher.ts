@@ -233,7 +233,7 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
   }
 
   if (request.marketId === "comeback-win" || request.marketId === "any-half-draw" ||
-      request.marketId === "both-teams-goals-threshold") {
+      request.marketId === "both-teams-goals-threshold" || request.marketId === "any-team-goals-threshold") {
     if (!score) {
       return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
         reason: "official_match_score_evidence_missing" };
@@ -251,6 +251,17 @@ export function settleCanonicalMarketSelection(request: MarketSettlementRequest)
       const outcome = firstHalfDraw || secondHalfDraw;
       return { status: outcome ? "won" : "lost", marketId: request.marketId, selectionId: request.selectionId,
         reason: "official_score_any_half_draw_evaluated", sourceIds: [request.scoreEvidence!.sourceId] };
+    }
+    if (request.marketId === "any-team-goals-threshold") {
+      const threshold = request.threshold;
+      if (!Number.isSafeInteger(threshold) || threshold! < 1) {
+        return { status: "pending", marketId: request.marketId, selectionId: request.selectionId,
+          reason: "published_goal_threshold_missing_or_invalid" };
+      }
+      const observedValue = Math.max(score.fullTimeHome, score.fullTimeAway);
+      return { status: observedValue >= threshold! ? "won" : "lost", marketId: request.marketId,
+        selectionId: request.selectionId, reason: "official_any_team_goal_threshold_evaluated",
+        sourceIds: [request.scoreEvidence!.sourceId], observedValue };
     }
     const threshold = request.threshold;
     if (!Number.isSafeInteger(threshold) || threshold! < 1) {
