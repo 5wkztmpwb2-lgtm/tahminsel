@@ -278,7 +278,7 @@ describe("canonical betting vocabulary",()=>{
    });
    expect(hasVerifiedCatalogEvidence(INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goals-over-under-and-btts")!,"nesine")).toBe(true);
  });
- it("verifies both-halves 1.5 meanings but keeps raw provider codes 1/2 blocked",()=>{
+ it("verifies both-halves 1.5 meanings from Nesine's official outcome dictionary",()=>{
   for(const id of ["both-halves-over","both-halves-under"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("verified");
@@ -286,7 +286,7 @@ describe("canonical betting vocabulary",()=>{
     expect(market.linePolicy).toBeUndefined();
     expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["yes","no"]);
    expect(market.selectionTemplates?.map(x=>x.labelTr)).toEqual(["Evet","Hayır"]);
-   expect(market.evidence?.some(e=>e.bookmaker==="nesine" && e.notes?.includes("provider seçim kodları 1/2")===true)).toBe(true);
+   expect(market.evidence?.some(e=>e.bookmaker==="nesine" && e.notes?.includes("OutcomeGroups[1]")===true)).toBe(true);
    expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
   }
  });
