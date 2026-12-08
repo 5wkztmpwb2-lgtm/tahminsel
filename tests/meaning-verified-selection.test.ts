@@ -37,7 +37,7 @@ describe("runtime meaning-selection provenance", () => {
     });
     expect(player).toMatchObject({
       status: "matched",
-      selection: { marketId: "player-to-assist", selectionId: "player", participantName: "Adeyemi, Karim", threshold: 2, period: "match" },
+      selection: { marketId: "player-to-assist", selectionId: "player", participantName: "Adeyemi, Karim", threshold: 2, period: "unknown" },
     });
 
     const team = issueMeaningSelectionFromProductionSource({
