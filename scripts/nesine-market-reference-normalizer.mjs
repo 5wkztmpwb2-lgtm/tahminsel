@@ -9,10 +9,14 @@ function textValue(value) {
  */
 export function extractNesineMarketPeriodLine(market) {
   const sov3 = textValue(market?.SOV3);
+  const sov = textValue(market?.SOV);
   const sov3Number = sov3 === null ? NaN : Number(sov3);
+  const sovNumber = sov === null ? NaN : Number(sov);
+  const rawLabel = textValue(market?.MN);
+  const labelLine = rawLabel?.match(/(?:^|\\s)(\\d+[,.]\\d+)(?=\\s|$)/)?.[1]?.replace(",", ".") ?? null;
   const line = Number.isFinite(sov3Number) && sov3Number > 0
     ? sov3
-    : textValue(market?.SOV);
+    : Number.isFinite(sovNumber) && sovNumber > 0 ? sov : labelLine;
 
   const period = textValue(
     market?.PERIOD ??
