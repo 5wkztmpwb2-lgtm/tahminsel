@@ -93,6 +93,10 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine", "Takım Topa Sahip Olma Yüzdesi", "Arsenal 55%+"))
       .toMatchObject({status:"matched",marketId:"team-possession",selectionId:"at-least",threshold:55,teamName:"Arsenal"});
     expect(registry.resolve("nesine", "Takım Topa Sahip Olma Yüzdesi", "Toplam 55%+").status).toBe("unknown");
+    expect(registry.resolve("nesine", "Kalan Süreyi Kim Kazanır?", "X"))
+      .toMatchObject({status:"matched",marketId:"remaining-match-result",selectionId:"X"});
+    expect(registry.resolve("nesine", "1.Y Kalan Süreyi Kim Kazanır?", "1.Y 1"))
+      .toMatchObject({status:"matched",marketId:"remaining-first-half-result",selectionId:"1"});
     expect(registry.resolve("nesine", "Hangi Takım Daha Çok Kart Görür?", "Eşit"))
       .toMatchObject({status:"matched",marketId:"team-most-card-points",selectionId:"X"});
     expect(registry.resolve("nesine", "Ev Sahibi 1,5 Kart Puanı Alt/Üst", "Alt", 1.5))
