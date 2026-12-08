@@ -9,15 +9,8 @@ function key(bookmaker:string,market:string,selection:string):string {
 }
 
 function escapeRegExp(value:string):string {
- return value.replace(/[.*+?^${}()|[\]\\]/g,"\\function key(bookmaker:string,market:string,selection:string):string {
- return [bookmaker,market,selection].map(x=>x.trim().toLocaleLowerCase("tr-TR").replace(/\s+/g," ")).join("::");
+ return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
-
-/** Exact source-label resolver. No fuzzy matching or cross-bookmaker alias leakage. */
-export class BettingMappingRegistry {
- private readonly exactIndex = new Map<string, SourceMarketLabel[]>();");
-}
-
 function matchDynamicSelectionTemplate(template:string,actual:string):{threshold?:number}|null {
  const tokenPattern=/\{\{(player|team|threshold)\}\}/g;
  const tokens=[...template.matchAll(tokenPattern)];
@@ -103,7 +96,7 @@ export class BettingMappingRegistry {
     ? {firstHalf:mapping.firstHalfLine,secondHalf:mapping.secondHalfLine}
     : undefined;
    resolvedHalfLines=halfLines??configuredHalfLines??(line!==undefined?{firstHalf:line,secondHalf:line}:undefined);
-   if(threshold!==undefined || !resolvedHalfLines ||
+   if(resolvedThreshold!==undefined || !resolvedHalfLines ||
       !isEuropeanHalfLine(resolvedHalfLines.firstHalf) || !isEuropeanHalfLine(resolvedHalfLines.secondHalf) ||
       ![0.5,1.5,2.5,3.5].includes(resolvedHalfLines.firstHalf) || ![0.5,1.5,2.5,3.5].includes(resolvedHalfLines.secondHalf) ||
       (configuredHalfLines && (resolvedHalfLines.firstHalf!==configuredHalfLines.firstHalf || resolvedHalfLines.secondHalf!==configuredHalfLines.secondHalf)) ||
