@@ -75,7 +75,89 @@ async function getJson(url: string): Promise<unknown> {
   return response.json();
 }
 
-const [feedValue, filters] = await Promise.all([getJson(BULLETIN_URL), getJson(FILTERS_URL)]);
+async function getText(url: string): Promise<string> {
+  const response = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(45_000) });
+  if (!response.ok) throw new Error("Nesine catalog HTTP " + response.status + " for " + url);
+  return response.text();
+}
+function extractBalanced(source: string, start: number, openChar = "{", closeChar = "}") {
+  let depth = 0, quote: string | null = null, escaped = false;
+  for (let i = start; i < source.length; i++) {
+    const ch = source[i];
+    if (quote) {
+      if (escaped) { escaped = false; continue; }
+      if (ch === "\\") { escaped = true; continue; }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'") { quote = ch; continue; }
+    if (ch === openChar) depth++;
+    else if (ch === closeChar && --depth === 0) return { value: source.slice(start, i + 1), end: i + 1 };
+  }
+  return null;
+}
+function readJsString(source: string, key: string): string | null {
+  const marker = key + ':"';
+  const at = source.indexOf(marker);
+  if (at < 0) return null;
+  let value = "", escaped = false;
+  for (let i = at + marker.length; i < source.length; i++) {
+    const ch = source[i];
+    if (escaped) { value += ch === "n" ? "\\n" : ch === "t" ? "\\t" : ch; escaped = false; continue; }
+    if (ch === "\\") { escaped = true; continue; }
+    if (ch === '"') return value;
+    value += ch;
+  }
+  return null;
+}
+function parseOfficialOutcomeOptions(entry: string, key: string) {
+  const at = entry.indexOf(key + ":[");
+  if (at < 0) return [] as Array<{ id: string; title: string | null }>;
+  const start = entry.indexOf("[", at);
+  const array = extractBalanced(entry, start, "[", "]");
+  if (!array) return [] as Array<{ id: string; title: string | null }>;
+  const result: Array<{ id: string; title: string | null }> = [];
+  for (const match of array.value.slice(1, -1).matchAll(/\\{[^{}]*\\}/g)) {
+    const object = match[0], id = object.match(/\\bid:([^,}]+)/)?.[1]?.trim().replace(/^["']|["']$/g, "");
+    if (id) result.push({ id, title: readJsString(object, "title") });
+  }
+  return result;
+}
+function parseNesineOutcomeGroups(script: string) {
+  const markerAt = script.indexOf("OutcomeGroups:");
+  if (markerAt < 0) throw new Error("Official Nesine CCAll bundle has no OutcomeGroups dictionary");
+  const rootStart = script.indexOf("{", markerAt);
+  const root = extractBalanced(script, rootStart);
+  if (!root) throw new Error("Could not parse official Nesine OutcomeGroups");
+  const sportMarker = root.value.indexOf("1:");
+  if (sportMarker < 0) throw new Error("Official Nesine football OutcomeGroups[1] is missing");
+  const sportStart = root.value.indexOf("{", sportMarker + 2);
+  const sport = extractBalanced(root.value, sportStart);
+  if (!sport) throw new Error("Could not parse official Nesine football market catalog");
+  const result = new Map<string, { title: string | null; values: Array<{ id: string; title: string | null }> }>();
+  let cursor = 1;
+  while (cursor < sport.value.length - 1) {
+    while (cursor < sport.value.length && /[,\\s]/.test(sport.value[cursor])) cursor++;
+    const keyMatch = /^(\\d+):\\{/.exec(sport.value.slice(cursor));
+    if (!keyMatch) break;
+    const id = keyMatch[1], entryStart = cursor + keyMatch[0].length - 1;
+    const entry = extractBalanced(sport.value, entryStart);
+    if (!entry) throw new Error("Could not parse official Nesine market " + id);
+    result.set(id, { title: readJsString(entry.value, "Title"), values: parseOfficialOutcomeOptions(entry.value, "Value") });
+    cursor = entry.end;
+  }
+  if (result.size < 150) throw new Error("Official Nesine market catalog unexpectedly small: " + result.size);
+  return result;
+}
+async function fetchNesineOutcomeGroups() {
+  const pageUrl = "https://www.nesine.com/iddaa/futbol";
+  const html = await getText(pageUrl);
+  const match = html.match(/<script\\b[^>]*src=["']([^"']*CCAll\\.min\\.js[^"']*)["'][^>]*>/i);
+  if (!match?.[1]) throw new Error("Could not find official Nesine CCAll.min.js URL");
+  return parseNesineOutcomeGroups(await getText(new URL(match[1], pageUrl).href));
+}
+
+const [feedValue, filters, officialOutcomeGroups] = await Promise.all([getJson(BULLETIN_URL), getJson(FILTERS_URL), fetchNesineOutcomeGroups()]);
 if (!feedValue || typeof feedValue !== "object") throw new Error("Malformed Nesine bulletin envelope");
 const feed = feedValue as { sg?: { EA?: unknown[] } };
 const events = Array.isArray(feed.sg?.EA) ? feed.sg.EA : [];
@@ -103,7 +185,7 @@ for (const eventValue of events) {
     if (!marketValue || typeof marketValue !== "object") continue;
     const market = marketValue as Record<string, unknown>;
     const group = resolveMarketGroup(market, groups);
-    const rawMarketName = groupTitle(group) || clean(market.MN);
+    const rawMarketName = clean(market.MN) || groupTitle(group) || clean(officialOutcomeGroups.get(String(market.MTID))?.title);
     if (!rawMarketName) continue;
 
     const lineValue = market.SOV;
@@ -142,9 +224,10 @@ for (const eventValue of events) {
     for (const selectionValue of selections) {
       if (!selectionValue || typeof selectionValue !== "object") continue;
       const selection = selectionValue as Record<string, unknown>;
-      const rawSelectionName = clean(selection.ON ?? maskMap.get(String(selection.N))?.title ?? selection.N);
+      const officialOutcome = officialOutcomeGroups.get(String(market.MTID))?.values.find(option => option.id === String(selection.N));
+      const rawSelectionName = clean(selection.ON ?? maskMap.get(String(selection.N))?.title ?? officialOutcome?.title ?? selection.N);
       if (!rawSelectionName) continue;
-      if (["İki Yarı da 1,5 Alt", "İki Yarı da 1,5 Üst", "Kart Puanı Alt/Üst"].includes(rawMarketName) && blockedRawSelectionDiagnostics.length < 120) {
+      if (rawMarketName === "Kart Puanı Alt/Üst" && blockedRawSelectionDiagnostics.length < 120) {
         blockedRawSelectionDiagnostics.push({
           rawMarketName,
           marketKeys: Object.keys(market).sort(),
@@ -205,19 +288,11 @@ const expectedMarketIds = [
   "first-half-corners-over-under", "most-corners-team",
   "first-half-most-corners-team",
   "handicap-match-result", "home-team-total-goals-over-under",
-  "away-team-total-goals-over-under", "home-full_time-clean-sheet",
+  "away-team-total-goals-over-under", "both-halves-over", "both-halves-under", "home-full_time-clean-sheet",
   "away-full_time-clean-sheet", "red-card-occurs",
   // Both-halves raw provider outcome codes and card-points remain blocked until their exact source contracts are verified.
 ];
 const intentionallyBlockedSourceMarkets = new Map<string, { marketId: string; reason: string }>([
-  ["İki Yarı da 1,5 Alt", {
-    marketId: "both-halves-under",
-    reason: "The official bulletin confirms Evet/Hayır labels, but raw provider IDs 1/2 have no authoritative code-to-label link; keep both raw outcomes blocked.",
-  }],
-  ["İki Yarı da 1,5 Üst", {
-    marketId: "both-halves-over",
-    reason: "Provider selection IDs 1/2 have no verified Evet/Hayır meaning in the official outcome-group dictionary; keep both outcomes blocked.",
-  }],
   ["Kart Puanı Alt/Üst", {
     marketId: "total-cards-points",
     reason: "The source says card-points, not total card-count. The official game plan's card-count rule does not verify this separate points-market contract; keep all lines blocked.",
@@ -252,7 +327,6 @@ const blockedCardPointPairsComplete = blockedCardPointLines.length > 0 &&
     return selections.has("Alt") && selections.has("Üst");
   });
 const blockedSourceCoverageComplete =
-  ["İki Yarı da 1,5 Alt", "İki Yarı da 1,5 Üst"].every(name => blockedGroupsByName.get(name)?.selections.length === 2) &&
   blockedCardPoints?.selections.length === 2 &&
   blockedCardPointPairsComplete &&
   // Live remainder markets are fixture-dependent. If the bulletin contains them, require all three raw outcomes;
@@ -302,7 +376,7 @@ const unknownMarketSummary = [...unknownMarketGroups.values()].map(group => ({
 })).sort((a, b) => a.rawMarketName.localeCompare(b.rawMarketName, "tr"));
 const report = {
   status: missingExpectedMarketIds.length === 0 && unexpectedUnknownSelections.length === 0 && conflicted.size === 0 && blockedSourceCoverageComplete ? "success" : "review_required",
-  source: "Nesine public football bulletin and official outcome-group filters",
+  source: "Nesine public football bulletin, official outcome-group filters, and official CCAll OutcomeGroups dictionary",
   mappingReadinessSummary: readinessSummary,
   catalogUnverifiedMarketCount: readinessSummary.catalog_unverified ?? 0,
   missingMarketMappingCount: readinessSummary.missing ?? 0,
