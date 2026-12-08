@@ -15,6 +15,7 @@ const report = {
   status: "audit_complete",
   productionStatus: productionReady ? "production_ready" : "blocked",
   source: "canonical catalog + production source mappings",
+  evidenceScope: "official rule/catalog evidence only; not a live Nesine feed-capture attestation",
   bookmaker: "nesine",
   updatedAt: new Date().toISOString(),
   summary,
