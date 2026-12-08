@@ -221,12 +221,27 @@ describe("market mapping readiness audit", () => {
     });
   });
   it("keeps unsupported team-goal bands, half patterns and added-time goals blocked without exact source evidence",()=>{
-    for(const marketId of ["home-first_half-goal-band","home-second_half-goal-band","home-full_time-goal-band","away-first_half-goal-band","away-second_half-goal-band","away-full_time-goal-band","home-second_half-to-score","away-second_half-to-score","home-second_half-clean-sheet","away-second_half-clean-sheet","home-second_half-goals-over-under","away-second_half-goals-over-under","home-team-concede-half-pattern","away-team-concede-half-pattern","home-half-goals-and-full-time-result","home-half-conceded-and-full-time-result","away-half-goals-and-full-time-result","away-half-conceded-and-full-time-result","home-team-goals-and-match-result","away-team-goals-and-match-result"]){
+    for(const marketId of ["home-first_half-goal-band","home-second_half-goal-band","home-full_time-goal-band","away-first_half-goal-band","away-second_half-goal-band","away-full_time-goal-band","home-team-concede-half-pattern","away-team-concede-half-pattern","home-half-goals-and-full-time-result","home-half-conceded-and-full-time-result","away-half-goals-and-full-time-result","away-half-conceded-and-full-time-result","home-team-goals-and-match-result","away-team-goals-and-match-result"]){
       const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id===marketId),[],["nesine"]);
       expect(report[0]).toMatchObject({
         bookmaker:"nesine",marketId,status:"catalog_unverified",catalogVerified:false,
         requiredSelectionIds:[],mappedSelectionIds:[],missingSelectionIds:[],
       });
+    }
+  });
+  it("requires exact Nesine mappings for verified second-half team-goal and clean-sheet markets",()=>{
+    for(const marketId of ["home-second_half-goals-over-under","away-second_half-goals-over-under","home-second_half-to-score","away-second_half-to-score","home-second_half-clean-sheet","away-second_half-clean-sheet"]){
+      const row=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id===marketId),[],["nesine"])[0];
+      expect(row.status).toBe("missing");
+      expect(row.catalogVerified).toBe(true);
+      expect(row.mappedSelectionIds).toEqual([]);
+      expect(row.missingSelectionIds).toHaveLength(2);
+    }
+  });
+  it("requires exact Nesine mappings for verified period most-cards-team markets",()=>{
+    for(const marketId of ["first-half-most-cards-team","second-half-most-cards-team"]){
+      const row=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id===marketId),[],["nesine"])[0];
+      expect(row).toMatchObject({status:"missing",catalogVerified:true,requiredSelectionIds:["1","2","X"],mappedSelectionIds:[],missingSelectionIds:["1","2","X"]});
     }
   });
   it("keeps first/last goal team semantics verified but requires exact provider option mappings",()=>{
