@@ -331,15 +331,15 @@ describe("match statistics bot", () => {
     });
     expect(predict).not.toHaveBeenCalled();
     expect(result.forecasts).toHaveLength(2);
-    expect(result.forecasts.every(item => item.status === "blocked" &&
-      item.blockedReason === "market_not_supported_by_model")).toBe(true);
+    expect(result.forecasts.every(item => item.status === "insufficient_data" &&
+      item.rationaleCodes.includes("model_market_not_implemented"))).toBe(true);
   });
 
   it("routes Nesine card-points markets only to exact points, team pair and period evidence", () => {
     const selections = [
       { marketId: "total-card-points-over-under", selectionId: "over:3.5",
         marketLabelTr: "Toplam kart", selectionLabelTr: "Üst 3.5", semanticVersion: "1", period: "match" as const },
-      { marketId: "first-half-total-card-points-over-under", selectionId: "over:1.5",
+      { marketId: "first-half-card-points-over-under", selectionId: "over:1.5",
         marketLabelTr: "İlk yarı toplam kart", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "first_half" as const },
       { marketId: "home-team-card-points-over-under", selectionId: "over:1.5",
         marketLabelTr: "Ev sahibi kart", selectionLabelTr: "Üst 1.5", semanticVersion: "1", period: "match" as const },
@@ -389,7 +389,7 @@ describe("match statistics bot", () => {
       call[0].selection.marketId, call[0].observations,
     ]));
     expect(byMarket.get("total-card-points-over-under")?.map(item => item.period)).toEqual(["full_time", "full_time"]);
-    expect(byMarket.get("first-half-total-card-points-over-under")?.map(item => item.period)).toEqual(["first_half", "first_half"]);
+    expect(byMarket.get("first-half-card-points-over-under")?.map(item => item.period)).toEqual(["first_half", "first_half"]);
     expect(byMarket.get("home-team-card-points-over-under")?.map(item => item.subjectId)).toEqual(["h"]);
     expect(byMarket.get("away-team-card-points-over-under")?.map(item => item.subjectId)).toEqual(["a"]);
     expect(byMarket.get("team-most-card-points")?.map(item => item.subjectId)).toEqual(["h", "a"]);
@@ -422,7 +422,7 @@ describe("match statistics bot", () => {
 
   it("rejects incomplete card team pairs and wrong card periods", () => {
     const selection = {
-      marketId: "first-half-total-card-points-over-under", selectionId: "over:1.5",
+      marketId: "first-half-card-points-over-under", selectionId: "over:1.5",
       marketLabelTr: "İlk yarı toplam kart", selectionLabelTr: "Üst 1.5",
       semanticVersion: "1", period: "first_half" as const,
     };
