@@ -200,9 +200,19 @@ for (const eventValue of events) {
   const event = eventValue as Record<string, unknown>;
   if (Number(event.TYPE) !== 1) continue;
   fixtureCount++;
-  const marketRows = Array.isArray(event.MA) && event.MA.length
-    ? event.MA
-    : Array.isArray(event.MSA) ? event.MSA : [];
+  const combinedMarkets = [
+    ...(Array.isArray(event.MSA) ? event.MSA : []),
+    ...(Array.isArray(event.MA) ? event.MA : []),
+  ];
+  const uniqueMarkets = new Map();
+  for (const market of combinedMarkets) {
+    if (!market || typeof market !== "object") continue;
+    const record = market;
+    const fallbackKey = [record.MTID, record.MN, record.SOV, record.SOV2, record.SOV3].map(value => String(value ?? "")).join("|");
+    const marketKey = String(record.ID ?? record.id ?? record.MV ?? record.NO ?? fallbackKey);
+    uniqueMarkets.set(marketKey, market);
+  }
+  const marketRows = [...uniqueMarkets.values()];
 
   for (const marketValue of marketRows) {
     if (!marketValue || typeof marketValue !== "object") continue;
