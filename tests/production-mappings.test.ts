@@ -617,6 +617,8 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ catalogVerified: true, status: "ready", mappedSelectionIds: ["at-least"], missingSelectionIds: [] });
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "goal-time"))
       .toMatchObject({ catalogVerified: true, status: "ready", missingSelectionIds: [] });
+    expect(readiness.filter(row => row.bookmaker === "nesine" && row.status === "missing").map(row => row.marketId).sort())
+      .toEqual(["player-last-goalscorer", "player-passes-completed", "team-possession", "team-tackles"]);
     expect(readiness.find(row => row.bookmaker === "nesine" && row.marketId === "total-cards-over-under"))
       .toMatchObject({ catalogVerified: false, status: "catalog_unverified", mappedSelectionIds: [] });
     const readinessTargets = [
