@@ -15,6 +15,51 @@ describe("runtime meaning-selection provenance", () => {
     })).toMatchObject({ status: "unknown" });
   });
 
+  it("issues structured Nesine meanings for scorelines, named players, team thresholds and live lines", () => {
+    const fullScore = issueMeaningSelectionFromProductionSource({
+      bookmaker: "nesine", rawMarketName: "Maç Skoru", rawSelectionName: "2:1",
+    });
+    expect(fullScore).toMatchObject({
+      status: "matched",
+      selection: { marketId: "match-score", selectionId: "score", scoreline: "2:1", period: "full_time" },
+    });
+
+    const halfScore = issueMeaningSelectionFromProductionSource({
+      bookmaker: "nesine", rawMarketName: "1. Yarı Skoru", rawSelectionName: "0:0",
+    });
+    expect(halfScore).toMatchObject({
+      status: "matched",
+      selection: { marketId: "first-half-score", selectionId: "score", scoreline: "0:0", period: "first_half" },
+    });
+
+    const player = issueMeaningSelectionFromProductionSource({
+      bookmaker: "nesine", rawMarketName: "Oyuncu Asist Yapar (Uzt. Dahil)", rawSelectionName: "Adeyemi, Karim 2+",
+    });
+    expect(player).toMatchObject({
+      status: "matched",
+      selection: { marketId: "player-to-assist", selectionId: "player", participantName: "Adeyemi, Karim", threshold: 2, period: "match" },
+    });
+
+    const team = issueMeaningSelectionFromProductionSource({
+      bookmaker: "nesine", rawMarketName: "Takım Şut", rawSelectionName: "Aston Villa 14+",
+    });
+    expect(team).toMatchObject({
+      status: "matched",
+      selection: { marketId: "team-shots", selectionId: "at-least", teamName: "Aston Villa", threshold: 14, period: "full_time" },
+    });
+
+    const varCount = issueMeaningSelectionFromProductionSource({
+      bookmaker: "nesine", rawMarketName: "Hakem VAR Monitörüne Gider {{handicap}} Alt/Üst", rawSelectionName: "Üst", line: 1.5,
+    });
+    expect(varCount).toMatchObject({
+      status: "matched",
+      selection: { marketId: "referee-var-review-count-over-under", selectionId: "over", line: 1.5, period: "full_time" },
+    });
+    for (const result of [fullScore, halfScore, player, team, varCount]) {
+      if (result.status === "matched") expect(isRuntimeIssuedMeaningSelection(result.selection)).toBe(true);
+    }
+  });
+
   it("issues only exact BSD aggregate keys whose canonical market and outcome are verified", () => {
     const cases = [
       ["home_win", "match-result", "1", "full_time"],
