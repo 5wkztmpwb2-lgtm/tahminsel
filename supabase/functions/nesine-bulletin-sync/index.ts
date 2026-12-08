@@ -59,8 +59,19 @@ async function getJson(url: string) {
   throw lastError;
 }
 function buildGroupIndex(root: unknown) {
-  const byKey = new Map<string, Record<string, unknown>>();
-  const byLiveKey = new Map<string, Record<string, unknown>>();
+  const byKey = new Map<string, Record<string, unknown> | null>();
+  const byLiveKey = new Map<string, Record<string, unknown> | null>();
+  const add = (map: Map<string, Record<string, unknown> | null>, id: unknown, group: Record<string, unknown>) => {
+    if (id === undefined || id === null || !String(id).trim() || String(id) === "-1") return;
+    const key = String(id);
+    const existing = map.get(key);
+    if (existing === undefined) map.set(key, group);
+    else if (existing && (
+      String(existing.key) !== String(group.key) ||
+      String(existing.title) !== String(group.title) ||
+      String(existing.liveKey) !== String(group.liveKey)
+    )) map.set(key, null);
+  };
   const queue: unknown[] = [root];
   const visited = new Set<object>();
   while (queue.length) {
@@ -73,12 +84,8 @@ function buildGroupIndex(root: unknown) {
       for (const value of row.outcomeGroups) {
         if (!value || typeof value !== "object") continue;
         const group = value as Record<string, unknown>;
-        for (const id of [group.key, group.id, group.ID, group.marketId, group.marketID, group.outcomeGroupId, group.outcomeGroupID, group.code, group.value]) {
-          if (id !== undefined && id !== null && String(id).trim()) byKey.set(String(id), group);
-        }
-        if (group.liveKey !== undefined && group.liveKey !== null && String(group.liveKey).trim()) {
-          byLiveKey.set(String(group.liveKey), group);
-        }
+        for (const id of [group.key, group.id, group.ID, group.marketId, group.marketID, group.outcomeGroupId, group.outcomeGroupID, group.code, group.value]) add(byKey, id, group);
+        add(byLiveKey, group.liveKey, group);
       }
     }
     queue.push(...Object.values(row).filter(value => value && typeof value === "object"));
@@ -87,11 +94,15 @@ function buildGroupIndex(root: unknown) {
 }
 function resolveGroup(market: Record<string, unknown>, groups: ReturnType<typeof buildGroupIndex>) {
   for (const id of [market.MTID, market.GROUPID, market.GROUP_ID, market.MKTID, market.OUTCOME_GROUP_ID, market.OUTCOMEGROUPID]) {
-    if (id !== undefined && id !== null && groups.byKey.has(String(id))) return groups.byKey.get(String(id))!;
+    if (id !== undefined && id !== null) {
+      const match = groups.byKey.get(String(id));
+      if (match) return match;
+    }
   }
   const liveKey = market.MST;
-  if (liveKey !== undefined && liveKey !== null && groups.byLiveKey.has(String(liveKey))) {
-    return groups.byLiveKey.get(String(liveKey))!;
+  if (liveKey !== undefined && liveKey !== null) {
+    const match = groups.byLiveKey.get(String(liveKey));
+    if (match) return match;
   }
   return null;
 }
