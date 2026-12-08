@@ -135,7 +135,8 @@ const fixtures = footballEvents.map(event => {
       name: text(league?.N),
       country: text(league?.CN ?? league?.COUNTRY ?? league?.country)
     },
-    markets
+    markets,
+    rawProviderEvent: event
   };
 });
 
