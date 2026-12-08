@@ -286,9 +286,18 @@ let marketCount = 0;
 let selectionCount = 0;
 const fixtures = footballEvents.map(event => {
   const league = leagueById.get(String(event?.LC)) ?? null;
-  const sourceMarkets = Array.isArray(event?.MA) && event.MA.length
-    ? event.MA
-    : Array.isArray(event?.MSA) ? event.MSA : [];
+  const combinedMarkets = [
+    ...(Array.isArray(event?.MSA) ? event.MSA : []),
+    ...(Array.isArray(event?.MA) ? event.MA : []),
+  ];
+  const uniqueMarkets = new Map();
+  for (const market of combinedMarkets) {
+    if (!market || typeof market !== "object") continue;
+    const fallbackKey = [market.MTID, market.MN, market.SOV, market.SOV2, market.SOV3].map(value => String(value ?? "")).join("|");
+    const marketKey = String(market.ID ?? market.id ?? market.MV ?? market.NO ?? fallbackKey);
+    uniqueMarkets.set(marketKey, market);
+  }
+  const sourceMarkets = [...uniqueMarkets.values()];
   const markets = sourceMarkets.map(market => {
     const group = resolveGroup(market, groups);
     const marketTypeId = text(market?.MTID);
