@@ -737,7 +737,6 @@ describe("canonical betting vocabulary",()=>{
     expect(market.selections).toEqual([]);
     expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(false);
    }
-  }
  });
 
 
