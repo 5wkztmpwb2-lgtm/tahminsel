@@ -28,7 +28,8 @@ describe("production bookmaker mapping registry", () => {
     expect(createProductionBettingMappingRegistry()
       .resolve("iddaa", "İlk Yarı Sonucu ve Karşılıklı Gol", "2 ve Yok").status).toBe("unknown");
     expect(createProductionBettingMappingRegistry()
-      .resolve("nesine", "1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y X & Var").status).toBe("unknown");
+      .resolve("nesine", "1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y X & Var"))
+      .toMatchObject({ status: "matched", marketId: "first-half-result-and-btts", selectionId: "X-yes" });
   });
 
   it("maps every observed Nesine Goller selection to its canonical meaning", () => {
