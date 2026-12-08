@@ -29,8 +29,11 @@ export function classifyMeaningVerifiedMarkets(
       continue;
     }
     const market = INITIAL_MARKET_CATALOG.find(item => item.id === selection.marketId);
-    if (!market || !market.selections.some(item => item.id === selection.selectionId) &&
-        !market.selectionTemplates?.some(item => item.id === selection.selectionId)) {
+    const hasCataloguedSelection = market?.selections.some(item => item.id === selection.selectionId) ||
+      market?.selectionTemplates?.some(item => item.id === selection.selectionId) ||
+      (market?.selectionModel === "player_selection" || market?.selectionModel === "player_threshold") &&
+        selection.selectionId.trim().length > 0;
+    if (!market || !hasCataloguedSelection) {
       rejected.push({ marketId: selection.marketId, reason: "canonical_market_or_selection_missing" });
       continue;
     }
