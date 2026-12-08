@@ -304,7 +304,7 @@ it("keeps official completed-pass markets as at-least thresholds and half varian
   }
  });
  it("records iddaa directory-only markets without promoting their unknown selections",()=>{
-  for(const id of ["team-goal-kicks","total-goal-kicks","team-interceptions","total-corner-handicap","first-half-corner-handicap"]){
+  for(const id of ["team-interceptions","total-corner-handicap","first-half-corner-handicap"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
@@ -625,7 +625,7 @@ const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
 
 
   it("attaches direct iddaa definitions to statistical markets without promoting unsupported lines",()=>{
-    const verifiedNesine=["team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","home-team-fouls","away-team-fouls","total-fouls","team-offsides","total-offsides-over-under","team-throw-ins","total-throw-ins","team-possession","team-tackles"];
+    const verifiedNesine=["team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks","team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","home-team-fouls","away-team-fouls","total-fouls","team-offsides","total-offsides-over-under","team-throw-ins","total-throw-ins","team-possession","team-tackles"];
     for(const id of verifiedNesine){
       const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
       expect(market.verification).toBe("verified");
@@ -633,10 +633,11 @@ const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
       expect(market.evidence?.some(e=>e.bookmaker==="iddaa" && e.sourceUrl.startsWith("https://www.iddaa.com/yardim/futbol/"))).toBe(true);
       expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
     }
-    for(const id of ["team-goal-kicks","total-goal-kicks"]){
+    for(const id of ["team-goal-kicks","total-goal-kicks","first-half-team-goal-kicks","first-half-total-goal-kicks"]){
       const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-      expect(market).toMatchObject({verification:"unverified",thresholdPolicy:"integer_at_least",selections:[]});
+      expect(market).toMatchObject({verification:"verified",thresholdPolicy:"integer_at_least",selections:[]});
       expect(market.evidence?.some(e=>e.sourceUrl.includes("takim-kale-vurusu"))).toBe(true);
+      expect(hasVerifiedCatalogEvidence(market,"nesine")).toBe(true);
     }
     const indexOnly=["team-interceptions"];
     for(const id of indexOnly){
@@ -665,8 +666,10 @@ const goalTime=INITIAL_MARKET_CATALOG.find(x=>x.id==="goal-time")!;
       ["team-tackles","team_or_total_threshold","integer_at_least","verified"],
       ["team-shots","team_or_total_threshold","integer_at_least","verified"],
       ["team-shots-on-target","team_or_total_threshold","integer_at_least","verified"],
-      ["team-goal-kicks","team_or_total_threshold","integer_at_least","unverified"],
-      ["total-goal-kicks","match_threshold","integer_at_least","unverified"],
+      ["team-goal-kicks","team_or_total_threshold","integer_at_least","verified"],
+      ["total-goal-kicks","match_threshold","integer_at_least","verified"],
+      ["first-half-team-goal-kicks","team_or_total_threshold","integer_at_least","verified"],
+      ["first-half-total-goal-kicks","match_threshold","integer_at_least","verified"],
       ["total-goalkeeper-saves","match_threshold","integer_at_least","verified"],
       ["total-passes-completed","match_threshold","integer_at_least","unverified"],
       ["team-passes-completed","team_threshold","integer_at_least","unverified"],
