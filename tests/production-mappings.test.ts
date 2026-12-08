@@ -8,7 +8,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(388);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(390);
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
@@ -93,6 +93,18 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ status: "matched", marketId: "away-team-corners-over-under", selectionId: "over", line: 4.5 });
     expect(registry.resolve("nesine", "Hakem VAR Monitörüne Gider {{handicap}} Alt/Üst", "Üst", 1.5))
       .toMatchObject({ status: "matched", marketId: "referee-var-review-count-over-under", selectionId: "over", line: 1.5 });
+  });
+
+  it("maps the official Turu Kim Geçer market to home/away qualification", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "Turu Kim Geçer?", "1")).toMatchObject({
+      status: "matched", marketId: "which-team-advances", selectionId: "home",
+    });
+    expect(registry.resolve("nesine", "Turu Kim Geçer?", "2")).toMatchObject({
+      status: "matched", marketId: "which-team-advances", selectionId: "away",
+    });
+    expect(getProductionMarketMappingReadiness(["nesine"]).find(row => row.marketId === "which-team-advances"))
+      .toMatchObject({ status: "ready", catalogVerified: true, missingSelectionIds: [] });
   });
 
   it("maps every observed Nesine Goller selection to its canonical meaning", () => {
