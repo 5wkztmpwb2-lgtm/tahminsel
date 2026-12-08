@@ -27,11 +27,13 @@ export type ObservationPeriod =
 
 export function meaningSelectionIdentityKey(item: {
   marketId: string; selectionId: string; line?: number; threshold?: number;
+  halfLines?: { firstHalf: number; secondHalf: number };
   participantName?: string; teamName?: string; scoreline?: string; comboConditions?: readonly ComboCondition[];
 }): string {
   const normalize = (value: string | undefined) => value?.trim().toLocaleLowerCase("tr-TR").replace(/\\s+/g, " ") ?? "";
   const comboKey = item.comboConditions?.map(condition => [condition.scope, normalize(condition.teamName), condition.metric, condition.operator, condition.threshold].join(":")).join("|") ?? "";
-  return [item.marketId, item.selectionId, item.line ?? "", item.threshold ?? "", normalize(item.participantName), normalize(item.teamName), normalize(item.scoreline), comboKey].join("::");
+  const halfLinesKey = item.halfLines ? String(item.halfLines.firstHalf) + ":" + String(item.halfLines.secondHalf) : "";
+  return [item.marketId, item.selectionId, item.line ?? "", item.threshold ?? "", halfLinesKey, normalize(item.participantName), normalize(item.teamName), normalize(item.scoreline), comboKey].join("::");
 }
 
 export interface ExpertMatchIdentity {
@@ -57,6 +59,8 @@ export interface MeaningVerifiedSelection {
   line?: number;
   /** Exact numeric threshold for threshold-based markets; not a goal line. */
   threshold?: number;
+  /** Separate official first-half and second-half lines for both-halves markets. */
+  halfLines?: { firstHalf: number; secondHalf: number };
   /** Dynamic player identity from an exact official source selection. */
   participantName?: string;
   /** Dynamic team identity from an exact official source selection. */
@@ -70,7 +74,7 @@ export interface MeaningVerifiedSelection {
   period: ObservationPeriod;
 }
 
-export type MeaningSelectionIdentityFields = Pick<MeaningVerifiedSelection, "marketId" | "selectionId" | "line" | "threshold" | "participantName" | "teamName" | "scoreline" | "comboConditions">;
+export type MeaningSelectionIdentityFields = Pick<MeaningVerifiedSelection, "marketId" | "selectionId" | "line" | "threshold" | "halfLines" | "participantName" | "teamName" | "scoreline" | "comboConditions">;
 
 /** Copies the complete canonical identity into a specialist forecast. */
 export function meaningSelectionIdentityFields(item: MeaningSelectionIdentityFields): MeaningSelectionIdentityFields {
@@ -79,6 +83,7 @@ export function meaningSelectionIdentityFields(item: MeaningSelectionIdentityFie
     selectionId: item.selectionId,
     ...(item.line !== undefined ? { line: item.line } : {}),
     ...(item.threshold !== undefined ? { threshold: item.threshold } : {}),
+    ...(item.halfLines ? { halfLines: { firstHalf: item.halfLines.firstHalf, secondHalf: item.halfLines.secondHalf } } : {}),
     ...(item.participantName ? { participantName: item.participantName } : {}),
     ...(item.teamName ? { teamName: item.teamName } : {}),
     ...(item.scoreline ? { scoreline: item.scoreline } : {}),
@@ -127,6 +132,8 @@ export interface ExpertForecast {
   line?: number;
   /** Must exactly match the threshold carried by the meaning-verified input selection. */
   threshold?: number;
+  /** Must exactly match the separate half-lines carried by the meaning-verified input selection. */
+  halfLines?: { firstHalf: number; secondHalf: number };
   participantName?: string;
   teamName?: string;
   scoreline?: string;
@@ -206,7 +213,12 @@ export function validateExpertBotOutput(
         (selection.participantName !== undefined && !selection.participantName.trim()) ||
         (selection.teamName !== undefined && !selection.teamName.trim()) ||
         (selection.scoreline !== undefined && !/^(?:\\d{1,2}:\\d{1,2}|diğer)$/i.test(selection.scoreline)) ||
-        (selection.line !== undefined && selection.threshold !== undefined)) {
+        (selection.line !== undefined && selection.threshold !== undefined) ||
+        (selection.halfLines !== undefined && (
+          selection.line !== undefined ||
+          ![0.5, 1.5, 2.5, 3.5].includes(selection.halfLines.firstHalf) ||
+          ![0.5, 1.5, 2.5, 3.5].includes(selection.halfLines.secondHalf)
+        ))) {
       errors.push("invalid_meaning_verified_selection");
     }
     if (selectionKeys.has(key)) errors.push("duplicate_meaning_verified_selection");
