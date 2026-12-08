@@ -42,15 +42,15 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("iddaa","Gol Atan Oyuncu","Arda Güler").status).toBe("unknown");
   });
 
-  it("excludes the conflicted first-half result + BTTS outcome while requiring evidence for the remaining iddaa options", () => {
+  it("blocks the complete conflicted first-half result + BTTS market for iddaa", () => {
     const row = getProductionMarketMappingReadiness(["iddaa"]).find(
       item => item.marketId === "first-half-result-and-btts",
     );
     expect(row).toMatchObject({
       bookmaker: "iddaa",
-      status: "missing",
-      catalogVerified: true,
-      requiredSelectionIds: ["1-no", "1-yes", "2-yes", "X-no", "X-yes"],
+      status: "conflicted",
+      catalogVerified: false,
+      requiredSelectionIds: [],
       mappedSelectionIds: [],
     });
   });
