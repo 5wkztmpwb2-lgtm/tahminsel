@@ -332,11 +332,14 @@ export function runExpertPredictionPipeline(
   const teamSubjects = new Set([input.match.homeTeamId, input.match.awayTeamId]);
   const goalMetrics = new Set(["goals", "team_goals_scored", "team_goals_conceded"]);
   const statisticMetrics = new Set([
-    "corners", "shots", "shots_on_target", "offsides", "fouls",
-    "iddaa_card_count", "red_card_events", "direct_red_card_events",
+    "corners", "shots", "shots_on_target", "offsides", "fouls", "throw_ins",
+    "possession", "tackles", "interceptions", "successful_dribbles",
+    "aerial_duels_won", "goalkeeper_saves", "goal_kicks", "woodwork",
+    "match_combo", "bench_red_card_events", "bench_yellow_card_events",
+    "nesine_card_points", "red_card_events",
   ]);
   const playerMetrics = new Set(Object.values(PLAYER_MARKET_METRICS));
-  const cardMetrics = new Set(["iddaa_card_count", "red_card_events", "direct_red_card_events"]);
+  const cardMetrics = new Set(["nesine_card_points", "red_card_events"]);
   const scoped = (
     botId: ExpertBotId,
     metrics: ReadonlySet<string>,
@@ -349,7 +352,11 @@ export function runExpertPredictionPipeline(
       ? metrics.has(observation.metric) && !teamSubjects.has(observation.subjectId)
       : metrics.has(observation.metric) && (
         teamSubjects.has(observation.subjectId) ||
-        (includePairedCardSubjects && cardMetrics.has(observation.metric))
+        (includePairedCardSubjects && (
+          cardMetrics.has(observation.metric) ||
+          observation.teamSide === "home" ||
+          observation.teamSide === "away"
+        ))
       )),
   });
   const goalInput = scoped("goals-and-result", goalMetrics);
