@@ -131,8 +131,18 @@ export function validateProductionMapping(mapping: SourceMarketLabel, catalog: r
       (market.thresholdPolicy === "integer_at_least" && Number.isInteger(mapping.threshold) && mapping.threshold >= 0) ||
       (market.thresholdPolicy === "percentage_point" && Number.isInteger(mapping.threshold) && mapping.threshold >= 0 && mapping.threshold <= 100)
     );
-    if (mapping.line !== undefined || market.thresholdPolicy === undefined || !thresholdIsValid) {
-      return { ready: false, reason: "Dynamic mapping requires an explicit threshold matching the market policy" };
+    const hasThresholdTemplate = mapping.rawSelectionName.includes("{{threshold}}");
+    const hasPlayerTemplate = mapping.rawSelectionName.includes("{{player}}");
+    const hasTeamTemplate = mapping.rawSelectionName.includes("{{team}}");
+    const reusableThresholdTemplate = hasThresholdTemplate && (
+      (market.selectionModel === "player_threshold" && hasPlayerTemplate && mapping.selectionId === "player") ||
+      (market.selectionModel === "team_threshold" && hasTeamTemplate && mapping.selectionId === "at-least") ||
+      (market.selectionModel === "team_or_total_threshold" && mapping.selectionId === "at-least" && (hasTeamTemplate || !hasPlayerTemplate)) ||
+      (market.selectionModel === "match_threshold" && mapping.selectionId === "at-least" && !hasPlayerTemplate && !hasTeamTemplate) ||
+      (market.selectionModel === "percentage_threshold" && mapping.selectionId === "at-least" && (hasTeamTemplate || !hasPlayerTemplate))
+    );
+    if (mapping.line !== undefined || market.thresholdPolicy === undefined || (!thresholdIsValid && !reusableThresholdTemplate)) {
+      return { ready: false, reason: "Dynamic mapping requires an explicit threshold or a verified reusable source threshold template" };
     }
   } else if (mapping.threshold !== undefined) {
     return { ready: false, reason: "Static market does not accept a dynamic threshold" };
