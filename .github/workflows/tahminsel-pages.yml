@@ -57,9 +57,9 @@ jobs:
           node - <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]);
+          const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]);
           if (scripts.length === 0) throw new Error('Dashboard inline JavaScript was not found');
-          fs.writeFileSync('/tmp/tahminsel-dashboard.js', scripts.join('\\n'));
+          fs.writeFileSync('/tmp/tahminsel-dashboard.js', scripts.join('\n'));
           NODE
           node --check /tmp/tahminsel-dashboard.js
       - name: Remove stale Pages artifacts from reruns
