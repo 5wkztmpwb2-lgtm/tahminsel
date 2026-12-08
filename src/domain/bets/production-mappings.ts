@@ -9,7 +9,7 @@ import type { Bookmaker, SourceMarketLabel } from "./types.js";
  * observed in the official feed and backed by Nesine settlement evidence are
  * included. Test fixtures are never imported here.
  *
- * Live reference set: 485 exact source mappings across 80 canonical markets.
+ * Live reference set: 484 exact source mappings across 80 canonical markets.
  * Only source labels with verified canonical meaning enter this registry; Nesine card-points markets use a separate 1/2-point contract and never merge with total-card counts.
  * Nesine two-way corner handicaps use a separate home/away contract and signed 0.5/1.5/2.5/3.5 lines; they are never routed through three-way 1/X/2 handicap markets.
  * Goal-kick thresholds are separately mapped for team, match-total, and first-half variants; team and total labels never share a conflicting template.
@@ -461,7 +461,6 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
 
   nesineMapping("Karşılaşma Özel Bahisleri", "Top Direkten Döner", "woodwork-count-threshold", "at-least", undefined, nesineOfficialSpecialMarketEvidence, 1),
   nesineMapping("Karşılaşma Özel Bahisleri", "Top En Az {{threshold}} Kez Direkten Döner", "woodwork-count-threshold", "at-least", undefined, nesineOfficialSpecialMarketEvidence),
-  nesineMapping("Karşılaşma Özel Bahisleri", "{{team}} Topu Direkten Döner", "team-woodwork-count-threshold", "at-least", undefined, nesineOfficialSpecialMarketEvidence, 1),
   nesineMapping("Karşılaşma Özel Bahisleri", "{{team}}Topu Direkten Döner", "team-woodwork-count-threshold", "at-least", undefined, nesineOfficialSpecialMarketEvidence, 1),
   nesineMapping("Karşılaşma Özel Bahisleri", "Yedek Kulübesine Kırmızı Kart Çıkar", "bench-red-card-occurs", "yes", undefined, nesineOfficialSpecialMarketEvidence),
   nesineMapping("Karşılaşma Özel Bahisleri", "Yedek Kulübesine Sarı Kart Çıkar", "bench-yellow-card-occurs", "yes", undefined, nesineOfficialSpecialMarketEvidence),
