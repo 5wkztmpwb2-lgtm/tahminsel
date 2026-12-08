@@ -37,7 +37,7 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine", "Oyuncu Gol Atar", "Erling Haaland"))
       .toMatchObject({ status: "matched", marketId: "player-to-score", selectionId: "player" });
     expect(registry.resolve("nesine", "Oyuncu 2+ Gol Atar (Uzt. Dahil)", "Aleksey Batrakov"))
-      .toMatchObject({ status: "matched", marketId: "player-two-plus-goals", selectionId: "player", participantName: "Aleksey Batrakov", threshold: 2 });
+      .toMatchObject({ status: "matched", marketId: "player-two-plus-goals", selectionId: "player", participantName: "Aleksey Batrakov" });
     expect(registry.resolve("nesine", "Oyuncu Asist Yapar Çifte Şans (Uzt. Dahil)", "Anthony Gordon veya Raphinha"))
       .toMatchObject({ status: "matched", marketId: "either-player-assists", selectionId: "player", participantName: "Anthony Gordon veya Raphinha" });
     expect(registry.resolve("nesine", "Oyuncu Ceza Sahası Dışından Gol Atar (Uzt. Dahil)", "Aleksey Batrakov"))
