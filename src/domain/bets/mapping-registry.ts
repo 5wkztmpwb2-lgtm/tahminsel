@@ -41,6 +41,8 @@ function matchDynamicSelectionTemplate(template:string,actual:string):{threshold
    participantName=captured;
   } else if(token[1]==="team"){
    teamName=captured;
+  } else if(token[1]==="score"){
+   scoreline=captured;
   }
  }
  return {
