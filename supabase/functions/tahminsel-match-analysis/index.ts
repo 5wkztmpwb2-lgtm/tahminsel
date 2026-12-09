@@ -78,8 +78,11 @@ function statValue(m:ArchiveMatch,teamId:string,metric:string):number|null{
  const keys:Record<string,string>={corners:"corner_kicks",shots:"total_shots",shots_on_target:"shots_on_target",fouls:"fouls",offsides:"offsides",possession:"ball_possession"};
  return n(s[keys[metric]??metric]);
 }
+function statValues(profile:Profile,metric:string):number[]{
+ return profile.matches.map(m=>statValue(m,profile.id,metric)).filter((v):v is number=>v!==null&&v>=0);
+}
 function statMean(profile:Profile,metric:string):{mean:number;sample:number}|null{
- const vals=profile.matches.map(m=>statValue(m,profile.id,metric)).filter((v):v is number=>v!==null&&v>=0);
+ const vals=statValues(profile,metric);
  if(vals.length<5)return null;return {mean:avg(vals)!,sample:vals.length};
 }
 function buildContext(fixture:any,history:ArchiveMatch[]){
@@ -113,6 +116,7 @@ function makeGoalModel(ctx:any){
 function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number}|null{
  if(!model)return null;
  const id=selection.marketId,sel=String(selection.selectionId).toLowerCase(),line=n(selection.line),threshold=n(selection.threshold);
+ if(selection.period==="unknown")return null;
  const ft=model.ft as {h:number;a:number;p:number}[],ht=model.ht as any[]|null,sh=model.sh as any[]|null;
  const sum=(rows:any[],fn:(r:any)=>boolean)=>rows.reduce((v,r)=>v+(fn(r)?r.p:0),0);
  const binary=(p:number)=>sel==="yes"||sel==="var"||sel==="evet"?p:sel==="no"||sel==="yok"||sel==="hayir"?1-p:null;
@@ -183,7 +187,7 @@ function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number
   const p2=sum(sh,r=>r.h===hf-h1&&r.a===af-a1);
   return {p:p1*p2,sample:model.sample};
  }
- if(id==="first-goal-team"||id==="last-goal-team"){
+ if(id==="first-goal-team"){
   const total=model.homeLambda+model.awayLambda,any=1-Math.exp(-total);
   const pHome=any*model.homeLambda/total,pAway=any*model.awayLambda/total,pNone=1-any;
   const p=sel==="1"?pHome:sel==="2"?pAway:sel==="none"||sel==="0"||sel==="no-goal"?pNone:NaN;
@@ -216,6 +220,16 @@ function statMetricForMarket(id:string):string|null{
 function statProbability(selection:any,ctx:any,metric:string):{p:number;sample:number}|null{
  if(!ctx.home||!ctx.away)return null;
  if(selection.marketId.includes("first-half"))return null;
+ if(metric==="possession"){
+  const threshold=n(selection.threshold)??n(selection.line);
+  if(threshold===null||!selection.teamName)return null;
+  const team=teamKey(selection.teamName)===teamKey(ctx.homeName??"")?ctx.home:
+    teamKey(selection.teamName)===teamKey(ctx.awayName??"")?ctx.away:null;
+  if(!team)return null;
+  const values=statValues(team,"possession");
+  if(values.length<5)return null;
+  return {p:values.filter(v=>v>=threshold).length/values.length,sample:values.length};
+ }
  const homeStat=statMean(ctx.home,metric),awayStat=statMean(ctx.away,metric);
  if(!homeStat||!awayStat)return null;
  const id=selection.marketId,teamName=selection.teamName?teamKey(selection.teamName):"";
@@ -289,9 +303,17 @@ Deno.serve(async (req:Request)=>{
   const dedupe=new Set<string>();
   for(const quote of quotes??[]){
    const market:any=marketsByIndex.get(quote.market_index);if(!market)continue;
-   const rawName=String(market.market_name??market.market_display_name??"").trim();
+   const rawName=String(market.market_name??"").trim();
+   const displayName=String(market.market_display_name??"").trim();
    const lineValue=n(market.line);const line=lineValue!==null&&lineValue!==0?lineValue:undefined;
-   const issued=issueMeaningSelectionFromProductionSource({bookmaker:"nesine",rawMarketName:rawName,rawSelectionName:String(quote.selection_name??""),...(line!==undefined?{line}:{})});
+   const sov1=n(market.raw_sov),sov2=n(market.raw_sov2);
+   const halfLines=sov1!==null&&sov2!==null&&[0.5,1.5,2.5,3.5].includes(sov1)&&[0.5,1.5,2.5,3.5].includes(sov2)?{firstHalf:sov1,secondHalf:sov2}:undefined;
+   const rawSelectionName=String(quote.selection_name??"");
+   const issueInput={bookmaker:"nesine" as const,rawSelectionName,...(line!==undefined?{line}:{}),...(halfLines?{halfLines}:{})};
+   let issued=issueMeaningSelectionFromProductionSource({...issueInput,rawMarketName:rawName||displayName});
+   if(issued.status!=="matched"&&displayName&&displayName!==rawName){
+    issued=issueMeaningSelectionFromProductionSource({...issueInput,rawMarketName:displayName});
+   }
    if(issued.status!=="matched"){counts.unmapped++;continue;}
    const selection:any=issued.selection;const meta:any=catalog.get(selection.marketId);const botId=botFor(meta);
    if(!botId){counts.excludedPlayers++;continue;}
