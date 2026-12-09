@@ -121,6 +121,32 @@ function baselineProbability(selection:any,ctx:any):{p:number;sample:number}|nul
  if(id==="first-half-btts")return yesNo(rate(ht,m=>m.homeHt!>0&&m.awayHt!>0));
  if(id==="second-half-btts")return yesNo(rate(ht,m=>m.homeGoals-m.homeHt!>0&&m.awayGoals-m.awayHt!>0));
  if(id==="both-halves-btts")return yesNo(rate(ht,m=>m.homeHt!>0&&m.awayHt!>0&&m.homeGoals-m.homeHt!>0&&m.awayGoals-m.awayHt!>0));
+ if(id==="match-result-and-btts"||id==="first-half-result-and-btts"){
+  const source=id==="match-result-and-btts"?ft:ht;
+  const [outcome,yesNoSide]=sel.split("-");
+  if(!["1","x","2"].includes(outcome)||!["yes","no"].includes(yesNoSide))return null;
+  return rate(source,m=>{
+   const h=id==="match-result-and-btts"?m.homeGoals:m.homeHt!,a=id==="match-result-and-btts"?m.awayGoals:m.awayHt!;
+   const both=h>0&&a>0;return result(m,id==="match-result-and-btts"?"ft":"ht")===outcome.toUpperCase()&&(yesNoSide==="yes"?both:!both);
+  });
+ }
+ if((id==="match-result-and-total-goals"||id==="first-half-result-and-total-goals")&&line!==null){
+  const source=id==="match-result-and-total-goals"?ft:ht;
+  const [outcome,side]=sel.split("-");
+  if(!["1","x","2"].includes(outcome)||!["over","under"].includes(side))return null;
+  return rate(source,m=>{
+   const h=id==="match-result-and-total-goals"?m.homeGoals:m.homeHt!,a=id==="match-result-and-total-goals"?m.awayGoals:m.awayHt!;
+   return result(m,id==="match-result-and-total-goals"?"ft":"ht")===outcome.toUpperCase()&&(side==="over"?h+a>line:h+a<=line);
+  });
+ }
+ if(id==="total-goals-over-under-and-btts"&&line!==null){
+  const [side,yesNoSide]=sel.split("-");
+  if(!["over","under"].includes(side)||!["yes","no"].includes(yesNoSide))return null;
+  return rate(ft,m=>{
+   const over=m.homeGoals+m.awayGoals>line,both=m.homeGoals>0&&m.awayGoals>0;
+   return (side==="over"?over:!over)&&(yesNoSide==="yes"?both:!both);
+  });
+ }
  if(id==="first-second-half-btts-combination"){
   const p=rate(ht,m=>{
    const first=m.homeHt!>0&&m.awayHt!>0,second=m.homeGoals-m.homeHt!>0&&m.awayGoals-m.awayHt!>0;
@@ -222,7 +248,7 @@ function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number
   const modelP=rows.reduce((v,r)=>v+(resultOf(r.h,r.a)===sel.toUpperCase()?r.p:0),0);
   return {p:.7*modelP+.3*baseline.p,sample:Math.min(model.sample,baseline.sample),validationSample:321};
  }
- const baselineOnly=new Set(["match-result","double-chance","first-half-result","both-teams-to-score","first-half-btts","second-half-btts","both-halves-btts","first-second-half-btts-combination","total-goals-over-under","first-half-goals-over-under","home-team-first-half-goals-over-under","away-team-first-half-goals-over-under","home-team-scores-both-halves","away-team-scores-both-halves","total-goals-range","home-full_time-clean-sheet","away-full_time-clean-sheet","which-team-scores","any-team-goals-threshold","both-teams-goals-threshold","half-time-full-time"]);
+ const baselineOnly=new Set(["match-result","double-chance","first-half-result","both-teams-to-score","first-half-btts","second-half-btts","both-halves-btts","first-second-half-btts-combination","match-result-and-btts","first-half-result-and-btts","match-result-and-total-goals","first-half-result-and-total-goals","total-goals-over-under-and-btts","total-goals-over-under","first-half-goals-over-under","home-team-first-half-goals-over-under","away-team-first-half-goals-over-under","home-team-scores-both-halves","away-team-scores-both-halves","total-goals-range","home-full_time-clean-sheet","away-full_time-clean-sheet","which-team-scores","any-team-goals-threshold","both-teams-goals-threshold","half-time-full-time"]);
  if(baseline&&baseline.sample>=50&&baselineOnly.has(id)){
   const validationSample=validationSampleFor(selection);
   return {...baseline,...(validationSample!==null?{validationSample}:{})};
