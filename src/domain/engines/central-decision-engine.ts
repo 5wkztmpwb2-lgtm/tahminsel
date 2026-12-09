@@ -134,6 +134,8 @@ function cardForecastEvidenceFailure(
       return "card_observation_contract_failed";
     }
   }
+  // Team-most markets compare the two teams' own verified histories; the
+  // observations need not originate from the same historical fixture.
   if (rule.scope === "both_teams") {
     const homeRows = selected.filter(item =>
       item.subjectId === input.match.homeTeamId && item.teamSide === "home");
