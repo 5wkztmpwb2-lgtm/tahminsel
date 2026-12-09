@@ -170,7 +170,7 @@ function goalsMarketProbability(
     // Exact score is a joint probability, not a winner/BTTS proxy.
     // "other" is intentionally not guessed because its bucket depends on
     // the provider's exact published score list.
-    const score = /^(\\d{1,2}):(\\d{1,2})$/.exec(context.scoreline ?? "");
+    const score = /^(\d{1,2}):(\d{1,2})$/.exec(context.scoreline ?? "");
     if (!score || context.line !== undefined || context.threshold !== undefined) return null;
     const homeGoals = Number(score[1]);
     const awayGoals = Number(score[2]);
