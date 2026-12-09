@@ -102,3 +102,13 @@ test("provider mapping requires a canonical UUID", () => {
   });
   assert.throws(() => buildProviderIdMapping("ESPN", "991", ""));
 });
+
+test("quarantines a stale provider ID mapping that points to a different fixture", () => {
+  const wrongFixture = { ...canonical, home: "Arsenal", away: "Chelsea" };
+  const result = resolveFixtureIdentity(base, {
+    matches: [wrongFixture],
+    providerIds: { "espn:991": "canonical-1" }
+  });
+  assert.equal(result.status, "quarantined");
+  assert.equal(result.reason, "provider_id_mapping_conflict");
+});
