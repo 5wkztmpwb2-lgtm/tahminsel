@@ -86,13 +86,13 @@ describe("canonical betting vocabulary",()=>{
  });
  it("gives every dynamic market reusable semantic templates without inventing static threshold options",()=>{
   const ids=["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","team-fouls","first-half-team-possession","second-half-team-possession","team-possession","first-half-passes-completed","second-half-passes-completed","team-passes-completed"];
-  const nesineRule56Verified=new Set(["team-goal-kicks","team-tackles","team-offsides","team-throw-ins","first-half-passes-completed","second-half-passes-completed","first-half-team-possession","second-half-team-possession","team-passes-completed","team-fouls","team-shots","team-shots-on-target","team-possession"]);
+  const nesineVerifiedDynamicStats=new Set(["team-goal-kicks","team-tackles","team-offsides","team-throw-ins","first-half-passes-completed","second-half-passes-completed","first-half-team-possession","second-half-team-possession","team-passes-completed","team-fouls","team-shots","team-shots-on-target","team-possession"]);
   for(const id of ids){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.selectionModel).toBeDefined();
    expect(market.selections).toEqual([]);
    expect(market.selectionTemplates?.length).toBeGreaterThan(0);
-   if(nesineRule56Verified.has(id)){
+   if(nesineVerifiedDynamicStats.has(id)){
     expect(market.verification).toBe("verified");
     expect(market.selectionTemplates?.every(x=>x.verification==="verified" && x.evidence.some(e=>e.bookmaker==="nesine"))).toBe(true);
    }else{
