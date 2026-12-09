@@ -2,6 +2,7 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { issueMeaningSelectionFromProductionSource } from "./domain/engines/meaning-verified-selection.ts";
 import { INITIAL_MARKET_CATALOG } from "./domain/bets/catalog.ts";
+import { buildTeamHistoryNameFilter, mergeTeamHistoryRows, normalizeTeamHistoryKey } from "./domain/engines/team-history-query.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -28,9 +29,11 @@ const aliases:Record<string,string> = {
   "bdortmund":"borussiadortmund","atlmadrid":"atleticomadrid","como1907":"como",
   "liverpool":"liverpoolfc","stuttgart":"vfbstuttgart","sbratislava":"slovanbratislava",
   "shakhtard":"shakhtardonetsk","bodoglimt":"fkbodoglimt","lask":"lasklinz",
-  "psv":"psveindhoven","porto":"fcporto"
+  "psv":"psveindhoven","porto":"fcporto",
+  "bleverkusen":"bayer04leverkusen","bayerleverkusen":"bayer04leverkusen",
+  "besiktas":"besiktasjk"
 };
-function norm(s:string){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("en").replace(/[^a-z0-9]+/g,"");}
+function norm(s:string){return normalizeTeamHistoryKey(s);}
 function teamKey(s:string){const n=norm(s);return aliases[n]??n;}
 function n(value:unknown):number|null{if(value===null||value===undefined||value==="")return null;const v=Number(value);return Number.isFinite(v)?v:null;}
 function avg(values:number[]):number|null{return values.length?values.reduce((a,b)=>a+b,0)/values.length:null;}
@@ -685,7 +688,20 @@ Deno.serve(async (req:Request)=>{
   });
   const archive=toArchive(archiveRows??[]);
   const kickoffMs=Date.parse(fixture.fixture_date.split(".").reverse().join("-")+"T"+fixture.kickoff+":00+03:00");
-  const preliminaryContext=buildContext(fixture,archive,[]);
+  let directHistory:ArchiveMatch[]=[];
+  if(Number.isFinite(kickoffMs)){
+   const historyFilter=buildTeamHistoryNameFilter(fixture.home_team,fixture.away_team);
+   const {data:directRows,error:directHistoryError}=await db.from("tahminsel_match_history_index")
+    .select("source_event_id,league_id,fetched_at,home_team,away_team,home_team_id,away_team_id,event_date,home_score,away_score,home_score_ht,away_score_ht,stats")
+    .lt("event_date",new Date(kickoffMs).toISOString())
+    .or(historyFilter)
+    .order("event_date",{ascending:false})
+    .limit(200);
+   if(directHistoryError)throw new Error("Direct team history lookup failed: "+directHistoryError.message);
+   directHistory=toArchive(directRows??[]);
+  }
+  const teamHistory=mergeTeamHistoryRows(archive,directHistory);
+  const preliminaryContext=buildContext(fixture,teamHistory,[]);
   const leagueIds=[...new Set([preliminaryContext.homeLeagueId,preliminaryContext.awayLeagueId].filter((v:string|null):v is string=>Boolean(v)).map(Number).filter((v:number)=>Number.isFinite(v)))];
   let leagueArchive:ArchiveMatch[]=[];
   if(leagueIds.length&&Number.isFinite(kickoffMs)){
@@ -703,7 +719,7 @@ Deno.serve(async (req:Request)=>{
    if(globalError)throw new Error("Global historical baseline read failed: "+globalError.message);
    globalArchive=toArchive(globalRows??[]);
   }
-  const ctx=buildContext(fixture,archive,leagueArchive,globalArchive);
+  const ctx=buildContext(fixture,teamHistory,leagueArchive,globalArchive);
   const model=makeGoalModel(ctx);
   const scoreMass=model?.ft.reduce((total,row)=>total+row.p,0)??0;
   const scorePredictions=model&&scoreMass>0?{
