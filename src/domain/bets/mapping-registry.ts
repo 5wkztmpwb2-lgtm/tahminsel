@@ -31,13 +31,23 @@ export class BettingMappingRegistry {
     ));
   });
   if(candidates.length===0)return {status:"unknown",reason:"No exact source-specific mapping exists"};
-  if(findConflictingRawLabels(candidates).length>0)return {status:"conflicted",reason:"The same raw operator label points to conflicting canonical destinations"};
+  const dynamicScopeCandidates=candidates.length>1 &&
+   candidates.every(m=>m.rawSelectionName==="*" && ["player_threshold","match_threshold"].includes(this.catalog.find(market=>market.id===m.marketId)?.selectionModel ?? ""));
+  if(findConflictingRawLabels(candidates).length>0 && !dynamicScopeCandidates)return {status:"conflicted",reason:"The same raw operator label points to conflicting canonical destinations"};
   const exactLine=line===undefined?[]:candidates.filter(m=>m.line===line);
   const generic=candidates.filter(m=>m.line===undefined);
   const lineMatching=exactLine.length>0?exactLine:generic;
   const exactThreshold=threshold===undefined?lineMatching:lineMatching.filter(m=>m.threshold===threshold);
   const genericThreshold=threshold===undefined?[]:lineMatching.filter(m=>m.threshold===undefined);
-  const matching=threshold===undefined?lineMatching:(exactThreshold.length>0?exactThreshold:genericThreshold);
+  let matching=threshold===undefined?lineMatching:(exactThreshold.length>0?exactThreshold:genericThreshold);
+  if(dynamicScopeCandidates && matching.length>1){
+   const isMatchTotal=/^Toplam\\s+\\d+\\+$/.test(rawSelectionName.trim());
+   const isPlayerThreshold=/^.+?\\s+\\d+\\+$/.test(rawSelectionName.trim()) && !isMatchTotal;
+   matching=matching.filter(m=>{
+    const model=this.catalog.find(market=>market.id===m.marketId)?.selectionModel;
+    return isMatchTotal ? model==="match_threshold" : isPlayerThreshold ? model==="player_threshold" : false;
+   });
+  }
   if(matching.length===0)return {status:"unknown",reason:"No mapping exists for this exact line"};
   if(matching.length>1)return {status:"conflicted",reason:"Duplicate source label mappings are ambiguous, even when their destinations match"};
   const mapping=matching[0]!;
