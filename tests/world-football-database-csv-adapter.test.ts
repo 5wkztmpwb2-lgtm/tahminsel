@@ -67,6 +67,13 @@ describe("World Football Database CSV import", () => {
     })).toEqual({ decision: "do_not_link", reason: "same_provider_ids_or_scopes_differ" });
   });
 
+  it("rejects rows without documented CC0 upstream provenance", () => {
+    const invalid = csv.replace("CC0-1.0", "CC BY-SA 4.0");
+    const result = importWorldFootballDatabaseCsv(invalid, options);
+    expect(result.acceptedRecords).toBe(0);
+    expect(result.rejectedRows).toContainEqual({ row: 2, reason: "unresolved_mapping_result_or_cc0_provenance" });
+  });
+
   it("rejects fuzzy team names, missing dates, invalid scores and duplicate IDs", () => {
     const rows = [
       csv.split("\n")[0],
@@ -77,7 +84,7 @@ describe("World Football Database CSV import", () => {
     ].join("\n");
     const result = importWorldFootballDatabaseCsv(rows, options);
     expect(result.acceptedRecords).toBe(1);
-    expect(result.rejectedRows).toContainEqual({ row: 2, reason: "unresolved_exact_mapping_or_missing_result_date_score" });
+    expect(result.rejectedRows).toContainEqual({ row: 2, reason: "unresolved_mapping_result_or_cc0_provenance" });
     expect(result.rejectedRows).toContainEqual({ row: 3, reason: "unresolved_exact_mapping_or_missing_result_date_score" });
     expect(result.rejectedRows).toContainEqual({ row: 4, reason: "unresolved_exact_mapping_or_missing_result_date_score" });
     expect(result.rejectedRows).toContainEqual({ row: 5, reason: "duplicate_match_id_within_dataset_release" });
