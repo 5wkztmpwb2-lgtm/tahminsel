@@ -116,9 +116,11 @@ export function runGoalsAndResultBot(
       continue;
     }
 
-    if (model.calibrationStatus !== "validated") {
-      forecasts.push(blockedForecast(selection, "model_not_calibrated",
-      ));
+    // Experimental models may publish explicitly low-confidence probabilities.
+    // "priced" means a probability estimate exists, not that it is calibrated
+    // or eligible for a value bet. Keep the calibration warning attached.
+    if (model.calibrationStatus !== "validated" && model.calibrationStatus !== "experimental") {
+      forecasts.push(blockedForecast(selection, "model_not_calibrated"));
       continue;
     }
 
@@ -245,8 +247,10 @@ export function runGoalsAndResultBot(
       ...meaningSelectionIdentityFields(selection),
       status: "priced",
       probability: prediction.probability,
-      confidence: prediction.confidence,
-      rationaleCodes: prediction.rationaleCodes,
+      confidence: model.calibrationStatus === "experimental" ? "low" : prediction.confidence,
+      rationaleCodes: model.calibrationStatus === "experimental"
+        ? [...prediction.rationaleCodes, "experimental_not_calibrated_for_production"]
+        : prediction.rationaleCodes,
       sourceIds,
       evidenceIds,
     });
