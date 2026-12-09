@@ -212,7 +212,7 @@ function makeGoalModel(ctx:any){
 }
 function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number;validationSample?:number}|null{
  const id=selection.marketId,sel=String(selection.selectionId).toLowerCase(),line=n(selection.line),threshold=n(selection.threshold);
- if(selection.period==="unknown")return null;
+ if(selection.period==="unknown"&&id!=="any-half-draw")return null;
  const baseline=baselineProbability(selection,ctx);
  if(id==="match-result"&&baseline&&model){
   const rows=model.ft as {h:number;a:number;p:number}[];
@@ -238,6 +238,35 @@ function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number
  if(id==="match-result"||id==="first-half-result"||id==="second-half-result"){
   const rows=id==="match-result"?ft:id==="first-half-result"?ht:sh;if(!rows)return null;
   const p=halfResult(rows,sel.toUpperCase());return {p,sample:model.sample};
+ }
+ if(id==="match-result-and-total-goals"){
+  if(line===null)return null;
+  const [outcome,side]=sel.split("-");
+  if(!["1","x","2"].includes(outcome)||!["under","over"].includes(side))return null;
+  const p=sum(ft,r=>resultOf(r.h,r.a)===outcome.toUpperCase()&&(side==="over"?r.h+r.a>line:r.h+r.a<=line));
+  return {p,sample:model.sample};
+ }
+ if(id==="any-half-draw"){
+  if(!ht||!sh)return null;
+  const first=halfResult(ht,"X"),second=halfResult(sh,"X");
+  const v=binary(1-(1-first)*(1-second));return v===null?null:{p:v,sample:model.sample};
+ }
+ if(id==="winning-margin"){
+  const p=sel==="x"?sum(ft,r=>r.h===r.a):
+   sel==="home-1"?sum(ft,r=>r.h-r.a===1):
+   sel==="home-2"?sum(ft,r=>r.h-r.a===2):
+   sel==="home-3-plus"?sum(ft,r=>r.h-r.a>=3):
+   sel==="away-1"?sum(ft,r=>r.a-r.h===1):
+   sel==="away-2"?sum(ft,r=>r.a-r.h===2):
+   sel==="away-3-plus"?sum(ft,r=>r.a-r.h>=3):NaN;
+  return Number.isFinite(p)?{p,sample:model.sample}:null;
+ }
+ if(id==="total-goals-odd-even"||id==="first-half-score-odd-even"){
+  const totalLambda=id==="total-goals-odd-even"?model.homeLambda+model.awayLambda:(model.htHome??0)+(model.htAway??0);
+  if(totalLambda<=0)return null;
+  const even=(1+Math.exp(-2*totalLambda))/2;
+  const p=sel==="even"?even:sel==="odd"?1-even:NaN;
+  return Number.isFinite(p)?{p,sample:model.sample}:null;
  }
  if(id==="double-chance"||id==="first-half-double-chance"||id==="second-half-double-chance"){
   const rows=id==="double-chance"?ft:id==="first-half-double-chance"?ht:sh;if(!rows)return null;
@@ -520,6 +549,7 @@ Deno.serve(async (req:Request)=>{
   const model=makeGoalModel(ctx);
   const grouped:Record<string,any[]>={"goals-and-result":[],"match-statistics":[],"team-performance":[]};
   const counts={open:openQuotes.length,mapped:0,unmapped:0,excludedPlayers:0};
+  const unmappedSamples:any[]=[];
   const marketsByIndex=new Map((markets??[]).map((m:any)=>[m.market_index,m]));
   const dedupe=new Set<string>();
   for(const quote of openQuotes){
@@ -536,7 +566,15 @@ Deno.serve(async (req:Request)=>{
    if(issued.status!=="matched"&&displayName&&displayName!==rawName){
     issued=issueMeaningSelectionFromProductionSource({...issueInput,rawMarketName:displayName});
    }
-   if(issued.status!=="matched"){counts.unmapped++;continue;}
+   if(issued.status!=="matched"){
+    counts.unmapped++;
+    if(unmappedSamples.length<80)unmappedSamples.push({
+     marketName:rawName,displayName,selectionName:rawSelectionName,
+     ...(line!==undefined?{line}:{}),category:market.category??null,period:market.period??null,
+     reason:issued.reason??issued.status
+    });
+    continue;
+   }
    const selection:any=issued.selection;const meta:any=catalog.get(selection.marketId);const botId=botFor(meta);
    if(!botId){counts.excludedPlayers++;continue;}
    const identity=[selection.marketId,selection.selectionId,selection.line??"",selection.threshold??"",selection.teamName??"",selection.participantName??"",selection.scoreline??""].join("::");
@@ -548,8 +586,8 @@ Deno.serve(async (req:Request)=>{
    const minimumSample=botId==="match-statistics"?3:5;
    const enough=result&&Number.isFinite(result.p)&&result.p>=0&&result.p<=1&&result.sample>=minimumSample;
    const sampleSize=enough?result!.sample:Math.min(ctx.home?.sample??0,ctx.away?.sample??0);
-   const confidence=sampleSize>=150?"high":sampleSize>=80?"medium":"low";
    const calibrated=calibrationStatus(selection,model,ctx);
+   const confidence=calibrated==="experimental"?"low":sampleSize>=150?"high":sampleSize>=80?"medium":"low";
    const implied=impliedProbability(quote);
    const edge=enough&&implied!==null?result!.p-implied:null;
    const validationSample=enough?(result as any).validationSample??null:null;
@@ -582,7 +620,7 @@ Deno.serve(async (req:Request)=>{
    match:{sourceEventId,homeTeam:fixture.home_team,awayTeam:fixture.away_team,league:fixture.league_name},
    generatedAt:new Date().toISOString(),model:{id:"historical-team-form-poisson",version:"0.2.0",calibrationStatus:"mixed_backtested"},
    coverage:{...counts,teamHistoryMatches:archive.length,baselineMatches:ctx.baselineRows.length,homeHistory:ctx.home?.sample??0,awayHistory:ctx.away?.sample??0},
-   bots,recommendations
+   unmappedSamples,bots,recommendations
   }),{status:200,headers:cors});
  }catch(error){
   console.error("tahminsel-match-analysis failed",error);
