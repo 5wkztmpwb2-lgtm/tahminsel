@@ -30,6 +30,7 @@ describe("World Football Database CSV import", () => {
     expect(result.sourceIdentities[0]).toEqual(expect.objectContaining({
       provider: "world-football-database",
       providerMatchId: "wfd-9001",
+      providerMatchIdKind: "provider",
       providerScope: "release:v1.0.0-2026-11-21",
       sourceVersion: "v1.0.0-2026-11-21",
       kickoffPrecision: "date_only",
