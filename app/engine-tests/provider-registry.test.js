@@ -4,9 +4,9 @@ const assert = require("node:assert/strict");
 const registry = require("../engine/provider-registry");
 const ownership = require("../engine/field-ownership");
 
-test("BSD is hard-disabled and never production-enabled", () => {
+test("BSD is no longer user-blocked but stays disabled pending verification", () => {
   const bsd = registry.getProvider("BSD");
-  assert.equal(bsd.status, "blocked_by_user");
+  assert.equal(bsd.status, "planned");
   assert.equal(bsd.enabled, false);
   assert.equal(registry.isProductionEnabled("BSD"), false);
 });
