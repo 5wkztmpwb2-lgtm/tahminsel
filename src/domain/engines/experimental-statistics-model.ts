@@ -50,7 +50,7 @@ export function createExperimentalStatisticsModel(
       const parsed = parseSelection(selection.selectionId);
       const feature = MARKET_FEATURES[selection.marketId];
       if (!parsed || !feature ||
-          (selection.period !== undefined && selection.period !== feature.period) ||
+          (selection.period !== undefined && selection.period !== feature.period && !(feature.period === "full_time" && selection.period === "match")) ||
           (selection.line !== undefined && selection.line !== parsed.line) ||
           selection.threshold !== undefined || selection.teamName !== undefined ||
           selection.participantName !== undefined) return null;
