@@ -51,6 +51,7 @@ review candidate and requires explicit evidence and approval before verification
 | StatsBomb Open Data | match_id plus competition/season | Selected competition research |
 | Open-Matchday / Football-Data CSV | no guaranteed universal event ID | Date-only archive rows; never auto-link |
 | World Football Database open subset | release-scoped dataset match_id | Exact team-name mapping, row-level CC0 provenance, date-only; never auto-link |
+| Football Charts open snapshot | release-scoped derived row key (no match ID in CSV) | Exact league/team mapping; minute/date kickoff only; goal timing validated separately |
 
 These are integration candidates, not confirmation that data has been downloaded,
 licensed for production use, or mapped. Football API (footballapi.org) documents
@@ -112,3 +113,23 @@ same event. Dates are date-only and cannot cross-link to another provider. This
 subset has no match statistics or odds, and its selected competition coverage is
 not a substitute for full Süper Lig, Belgium or all top-flight coverage.
 Credit: Matt Crawford, World Football Database; DOI 10.5281/zenodo.24420784.
+
+
+## Football Charts open results and goal-timing snapshot
+
+The pinned public snapshot (Zenodo DOI 10.5281/zenodo.22295583; CC BY 4.0) contains
+77,067 completed matches from 92 leagues in 42 countries, covering the three most
+recent completed seasons in the September 2026 snapshot. It includes FT/HT scores
+and goal minutes, but no odds, xG, lineups, player data or match statistics. The
+CSV schema has no universal match ID, so the adapter creates a derived row key
+scoped to the immutable release and marks provider_match_id_kind=derived. It is
+never confused with a provider-issued ID and never auto-linked to another source.
+
+League codes, season labels and exact source team names must be mapped explicitly.
+The published time is UTC where known but only minute precision is available; it is
+not accepted as exact cross-source identity proof. Missing time remains date-only.
+HT score is authoritative for half assignment: a goal at minute 47 may be first-half
+stoppage time, so goal minutes are never split at minute 45. Goal-time lists are
+accepted only when their count agrees with the FT score; corrupt timing rows do not
+invalidate an otherwise valid result. Credit football-charts.com and the dataset DOI.
+The open snapshot is a historical supplement, not a live feed or an odds source.
