@@ -194,3 +194,19 @@ kick-off string as evidence. It does not guess UTC or cross-link to another sour
 The open-data terms require attribution to StatsBomb (and use of its logo when
 publishing derived research); verify the current terms before distributing results.
 The dataset covers selected competitions only and is not a global fixtures feed.
+
+
+## Canonical fixture creation
+
+Tahminsel's canonical UUID is seeded only from a persisted Nesine provider-issued
+event identity after exact competition, season, ordered team IDs and a source-
+provided UTC kickoff have been mapped. The guarded database function also requires
+the matching public Nesine fixture URL and observation date. It creates one confirmed
+canonical fixture and binds that Nesine identity to it; repeat calls are idempotent.
+
+No 11footy, WFD, OpenLigaDB, Football Charts, Open-Matchday or date/team composite
+key can create a canonical UUID. Those sources are stored as unmatched secondary
+identities. Linking them to an existing canonical fixture requires the separate
+manual verification function, which checks exact competition/season/ordered teams
+and exact/minute kickoff; date-only sources require explicit manual-override review
+evidence. Quarantined identities cannot be verified until resolved.
