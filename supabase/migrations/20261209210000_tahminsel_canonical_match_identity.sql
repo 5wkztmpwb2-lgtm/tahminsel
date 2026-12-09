@@ -21,6 +21,7 @@ create table if not exists public.tahminsel_source_match_identities (
   identity_uuid uuid primary key default gen_random_uuid(),
   match_uuid uuid references public.tahminsel_canonical_matches(match_uuid) on delete restrict,
   provider text not null, provider_scope text not null, provider_match_id text not null,
+  provider_match_id_kind text not null default 'provider' check (provider_match_id_kind in ('provider','derived')),
   source_version text, provider_competition_id text, provider_season_id text,
   provider_home_team_id text, provider_away_team_id text,
   competition_key text, season_key text, home_team_id text, away_team_id text,
@@ -42,7 +43,7 @@ create table if not exists public.tahminsel_source_match_identities (
     kickoff_precision not in ('exact','minute') or kickoff_at is not null
   )
 );
-create unique index if not exists tahminsel_source_identity_provider_scope_id_uidx on public.tahminsel_source_match_identities (lower(provider), lower(provider_scope), provider_match_id);
+create unique index if not exists tahminsel_source_identity_provider_scope_id_uidx on public.tahminsel_source_match_identities (lower(provider), lower(provider_scope), provider_match_id_kind, provider_match_id);
 create index if not exists tahminsel_source_identity_match_idx on public.tahminsel_source_match_identities(match_uuid);
 create index if not exists tahminsel_source_identity_review_queue_idx on public.tahminsel_source_match_identities(identity_status, created_at) where identity_status in ('candidate','quarantined');
 alter table public.tahminsel_canonical_matches enable row level security;
