@@ -101,7 +101,8 @@ function renderForecast(target,item){
  if(probability!==null){
   const confidence=item.confidence==='medium'?'orta':item.confidence==='high'?'yüksek':'düşük';
   const edgeLabel=typeof item.edge==='number'?' · Oran farkı '+(item.edge>=0?'+':'')+(item.edge*100).toFixed(1)+' puan':'';
-  right.append(node('small','',('Örneklem '+(item.sampleSize??'—')+' · Güven '+confidence)+edgeLabel));
+  const validationLabel=Number.isFinite(item.validationSample)?' · Test '+item.validationSample+' maç':'';
+  right.append(node('small','',('Örneklem '+(item.sampleSize??'—')+' · Güven '+confidence)+edgeLabel+validationLabel));
  }
  const decision=String(item.decision||'veri');
  const label=decision==='oyna'?'Oyna önerisi':decision==='uzak_dur'?'Uzak dur':decision==='takip'?'Takip et':'Veri bekleniyor';

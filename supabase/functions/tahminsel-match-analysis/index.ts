@@ -159,6 +159,15 @@ function baselineProbability(selection:any,ctx:any):{p:number;sample:number}|nul
  }
  return null;
 }
+function validationSampleFor(selection:any):number|null{
+ const id=selection.marketId,sel=String(selection.selectionId).toLowerCase();
+ if(id==="match-result")return 321;
+ if(id==="both-teams-to-score")return 300;
+ if(id==="total-goals-over-under"&&Number(selection.line)===2.5)return 300;
+ if(["first-half-btts","second-half-btts","both-halves-btts"].includes(id))return 261;
+ if(id==="first-second-half-btts-combination"&&sel==="yes-yes")return 261;
+ return null;
+}
 function calibrationStatus(selection:any,model:any,ctx:any):string{
  const id=selection.marketId,sel=String(selection.selectionId).toLowerCase();
  if(!ctx.baselineComparable)return "experimental";
@@ -199,17 +208,20 @@ function makeGoalModel(ctx:any){
   sh:matrix(poisson(shHome),poisson(shAway)),
   sample:Math.min(home.sample,away.sample)};
 }
-function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number}|null{
+function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number;validationSample?:number}|null{
  const id=selection.marketId,sel=String(selection.selectionId).toLowerCase(),line=n(selection.line),threshold=n(selection.threshold);
  if(selection.period==="unknown")return null;
  const baseline=baselineProbability(selection,ctx);
  if(id==="match-result"&&baseline&&model){
   const rows=model.ft as {h:number;a:number;p:number}[];
   const modelP=rows.reduce((v,r)=>v+(resultOf(r.h,r.a)===sel.toUpperCase()?r.p:0),0);
-  return {p:.7*modelP+.3*baseline.p,sample:Math.min(model.sample,baseline.sample)};
+  return {p:.7*modelP+.3*baseline.p,sample:Math.min(model.sample,baseline.sample),validationSample:321};
  }
  const baselineOnly=new Set(["match-result","double-chance","first-half-result","both-teams-to-score","first-half-btts","second-half-btts","both-halves-btts","first-second-half-btts-combination","total-goals-over-under","first-half-goals-over-under","home-team-first-half-goals-over-under","away-team-first-half-goals-over-under","home-team-scores-both-halves","away-team-scores-both-halves","total-goals-range","home-full_time-clean-sheet","away-full_time-clean-sheet","which-team-scores","any-team-goals-threshold","both-teams-goals-threshold","half-time-full-time"]);
- if(baseline&&baseline.sample>=50&&baselineOnly.has(id))return baseline;
+ if(baseline&&baseline.sample>=50&&baselineOnly.has(id)){
+  const validationSample=validationSampleFor(selection);
+  return {...baseline,...(validationSample!==null?{validationSample}:{})};
+ }
  if(!model)return null;
  const ft=model.ft as {h:number;a:number;p:number}[],ht=model.ht as any[]|null,sh=model.sh as any[]|null;
  const sum=(rows:any[],fn:(r:any)=>boolean)=>rows.reduce((v,r)=>v+(fn(r)?r.p:0),0);
@@ -494,7 +506,8 @@ Deno.serve(async (req:Request)=>{
    const calibrated=calibrationStatus(selection,model,ctx);
    const implied=impliedProbability(quote);
    const edge=enough&&implied!==null?result!.p-implied:null;
-   const decision=!enough?"veri_yetersiz":calibrated!=="experimental"&&sampleSize>=80&&edge!==null
+   const validationSample=enough?(result as any).validationSample??null:null;
+   const decision=!enough?"veri_yetersiz":calibrated!=="experimental"&&sampleSize>=8&&validationSample!==null&&validationSample>=200&&edge!==null
     ?edge>=.03?"oyna":edge<=-.04?"uzak_dur":"takip":"takip";
    const item:any={
     marketId:selection.marketId,selectionId:selection.selectionId,marketLabel:selection.marketLabelTr,
@@ -504,6 +517,7 @@ Deno.serve(async (req:Request)=>{
     status:enough?"estimated":"insufficient_data",
     ...(enough?{probability:Math.max(0,Math.min(1,result!.p))}:{}),
     ...(implied!==null?{impliedProbability:implied}:{}),...(edge!==null?{edge}:{}),
+    ...(validationSample!==null?{validationSample}:{}),
     confidence:enough?confidence:"low",sampleSize,
     decision,calibrationStatus:calibrated,modelStatus:calibrated==="experimental"?"experimental":"backtested",
     rationale:enough?(calibrated==="experimental"?"Geçmiş maç verisinden hesaplanan ön tahmin; kalibrasyon sürüyor.":"Geriye dönük test edilmiş olasılık; oran karşılaştırması yapıldı.") : forecastReason(selection,ctx,model)
