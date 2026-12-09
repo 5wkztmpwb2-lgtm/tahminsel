@@ -107,10 +107,20 @@ function matchConfiguredLeague(item, providerLeagueById) {
     countryKey(config.country) === country && matchesConfiguredLeagueName(config, getLeagueName(item))
   ) || null;
 }
+function getSeasonIdentity(item) {
+  const value = item?.seasonId ?? item?.season_id ?? item?.season?.id ?? item?.season?.year ?? item?.season;
+  return value == null || String(value).trim() === "" ? "" : String(value).trim();
+}
 function sameFixture(a,b,league) {
-  return a.leagueSlug === league.slug &&
+  const seasonA = getSeasonIdentity(a);
+  const seasonB = getSeasonIdentity(b);
+  const kickoffA = Date.parse(a?.date);
+  const kickoffB = Date.parse(b?.date);
+  return Boolean(seasonA && seasonB && seasonA === seasonB) &&
+    a.leagueSlug === league.slug &&
     norm(a.home) === norm(b.home) && norm(a.away) === norm(b.away) &&
-    Math.abs(Date.parse(a.date) - Date.parse(b.date)) <= 3 * 60 * 60 * 1000;
+    Number.isFinite(kickoffA) && Number.isFinite(kickoffB) &&
+    Math.abs(kickoffA - kickoffB) <= 5 * 60 * 1000;
 }
 
 function enrichMatchLeagueIdentity(match) {
@@ -167,8 +177,9 @@ async function main() {
     if (!home || !away || !Number.isFinite(Date.parse(date))) continue;
     matchedEventsByLeague[league.slug] = (matchedEventsByLeague[league.slug] || 0) + 1;
 
+    const seasonId = getSeasonIdentity(event);
     const candidate = {
-      leagueSlug: league.slug, home, away, date
+      leagueSlug: league.slug, home, away, date, seasonId
     };
     const duplicate = matches.find(match => sameFixture(match, candidate, league));
     if (duplicate) {
@@ -187,6 +198,7 @@ async function main() {
       country: league.country,
       leagueName: league.name,
       leagueSlug: league.slug,
+      seasonId: seasonId || null,
       home,
       away,
       homeTeamId: event.home_team?.id || event.home?.id || null,
@@ -205,10 +217,16 @@ async function main() {
   const deduplicated = [];
   for (const match of matches.sort((a,b) => Date.parse(a.date || 0) - Date.parse(b.date || 0))) {
     const duplicateIndex = deduplicated.findIndex(existing => {
+      const seasonA = getSeasonIdentity(existing);
+      const seasonB = getSeasonIdentity(match);
+      const kickoffA = Date.parse(existing.date);
+      const kickoffB = Date.parse(match.date);
       const sameTeams = norm(existing.home) === norm(match.home) && norm(existing.away) === norm(match.away);
-      const closeKickoff = Math.abs(Date.parse(existing.date) - Date.parse(match.date)) <= 3 * 60 * 60 * 1000;
+      const closeKickoff = Number.isFinite(kickoffA) && Number.isFinite(kickoffB) &&
+        Math.abs(kickoffA - kickoffB) <= 5 * 60 * 1000;
       const nesineAlias = String(existing.leagueSlug || "").startsWith("nesine-") || String(match.leagueSlug || "").startsWith("nesine-");
-      return sameTeams && closeKickoff && (existing.leagueSlug === match.leagueSlug || nesineAlias);
+      return Boolean(seasonA && seasonB && seasonA === seasonB) &&
+        sameTeams && closeKickoff && (existing.leagueSlug === match.leagueSlug || nesineAlias);
     });
     if (duplicateIndex < 0) {
       deduplicated.push(match);
@@ -272,4 +290,4 @@ if (require.main === module) {
   main().catch(error => { console.error("BSD fikstür birleştirme hatası:", error); process.exitCode = 1; });
 }
 
-module.exports = { norm, countryKey, leagueKey, matchesConfiguredLeagueName, matchConfiguredLeague, enrichMatchLeagueIdentity, LEAGUES, LEAGUE_ALIASES };
+module.exports = { norm, countryKey, leagueKey, matchesConfiguredLeagueName, matchConfiguredLeague, sameFixture, getSeasonIdentity, enrichMatchLeagueIdentity, LEAGUES, LEAGUE_ALIASES };
