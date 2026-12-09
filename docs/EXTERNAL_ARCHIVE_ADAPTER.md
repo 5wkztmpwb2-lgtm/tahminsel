@@ -42,3 +42,28 @@ The two production specialist bots continue to require official, complete, prove
 ## 4. Nesine feeds
 
 Do not copy the example's recursive JSON guessing directly into production. The existing raw bookmaker capture boundary requires exact labels, response hash, fetch time, payload version, and source identity. Generic/aggregator-normalized labels remain quarantined until an operator-native adapter and exact official mappings have been independently verified.
+
+
+## 5. Provider identity pairing and versioned persistence
+
+The external-source adapters return normalized records and source identities as
+separate arrays. Pair them with pairExternalArchiveRecords before writing. The
+pairer matches only provider name/source namespace, provider ID kind and exact
+source event ID. It does not use array position, team names, score, date or kickoff
+similarity. Missing or ambiguous identities are rejected.
+
+Persist paired items with createPostgresExternalArchivePersistence and an injected
+PostgreSQL executor. This path writes to tahminsel_source_match_identities and
+ tahminsel_external_archive_records; it does not call BSD endpoints or write to the
+BSD archive tables. Source IDs remain in their own namespace. No canonical match
+UUID is created or assigned by this importer. Cross-source matches remain
+unmatched until a separate explicit review verifies them. Reused provider IDs with
+conflicting competition/season/team/kickoff metadata are quarantined by the
+upsert, not silently overwritten.
+
+Each source release/snapshot is stored as a versioned archive record. Imported
+observations remain secondary; missing statistics remain absent. Football Charts
+goal timing is stored separately from the authoritative half-time score, and a
+corrupt goal-minute list does not invalidate an otherwise valid FT/HT result.
+The persistence executor is supplied by the caller; this module does not read
+credentials or connect to a database on its own.
