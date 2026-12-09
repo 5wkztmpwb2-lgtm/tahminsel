@@ -9,7 +9,17 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(485);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(493);
+    const totalGoals = createProductionBettingMappingRegistry();
+    for (const line of [0.5, 1.5, 2.5, 3.5]) {
+      const marketName = `${line.toLocaleString("tr-TR")} Gol Alt/Üst`;
+      expect(totalGoals.resolve("nesine", marketName, "Alt", line)).toEqual({
+        status: "matched", marketId: "total-goals-over-under", selectionId: "under", line,
+      });
+      expect(totalGoals.resolve("nesine", marketName, "Üst", line)).toEqual({
+        status: "matched", marketId: "total-goals-over-under", selectionId: "over", line,
+      });
+    }
     expect(PRODUCTION_SOURCE_MARKET_MAPPINGS.every(row =>
       row.bookmaker === "nesine" &&
       row.verification === "verified" &&
