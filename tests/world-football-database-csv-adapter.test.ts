@@ -18,7 +18,7 @@ describe("World Football Database CSV import", () => {
     const result = importWorldFootballDatabaseCsv(csv, options);
     expect(result.acceptedRecords).toBe(1);
     expect(result.records[0]).toEqual(expect.objectContaining({
-      sourceId: "world-football-database@v1.0.0-2026-11-21:competition:39",
+      sourceId: "world-football-database@release:v1.0.0-2026-11-21:competition:39",
       sourceEventId: "wfd-9001",
       sourceEventIdKind: "provider",
       matchId: "wfd-9001",
