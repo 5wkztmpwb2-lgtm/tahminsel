@@ -1,6 +1,6 @@
 import { runGoalsAndResultBot, type GoalsAndResultBotOptions } from "./goals-and-result-bot.js";
 import { INITIAL_MARKET_CATALOG } from "../bets/catalog.js";
-import { GOALS_AND_RESULT_MARKET_IDS, MATCH_STATISTICS_MARKET_IDS, PLAYER_PERFORMANCE_MARKET_IDS } from "./market-ownership.js";
+import { GOALS_AND_RESULT_BOT_ROUTABLE_IDS, MATCH_STATISTICS_BOT_ROUTABLE_IDS, PLAYER_PERFORMANCE_MARKET_IDS } from "./market-ownership.js";
 import {
   runMatchStatisticsBot,
   type ObservationBotOptions,
@@ -177,8 +177,8 @@ function cardForecastEvidenceFailure(
 }
 
 const OWNED_MARKETS: Record<ExpertBotId, ReadonlySet<string>> = {
-  "goals-and-result": GOALS_AND_RESULT_MARKET_IDS,
-  "match-statistics": MATCH_STATISTICS_MARKET_IDS,
+  "goals-and-result": GOALS_AND_RESULT_BOT_ROUTABLE_IDS,
+  "match-statistics": MATCH_STATISTICS_BOT_ROUTABLE_IDS,
   "player-performance": PLAYER_PERFORMANCE_MARKET_IDS,
 };
 
