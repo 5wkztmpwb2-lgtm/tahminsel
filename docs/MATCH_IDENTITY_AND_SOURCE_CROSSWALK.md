@@ -48,8 +48,8 @@ review candidate and requires explicit evidence and approval before verification
 | API-Football | fixture ID plus provider scope | Optional licensed provider; separate quota |
 | Sportmonks | fixture ID plus provider scope | Optional paid provider; separate quota |
 | StatsBomb Open Data | match_id plus competition/season | Selected competition research |
-| Open-Matchday CSV | no guaranteed universal event ID | Derived row key; exact team mappings; never auto-link |\n| Football-Data.co.uk CSV | no guaranteed universal event ID | Historical results/statistics; derived row key only; never auto-link |
-| World Football Database open subset | release + competition_id scoped match_id | Exact team-name mapping, row-level CC0 provenance, date-only; never auto-link |
+| Open-Matchday CSV | no guaranteed universal event ID | Derived row key; exact team mappings; never auto-link |
+| Football-Data.co.uk CSV | no guaranteed universal event ID | Historical results/statistics; derived row key only; never auto-link |
 | Football Charts open snapshot | release-scoped derived row key (no match ID in CSV) | Exact league/team mapping; minute/date kickoff only; goal timing validated separately |
 
 These are integration candidates, not confirmation that data has been downloaded,
