@@ -34,6 +34,8 @@ This pilot does not add another match-statistics provider.
    https://github.com/mohammad-abbasi-sh/mackolik-mcp
 3. That integration reported HTTP 403 automated-access blocking from its own environment on 2026-11-12. This is not proof of a universal block, but it means we must not assume the feed is reliably automatable.
 4. A public statistics page is evidence that the data is viewable; it is not proof of a stable, permitted, documented bulk API.
+5. Search-indexed Maçkolik pages for this pilot show the last-five form view for Verona and Avellino, and a historical Benevento–Verona statistics page with possession, passes, corners, shots, shots on target, xG, fouls and cards. These are useful examples of visible page content, not a confirmed machine-readable response schema.
+6. Some indexed Maçkolik pages display the pilot fixture date as 2026-12-08 at 00:00, while the official Lega B calendar lists the five pilot fixtures on 2026-12-09. Treat this as a source/date-resolution discrepancy: match identity must be joined by stable team and provider match IDs, and kickoff must be checked against the official fixture record before time-based filtering. Never trust a date-only slug or placeholder midnight time.
 
 **Conclusion:** the existence of Maçkolik match statistics is confirmed; reliable and permitted automated retrieval of historical statistics is not yet confirmed. Do not mark any Maçkolik field mapping as verified until an actual response/schema and permitted access route are checked.
 
