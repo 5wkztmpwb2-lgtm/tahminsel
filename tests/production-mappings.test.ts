@@ -32,6 +32,16 @@ describe("production bookmaker mapping registry", () => {
     }
   });
 
+  it("resolves official Nesine live remaining-match and next-goal markets",()=>{
+    const registry=createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine","Maçın Kalanını Kim Kazanır","1")).toMatchObject({status:"matched",marketId:"remaining-match-result",selectionId:"1"});
+    expect(registry.resolve("nesine","Maçın Kalanını Kim Kazanır","X")).toMatchObject({status:"matched",marketId:"remaining-match-result",selectionId:"X"});
+    expect(registry.resolve("nesine","İlk Yarı Kalanını Kim Kazanır","2")).toMatchObject({status:"matched",marketId:"remaining-first-half-result",selectionId:"2"});
+    expect(registry.resolve("nesine","Sıradaki Golü Kim Atar","1")).toMatchObject({status:"matched",marketId:"next-goal-team",selectionId:"home"});
+    expect(registry.resolve("nesine","Sıradaki Golü Kim Atar","Olmaz")).toMatchObject({status:"matched",marketId:"next-goal-team",selectionId:"no-goal"});
+    expect(registry.resolve("nesine","Sıradaki Golü Kim Atar","2")).toMatchObject({status:"matched",marketId:"next-goal-team",selectionId:"away"});
+  });
+
   it("resolves exact Nesine team-stat labels into dynamic team or match thresholds",()=>{
     const registry=createProductionBettingMappingRegistry();
     expect(registry.resolve("nesine","Takım Şut","İY Sabah 5+")).toMatchObject({status:"matched",marketId:"team-shots",selectionId:"at-least",threshold:5,subjectName:"Sabah",subjectType:"team",period:"first_half"});
