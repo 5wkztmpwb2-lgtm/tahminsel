@@ -204,7 +204,7 @@ export function createPostgresExternalArchivePersistence(executor: ExternalArchi
       const evidence = JSON.stringify(identity.evidence ?? {});
       const identityResult = await target.query(
         `select * from public.upsert_tahminsel_source_match_identity(
-          $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16::jsonb
+          $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16
         )`,
         [
           identity.provider.trim(), identity.providerScope.trim(), idKind, identity.providerMatchId.trim(),
