@@ -102,7 +102,8 @@ function resolveFixtureIdentity(incoming, registry, options = {}) {
     return { status: "matched", matchUuid: candidates[0].matchUuid, sourceKey, match: candidates[0], via: "fixture_fingerprint" };
   }
 
-  const authorizedCreators = Array.isArray(options.authoritativeProviders)\n    ? options.authoritativeProviders.map(normalizeToken)\n    : [];\n  if (options.allowCreate === true && authorizedCreators.includes(normalizeToken(incoming.provider))) {
+  const authorizedCreators = Array.isArray(options.authoritativeProviders) ? options.authoritativeProviders.map(normalizeToken) : [];
+  if (options.allowCreate === true && authorizedCreators.includes(normalizeToken(incoming.provider))) {
     const matchUuid = options.matchUuid || randomUUID();
     const canonicalMatch = { ...incoming, matchUuid };
     delete canonicalMatch.provider;
@@ -112,7 +113,10 @@ function resolveFixtureIdentity(incoming, registry, options = {}) {
     return { status: "created", matchUuid, sourceKey, canonicalMatch };
   }
 
-  if (options.allowCreate === true) {\n    return { status: "quarantined", reason: "provider_not_authorized_to_create", sourceKey };\n  }\n  return { status: "quarantined", reason: "no_confident_fixture_match", sourceKey };
+  if (options.allowCreate === true) {
+    return { status: "quarantined", reason: "provider_not_authorized_to_create", sourceKey };
+  }
+  return { status: "quarantined", reason: "no_confident_fixture_match", sourceKey };
 }
 
 function buildProviderIdMapping(provider, providerMatchId, matchUuid) {
