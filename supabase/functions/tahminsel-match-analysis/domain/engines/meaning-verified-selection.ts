@@ -6,6 +6,14 @@ import { resolveBsdOddsKey, isBsdOddsKeyCatalogCompatible } from "../bets/bsd-od
 import type { MeaningVerifiedSelection, ObservationPeriod } from "./bot-contracts.ts";
 
 const issuedSelections = new WeakSet<object>();
+let productionRegistry: ReturnType<typeof createProductionBettingMappingRegistry> | undefined;
+const marketById = new Map(INITIAL_MARKET_CATALOG.map((market) => [market.id, market]));
+const selectionsByMarketId = new Map(
+  INITIAL_MARKET_CATALOG.map((market) => [
+    market.id,
+    new Map(getCanonicalMarketSelections(market).map((selection) => [selection.id, selection])),
+  ]),
+);
 
 /** Runtime provenance check; plain objects and copied/spread objects are rejected. */
 export function isRuntimeIssuedMeaningSelection(value: unknown): boolean {
@@ -48,7 +56,7 @@ export function issueMeaningSelectionFromProductionSource(input: {
     return { status: "unknown", reason: "Operator market and selection labels are required" };
   }
 
-  const registry = createProductionBettingMappingRegistry();
+  const registry = productionRegistry ??= createProductionBettingMappingRegistry();
   const resolved = registry.resolve(
     input.bookmaker,
     input.rawMarketName,
@@ -64,10 +72,9 @@ export function issueMeaningSelectionFromProductionSource(input: {
     };
   }
 
-  const market = INITIAL_MARKET_CATALOG.find((item) => item.id === resolved.marketId);
+  const market = marketById.get(resolved.marketId);
   if (!market) return { status: "unknown", reason: "Canonical market is missing" };
-  const canonicalSelection = getCanonicalMarketSelections(market)
-    .find((item) => item.id === resolved.selectionId);
+  const canonicalSelection = selectionsByMarketId.get(market.id)?.get(resolved.selectionId);
   if (!canonicalSelection) {
     return { status: "unknown", reason: "Canonical selection is missing" };
   }
@@ -115,10 +122,9 @@ export function issueMeaningSelectionFromBsdOddsKey(rawKey: string): MeaningSele
   if (!isBsdOddsKeyCatalogCompatible(resolved, INITIAL_MARKET_CATALOG)) {
     return { status: "unknown", reason: "BSD odds key does not resolve to a verified canonical market, selection, and line" };
   }
-  const market = INITIAL_MARKET_CATALOG.find((item) => item.id === resolved.marketId);
+  const market = marketById.get(resolved.marketId);
   if (!market) return { status: "unknown", reason: "Canonical market is missing" };
-  const canonicalSelection = getCanonicalMarketSelections(market)
-    .find((item) => item.id === resolved.selectionId);
+  const canonicalSelection = selectionsByMarketId.get(market.id)?.get(resolved.selectionId);
   if (!canonicalSelection) return { status: "unknown", reason: "Canonical selection is missing" };
 
   const suffix = resolved.line !== undefined ? ` (${resolved.line})` : "";
