@@ -40,6 +40,19 @@ export class BettingMappingRegistry {
   const mapping=matching[0]!;
   const market=this.catalog.find(item=>item.id===mapping.marketId);
   if(!market)return {status:"unknown",reason:"Canonical market does not exist"};
+  let subjectName:string|undefined;
+  let resolvedThreshold=threshold;
+  if(mapping.rawSelectionName==="*" && market.selectionModel==="player_threshold"){
+   const dynamicPlayer=/^(.+?)\s+(\d+)\+$/.exec(rawSelectionName.trim());
+   if(!dynamicPlayer)return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:"Dynamic player threshold label must contain a player name and an integer + threshold"};
+   subjectName=dynamicPlayer[1]!.trim();
+   const labelThreshold=Number(dynamicPlayer[2]);
+   if(resolvedThreshold!==undefined && resolvedThreshold!==labelThreshold)return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:"Requested threshold differs from the exact player bulletin label"};
+   resolvedThreshold=labelThreshold;
+  } else if(mapping.rawSelectionName==="*" && market.selectionModel==="player_selection"){
+   subjectName=rawSelectionName.trim();
+   if(!subjectName || resolvedThreshold!==undefined)return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:"Dynamic player selection requires a player name and no numeric threshold"};
+  }
   if(!hasVerifiedCatalogEvidence(market,bookmaker,mapping.selectionId))return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:"The market and selected outcome require verified bookmaker-specific evidence"};
   if(market.selectionModel==="both_halves_over_under") {
    if(line!==undefined || threshold!==undefined || !halfLines ||
@@ -68,10 +81,10 @@ export class BettingMappingRegistry {
   }
   if(market.selectionModel===undefined && threshold!==undefined)return {status:"unknown",reason:"This market does not accept a dynamic numeric threshold"};
   if(mapping.line!==undefined && mapping.line!==line)return {status:"unknown",reason:"Source mapping line does not match the requested line"};
-  const resolvedMapping:SourceMarketLabel={...mapping,...(line!==undefined?{line}:{}),...(threshold!==undefined?{threshold}:{}),...(halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{})};
+  const resolvedMapping:SourceMarketLabel={...mapping,...(line!==undefined?{line}:{}),...(resolvedThreshold!==undefined?{threshold:resolvedThreshold}:{}),...(halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{})};
   const gate=validateProductionMapping(resolvedMapping,this.catalog);
   if(!gate.ready)return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:gate.reason ?? "Mapping gate rejected row"};
-  return {status:"matched",marketId:mapping.marketId,selectionId:mapping.selectionId,...(line!==undefined?{line}:{}),...(threshold!==undefined?{threshold}:{}),...(halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{})};
+  return {status:"matched",marketId:mapping.marketId,selectionId:mapping.selectionId,...(line!==undefined?{line}:{}),...(resolvedThreshold!==undefined?{threshold:resolvedThreshold}:{}),...(halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{}),...(subjectName?{subjectName}:{})};
  }
  getConflicts():SourceMarketLabel[]{
   return Array.isArray(this.mappings) ? findConflictingRawLabels(this.mappings) : [];
