@@ -396,6 +396,7 @@ function statMetricForMarket(id:string):string|null{
 function statProbability(selection:any,ctx:any,metric:string):{p:number;sample:number}|null{
  if(!ctx.home||!ctx.away)return null;
  const id=selection.marketId;
+ if(id.includes("time-window")||id.endsWith("-time"))return null;
  const period=id.includes("first-half")?"first_half":id.includes("second-half")?"second_half":undefined;
  if(metric==="possession"){
   const threshold=n(selection.threshold)??n(selection.line);
@@ -415,7 +416,8 @@ function statProbability(selection:any,ctx:any,metric:string):{p:number;sample:n
  if(id.startsWith("home-team-")){lambda=homeStat.mean;sample=homeStat.sample;}
  if(id.startsWith("away-team-")){lambda=awayStat.mean;sample=awayStat.sample;}
  if(selection.teamName){
-  if(teamName===teamKey(ctx.homeName??"")){lambda=homeStat.mean;sample=homeStat.sample;}
+  if(teamName==="toplam"){lambda=homeStat.mean+awayStat.mean;sample=Math.min(homeStat.sample,awayStat.sample);}
+  else if(teamName===teamKey(ctx.homeName??"")){lambda=homeStat.mean;sample=homeStat.sample;}
   else if(teamName===teamKey(ctx.awayName??"")){lambda=awayStat.mean;sample=awayStat.sample;}
   else return null;
  }
@@ -573,8 +575,8 @@ Deno.serve(async (req:Request)=>{
    id,name:botNames[id],summary:forecasts.length+" anlamlandırılmış açık seçim değerlendirildi · "+forecasts.filter(x=>x.status==="estimated").length+" tahmin üretildi",
    status:forecasts.some(x=>x.status==="estimated")?"partial":"blocked",forecasts
   }));
-  const recommendations=bots.flatMap(b=>b.forecasts.filter((f:any)=>f.status==="estimated"&&f.decision==="oyna").map((f:any)=>({...f,matchLabel:f.marketLabel})))
-   .sort((a:any,b:any)=>(b.edge??0)-(a.edge??0)).slice(0,8);
+  const recommendations=bots.flatMap(b=>b.forecasts.filter((f:any)=>f.status==="estimated"&&f.sampleSize>=8).map((f:any)=>({...f,botName:b.name,matchLabel:f.marketLabel})))
+   .sort((a:any,b:any)=>(b.probability??0)-(a.probability??0)).slice(0,8);
   console.log("match analysis complete",{sourceEventId,teamHistory:archive.length,baselineHistory:leagueArchive.length,open:counts.open,mapped:counts.mapped,unmapped:counts.unmapped,excludedPlayers:counts.excludedPlayers,recommendations:recommendations.length});
   return new Response(JSON.stringify({
    match:{sourceEventId,homeTeam:fixture.home_team,awayTeam:fixture.away_team,league:fixture.league_name},
