@@ -210,3 +210,14 @@ identities. Linking them to an existing canonical fixture requires the separate
 manual verification function, which checks exact competition/season/ordered teams
 and exact/minute kickoff; date-only sources require explicit manual-override review
 evidence. Quarantined identities cannot be verified until resolved.
+
+## football-data.org v4
+
+The API exposes a provider match ID, competition ID, season ID, home/away team IDs,
+UTC kickoff and full-time/half-time score objects. The importer accepts only
+FINISHED/AET/PEN records with an explicit full-time score and exact curator maps.
+Identity scope is competition ID + season ID; UTC kickoff can create a cross-source
+review candidate when all other identity fields agree, but never an automatic link.
+Use the API's documented authentication and throttling; do not enumerate IDs or
+poll aggressively. Free-tier competition/history access is plan-limited, so this
+is a supplementary source, not assumed full-league coverage.
