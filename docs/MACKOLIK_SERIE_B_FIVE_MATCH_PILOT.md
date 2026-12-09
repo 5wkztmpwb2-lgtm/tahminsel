@@ -84,6 +84,19 @@ A market with no supporting Maçkolik statistic receives no prediction. The bot 
 
 The pilot succeeds only after all five fixtures complete this pipeline, market coverage is reported per fixture, and chronological out-of-sample evaluation beats the relevant simple baseline. A successful pilot is then eligible for a wider league rollout; it does not automatically certify every league or market.
 
+## Implementation update — 2026-12-09
+
+A first Maçkolik-specific archive adapter now exists:
+
+- `src/domain/bets/mackolik-reviewed-page-adapter.ts` accepts facts entered after a human reviews a publicly viewable Maçkolik match page.
+- It validates HTTPS source URLs on the Maçkolik domain and a review timestamp.
+- It reuses the existing archive observation mapper, preserves the source page URL in each observation's evidence reference, and leaves missing fields absent.
+- It does not make network requests, scrape pages, discover endpoints, or bypass access controls.
+- All resulting observations remain `secondary`; this adapter does not unlock production forecasts under the current official-and-complete evidence gate.
+- Five focused tests were added in `tests/mackolik-reviewed-page-adapter.test.ts`. They are committed but have not yet been executed in a repository test environment.
+
+This creates a traceable Data Pool import path while the automated-access and production-evidence questions remain unresolved.
+
 ## Existing Tahminsel integration points
 
 - `src/domain/bets/stat-provider-adapter.ts` already recognizes `mackolik` as a provider ID, but no Maçkolik field mapping is currently verified.
