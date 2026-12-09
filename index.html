@@ -14,6 +14,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ma
 h2{font-size:26px;letter-spacing:-.04em;margin:4px 0}.sub{color:var(--muted);font-size:12px;margin:0}.eyebrow{font-size:10px;letter-spacing:.16em;color:var(--blue);font-weight:800;text-transform:uppercase}
 .heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px}.refresh{border:1px solid var(--line);background:#112138;border-radius:10px;padding:8px 11px;font-size:11px;color:#c6d9ef}
 .datebar{display:flex;gap:8px;overflow:auto;padding:0 0 12px;margin-bottom:8px}.date-chip{border:1px solid var(--line);background:#0d1a2b;border-radius:10px;padding:7px 11px;color:var(--muted);font-size:11px;white-space:nowrap}.date-chip.active{background:#193657;border-color:#3e76ad;color:#fff}
+.fixture-search{display:flex;gap:8px;align-items:center;margin:2px 0 14px;padding:10px 12px;border:1px solid #2b4665;border-radius:13px;background:rgba(13,27,44,.92)}.fixture-search-icon{color:#8fb9e7;font-size:17px;line-height:1}.fixture-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:13px}.fixture-search input::placeholder{color:#7f94af}.fixture-search button{border:1px solid #385573;border-radius:8px;background:#152a43;color:#c5d9ef;padding:5px 9px;font-size:10px}.fixture-search button[hidden]{display:none}
 .league{margin:16px 0 8px;color:#a9cefa;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:space-between}.league small{color:var(--muted);font-weight:500}
 .match{width:100%;text-align:left;display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);background:linear-gradient(145deg,#14253b,#0f1b2c);border-radius:14px;padding:13px 14px;margin:8px 0;transition:border-color .15s,transform .15s}.match:active{transform:scale(.99)}.match:hover{border-color:#4777a8}.time{color:var(--blue);font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}.teams{font-size:13px;font-weight:750;min-width:0}.teams small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}.chevron{color:#7893b2;font-size:21px}
 .empty{padding:28px 18px;text-align:center;border:1px dashed #354b68;border-radius:15px;color:var(--muted);font-size:12px;margin-top:14px}.empty strong{display:block;color:var(--text);font-size:14px;margin-bottom:5px}
@@ -27,11 +28,12 @@ footer{margin-top:26px;border-top:1px solid #1f3148;padding-top:12px;color:#7187
 </head>
 <body>
 <div class="shell">
-<header><div class="brand"><div class="logo">T</div><div><h1>TAHMİNSEL</h1><small>ÜÇ UZMAN BOT · FUTBOL TAHMİNLERİ</small></div></div><div class="live-pill">● GÜNCEL MAÇLAR</div></header>
+<header><div class="brand"><div class="logo" role="img" aria-label="Tahminsel futbol logosu"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M24 14 30 18.4 27.7 25.5H20.3L18 18.4Z" fill="currentColor"/><path d="m24 14 0-8M30 18.4l8-3.1M27.7 25.5l4.7 8M20.3 25.5l-4.7 8M18 18.4l-8-3.1M24 14 30 18.4 27.7 25.5H20.3L18 18.4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m10 15.3 8 3.1m-2.4 15.1L20.3 25.5m12.1 8L27.7 25.5m10.3-10.2-8 3.1M24 6v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><div><h1>TAHMİNSEL</h1><small>ÜÇ UZMAN BOT · FUTBOL TAHMİNLERİ</small></div></div><div class="live-pill">● GÜNCEL MAÇLAR</div></header>
 <main>
 <section id="matches-view">
 <div class="heading"><div><div class="eyebrow">Maç akışı</div><h2>Güncel Maçlar</h2><p class="sub">Maçını seç, botların bütün tercihlerini gör.</p></div><button class="refresh" id="refresh">Yenile ↻</button></div>
 <div class="datebar"><span class="date-chip active">Önümüzdeki 48 saat</span></div>
+<label class="fixture-search"><span class="fixture-search-icon" aria-hidden="true">⌕</span><input id="fixture-search" type="search" placeholder="Takım ara… ör. Galatasaray" autocomplete="off" aria-label="Takım adına göre maç ara"><button id="clear-search" type="button" hidden>Temizle</button></label>
 <div id="match-list"><div class="loading"><span class="spinner"></span>Maçlar yükleniyor…</div></div>
 </section>
 <section id="detail-view" class="hidden">
@@ -57,6 +59,8 @@ const $=id=>document.getElementById(id);
 const list=$('match-list');
 let fixtures=[],currentFixture=null,currentAnalysis=null;
 const fmt=new Intl.NumberFormat('tr-TR');
+let fixtureSearch='';
+const normalizeSearch=value=>String(value??'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');
 const esc=value=>String(value??'');
 function parseKickoff(date,time){
  const p=String(date||'').split('.').map(Number),t=String(time||'').split(':').map(Number);
@@ -68,9 +72,13 @@ async function db(path){const r=await fetch(SUPABASE_URL+'/rest/v1/'+path,{heade
 function showMatches(){ $('matches-view').classList.remove('hidden');$('detail-view').classList.add('hidden');currentFixture=null; }
 function renderMatches(){
  list.replaceChildren();
+ const query=normalizeSearch(fixtureSearch);
+ const visibleFixtures=fixtures.filter(f=>!query||[f.home_team,f.away_team,f.league_name].some(value=>normalizeSearch(value).includes(query)));
+ const clear=$('clear-search');if(clear)clear.hidden=!query;
  if(!fixtures.length){list.append(node('div','empty','Önümüzdeki 48 saat içinde listelenecek maç bulunamadı.'));return}
+ if(!visibleFixtures.length){list.append(node('div','empty','“'+fixtureSearch+'” için önümüzdeki 48 saatte maç bulunamadı.'));return}
  const groups=new Map();
- for(const f of fixtures){const league=f.league_name||'Diğer Ligler';if(!groups.has(league))groups.set(league,[]);groups.get(league).push(f)}
+ for(const f of visibleFixtures){const league=f.league_name||'Diğer Ligler';if(!groups.has(league))groups.set(league,[]);groups.get(league).push(f)}
  for(const [league,matches] of groups){
   const section=node('section',''),title=node('div','league',league);title.append(node('small','',matches.length+' maç'));section.append(title);
   for(const f of matches){
@@ -156,6 +164,8 @@ async function openMatch(f){
 }
 $('back').addEventListener('click',showMatches);
 $('refresh').addEventListener('click',loadMatches);
+$('fixture-search').addEventListener('input',event=>{fixtureSearch=event.target.value;renderMatches()});
+$('clear-search').addEventListener('click',()=>{$('fixture-search').value='';fixtureSearch='';renderMatches();$('fixture-search').focus()});
 for(const card of document.querySelectorAll('.bot'))card.querySelector('.bot-button').addEventListener('click',()=>{
  const body=card.querySelector('.bot-body');body.classList.toggle('hidden');
 });
