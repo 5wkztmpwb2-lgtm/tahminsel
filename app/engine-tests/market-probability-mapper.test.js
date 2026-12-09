@@ -46,7 +46,7 @@ test("does not guess unsupported combinations, wrong lines, or mismatched period
   ], forecast);
   assert.equal(result.attached.length, 0);
   assert.deepEqual(result.skipped.map(x => x.reason), [
-    "market_not_supported_by_model", "unsupported_european_goal_line", "matching_model_market_unavailable"
+    "market_not_supported_by_model", "unsupported_european_goal_line", "period_mismatch"
   ]);
 });
 
