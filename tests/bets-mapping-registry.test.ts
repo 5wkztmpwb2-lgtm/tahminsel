@@ -16,7 +16,8 @@ describe("exact bookmaker mapping registry",()=>{
   const playerRow:SourceMarketLabel={bookmaker:"iddaa",rawMarketName:"Oyuncu Şut Çeker",rawSelectionName:"*",marketId:"dynamic-player-shots",selectionId:"player",verification:"verified",evidence:[ev]};
   const registry=new BettingMappingRegistry([playerRow],[dynamic]);
   expect(registry.resolve("iddaa","Oyuncu Şut Çeker","Arda Güler").status).toBe("unknown");
-  expect(registry.resolve("iddaa","Oyuncu Şut Çeker","Arda Güler",undefined,1)).toEqual({status:"matched",marketId:"dynamic-player-shots",selectionId:"player",threshold:1});
+  expect(registry.resolve("iddaa","Oyuncu Şut Çeker","Arda Güler 1+")).toEqual({status:"matched",marketId:"dynamic-player-shots",selectionId:"player",threshold:1,subjectName:"Arda Güler"});
+  expect(registry.resolve("iddaa","Oyuncu Şut Çeker","Arda Güler 1+",undefined,2).status).toBe("unknown");
  });
  it("keeps unverified rows out of production",()=>expect(new BettingMappingRegistry([{...row,verification:"unverified"}],[market]).resolve("iddaa","Maç Sonucu","1").status).toBe("unknown"));
  it("detects conflicting exact mappings",()=>{const other:SourceMarketLabel={...row,selectionId:"X"};expect(new BettingMappingRegistry([row,other],[market]).resolve("iddaa","Maç Sonucu","1").status).toBe("conflicted");});
