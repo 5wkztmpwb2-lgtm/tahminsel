@@ -32,7 +32,7 @@ An existing provider-ID mapping is not blindly trusted: its target fixture is re
 ## Ingestion safeguards
 
 - Enrichment sources must call the resolver with `allowCreate: false`.
-- Only an explicitly configured canonical fixture source may create a new match.
+- Creation requires both `allowCreate: true` and an explicit `authoritativeProviders` allowlist containing the incoming provider. `allowCreate` alone is insufficient.
 - Ambiguous and unmatched enrichment records stay out of the prediction pool.
 - Observation idempotency keys include canonical match UUID, provider, provider entity ID, field, period and participant.
 - The resolver is intentionally not wired into production ingestion yet. Integration requires repository-level tests against current provider payloads and migration/backfill review.
