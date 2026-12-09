@@ -16,7 +16,7 @@ create table if not exists public.tahminsel_source_match_identities (
   provider text not null, provider_scope text not null, provider_match_id text not null,
   competition_key text, season_key text, home_team_id text, away_team_id text,
   kickoff_at timestamptz,
-  kickoff_precision text not null default 'unknown' check (kickoff_precision in ('exact','date_only','unknown')),
+  kickoff_precision text not null default 'unknown' check (kickoff_precision in ('exact','minute','date_only','unknown')),
   identity_status text not null default 'unmatched' check (identity_status in ('unmatched','candidate','verified','quarantined')),
   evidence jsonb not null default '{}'::jsonb, reviewed_at timestamptz,
   created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
