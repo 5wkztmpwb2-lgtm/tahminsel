@@ -46,7 +46,8 @@ review candidate and requires explicit evidence and approval before verification
 | API-Football | fixture ID plus provider scope | Optional licensed provider; separate quota |
 | Sportmonks | fixture ID plus provider scope | Optional paid provider; separate quota |
 | StatsBomb Open Data | match_id plus competition/season | Selected competition research |
-| Open-Matchday / Football-Data CSV | no guaranteed universal event ID | Date-only archive rows; never auto-link |\n| World Football Database open subset | release-scoped dataset match_id | Exact team-name mapping, row-level CC0 provenance, date-only; never auto-link |
+| Open-Matchday / Football-Data CSV | no guaranteed universal event ID | Date-only archive rows; never auto-link |
+| World Football Database open subset | release-scoped dataset match_id | Exact team-name mapping, row-level CC0 provenance, date-only; never auto-link |
 
 These are integration candidates, not confirmation that data has been downloaded,
 licensed for production use, or mapped. Football API (footballapi.org) documents
