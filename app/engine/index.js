@@ -2,6 +2,7 @@
 const identity = require("./canonical-match-identity");
 const betRules = require("./bet-market-rules");
 const catalog = require("./bet-market-catalog");
+const providerFixtures = require("./provider-fixture-adapter");
 
 // Tahminsel policy: player markets are intentionally excluded from the product.
 const markets = Object.freeze(catalog.ALL_FOOTBALL_MARKETS.filter(market => !market.requires_player));
@@ -16,7 +17,7 @@ function getMarketsForMatch(match) {
   });
 }
 module.exports = Object.freeze({
-  identity, betRules, catalog,
+  identity, betRules, catalog, providerFixtures,
   MARKETS: markets,
   getMarketById: id => marketById.get(id) || null,
   getMarketsForMatch
