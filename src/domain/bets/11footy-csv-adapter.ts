@@ -189,7 +189,6 @@ export function importElevenFootyCsv(
 
   const statByKey = new Map<string, TeamStatRow>();
   const duplicateStatsKeys = new Set<string>();
-  const duplicateStatsKeys = new Set<string>();
   const rejectedStatsRows: ElevenFootyImportResult["rejectedStatsRows"] = [];
   if (statsCsv?.trim()) {
     let rows: string[][];
