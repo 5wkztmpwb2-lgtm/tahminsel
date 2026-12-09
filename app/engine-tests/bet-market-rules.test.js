@@ -516,3 +516,13 @@ assert.equal(decimalCommaAudit.recognized[0].line, 2.5);
 assert.equal(decimalCommaAudit.recognized[0].missingLine, false);
 assert.equal(decimalCommaAudit.recognized[0].valid, true);
 console.log("composite period and decimal-comma line tests: PASS");
+
+test("both-halves BTTS settlement rejects impossible halftime scores", () => {
+  assert.equal(rules.settleBothHalvesBtts(2, 0, 1, 1), null);
+  assert.equal(rules.settleBothHalvesBtts(0, 0, 2, 1), "no_yes");
+  assert.equal(rules.settleBothHalvesBtts(1, 1, 2, 2), "yes_yes");
+});
+test("both-halves BTTS settlement rejects negative and fractional scores", () => {
+  assert.equal(rules.settleBothHalvesBtts(-1, 0, 1, 0), null);
+  assert.equal(rules.settleBothHalvesBtts(0.5, 0, 1, 0), null);
+});
