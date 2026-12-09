@@ -5,6 +5,7 @@ import {
 import type { ImportedArchiveMatch } from "./imported-archive-observation-adapter.js";
 
 export interface ExternalArchiveGoalTiming {
+  sourceId: string;
   sourceEventId: string;
   minutes: readonly number[];
   firstGoalMinute: number;
@@ -23,10 +24,16 @@ export interface ExternalArchivePairResult {
   rejected: ExternalArchivePairRejection[];
 }
 
+function sourceNamespaceMatches(record: ImportedArchiveMatch, identity: ExternalMatchIdentity): boolean {
+  return record.sourceId === identity.provider ||
+    record.sourceId === identity.provider + "@" + (identity.sourceVersion ?? "") ||
+    record.sourceId === identity.provider + "@" + identity.providerScope ||
+    record.sourceId === identity.provider + ":" + identity.providerScope;
+}
+
 /**
- * Pairs an adapter's normalized records with its external identities by exact
- * provider namespace, ID kind and source event ID. It never pairs by row order,
- * team names, score, date or kickoff similarity.
+ * Pairs records and source identities by exact provider namespace, ID kind and
+ * source event ID. Never pairs by row order, team names, score, date or kickoff.
  */
 export function pairExternalArchiveRecords(
   records: readonly ImportedArchiveMatch[],
@@ -36,7 +43,6 @@ export function pairExternalArchiveRecords(
   if (!Array.isArray(records) || !Array.isArray(identities) || !Array.isArray(goalTimingRecords)) {
     return { items: [], rejected: [{ row: 0, reason: "invalid_archive_pairing_input" }] };
   }
-
   const rejected: ExternalArchivePairRejection[] = [];
   const duplicateIdentityKeys = new Set<string>();
   const seenIdentityKeys = new Set<string>();
@@ -49,15 +55,16 @@ export function pairExternalArchiveRecords(
     seenIdentityKeys.add(key);
   }
 
-  const timingByEventId = new Map<string, ExternalArchiveGoalTiming>();
-  const duplicateTimingIds = new Set<string>();
+  const timingBySourceEvent = new Map<string, ExternalArchiveGoalTiming>();
+  const duplicateTimingKeys = new Set<string>();
   for (const timing of goalTimingRecords) {
-    if (timingByEventId.has(timing.sourceEventId)) {
-      timingByEventId.delete(timing.sourceEventId);
-      duplicateTimingIds.add(timing.sourceEventId);
+    const key = timing.sourceId + "::" + timing.sourceEventId;
+    if (timingBySourceEvent.has(key)) {
+      timingBySourceEvent.delete(key);
+      duplicateTimingKeys.add(key);
       rejected.push({ row: 0, reason: "duplicate_goal_timing_source_event_id" });
-    } else if (!duplicateTimingIds.has(timing.sourceEventId)) {
-      timingByEventId.set(timing.sourceEventId, timing);
+    } else if (!duplicateTimingKeys.has(key)) {
+      timingBySourceEvent.set(key, timing);
     }
   }
 
@@ -65,15 +72,10 @@ export function pairExternalArchiveRecords(
   const usedIdentityKeys = new Set<string>();
   records.forEach((record, index) => {
     const kind = record.sourceEventIdKind ?? "derived";
-    const sourcePrefixMatches = (identity: ExternalMatchIdentity) =>
-      record.sourceId === identity.provider ||
-      record.sourceId === identity.provider + "@" + (identity.sourceVersion ?? "") ||
-      record.sourceId === identity.provider + "@" + identity.providerScope ||
-      record.sourceId === identity.provider + ":" + identity.providerScope;
     const candidates = identities.filter((identity) =>
       (identity.providerMatchIdKind ?? "derived") === kind &&
       identity.providerMatchId === record.sourceEventId &&
-      sourcePrefixMatches(identity) &&
+      sourceNamespaceMatches(record, identity) &&
       !duplicateIdentityKeys.has(sourceIdentityKey(identity)),
     );
     if (candidates.length !== 1) {
@@ -90,7 +92,9 @@ export function pairExternalArchiveRecords(
       return;
     }
     usedIdentityKeys.add(key);
-    const timing = timingByEventId.get(record.sourceEventId);
+
+    const timingKey = record.sourceId + "::" + record.sourceEventId;
+    const timing = timingBySourceEvent.get(timingKey);
     if (timing && (timing.minutes.length === 0 ||
         timing.minutes.some((minute) => !Number.isSafeInteger(minute) || minute < 1 || minute > 130) ||
         !Number.isSafeInteger(timing.firstGoalMinute) || timing.firstGoalMinute !== timing.minutes[0])) {
@@ -108,7 +112,7 @@ export function pairExternalArchiveRecords(
     }
   });
   goalTimingRecords.forEach((timing) => {
-    if (!records.some((record) => record.sourceEventId === timing.sourceEventId)) {
+    if (!records.some((record) => record.sourceId === timing.sourceId && record.sourceEventId === timing.sourceEventId)) {
       rejected.push({ row: 0, reason: "goal_timing_without_archive_record" });
     }
   });
@@ -120,7 +124,11 @@ export interface ExternalArchivePostgresExecutor {
   transaction?<T>(work: (transactionExecutor: ExternalArchivePostgresExecutor) => Promise<T>): Promise<T>;
 }
 interface QueryRows<T> { rows: T[]; }
-interface PersistedIdentityRow { identity_uuid: string; identity_status: "unmatched" | "candidate" | "verified" | "quarantined"; }
+interface PersistedIdentityRow {
+  identity_uuid: string;
+  identity_status: "unmatched" | "candidate" | "verified" | "quarantined";
+  match_uuid?: string | null;
+}
 interface PersistedArchiveRow { archive_record_uuid: string; }
 
 function rowsFrom<T>(result: unknown): T[] {
@@ -152,7 +160,8 @@ function validateItem(item: ExternalArchiveIngestItem): void {
        (!identity.kickoffAt || !Number.isFinite(Date.parse(identity.kickoffAt))))) {
     throw new Error("External archive kickoff precision and timestamp are inconsistent");
   }
-  if (identity.providerMatchId !== record.sourceEventId ||
+  if (!sourceNamespaceMatches(record, identity) ||
+      identity.providerMatchId !== record.sourceEventId ||
       (identity.providerMatchIdKind ?? "derived") !== (record.sourceEventIdKind ?? "derived") ||
       identity.homeTeamId !== record.homeTeamId || identity.awayTeamId !== record.awayTeamId) {
     throw new Error("External archive record and source identity do not match exactly");
@@ -169,7 +178,8 @@ function validateItem(item: ExternalArchiveIngestItem): void {
        halfTime.home > record.fullTimeScore.home || halfTime.away > record.fullTimeScore.away)) {
     throw new Error("External archive record has an inconsistent half-time score");
   }
-  if (item.goalTiming && (item.goalTiming.sourceEventId !== record.sourceEventId ||
+  if (item.goalTiming && (item.goalTiming.sourceId !== record.sourceId ||
+      item.goalTiming.sourceEventId !== record.sourceEventId ||
       item.goalTiming.minutes.length === 0 ||
       item.goalTiming.minutes.some((minute) => !Number.isSafeInteger(minute) || minute < 1 || minute > 130) ||
       item.goalTiming.firstGoalMinute !== item.goalTiming.minutes[0])) {
@@ -178,9 +188,8 @@ function validateItem(item: ExternalArchiveIngestItem): void {
 }
 
 /**
- * Persists imported records as secondary evidence. The adapter never creates a
- * canonical match UUID or verifies a cross-source link. Provider-ID metadata
- * conflicts quarantine the source identity; archive snapshots remain versioned.
+ * Persists imported records as secondary evidence through the collision-aware
+ * database RPC. It never creates or assigns a canonical match UUID.
  */
 export function createPostgresExternalArchivePersistence(executor: ExternalArchivePostgresExecutor) {
   async function persistWith(target: ExternalArchivePostgresExecutor, items: readonly ExternalArchiveIngestItem[]) {
@@ -188,62 +197,17 @@ export function createPostgresExternalArchivePersistence(executor: ExternalArchi
     let quarantinedCount = 0;
     const identityUuids: string[] = [];
     for (const item of items) {
-      validateItem(item);
       const identity = item.identity;
+      const record = item.record;
       const idKind = identity.providerMatchIdKind ?? "derived";
       const sourceVersion = identity.sourceVersion?.trim() || "unversioned";
-      const evidence = JSON.stringify({ history: [identity.evidence ?? {}] });
+      const evidence = JSON.stringify(identity.evidence ?? {});
       const identityResult = await target.query(
-        `INSERT INTO public.tahminsel_source_match_identities AS current_identity (
-          provider, provider_scope, provider_match_id, provider_match_id_kind,
-          source_version, provider_competition_id, provider_season_id,
-          provider_home_team_id, provider_away_team_id,
-          competition_key, season_key, home_team_id, away_team_id,
-          kickoff_at, kickoff_precision, identity_status, evidence, updated_at
-        ) VALUES (
-          $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,'unmatched',$16::jsonb,NOW()
-        )
-        ON CONFLICT (lower(provider), lower(provider_scope), provider_match_id_kind, provider_match_id)
-        DO UPDATE SET
-          identity_status = CASE
-            WHEN current_identity.identity_status = 'quarantined' THEN 'quarantined'
-            WHEN (
-              (current_identity.competition_key IS NOT NULL AND EXCLUDED.competition_key IS NOT NULL AND current_identity.competition_key IS DISTINCT FROM EXCLUDED.competition_key) OR
-              (current_identity.season_key IS NOT NULL AND EXCLUDED.season_key IS NOT NULL AND current_identity.season_key IS DISTINCT FROM EXCLUDED.season_key) OR
-              (current_identity.home_team_id IS NOT NULL AND EXCLUDED.home_team_id IS NOT NULL AND current_identity.home_team_id IS DISTINCT FROM EXCLUDED.home_team_id) OR
-              (current_identity.away_team_id IS NOT NULL AND EXCLUDED.away_team_id IS NOT NULL AND current_identity.away_team_id IS DISTINCT FROM EXCLUDED.away_team_id) OR
-              (current_identity.provider_competition_id IS NOT NULL AND EXCLUDED.provider_competition_id IS NOT NULL AND current_identity.provider_competition_id IS DISTINCT FROM EXCLUDED.provider_competition_id) OR
-              (current_identity.provider_season_id IS NOT NULL AND EXCLUDED.provider_season_id IS NOT NULL AND current_identity.provider_season_id IS DISTINCT FROM EXCLUDED.provider_season_id) OR
-              (current_identity.provider_home_team_id IS NOT NULL AND EXCLUDED.provider_home_team_id IS NOT NULL AND current_identity.provider_home_team_id IS DISTINCT FROM EXCLUDED.provider_home_team_id) OR
-              (current_identity.provider_away_team_id IS NOT NULL AND EXCLUDED.provider_away_team_id IS NOT NULL AND current_identity.provider_away_team_id IS DISTINCT FROM EXCLUDED.provider_away_team_id) OR
-              (current_identity.kickoff_at IS NOT NULL AND EXCLUDED.kickoff_at IS NOT NULL AND current_identity.kickoff_at IS DISTINCT FROM EXCLUDED.kickoff_at)
-            ) THEN 'quarantined'
-            ELSE current_identity.identity_status
-          END,
-          competition_key = COALESCE(current_identity.competition_key, EXCLUDED.competition_key),
-          season_key = COALESCE(current_identity.season_key, EXCLUDED.season_key),
-          home_team_id = COALESCE(current_identity.home_team_id, EXCLUDED.home_team_id),
-          away_team_id = COALESCE(current_identity.away_team_id, EXCLUDED.away_team_id),
-          provider_competition_id = COALESCE(current_identity.provider_competition_id, EXCLUDED.provider_competition_id),
-          provider_season_id = COALESCE(current_identity.provider_season_id, EXCLUDED.provider_season_id),
-          provider_home_team_id = COALESCE(current_identity.provider_home_team_id, EXCLUDED.provider_home_team_id),
-          provider_away_team_id = COALESCE(current_identity.provider_away_team_id, EXCLUDED.provider_away_team_id),
-          kickoff_at = COALESCE(current_identity.kickoff_at, EXCLUDED.kickoff_at),
-          kickoff_precision = CASE
-            WHEN current_identity.kickoff_precision = 'exact' THEN 'exact'
-            WHEN EXCLUDED.kickoff_precision = 'exact' THEN 'exact'
-            WHEN current_identity.kickoff_precision = 'unknown' THEN EXCLUDED.kickoff_precision
-            ELSE current_identity.kickoff_precision
-          END,
-          source_version = EXCLUDED.source_version,
-          evidence = COALESCE(current_identity.evidence, '{}'::jsonb) ||
-            jsonb_build_object('history',
-              COALESCE(current_identity.evidence->'history', '[]'::jsonb) ||
-              COALESCE(EXCLUDED.evidence->'history', '[]'::jsonb)),
-          updated_at = NOW()
-        RETURNING identity_uuid, identity_status`,
+        `select * from public.upsert_tahminsel_source_match_identity(
+          $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16::jsonb
+        )`,
         [
-          identity.provider.trim(), identity.providerScope.trim(), identity.providerMatchId.trim(), idKind,
+          identity.provider.trim(), identity.providerScope.trim(), idKind, identity.providerMatchId.trim(),
           sourceVersion, identity.providerCompetitionId ?? null, identity.providerSeasonId ?? null,
           identity.providerHomeTeamId ?? null, identity.providerAwayTeamId ?? null,
           identity.competitionKey.trim(), identity.seasonKey.trim(), identity.homeTeamId.trim(), identity.awayTeamId.trim(),
@@ -253,12 +217,12 @@ export function createPostgresExternalArchivePersistence(executor: ExternalArchi
       );
       const identityRow = rowsFrom<PersistedIdentityRow>(identityResult)[0];
       if (!identityRow || !nonEmpty(identityRow.identity_uuid)) {
-        throw new Error("External archive identity upsert did not return an identity UUID");
+        throw new Error("External archive identity RPC did not return an identity UUID");
       }
       identityUuids.push(identityRow.identity_uuid);
       if (identityRow.identity_status === "quarantined") quarantinedCount += 1;
 
-      const halfTime = item.record.halfTimeScore;
+      const halfTime = record.halfTimeScore;
       const archiveResult = await target.query(
         `INSERT INTO public.tahminsel_external_archive_records (
           identity_uuid, source_version, played_at, home_score, away_score,
@@ -277,13 +241,13 @@ export function createPostgresExternalArchivePersistence(executor: ExternalArchi
           updated_at = NOW()
         RETURNING archive_record_uuid`,
         [
-          identityRow.identity_uuid, sourceVersion, new Date(item.record.playedAt).toISOString(),
-          item.record.fullTimeScore.home, item.record.fullTimeScore.away,
+          identityRow.identity_uuid, sourceVersion, new Date(record.playedAt).toISOString(),
+          record.fullTimeScore.home, record.fullTimeScore.away,
           halfTime && halfTime !== null ? halfTime.home : null,
           halfTime && halfTime !== null ? halfTime.away : null,
-          JSON.stringify(item.record.stats ?? {}),
+          JSON.stringify(record.stats ?? {}),
           item.goalTiming ? JSON.stringify({ minutes: item.goalTiming.minutes, firstGoalMinute: item.goalTiming.firstGoalMinute }) : null,
-          JSON.stringify(item.record),
+          JSON.stringify(record),
         ],
       );
       const archiveRow = rowsFrom<PersistedArchiveRow>(archiveResult)[0];
@@ -300,6 +264,7 @@ export function createPostgresExternalArchivePersistence(executor: ExternalArchi
       if (!Array.isArray(items)) throw new Error("External archive items must be an array");
       const seen = new Set<string>();
       for (const item of items) {
+        validateItem(item);
         const key = sourceIdentityKey(item.identity);
         if (seen.has(key)) throw new Error("External archive batch contains duplicate source identity keys");
         seen.add(key);
