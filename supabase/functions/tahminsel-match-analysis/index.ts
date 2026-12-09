@@ -187,12 +187,13 @@ function buildContext(fixture:any,history:ArchiveMatch[],leagueHistory:ArchiveMa
  const getId=(name:string)=>{const found=ids.get(teamKey(name));return found&&found.size===1?[...found][0]:null;};
  const homeId=getId(fixture.home_team),awayId=getId(fixture.away_team);
  const homeLeagueId=primaryLeagueIdForTeam(homeId,history,kickoff),awayLeagueId=primaryLeagueIdForTeam(awayId,history,kickoff);
- const baselineComparable=Boolean(homeLeagueId&&awayLeagueId&&homeLeagueId===awayLeagueId);
  const leagueBaselineRows=baselineRowsFor(homeId,awayId,history,leagueHistory,kickoff);
  const baselineRows=leagueBaselineRows.length>=50?leagueBaselineRows:globalHistory.filter(m=>m.date<kickoff).slice(0,2000);
- if(!homeId||!awayId)return {kickoff,homeId,awayId,home:null,away:null,history,baselineRows,homeLeagueId,awayLeagueId,baselineComparable,homeName:fixture.home_team,awayName:fixture.away_team};
+ const baselineComparable=Boolean(homeLeagueId&&awayLeagueId&&baselineRows.length>=200);
+ const crossLeagueBaseline=Boolean(homeLeagueId&&awayLeagueId&&homeLeagueId!==awayLeagueId);
+ if(!homeId||!awayId)return {kickoff,homeId,awayId,home:null,away:null,history,baselineRows,homeLeagueId,awayLeagueId,baselineComparable,crossLeagueBaseline,homeName:fixture.home_team,awayName:fixture.away_team};
  const home=profile(homeId,"home",history,kickoff),away=profile(awayId,"away",history,kickoff);
- return {kickoff,homeId,awayId,home,away,history,baselineRows,homeLeagueId,awayLeagueId,baselineComparable,homeName:fixture.home_team,awayName:fixture.away_team};
+ return {kickoff,homeId,awayId,home,away,history,baselineRows,homeLeagueId,awayLeagueId,baselineComparable,crossLeagueBaseline,homeName:fixture.home_team,awayName:fixture.away_team};
 }
 function makeGoalModel(ctx:any){
  if(!ctx.home||!ctx.away)return null;
@@ -214,7 +215,7 @@ function makeGoalModel(ctx:any){
 }
 function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number;validationSample?:number}|null{
  const id=selection.marketId,sel=String(selection.selectionId).toLowerCase(),line=n(selection.line),threshold=n(selection.threshold);
- if(selection.period==="unknown"&&id!=="any-half-draw")return null;
+ if(selection.period==="unknown"&&!["any-half-draw","match-score","first-half-score","first-half-match-score"].includes(id))return null;
  const baseline=baselineProbability(selection,ctx);
  if(id==="match-result"&&baseline&&model){
   const rows=model.ft as {h:number;a:number;p:number}[];
@@ -423,18 +424,23 @@ function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number
  }
  if(id==="first-half-match-score"){
   if(!ht||!sh)return null;
-  if(sel==="ht-4-plus-ft-4-plus"){
+  const label=String(selection.scoreline??selection.selectionLabelTr??"").trim();
+  if(/^4\+\s*\/\s*4\+$/i.test(label)){
    const p=sum(ht,r=>r.h+r.a>=4);return {p,sample:model.sample};
   }
-  const m=sel.match(/^ht-(\d+)-(\d+)-ft-(\d+)-(\d+|plus)$/);if(!m)return null;
-  const [h1,a1]=m.slice(1,3).map(Number);
-  const p1=sum(ht,r=>r.h===h1&&r.a===a1);
-  if(m[4]==="plus"){
+  const plus=label.match(/^(\d+):(\d+)\s*\/\s*4\+$/);
+  if(plus){
+   const h1=Number(plus[1]),a1=Number(plus[2]);
+   const p1=sum(ht,r=>r.h===h1&&r.a===a1);
    const remaining=Math.max(0,4-h1-a1);
    const p2=sum(sh,r=>r.h+r.a>=remaining);
    return {p:p1*p2,sample:model.sample};
   }
-  const hf=Number(m[3]),af=Number(m[4]);if(hf<h1||af<a1)return {p:0,sample:model.sample};
+  const exact=label.match(/^(\d+):(\d+)\s*\/\s*(\d+):(\d+)$/);
+  if(!exact)return null;
+  const [h1,a1,hf,af]=exact.slice(1).map(Number);
+  if(hf<h1||af<a1)return {p:0,sample:model.sample};
+  const p1=sum(ht,r=>r.h===h1&&r.a===a1);
   const p2=sum(sh,r=>r.h===hf-h1&&r.a===af-a1);
   return {p:p1*p2,sample:model.sample};
  }
@@ -611,8 +617,13 @@ Deno.serve(async (req:Request)=>{
   const impliedProbability=(quote:any):number|null=>{
    const group=quoteGroups.get(quote.market_index)??[];
    if(group.length<2||group.some((q:any)=>q.odds_availability!=="open"||n(q.decimal_odds)===null||n(q.decimal_odds)!<=1))return null;
+   const market=marketsByIndex.get(quote.market_index);
+   const marketName=String(market?.market_name??market?.market_display_name??"").toLocaleLowerCase("tr-TR");
+   const isOverlappingDoubleChance=marketName.includes("çifte şans")||marketName.includes("double chance");
+   const inverseOdds=1/n(quote.decimal_odds)!;
+   if(isOverlappingDoubleChance)return inverseOdds;
    const inv=group.map((q:any)=>1/n(q.decimal_odds)!);const total=inv.reduce((a:number,b:number)=>a+b,0);
-   return total>0?(1/n(quote.decimal_odds)!)/total:null;
+   return total>0?inverseOdds/total:null;
   };
   const {data:archiveRows,error:archiveError}=await db.rpc("tahminsel_match_history_v2",{p_snapshot_id:snapshotId,p_source_event_id:sourceEventId});
   if(archiveError)throw new Error("Historical team archive read failed: "+archiveError.message);
@@ -727,8 +738,9 @@ Deno.serve(async (req:Request)=>{
    const implied=impliedProbability(quote);
    const edge=enough&&implied!==null?result!.p-implied:null;
    const validationSample=enough?(result as any).validationSample??null:null;
+   const minimumValueEdge=ctx.crossLeagueBaseline?.05:.03;
    const decision=!enough?"veri_yetersiz":calibrated!=="experimental"&&sampleSize>=8&&validationSample!==null&&validationSample>=200&&edge!==null
-    ?edge>=.03?"oyna":edge<=-.04?"uzak_dur":"takip":"takip";
+    ?edge>=minimumValueEdge?"oyna":edge<=-.04?"uzak_dur":"takip":"takip";
    const item:any={
     marketId:selection.marketId,selectionId:selection.selectionId,marketLabel:selection.marketLabelTr,
     selectionLabel:selection.selectionLabelTr, ...(selection.line!==undefined?{line:selection.line}:{}),
@@ -740,7 +752,7 @@ Deno.serve(async (req:Request)=>{
     ...(validationSample!==null?{validationSample}:{}),
     confidence:enough?confidence:"low",sampleSize,
     decision,calibrationStatus:calibrated,modelStatus:calibrated==="experimental"?"experimental":"backtested",
-    rationale:enough?(calibrated==="experimental"?"Geçmiş maç verisinden hesaplanan ön tahmin; kalibrasyon sürüyor.":"Geriye dönük test edilmiş olasılık; oran karşılaştırması yapıldı.") : forecastReason(selection,ctx,model)
+    rationale:enough?(calibrated==="experimental"?"Geçmiş maç verisinden hesaplanan ön tahmin; kalibrasyon sürüyor.":ctx.crossLeagueBaseline?"İki takımın ayrı lig geçmişlerinden birleştirilen, geriye dönük testli temel olasılık; daha yüksek değer eşiği uygulandı.":"Geriye dönük test edilmiş olasılık; oran karşılaştırması yapıldı.") : forecastReason(selection,ctx,model)
    };
    grouped[botId].push(item);
   }
