@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   createPostgresExternalArchivePersistence,
   pairExternalArchiveRecords,
+  persistExternalArchiveAdapterResult,
   type ExternalArchivePostgresExecutor,
 } from "../src/domain/bets/external-archive-persistence.js";
 import type { ExternalMatchIdentity } from "../src/domain/bets/match-identity-registry.js";
@@ -118,6 +119,22 @@ describe("external archive identity pairing and persistence", () => {
     expect(calls[1]?.sql).toContain("'secondary'");
     expect(calls[1]?.values?.[7]).toBe("{}");
     expect(calls[1]?.values?.[8]).toBeNull();
+  });
+
+  it("pairs and persists a complete adapter result in one ingestion call", async () => {
+    const executor: ExternalArchivePostgresExecutor = {
+      async query(sql) {
+        return sql.includes("upsert_tahminsel_source_match_identity")
+          ? { rows: [{ identity_uuid: "identity-uuid-4", identity_status: "unmatched" }] }
+          : { rows: [{ archive_record_uuid: "archive-uuid-4" }] };
+      },
+    };
+    const result = await persistExternalArchiveAdapterResult(executor, {
+      records: [record], sourceIdentities: [identity],
+    });
+    expect(result.pairing.items).toHaveLength(1);
+    expect(result.pairing.rejected).toEqual([]);
+    expect(result.persistence.persistedCount).toBe(1);
   });
 
   it("reports metadata conflicts quarantined by the database upsert", async () => {
