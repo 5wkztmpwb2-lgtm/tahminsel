@@ -12,7 +12,7 @@ describe("cross-provider match identity safety", () => {
     expect(sourceIdentityKey({ ...base, providerMatchId: "123", providerScope: "league-a:2026" })).not.toBe(sourceIdentityKey({ ...base, providerMatchId: "123", providerScope: "league-b:2026" }));
   });
   it("defaults an untyped source identifier to the derived namespace", () => {
-    const untyped = { ...base, providerMatchIdKind: undefined };
+    const { providerMatchIdKind: _kind, ...untyped } = base;
     expect(sourceIdentityKey(untyped)).toBe(sourceIdentityKey({ ...base, providerMatchIdKind: "derived" }));
     expect(sourceIdentityKey(untyped)).not.toBe(sourceIdentityKey({ ...base, providerMatchIdKind: "provider" }));
   });
