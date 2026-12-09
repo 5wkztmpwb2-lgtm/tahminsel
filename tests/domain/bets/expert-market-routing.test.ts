@@ -12,8 +12,8 @@ describe("pre-bot market classification", () => {
     ]);
     expect(result.accepted.goals_and_result).toHaveLength(1);
     expect(result.accepted.match_statistics).toHaveLength(1);
-    expect(result.accepted.player_performance).toHaveLength(1);
-    expect(result.rejected).toHaveLength(0);
+    expect(result.accepted.player_performance).toHaveLength(0);
+    expect(result.rejected).toEqual([{ marketId: "player-goals-and-team-win-combo", reason: "player_markets_disabled" }]);
   });
 
   it("routes fixture-level yes/no events out of the individual-player expert", () => {
@@ -38,8 +38,8 @@ describe("pre-bot market classification", () => {
     expect(result.accepted.match_statistics.map(item => item.marketId)).toEqual([
       "three-substitutions-same-time", "goalkeepers-face-penalty",
     ]);
-    expect(result.accepted.player_performance.map(item => item.marketId)).toEqual(["player-to-score"]);
-    expect(result.rejected).toHaveLength(0);
+    expect(result.accepted.player_performance).toEqual([]);
+    expect(result.rejected).toEqual([{ marketId: "player-to-score", reason: "player_markets_disabled" }]);
   });
 
   it("routes every catalogued player-selection and match-event market by its selection model", () => {
@@ -68,11 +68,12 @@ describe("pre-bot market classification", () => {
     });
     const result = classifyMeaningVerifiedMarkets(selections);
 
-    expect(result.accepted.player_performance.map(item => item.marketId).sort())
-      .toEqual(dynamicPlayerMarkets.map(item => item.id).sort());
+    expect(result.accepted.player_performance).toEqual([]);
     expect(result.accepted.match_statistics.map(item => item.marketId).sort())
       .toEqual(fixtureEventMarkets.map(item => item.id).sort());
-    expect(result.rejected).toHaveLength(0);
+    expect(result.rejected.map(item => item.marketId).sort())
+      .toEqual(dynamicPlayerMarkets.map(item => item.id).sort());
+    expect(result.rejected.every(item => item.reason === "player_markets_disabled")).toBe(true);
   });
 
   it("keeps distinct BSD European goal lines distinct when routing verified meanings", () => {
