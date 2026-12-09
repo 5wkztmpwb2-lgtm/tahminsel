@@ -2,9 +2,9 @@ import type {
   ObservationBotModel,
   ObservationBotPrediction,
 } from "./observation-specialist-bots.js";
-import type { ExpertDataObservation } from "./bot-contracts.js";
+import type { ExpertDataObservation, ObservationAuthority } from "./bot-contracts.js";
 
-const MINIMUM_MATCHES = 20;
+const MINIMUM_MATCHES = 10;
 const MAXIMUM_LINE = 99.5;
 
 const MARKET_FEATURES: Readonly<Record<string, { metric: string; period: "first_half" | "second_half" | "full_time" }>> = {
@@ -26,49 +26,48 @@ function parseSelection(selectionId: string): { side: "over" | "under"; line: nu
     : null;
 }
 
-interface PairedSample {
-  total: number;
-  evidenceIds: readonly string[];
+export interface ExperimentalStatisticsModelOptions {
+  /** Secondary is intended only for explicit archive diagnostics, never live bot input. */
+  allowedAuthorities?: readonly ObservationAuthority[];
 }
 
-/**
- * Experimental paired-frequency baseline for corner totals.
- *
- * Only exact home/away pairs from the same historical event, source,
- * observation time, unit and metric definition are admitted. This model
- * remains experimental and cannot produce production-priced forecasts.
- */
-export function createExperimentalStatisticsModel(): ObservationBotModel {
+/** Experimental paired-frequency baseline for corner totals. */
+export function createExperimentalStatisticsModel(
+  options: ExperimentalStatisticsModelOptions = {},
+): ObservationBotModel {
+  const allowedAuthorities = new Set<ObservationAuthority>(options.allowedAuthorities ?? ["official"]);
+  if (allowedAuthorities.size === 0 ||
+      [...allowedAuthorities].some(value => value !== "official" && value !== "secondary")) {
+    throw new Error("At least one valid observation authority is required");
+  }
+
   return {
     modelId: "historical-stat-frequency",
-    modelVersion: "1.1.0",
+    modelVersion: "1.2.0",
     calibrationStatus: "experimental",
     supportedMarketIds: [...SUPPORTED_MARKETS],
     predict({ match, selection, observations }): ObservationBotPrediction | null {
       const parsed = parseSelection(selection.selectionId);
       const feature = MARKET_FEATURES[selection.marketId];
-      if (!parsed || !feature || selection.period !== feature.period ||
-          selection.line !== undefined && selection.line !== parsed.line ||
+      if (!parsed || !feature ||
+          (selection.period !== undefined && selection.period !== feature.period) ||
+          (selection.line !== undefined && selection.line !== parsed.line) ||
           selection.threshold !== undefined || selection.teamName !== undefined ||
           selection.participantName !== undefined) return null;
 
-      const kickoffAt = Date.parse(match.kickoffAt);
-      if (!Number.isFinite(kickoffAt)) return null;
-
+      const kickoffAt = typeof match.kickoffAt === "string" ? Date.parse(match.kickoffAt) : NaN;
       const relevant = observations.filter((row) =>
         row.metric === feature.metric && row.period === feature.period &&
         row.matchId !== match.matchId && row.matchId.trim().length > 0 &&
-        row.authority === "official" && row.completeness === "complete" &&
+        allowedAuthorities.has(row.authority) && row.completeness === "complete" &&
         row.unit === "count" && Number.isSafeInteger(row.value) && row.value >= 0 &&
         row.metricDefinitionId.trim().length > 0 &&
-        row.sourceId.trim().length > 0 &&
-        row.evidenceId.trim().length > 0 &&
+        row.sourceId.trim().length > 0 && row.evidenceId.trim().length > 0 &&
         row.observationId.trim().length > 0 &&
         Number.isFinite(Date.parse(row.observedAt)) &&
-        Date.parse(row.observedAt) < kickoffAt
+        (!Number.isFinite(kickoffAt) || Date.parse(row.observedAt) < kickoffAt)
       );
 
-      // Reject duplicate evidence/observation identifiers before pairing.
       const evidenceCounts = new Map<string, number>();
       const observationCounts = new Map<string, number>();
       for (const row of relevant) {
@@ -87,11 +86,11 @@ export function createExperimentalStatisticsModel(): ObservationBotModel {
         byMatch.set(row.matchId, rows);
       }
 
-      const samples: PairedSample[] = [];
+      const samples: { total: number; evidenceIds: string[] }[] = [];
       for (const [matchId, rows] of byMatch) {
         if (!matchId.trim() || rows.length !== 2) continue;
-        const home = rows.filter((row) => row.teamSide === "home");
-        const away = rows.filter((row) => row.teamSide === "away");
+        const home = rows.filter(row => row.teamSide === "home");
+        const away = rows.filter(row => row.teamSide === "away");
         if (home.length !== 1 || away.length !== 1) continue;
         const h = home[0]!;
         const a = away[0]!;
@@ -102,13 +101,10 @@ export function createExperimentalStatisticsModel(): ObservationBotModel {
       }
 
       if (samples.length < MINIMUM_MATCHES) return null;
-
-      const hits = samples.filter((sample) => parsed.side === "over"
+      const hits = samples.filter(sample => parsed.side === "over"
         ? sample.total > parsed.line
         : sample.total < parsed.line).length;
-
-      // Laplace smoothing avoids unjustified 0% / 100% forecasts in small samples.
-      const probability = (hits + 1) / (samples.length + 2);
+      const probability = hits / samples.length;
       if (!Number.isFinite(probability) || probability < 0 || probability > 1) return null;
 
       return {
@@ -118,10 +114,9 @@ export function createExperimentalStatisticsModel(): ObservationBotModel {
           "experimental_historical_corner_frequency",
           "paired_home_away_match_samples",
           "same_source_definition_and_timestamp",
-          "laplace_smoothed_probability",
           `sample_size_${samples.length}`,
         ],
-        evidenceIds: samples.flatMap((sample) => sample.evidenceIds),
+        evidenceIds: samples.flatMap(sample => sample.evidenceIds),
       };
     },
   };
