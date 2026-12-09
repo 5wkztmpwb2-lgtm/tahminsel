@@ -129,10 +129,21 @@ function resolveLeague(match,leagues){
 function deduplicateMatchesById(rows){
  const result=[],positions=new Map();
  for(const item of Array.isArray(rows)?rows:[]){
-  const id=item&&item.mackolikId!==null&&item.mackolikId!==undefined?"mackolik:"+String(item.mackolikId):(item&&item.id!==null&&item.id!==undefined?"id:"+String(item.id):"");
-  if(!id){result.push(item);continue;}
-  if(!positions.has(id)){positions.set(id,result.length);result.push(item);continue;}
-  const index=positions.get(id),previous=result[index];
+  const rawId=item&&item.id!==null&&item.id!==undefined?String(item.id):"";
+  const rawMackolikId=item&&item.mackolikId!==null&&item.mackolikId!==undefined?String(item.mackolikId):"";
+  const derivedMackolikId=!rawMackolikId&&/^mackolik-/i.test(rawId)?rawId.replace(/^mackolik-/i,""):"";
+  const mackolikId=rawMackolikId||derivedMackolikId;
+  const keys=[];
+  if(mackolikId)keys.push("mackolik:"+mackolikId);
+  if(rawId)keys.push("id:"+rawId);
+  const index=keys.map(key=>positions.get(key)).find(value=>value!==undefined);
+  if(index===undefined){
+   const nextIndex=result.length;
+   result.push(item);
+   for(const key of keys)positions.set(key,nextIndex);
+   continue;
+  }
+  const previous=result[index];
   const previousMarkets=Array.isArray(previous.markets)?previous.markets:[];
   const nextMarkets=Array.isArray(item.markets)?item.markets:[];
   result[index]={
@@ -142,6 +153,7 @@ function deduplicateMatchesById(rows){
    statistics:item.statistics&&item.statistics.available===true?item.statistics:(previous.statistics||item.statistics||null),
    halfTimeScore:item.halfTimeScore||previous.halfTimeScore||null
   };
+  for(const key of keys)positions.set(key,index);
  }
  return result;
 }
