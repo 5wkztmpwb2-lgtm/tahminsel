@@ -31,6 +31,12 @@ function buildMatchContext(match, history, options = {}) {
     homeFormMeetsMinimum: homeForm.status === "calculated" && homeForm.sampleSize >= minimum,
     awayFormMeetsMinimum: awayForm.status === "calculated" && awayForm.sampleSize >= minimum
   };
+  const homeVenueForm = homeForm.status === "calculated" ? homeForm.venueSplits?.home || null : null;
+  const awayVenueForm = awayForm.status === "calculated" ? awayForm.venueSplits?.away || null : null;
+  const venueEvidence = {
+    homeAtHome: { sampleSize: homeVenueForm?.sampleSize || 0, available: Boolean(homeVenueForm?.sampleSize) },
+    awayAway: { sampleSize: awayVenueForm?.sampleSize || 0, available: Boolean(awayVenueForm?.sampleSize) }
+  };
   const missing = [];
   if (!evidence.homeForm) missing.push("home_team_history");
   if (!evidence.awayForm) missing.push("away_team_history");
@@ -49,6 +55,8 @@ function buildMatchContext(match, history, options = {}) {
     sourcePolicy: { matchHistory: "mackolik_only", oddsAndMarkets: "nesine_only" },
     samplePolicy: { requestedPerTeam: limit, minimumPerTeam: minimum },
     evidence,
+    venueEvidence,
+    venueForms: { homeAtHome: homeVenueForm, awayAway: awayVenueForm },
     missing,
     teams: { home: homeForm, away: awayForm },
     generatedForecasts: [],
