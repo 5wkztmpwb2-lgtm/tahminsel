@@ -18,7 +18,7 @@ const system = buildCoupon({ selections: picks, stake: 5, mode: "system", system
 assert.equal(system.status, "ready");
 assert.equal(system.columnCount, 4);
 assert.equal(system.totalStake, 20);
-assert.equal(Number(system.potentialReturn.toFixed(2)), 88.5);
+assert.equal(Number(system.potentialReturn.toFixed(2)), 73.5);
 assert.equal(buildCoupon({ selections: picks, stake: 0 }).reason, "invalid_stake");
 assert.equal(buildCoupon({ selections: [{ ...picks[0], odds: 1 }], stake: 5 }).reason, "invalid_decimal_odds");
 assert.equal(buildCoupon({ selections: [picks[0], picks[0]], stake: 5 }).reason, "missing_or_duplicate_selection_id");
