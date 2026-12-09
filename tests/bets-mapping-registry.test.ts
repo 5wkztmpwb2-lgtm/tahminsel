@@ -16,7 +16,7 @@ describe("exact bookmaker mapping registry",()=>{
   const playerRow:SourceMarketLabel={bookmaker:"iddaa",rawMarketName:"Oyuncu Şut Çeker",rawSelectionName:"*",marketId:"dynamic-player-shots",selectionId:"player",verification:"verified",evidence:[ev]};
   const registry=new BettingMappingRegistry([playerRow],[dynamic]);
   expect(registry.resolve("iddaa","Oyuncu Şut Çeker","Arda Güler").status).toBe("unknown");
-  expect(registry.resolve("iddaa","Oyuncu Şut Çeker","Arda Güler 1+")).toEqual({status:"matched",marketId:"dynamic-player-shots",selectionId:"player",threshold:1,subjectName:"Arda Güler"});
+  expect(registry.resolve("iddaa","Oyuncu Şut Çeker","Arda Güler 1+")).toEqual({status:"matched",marketId:"dynamic-player-shots",selectionId:"player",threshold:1,subjectName:"Arda Güler",subjectType:"player"});
   expect(registry.resolve("iddaa","Oyuncu Şut Çeker","Arda Güler 1+",undefined,2).status).toBe("unknown");
  });
  it("parses exact team and match statistic thresholds including first-half scope",()=>{
@@ -163,7 +163,7 @@ describe("exact bookmaker mapping registry",()=>{
   };
   const registry=new BettingMappingRegistry([playerRow],[player]);
   expect(registry.resolve("iddaa","Gol Atacak Oyuncu","Örnek Oyuncu")).toEqual({
-   status:"matched",marketId:"player-to-score",selectionId:"player",subjectName:"Örnek Oyuncu"
+   status:"matched",marketId:"player-to-score",selectionId:"player",subjectName:"Örnek Oyuncu",subjectType:"player"
   });
   expect(registry.resolve("iddaa","Gol Atacak Oyuncu","Örnek Oyuncu",undefined,1).status).toBe("unknown");
  });
