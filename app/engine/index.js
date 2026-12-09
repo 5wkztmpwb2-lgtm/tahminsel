@@ -6,6 +6,7 @@ const providerFixtures = require("./provider-fixture-adapter");
 const observations = require("./observation-store");
 const providers = require("./provider-registry");
 const fieldOwnership = require("./field-ownership");
+const matchHistory = require("./match-history-contract");
 
 // Tahminsel policy: player markets are intentionally excluded from the product.
 const markets = Object.freeze(catalog.ALL_FOOTBALL_MARKETS.filter(market => !market.requires_player));
@@ -20,7 +21,7 @@ function getMarketsForMatch(match) {
   });
 }
 module.exports = Object.freeze({
-  identity, betRules, catalog, providerFixtures, observations, providers, fieldOwnership,
+  identity, betRules, catalog, providerFixtures, observations, providers, fieldOwnership, matchHistory,
   MARKETS: markets,
   getMarketById: id => marketById.get(id) || null,
   getMarketsForMatch
