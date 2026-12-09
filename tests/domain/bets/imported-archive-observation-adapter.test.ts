@@ -80,6 +80,15 @@ describe("mapImportedArchiveToObservations", () => {
     // A zero derived from a verified score is real evidence, not a fabricated missing statistic.\n    expect(result.observations.some((item) => item.metric === "team_goals_scored" && item.value === 0 && item.period === "first_half")).toBe(true);
   });
 
+  it("keeps provider-issued IDs separate from identical derived row keys", () => {
+    const result = mapImportedArchiveToObservations([
+      { ...baseRecord, sourceEventId: "same-text-id", sourceEventIdKind: "provider" },
+      { ...baseRecord, sourceEventId: "same-text-id", sourceEventIdKind: "derived" },
+    ]);
+    expect(result.acceptedRecords).toBe(2);
+    expect(result.rejectedRecords).toEqual([]);
+  });
+
   it("rejects duplicate source event identities", () => {
     const result = mapImportedArchiveToObservations([baseRecord, { ...baseRecord, matchId: "different-local-id" }]);
 
