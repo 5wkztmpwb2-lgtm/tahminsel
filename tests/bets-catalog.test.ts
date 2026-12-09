@@ -86,7 +86,7 @@ describe("canonical betting vocabulary",()=>{
  });
  it("gives every dynamic market reusable semantic templates without inventing static threshold options",()=>{
   const ids=["team-goal-kicks","total-goal-kicks","team-tackles","team-interceptions","team-throw-ins","team-offsides","team-fouls","first-half-team-possession","second-half-team-possession","team-possession","first-half-passes-completed","second-half-passes-completed","team-passes-completed"];
-  const nesineRule56Verified=new Set(["team-tackles","team-offsides","team-throw-ins","first-half-passes-completed","second-half-passes-completed","first-half-team-possession","second-half-team-possession","team-passes-completed","team-fouls","team-shots","team-shots-on-target","team-possession"]);
+  const nesineRule56Verified=new Set(["team-goal-kicks","team-tackles","team-offsides","team-throw-ins","first-half-passes-completed","second-half-passes-completed","first-half-team-possession","second-half-team-possession","team-passes-completed","team-fouls","team-shots","team-shots-on-target","team-possession"]);
   for(const id of ids){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.selectionModel).toBeDefined();
@@ -347,7 +347,7 @@ describe("canonical betting vocabulary",()=>{
   }
  });
  it("records iddaa directory-only markets without promoting their unknown selections",()=>{
-  for(const id of ["team-goal-kicks","team-interceptions","total-corner-handicap","first-half-corner-handicap"]){
+  for(const id of ["team-interceptions","total-corner-handicap","first-half-corner-handicap"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
@@ -722,11 +722,13 @@ describe("canonical betting vocabulary",()=>{
   }
   const woodwork=INITIAL_MARKET_CATALOG.find(x=>x.id==="woodwork-count")!;
   expect(woodwork.verification).toBe("unverified");
-  for(const id of ["team-goal-kicks","total-goal-kicks"]){
-   const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market).toMatchObject({verification:"unverified",timeScope:"regulation_90_plus_stoppage",selectionModel:id==="team-goal-kicks"?"team_or_total_threshold":"match_threshold",thresholdPolicy:"integer_at_least",selections:[]});
-   expect(market.evidence?.some(e=>e.sourceUrl.includes("takim-kale-vurusu"))).toBe(true);
-  }
+  const teamGoalKicks=INITIAL_MARKET_CATALOG.find(x=>x.id==="team-goal-kicks")!;
+  expect(teamGoalKicks).toMatchObject({verification:"verified",timeScope:"regulation_90_plus_stoppage",selectionModel:"team_or_total_threshold",thresholdPolicy:"integer_at_least",selections:[]});
+  expect(teamGoalKicks.selectionTemplates?.every(selection=>selection.verification==="verified" && selection.evidence.some(e=>e.bookmaker==="nesine"))).toBe(true);
+  expect(teamGoalKicks.evidence?.some(e=>e.bookmaker==="nesine" && e.sourceUrl.includes("nesine.com/iddaa/futbol"))).toBe(true);
+  const totalGoalKicks=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-goal-kicks")!;
+  expect(totalGoalKicks).toMatchObject({verification:"unverified",timeScope:"regulation_90_plus_stoppage",selectionModel:"match_threshold",thresholdPolicy:"integer_at_least",selections:[]});
+  expect(totalGoalKicks.evidence?.some(e=>e.sourceUrl.includes("takim-kale-vurusu"))).toBe(true);
   const indexOnly=["team-interceptions"];
   for(const id of indexOnly){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
