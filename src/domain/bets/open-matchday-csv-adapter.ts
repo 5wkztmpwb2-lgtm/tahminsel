@@ -36,7 +36,7 @@ function normalizeTeamKey(value: string): string {
   return value.normalize("NFKC").trim().toLocaleLowerCase("tr-TR").replace(/\s+/g, " ");
 }
 
-function parseCsvRows(csv: string): string[][] {
+export function parseCsvRows(csv: string): string[][] {
   const rows: string[][] = [];
   let row: string[] = [];
   let field = "";
