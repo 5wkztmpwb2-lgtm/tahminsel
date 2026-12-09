@@ -49,8 +49,9 @@ function normalizeProviderFixture(provider, record) {
   if (!fixture.kickoffAt) {
     return { status: "quarantined", reason: "invalid_or_missing_kickoff" };
   }
-  const invalid = identity.validateProviderRecord(fixture);
-  if (invalid) return { status: "quarantined", reason: invalid };
+  const required = ["providerMatchId", "competition", "season", "home", "away", "kickoffAt"];
+  const missing = required.filter(key => fixture[key] === undefined || fixture[key] === null || String(fixture[key]).trim() === "");
+  if (missing.length) return { status: "quarantined", reason: "missing_identity_fields", fields: missing };
   return { status: "normalized", fixture };
 }
 
