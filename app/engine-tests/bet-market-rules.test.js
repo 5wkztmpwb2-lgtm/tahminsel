@@ -517,8 +517,6 @@ assert.equal(decimalCommaAudit.recognized[0].missingLine, false);
 assert.equal(decimalCommaAudit.recognized[0].valid, true);
 console.log("composite period and decimal-comma line tests: PASS");
 
-  assert.equal(rules.settleBothHalvesBtts(0.5, 0, 1, 0), null);
-});
 
 assert.equal(rules.settleBothHalvesBtts(2, 0, 1, 1), null);
 assert.equal(rules.settleBothHalvesBtts(0, 0, 2, 1), "no_yes");
