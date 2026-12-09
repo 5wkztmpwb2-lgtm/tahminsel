@@ -13,7 +13,7 @@ const options = {
 };
 const csv = [
   "league,league_name,country,season,match_date,time,home_team,away_team,ht_result,ft_result,home_goals,away_goals,total_goals,result,first_goal_time,all_goal_times",
-  "premier,Premier League,England,2025-2026,2026-04-02,19:00,Liverpool,Chelsea,1:0,2:1,2,1,3,H,47,"47,60,80"",
+  'premier,Premier League,England,2025-2026,2026-04-02,19:00,Liverpool,Chelsea,1:0,2:1,2,1,3,H,47,"47,60,80"',
 ].join("\n");
 
 describe("Football Charts open results and goal timing import", () => {
@@ -65,9 +65,9 @@ describe("Football Charts open results and goal timing import", () => {
   it("rejects fuzzy team names and duplicate derived row keys", () => {
     const rows = [
       csv.split("\n")[0],
-      "premier,Premier League,England,2025-2026,2026-04-02,19:00,Liverpool FC,Chelsea,1:0,2:1,2,1,3,H,47,"47,60,80"",
-      "premier,Premier League,England,2025-2026,2026-04-02,19:00,Liverpool,Chelsea,1:0,2:1,2,1,3,H,47,"47,60,80"",
-      "premier,Premier League,England,2025-2026,2026-04-02,19:00,Liverpool,Chelsea,1:0,2:1,2,1,3,H,47,"47,60,80"",
+      'premier,Premier League,England,2025-2026,2026-04-02,19:00,Liverpool FC,Chelsea,1:0,2:1,2,1,3,H,47,"47,60,80"',
+      'premier,Premier League,England,2025-2026,2026-04-02,19:00,Liverpool,Chelsea,1:0,2:1,2,1,3,H,47,"47,60,80"',
+      'premier,Premier League,England,2025-2026,2026-04-02,19:00,Liverpool,Chelsea,1:0,2:1,2,1,3,H,47,"47,60,80"',
     ].join("\n");
     const result = importFootballChartsOpenDatasetCsv(rows, options);
     expect(result.acceptedRecords).toBe(1);
