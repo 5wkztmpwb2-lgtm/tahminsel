@@ -55,3 +55,49 @@ test("does not attach anything when forecast is unavailable", () => {
   assert.equal(result.attached.length, 0);
   assert.equal(result.skipped[0].reason, "forecast_unavailable");
 });
+
+test("quarantines partial and duplicate selection sets", () => {
+  const result = attachProbabilitiesToProviderMarkets([
+    { providerMarketId: "partial", canonicalMarketKey: "h2h_3_way", period: "MS", outcomes: [
+      { canonicalSelection: "1", providerSelectionIds: ["s1"] },
+      { canonicalSelection: "x", providerSelectionIds: ["sx"] }
+    ]},
+    { providerMarketId: "duplicate", canonicalMarketKey: "btts", period: "MS", outcomes: [
+      { canonicalSelection: "yes", providerSelectionIds: ["sy"] },
+      { canonicalSelection: "yes", providerSelectionIds: ["sy2"] }
+    ]}
+  ], forecast);
+  assert.equal(result.attached.length, 0);
+  assert.deepEqual(result.skipped.map(x => x.reason), [
+    "incomplete_or_duplicate_selection_set", "incomplete_or_duplicate_selection_set"
+  ]);
+});
+
+test("quarantines missing provider selection IDs", () => {
+  const result = attachProbabilitiesToProviderMarkets([
+    { providerMarketId: "missing-id", canonicalMarketKey: "btts", period: "MS", outcomes: [
+      { canonicalSelection: "yes", providerSelectionIds: [] },
+      { canonicalSelection: "no", providerSelectionIds: ["sn"] }
+    ]}
+  ], forecast);
+  assert.equal(result.attached.length, 0);
+  assert.equal(result.skipped[0].reason, "provider_selection_id_missing");
+});
+
+test("maps second-half total goals only to second-half model evidence", () => {
+  const extendedForecast = {
+    ...forecast,
+    markets: [...forecast.markets, {
+      market: "total_goals", period: "second_half", line: 1.5,
+      outcomes: { over: 0.4, under: 0.6 }
+    }]
+  };
+  const result = attachProbabilitiesToProviderMarkets([
+    { providerMarketId: "h2", canonicalMarketKey: "alternate_totals_h2", period: "2Y", line: 1.5, outcomes: [
+      { canonicalSelection: "over", providerSelectionIds: ["o2"] },
+      { canonicalSelection: "under", providerSelectionIds: ["u2"] }
+    ]}
+  ], extendedForecast);
+  assert.equal(result.attached.length, 1);
+  assert.equal(result.attached[0].outcomes[0].probability, 0.4);
+});
