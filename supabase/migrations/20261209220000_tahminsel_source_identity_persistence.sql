@@ -153,7 +153,12 @@ begin
           when kickoff_precision = 'minute' and p_kickoff_precision = 'exact' then 'exact'
           else kickoff_precision
         end,
-        evidence = evidence || v_evidence,
+        evidence = (evidence || (v_evidence - 'history')) ||
+          jsonb_build_object(
+            'history',
+            coalesce(evidence->'history', '[]'::jsonb) ||
+            coalesce(v_evidence->'history', '[]'::jsonb)
+          ),
         updated_at = now()
     where tahminsel_source_match_identities.identity_uuid = v_existing.identity_uuid;
   end if;
