@@ -102,21 +102,29 @@ const LEAGUE_ALIASES={
 };
 function resolveLeague(match,leagues){
  const rawCountry=normalize(match.country),country=normalizeCountry(match.country),name=normalize(match.mackolikLeague);
- const competitionSlug=({
+ const competitionAliases={
   "uefachampionsleague":"uefa.champions",
   "uefasampiyonlarligi":"uefa.champions",
   "uefachampionsleaguephase":"uefa.champions",
+  "championsleague":"uefa.champions",
+  "sampiyonlarligi":"uefa.champions",
   "uefaeuropaleague":"uefa.europa",
   "uefaavrupaligi":"uefa.europa",
   "uefaeuropaleaguephase":"uefa.europa",
+  "europaleague":"uefa.europa",
+  "avrupaligi":"uefa.europa",
   "uefaeuropaconferenceleague":"uefa.europa.conf",
   "uefakonferansligi":"uefa.europa.conf",
   "uefaeuropaconferenceleaguephase":"uefa.europa.conf",
+  "europaconferenceleague":"uefa.europa.conf",
+  "konferansligi":"uefa.europa.conf",
   "uefagenclikligi":"uefa.youth",
   "afcsampiyonlarligielite":"afc.champions.elite",
   "afcsampiyonlarligi2":"afc.champions2",
   "dunyakupasiu17":"fifa.u17"
- })[rawCountry];
+ };
+ const competitionSlug=competitionAliases[rawCountry]||
+  (country==="avrupa"?competitionAliases[name]:undefined);
  if(competitionSlug){
   const competition=(leagues||[]).find(item=>item.slug===competitionSlug);
   if(competition)return competition;
