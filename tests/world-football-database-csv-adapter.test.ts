@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { importWorldFootballDatabaseCsv } from "../src/domain/bets/world-football-database-csv-adapter.js";
+import { pairExternalArchiveRecords } from "../src/domain/bets/external-archive-persistence.js";
 import { compareExternalMatchIdentities } from "../src/domain/bets/match-identity-registry.js";
 
 const options = {
@@ -17,6 +18,9 @@ describe("World Football Database CSV import", () => {
   it("scopes IDs to a fixed dataset release and preserves source lineage", () => {
     const result = importWorldFootballDatabaseCsv(csv, options);
     expect(result.acceptedRecords).toBe(1);
+    const paired = pairExternalArchiveRecords(result.records, result.sourceIdentities);
+    expect(paired.items).toHaveLength(1);
+    expect(paired.rejected).toEqual([]);
     expect(result.records[0]).toEqual(expect.objectContaining({
       sourceId: "world-football-database@release:v1.0.0-2026-11-21:competition:39",
       sourceEventId: "wfd-9001",
