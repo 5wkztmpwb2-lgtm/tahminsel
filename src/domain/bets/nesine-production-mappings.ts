@@ -53,6 +53,8 @@ const row = (rawMarketName: string, rawSelectionName: string, marketId: string, 
  * Additional markets must be added only with exact source labels and evidence.
  */
 export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
+  row("1. Yarı 1,5 Kart Puanı Alt/Üst", "Alt", "first-half-total-cards-over-under", "under", 1.5, nesineDynamicTeamStatsEvidence),
+  row("1. Yarı 1,5 Kart Puanı Alt/Üst", "Üst", "first-half-total-cards-over-under", "over", 1.5, nesineDynamicTeamStatsEvidence),
   row("Maçın Kalanını Kim Kazanır", "1", "remaining-match-result", "1", undefined, nesineLiveRemainingEvidence),
   row("Maçın Kalanını Kim Kazanır", "X", "remaining-match-result", "X", undefined, nesineLiveRemainingEvidence),
   row("Maçın Kalanını Kim Kazanır", "2", "remaining-match-result", "2", undefined, nesineLiveRemainingEvidence),
