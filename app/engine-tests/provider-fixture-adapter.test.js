@@ -63,3 +63,18 @@ test("never creates a canonical match unless provider is explicitly authorized",
   assert.equal(result.results[0].status, "quarantined");
   assert.equal(result.results[0].reason, "provider_not_authorized_to_create");
 });
+
+test("quarantines repeated provider match IDs inside one incoming batch", () => {
+  const row = {
+    id: "dup-1", league: "UEFA Champions League", season: "2026/27",
+    home: "Barcelona", away: "Atletico Madrid", date: "2026-12-11T20:00:00Z"
+  };
+  const result = adapter.ingestProviderFixtures("Maçkolik", [row, { ...row }], {
+    matches: [canonical], providerIds: {}
+  });
+  assert.equal(result.results[0].status, "matched");
+  assert.equal(result.results[1].status, "quarantined");
+  assert.equal(result.results[1].reason, "duplicate_provider_match_id_in_batch");
+  assert.equal(result.counts.matched, 1);
+  assert.equal(result.counts.quarantined, 1);
+});
