@@ -219,6 +219,10 @@ begin
      date_trunc('minute', v_identity.kickoff_at) is distinct from date_trunc('minute', v_match.kickoff_at) then
     raise exception 'Minute-precision source kickoff does not match canonical kickoff';
   end if;
+  if v_identity.kickoff_precision in ('date_only', 'unknown') and
+     p_review_evidence->>'manual_override' is distinct from 'true' then
+    raise exception 'Date-only/unknown kickoff requires explicit manual_override review evidence';
+  end if;
 
   update public.tahminsel_source_match_identities
   set match_uuid = p_match_uuid,
