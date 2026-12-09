@@ -328,15 +328,6 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("2,5 Gol Alt/Üst", "2,5 Üst", "total-goals-over-under", "over", 2.5),
   nesineMapping("3,5 Gol Alt/Üst", "3,5 Alt", "total-goals-over-under", "under", 3.5),
   nesineMapping("3,5 Gol Alt/Üst", "3,5 Üst", "total-goals-over-under", "over", 3.5),
-  // Exact live-bulletin labels: the selection name is only Alt/Üst; the line
-  // belongs to the market title and SOV. Keep the four supported European lines.
-  ...([0.5, 1.5, 2.5, 3.5] as const).flatMap(line => {
-    const marketName = `${line.toLocaleString("tr-TR")} Gol Alt/Üst`;
-    return [
-      nesineMapping(marketName, "Alt", "total-goals-over-under", "under", line),
-      nesineMapping(marketName, "Üst", "total-goals-over-under", "over", line),
-    ];
-  }),
 
   // Total goals range
   nesineMapping("Toplam Gol Aralığı", "0-1", "total-goals-range", "0-1"),
