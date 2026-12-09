@@ -18,7 +18,7 @@ export type IdentityDecision =
   | { decision: "do_not_link"; reason: string };
 function clean(value: string): string { return value.trim().toLocaleLowerCase("en-US"); }
 export function sourceIdentityKey(identity: ExternalMatchIdentity): string {
-  return [clean(identity.provider), clean(identity.providerScope), identity.providerMatchIdKind ?? "provider", identity.providerMatchId.trim()].join("::");
+  return [clean(identity.provider), clean(identity.providerScope), identity.providerMatchIdKind ?? "derived", identity.providerMatchId.trim()].join("::");
 }
 function validExactKickoff(identity: ExternalMatchIdentity): string | undefined {
   if (identity.kickoffPrecision !== "exact" || !identity.kickoffAt) return undefined;
