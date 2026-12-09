@@ -9,7 +9,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(512);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(517);
     const totalGoals = createProductionBettingMappingRegistry();
     for (const line of [0.5, 1.5, 2.5, 3.5]) {
       const marketName = `${line.toLocaleString("tr-TR")} Gol Alt/Üst`;
@@ -41,6 +41,21 @@ describe("production bookmaker mapping registry", () => {
     expect(createProductionBettingMappingRegistry()
       .resolve("nesine", "1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y X & Var"))
       .toMatchObject({ status: "matched", marketId: "first-half-result-and-btts", selectionId: "X-yes" });
+    const firstHalfTeamStats = [
+      ["Takım Faul", "first-half-team-fouls"],
+      ["Takım İsabetli Şut", "first-half-team-shots-on-target"],
+      ["Takım Ofsayt", "first-half-team-offsides"],
+      ["Takım Şut", "first-half-team-shots"],
+      ["Takım Taç Atışı", "first-half-team-throw-ins"],
+    ] as const;
+    for (const [marketName, marketId] of firstHalfTeamStats) {
+      expect(createProductionBettingMappingRegistry()
+        .resolve("nesine", marketName, "İY Arsenal 6+"))
+        .toMatchObject({ status: "matched", marketId, selectionId: "at-least", teamName: "Arsenal", threshold: 6 });
+      expect(createProductionBettingMappingRegistry()
+        .resolve("nesine", marketName, "İY Toplam 11+"))
+        .toMatchObject({ status: "matched", marketId, selectionId: "at-least", teamName: "Toplam", threshold: 11 });
+    }
   });
 
   it("maps the exact live Nesine combo, corner, card-point, and handicap aliases", () => {
