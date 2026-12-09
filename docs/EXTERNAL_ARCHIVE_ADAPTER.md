@@ -47,13 +47,18 @@ Do not copy the example's recursive JSON guessing directly into production. The 
 ## 5. Provider identity pairing and versioned persistence
 
 The external-source adapters return normalized records and source identities as
-separate arrays. Pair them with pairExternalArchiveRecords before writing. The
+separate arrays. Pair them with pairExternalArchiveRecords before writing. Optional
+goal-timing rows are namespaced by both sourceId and sourceEventId, so an identical
+bare event ID from another provider cannot inherit the wrong goal-minute list. The
 pairer matches only provider name/source namespace, provider ID kind and exact
 source event ID. It does not use array position, team names, score, date or kickoff
 similarity. Missing or ambiguous identities are rejected.
 
 Persist paired items with createPostgresExternalArchivePersistence and an injected
-PostgreSQL executor. This path writes to tahminsel_source_match_identities and
+PostgreSQL executor. Identity creation/update goes through the collision-aware
+upsert_tahminsel_source_match_identity database function; manual linking is a
+separate verify_tahminsel_source_match_identity operation with explicit review
+proof. This path writes to tahminsel_source_match_identities and
  tahminsel_external_archive_records; it does not call BSD endpoints or write to the
 BSD archive tables. Source IDs remain in their own namespace. No canonical match
 UUID is created or assigned by this importer. Cross-source matches remain
