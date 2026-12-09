@@ -46,7 +46,7 @@ export const CARD_MARKET_RULES = {
   },
   "team-most-card-points": {
     metric:"nesine_card_points", metricDefinitionId:"nesine_card_points_v1",
-    unit:"points", scope:"paired",
+    unit:"points", scope:"both_teams",
   },
   "home-team-card-points-over-under": {
     metric:"nesine_card_points", metricDefinitionId:"nesine_card_points_v1",
@@ -219,8 +219,10 @@ function runObservationBot(
             : item.subjectId === input.match.homeTeamId || item.subjectId === input.match.awayTeamId
         : cardRule.scope === "paired"
           ? cardSubjectMatches(item, "home") || cardSubjectMatches(item, "away")
-          : item.subjectId === expectedTeamId &&
-            (item.teamSide === "home" || item.teamSide === "away");
+          : cardRule.scope === "both_teams"
+            ? item.subjectId === (item.teamSide === "home" ? input.match.homeTeamId : input.match.awayTeamId)
+            : item.subjectId === expectedTeamId &&
+              (item.teamSide === "home" || item.teamSide === "away");
       return item.matchId !== input.match.matchId && item.matchId.trim().length > 0 &&
         cardScopeMatches && item.metric === expectedMetric && periodMatches(selection.period, item.period) &&
         (!cardRule || (item.metricDefinitionId === cardRule.metricDefinitionId && item.unit === cardRule.unit)) &&
@@ -264,6 +266,16 @@ function runObservationBot(
         return rows;
       });
     }
+    if (cardRule?.scope === "both_teams") {
+      const homeRows = acceptedObservations.filter(item =>
+        item.subjectId === input.match.homeTeamId && item.teamSide === "home");
+      const awayRows = acceptedObservations.filter(item =>
+        item.subjectId === input.match.awayTeamId && item.teamSide === "away");
+      acceptedObservations = homeRows.length === 1 && awayRows.length === 1 &&
+        homeRows[0]!.sourceId === awayRows[0]!.sourceId &&
+        homeRows[0]!.observedAt === awayRows[0]!.observedAt
+        ? [...homeRows, ...awayRows] : [];
+    }
     if (acceptedObservations.length === 0) {
       forecasts.push(insufficient(selection, "no_complete_official_observations"));
       continue;
@@ -293,11 +305,17 @@ function runObservationBot(
       sourceIds: [...new Set(cited.map((item) => item.sourceId))], evidenceIds,
     });
   }
-  if (forecasts.length === 0) {
+  const onlyUnsupportedModelMarkets = forecasts.length > 0 &&
+    forecasts.every(item => item.status === "insufficient_data" &&
+      item.rationaleCodes[0] === "model_market_not_implemented");
+  const onlyUnavailableData = forecasts.length > 0 &&
+    forecasts.every(item => item.status === "insufficient_data" &&
+      item.rationaleCodes[0] !== "model_market_not_implemented");
+  if (forecasts.length === 0 || onlyUnavailableData) {
+    const reason = forecasts[0]?.rationaleCodes[0] ?? "no_eligible_verified_statistics_markets";
     return { contractVersion: "1", botId, matchId: input.match.matchId,
-      generatedAt: options.generatedAt, status: "skipped",
-      reason: "no_eligible_verified_statistics_markets", forecasts: [],
-      warnings: ["statistics_markets_not_present"] };
+      generatedAt: options.generatedAt, status: "skipped", reason, forecasts: [],
+      warnings: ["statistics_data_not_prediction_ready"] };
   }
 
   const status = forecasts.length === 0 ? "blocked"
