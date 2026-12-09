@@ -70,6 +70,26 @@ function calculateTeamForm(matches, teamName, options = {}) {
     reason: "no_valid_full_time_scores"
   };
 
+  const venueSplits = {};
+  for (const venue of ["home", "away"]) {
+    const venueRows = rows.filter(row => row.venue === venue);
+    const venueFirstHalfFor = venueRows.map(row => row.firstHalfGoalsFor).filter(finite);
+    const venueFirstHalfAgainst = venueRows.map(row => row.firstHalfGoalsAgainst).filter(finite);
+    const venueSecondHalfFor = venueRows.map(row => row.secondHalfGoalsFor).filter(finite);
+    const venueSecondHalfAgainst = venueRows.map(row => row.secondHalfGoalsAgainst).filter(finite);
+    venueSplits[venue] = {
+      sampleSize: venueRows.length,
+      goalsFor: average(venueRows.map(row => row.goalsFor)),
+      goalsAgainst: average(venueRows.map(row => row.goalsAgainst)),
+      firstHalfGoalsFor: average(venueFirstHalfFor),
+      firstHalfGoalsAgainst: average(venueFirstHalfAgainst),
+      secondHalfGoalsFor: average(venueSecondHalfFor),
+      secondHalfGoalsAgainst: average(venueSecondHalfAgainst),
+      firstHalfSampleSize: venueFirstHalfFor.length,
+      secondHalfSampleSize: venueSecondHalfFor.length
+    };
+  }
+
   const statAverages = {};
   for (const metric of OPTIONAL_METRICS) {
     const values = rows.map(row => row.statistics[metric]).filter(finite);
@@ -99,6 +119,7 @@ function calculateTeamForm(matches, teamName, options = {}) {
       secondHalfSampleSize: secondHalfFor.length,
       statistics: statAverages
     },
+    venueSplits,
     matches: rows
   };
 }
