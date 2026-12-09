@@ -10,6 +10,12 @@ describe("cross-provider match identity safety", () => {
     expect(sourceIdentityKey({ ...base, providerMatchId: "123" })).not.toBe(sourceIdentityKey({ ...base, provider: "openligadb", providerMatchId: "123" }));
     expect(sourceIdentityKey({ ...base, providerMatchId: "123", providerScope: "league-a:2026" })).not.toBe(sourceIdentityKey({ ...base, providerMatchId: "123", providerScope: "league-b:2026" }));
   });
+  it("does not confuse a derived row key with a provider-issued ID", () => {
+    expect(compareExternalMatchIdentities(
+      { ...base, providerMatchIdKind: "provider" },
+      { ...base, providerMatchIdKind: "derived" },
+    )).toEqual({ decision: "do_not_link", reason: "same_provider_ids_or_scopes_differ" });
+  });
   it("recognizes the same namespaced source event", () => {
     expect(compareExternalMatchIdentities(base, { ...base })).toEqual({ decision: "same_source_record", reason: "same_namespaced_provider_id" });
     expect(compareExternalMatchIdentities(base, { ...base, providerMatchId: "other-id" }).decision).toBe("do_not_link");
