@@ -75,6 +75,16 @@ describe("World Football Database CSV import", () => {
     expect(result.rejectedRows).toContainEqual({ row: 2, reason: "unresolved_mapping_result_or_cc0_provenance" });
   });
 
+  it("keeps equal match IDs separate when their competition IDs differ", () => {
+    const otherCompetition = csv.replace("wfd-9001,39,", "wfd-9001,40,");
+    const result = importWorldFootballDatabaseCsv(csv + "\\n" + otherCompetition.split("\\n")[1], {
+      ...options,
+      competitionKeyBySourceId: { "39": "ENG_1", "40": "ENG_2" },
+    });
+    expect(result.acceptedRecords).toBe(2);
+    expect(result.sourceIdentities[0]?.providerScope).not.toBe(result.sourceIdentities[1]?.providerScope);
+  });
+
   it("rejects fuzzy team names, missing dates, invalid scores and duplicate IDs", () => {
     const rows = [
       csv.split("\n")[0],
@@ -89,6 +99,6 @@ describe("World Football Database CSV import", () => {
     expect(result.rejectedRows).toContainEqual({ row: 3, reason: "unresolved_mapping_result_or_cc0_provenance" });
     expect(result.rejectedRows).toContainEqual({ row: 4, reason: "unresolved_mapping_result_or_cc0_provenance" });
     expect(result.rejectedRows).toContainEqual({ row: 5, reason: "unresolved_mapping_result_or_cc0_provenance" });
-    expect(result.rejectedRows).toContainEqual({ row: 6, reason: "duplicate_match_id_within_dataset_release" });
+    expect(result.rejectedRows).toContainEqual({ row: 6, reason: "duplicate_match_id_within_competition_release" });
   });
 });
