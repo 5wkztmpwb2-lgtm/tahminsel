@@ -1,0 +1,23 @@
+"use strict";
+const identity = require("./canonical-match-identity");
+const betRules = require("./bet-market-rules");
+const catalog = require("./bet-market-catalog");
+
+// Tahminsel policy: player markets are intentionally excluded from the product.
+const markets = Object.freeze(catalog.ALL_FOOTBALL_MARKETS.filter(market => !market.requires_player));
+const marketById = new Map(markets.map(market => [market.market_id, market]));
+function getMarketsForMatch(match) {
+  return markets.filter(market => {
+    if (market.requires_player) return false;
+    if (market.period && match && Array.isArray(match.availablePeriods)) {
+      return match.availablePeriods.includes(market.period);
+    }
+    return true;
+  });
+}
+module.exports = Object.freeze({
+  identity, betRules, catalog,
+  MARKETS: markets,
+  getMarketById: id => marketById.get(id) || null,
+  getMarketsForMatch
+});
