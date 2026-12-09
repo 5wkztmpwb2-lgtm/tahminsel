@@ -101,8 +101,16 @@ describe("World Football Database CSV import", () => {
         "40::2025-26": "ENG_2:2025-26",
       },
     });
-    expect(result.acceptedRecords).toBe(2);
+    expect(result.rejectedRows).toEqual([]);
+    expect(result.records.map(x => x.sourceId)).toEqual([
+      "world-football-database@release:v1.0.0-2026-11-21:competition:39",
+      "world-football-database@release:v1.0.0-2026-11-21:competition:40",
+    ]);
     expect(result.sourceIdentities[0]?.providerScope).not.toBe(result.sourceIdentities[1]?.providerScope);
+    const paired = pairExternalArchiveRecords(result.records, result.sourceIdentities);
+    expect(paired.items).toHaveLength(2);
+    expect(paired.rejected).toEqual([]);
+    expect(result.acceptedRecords).toBe(2);
   });
 
   it("rejects fuzzy team names, missing dates, invalid scores and duplicate IDs", () => {
