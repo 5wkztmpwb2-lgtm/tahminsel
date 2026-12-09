@@ -43,6 +43,13 @@ const nesineCardPointsEvidence = [{
  sourceVersion:"Nesine resmî futbol bülteni, kart puanı marketleri",
  notes:"Resmî Nesine bülteninde 1. Yarı 1,5 Kart Puanı Alt/Üst marketi Alt ve Üst seçimleriyle açıkça listelenir. Kaynak çizgisi 1,5 olarak bültenden aynen alınır; çeyrek çizgi veya varsayılan çizgi üretilmez."
 }];
+const nesineTotalCardPointsEvidence = [{
+ bookmaker:"nesine" as const,
+ sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3364032",
+ checkedAt:"2026-12-09T01:16:00Z",
+ sourceVersion:"Nesine resmî futbol bülteni, maç geneli kart puanı marketleri",
+ notes:"Resmî Nesine bülteninde 3,5, 4,5 ve 5,5 Kart Puanı Alt/Üst çizgileri Alt ve Üst seçenekleriyle açıkça listelenir. Yalnızca bu üç gözlenen çizgi eşlenir; farklı veya çeyrek çizgi üretilmez. Kart puanlaması resmî futbol kuralı Madde 14(34) ile uyumludur."
+}];
 const nesineVarCountEvidence = [{
  bookmaker:"nesine" as const,
  sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3361289",
@@ -71,6 +78,12 @@ export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
   row("Hakem VAR Monitörüne Gider 0,5 Alt/Üst", "Üst", "referee-var-review-count-over-under", "over", 0.5, nesineVarCountEvidence),
   row("Hakem VAR Monitörüne Gider 1,5 Alt/Üst", "Alt", "referee-var-review-count-over-under", "under", 1.5, nesineVarCountEvidence),
   row("Hakem VAR Monitörüne Gider 1,5 Alt/Üst", "Üst", "referee-var-review-count-over-under", "over", 1.5, nesineVarCountEvidence),
+  row("3,5 Kart Puanı Alt/Üst", "Alt", "total-cards-points", "under", 3.5, nesineTotalCardPointsEvidence),
+  row("3,5 Kart Puanı Alt/Üst", "Üst", "total-cards-points", "over", 3.5, nesineTotalCardPointsEvidence),
+  row("4,5 Kart Puanı Alt/Üst", "Alt", "total-cards-points", "under", 4.5, nesineTotalCardPointsEvidence),
+  row("4,5 Kart Puanı Alt/Üst", "Üst", "total-cards-points", "over", 4.5, nesineTotalCardPointsEvidence),
+  row("5,5 Kart Puanı Alt/Üst", "Alt", "total-cards-points", "under", 5.5, nesineTotalCardPointsEvidence),
+  row("5,5 Kart Puanı Alt/Üst", "Üst", "total-cards-points", "over", 5.5, nesineTotalCardPointsEvidence),
   row("1. Yarı 1,5 Kart Puanı Alt/Üst", "Alt", "first-half-total-cards-over-under", "under", 1.5, nesineCardPointsEvidence),
   row("1. Yarı 1,5 Kart Puanı Alt/Üst", "Üst", "first-half-total-cards-over-under", "over", 1.5, nesineCardPointsEvidence),
   row("Maçın Kalanını Kim Kazanır", "1", "remaining-match-result", "1", undefined, nesineLiveRemainingEvidence),
