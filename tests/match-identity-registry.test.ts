@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import { compareExternalMatchIdentities, findSourceIdentityCollisions, sourceIdentityKey, type ExternalMatchIdentity } from "../src/domain/bets/match-identity-registry.js";
+const base: ExternalMatchIdentity = {
+  provider: "11footy", providerMatchId: "match-8841", providerScope: "ENG_1:2026-27",
+  competitionKey: "ENG_1", seasonKey: "2026-27", homeTeamId: "team-liv", awayTeamId: "team-che",
+  kickoffAt: "2026-12-10T19:00:00Z", kickoffPrecision: "exact",
+};
+describe("cross-provider match identity safety", () => {
+  it("namespaces IDs by provider and scope", () => {
+    expect(sourceIdentityKey({ ...base, providerMatchId: "123" })).not.toBe(sourceIdentityKey({ ...base, provider: "openligadb", providerMatchId: "123" }));
+    expect(sourceIdentityKey({ ...base, providerMatchId: "123", providerScope: "league-a:2026" })).not.toBe(sourceIdentityKey({ ...base, providerMatchId: "123", providerScope: "league-b:2026" }));
+  });
+  it("recognizes the same namespaced source event", () => {
+    expect(compareExternalMatchIdentities(base, { ...base })).toEqual({ decision: "same_source_record", reason: "same_namespaced_provider_id" });
+    expect(compareExternalMatchIdentities(base, { ...base, providerMatchId: "other-id" }).decision).toBe("do_not_link");
+  });
+  it("makes exact cross-source agreement a review candidate, not an automatic link", () => {
+    expect(compareExternalMatchIdentities(base, { ...base, provider: "openligadb", providerMatchId: "987654", providerScope: "bl1:2026-27" })).toEqual({
+      decision: "review_candidate", reason: "cross_source_fingerprint_matches",
+      fields: ["competitionKey", "seasonKey", "homeTeamId", "awayTeamId", "kickoffAt"],
+    });
+  });
+  it("refuses date-only feeds", () => {
+    expect(compareExternalMatchIdentities(
+      { ...base, kickoffAt: undefined, kickoffPrecision: "date_only" },
+      { ...base, provider: "football-data", providerMatchId: "fd-77", kickoffAt: undefined, kickoffPrecision: "date_only" },
+    )).toEqual({ decision: "do_not_link", reason: "exact_kickoff_required_date_only_is_unsafe" });
+  });
+  it("keeps home/away order significant", () => {
+    expect(compareExternalMatchIdentities(base, { ...base, provider: "statsbomb", providerMatchId: "sb-77", homeTeamId: "team-che", awayTeamId: "team-liv" })).toEqual({ decision: "do_not_link", reason: "home_away_team_identity_mismatch" });
+  });
+  it("rejects competition, season and kickoff mismatches", () => {
+    expect(compareExternalMatchIdentities(base, { ...base, provider: "p2", providerMatchId: "2", seasonKey: "2025-26" }).reason).toBe("season_mismatch_or_missing");
+    expect(compareExternalMatchIdentities(base, { ...base, provider: "p2", providerMatchId: "2", competitionKey: "ENG_2" }).reason).toBe("competition_mismatch_or_missing");
+    expect(compareExternalMatchIdentities(base, { ...base, provider: "p2", providerMatchId: "2", kickoffAt: "2026-12-10T19:01:00Z" }).reason).toBe("kickoff_mismatch");
+  });
+  it("detects a source event attached to two canonical IDs", () => {
+    expect(findSourceIdentityCollisions([{ canonicalMatchId: "canonical-a", identity: base }, { canonicalMatchId: "canonical-b", identity: { ...base } }])).toEqual([sourceIdentityKey(base)]);
+  });
+  it("allows idempotent re-ingestion into the same canonical ID", () => {
+    expect(findSourceIdentityCollisions([{ canonicalMatchId: "canonical-a", identity: base }, { canonicalMatchId: "canonical-a", identity: { ...base } }])).toEqual([]);
+  });
+});
