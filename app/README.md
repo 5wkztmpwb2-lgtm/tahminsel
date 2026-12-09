@@ -6,3 +6,11 @@ Mobile-first interface prototype, using the existing Tahminsel SVG brand mark.
 - No BSD or Supabase dependency in this app shell.
 - No live fixtures, Maçkolik ingestion, Nesine odds, persistence, or automatic settlement are connected yet.
 - Sample fixtures are illustrative only; analysis is explicitly held until verified data is available.
+
+## Data-source boundaries
+
+- Maçkolik is the sole intended provider for fixtures, team identities, kickoff times, live scores, results and match statistics. Its adapter remains disabled until a lawful, documented access method and field semantics are verified.
+- Nesine is a separate intended provider for betting markets and odds only; it must never supply or overwrite match facts or statistics.
+- No cross-provider match/statistics aggregation is permitted. Missing Maçkolik fields remain missing; the engine must not fill them from another provider.
+- BSD is explicitly blocked. No BSD API calls or quota usage are permitted.
+- Research datasets are not production feeds.
