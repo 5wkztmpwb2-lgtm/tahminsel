@@ -211,16 +211,16 @@ describe("market mapping readiness audit", () => {
       expect(row.mappedSelectionIds).toEqual(row.requiredSelectionIds);
     }
   });
-  it("verifies 0.5-equivalent team-score and first-half clean-sheet meanings while leaving alias mappings unavailable",()=>{
-    const ids=["home-first_half-to-score","away-first_half-to-score","home-first_half-clean-sheet","away-first_half-clean-sheet","home-full_time-to-score","away-full_time-to-score"];
-    const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG,[],["iddaa","nesine"]).filter(item=>ids.includes(item.marketId));
-    expect(report).toHaveLength(12);
-    for(const row of report) expect(row).toMatchObject({
-      status:"missing",catalogVerified:true,requiredSelectionIds:["no","yes"],
-      mappedSelectionIds:[],missingSelectionIds:["no","yes"]
-    });
-  });
-  it("keeps unsupported team-goal bands, half patterns and added-time goals blocked without exact source evidence",()=>{
+  it("quarantines duplicate team scored-goal aliases while keeping clean-sheet markets pending",()=>{
+    const aliases=["home-first_half-to-score","away-first_half-to-score","home-second_half-to-score","away-second_half-to-score","home-full_time-to-score","away-full_time-to-score"];
+    const aliasRows=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>aliases.includes(market.id)),PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
+    expect(aliasRows).toHaveLength(aliases.length);
+    expect(aliasRows.every(row=>row.status==="catalog_unverified" && !row.catalogVerified)).toBe(true);
+    const cleanSheets=["home-first_half-clean-sheet","away-first_half-clean-sheet"];
+    const cleanRows=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>cleanSheets.includes(market.id)),PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
+    expect(cleanRows).toHaveLength(cleanSheets.length);
+    expect(cleanRows.every(row=>row.status==="missing" && row.catalogVerified && row.missingSelectionIds.length===2)).toBe(true);
+  });  it("keeps unsupported team-goal bands, half patterns and added-time goals blocked without exact source evidence",()=>{
     for(const marketId of ["home-first_half-goal-band","home-second_half-goal-band","home-full_time-goal-band","away-first_half-goal-band","away-second_half-goal-band","away-full_time-goal-band","home-team-concede-half-pattern","away-team-concede-half-pattern","home-half-goals-and-full-time-result","home-half-conceded-and-full-time-result","away-half-goals-and-full-time-result","away-half-conceded-and-full-time-result","home-team-goals-and-match-result","away-team-goals-and-match-result"]){
       const report=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id===marketId),[],["nesine"]);
       expect(report[0]).toMatchObject({
@@ -230,7 +230,7 @@ describe("market mapping readiness audit", () => {
     }
   });
   it("requires exact Nesine mappings for verified second-half team-goal and clean-sheet markets",()=>{
-    for(const marketId of ["home-second_half-goals-over-under","away-second_half-goals-over-under","home-second_half-to-score","away-second_half-to-score","home-second_half-clean-sheet","away-second_half-clean-sheet"]){
+    for(const marketId of ["home-second_half-goals-over-under","away-second_half-goals-over-under","home-second_half-clean-sheet","away-second_half-clean-sheet"]){
       const row=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id===marketId),[],["nesine"])[0]!;
       expect(row.status).toBe("missing");
       expect(row.catalogVerified).toBe(true);
