@@ -155,8 +155,8 @@ export function importElevenFootyCsv(
     const awayGoals = integer(cell(cells, matchHeader.index, "away_goals"));
     const kickoffRaw = cell(cells, matchHeader.index, "kickoff_utc").trim();
     const localDate = cell(cells, matchHeader.index, "local_date").trim();
-    const precision = kickoffTimestamp ? kickoffPrecision(cell(cells, matchHeader.index, "kickoff_precision")) : "unknown";
     const kickoffTimestamp = kickoffRaw && Number.isFinite(Date.parse(kickoffRaw)) ? new Date(kickoffRaw).toISOString() : undefined;
+    const precision = kickoffTimestamp ? kickoffPrecision(cell(cells, matchHeader.index, "kickoff_precision")) : "unknown";
     const playedAt = kickoffTimestamp ?? localDate;
 
     if (!/^\d+$/.test(matchId) || !/^\d+$/.test(seasonId) || !/^\d+$/.test(homeSourceTeamId) || !/^\d+$/.test(awaySourceTeamId) ||
