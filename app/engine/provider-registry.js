@@ -4,11 +4,11 @@
 const PROVIDERS = Object.freeze({
   mackolik: Object.freeze({
     id: "mackolik", displayName: "Maçkolik", status: "unverified",
-    enabled: false, production: false, roles: Object.freeze([]), allowedFields: Object.freeze([])
+    enabled: false, production: false, roles: Object.freeze(["fixtures", "results", "live_scores", "match_statistics", "historical_match_statistics"]), allowedFields: Object.freeze([])
   }),
   nesine: Object.freeze({
     id: "nesine", displayName: "Nesine", status: "planned",
-    enabled: false, production: false, roles: Object.freeze([]), allowedFields: Object.freeze([])
+    enabled: false, production: false, roles: Object.freeze(["betting_markets", "odds"]), allowedFields: Object.freeze([])
   }),
   bsd: Object.freeze({
     id: "bsd", displayName: "BSD", status: "blocked_by_user",
