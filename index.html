@@ -105,7 +105,7 @@ function renderForecast(target,item){
  const row=node('div','forecast'),left=node('div',''),right=node('div','forecast-side');
  left.append(node('b','',item.marketLabel||item.market||'Market'),node('small','',(item.selectionLabel||item.selection||'')+(item.rationale?' · '+item.rationale:'')));
  const probability=typeof item.probability==='number'&&Number.isFinite(item.probability)?item.probability:null;
- right.append(node('div','forecast-pct',probability===null?'Veri yok':Math.round(probability*100)+'%'));
+ right.append(node('div','forecast-pct',probability===null?'Tahmin üretilemedi':Math.round(probability*100)+'%'));
  if(probability!==null){
   const confidence=item.confidence==='medium'?'orta':item.confidence==='high'?'yüksek':'düşük';
   const edgeLabel=typeof item.edge==='number'?' · Oran farkı '+(item.edge>=0?'+':'')+(item.edge*100).toFixed(1)+' puan':'';
