@@ -40,6 +40,16 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine","Hakem VAR Monitörüne Gider 1,5 Alt/Üst","Üst",1.75).status).toBe("unknown");
   });
 
+  it("resolves only the observed total card-points lines",()=>{
+    const registry=createProductionBettingMappingRegistry();
+    for(const line of [3.5,4.5,5.5]){
+      const rawLine=line.toFixed(1).replace(".",",");
+      expect(registry.resolve("nesine",rawLine+" Kart Puanı Alt/Üst","Alt",line)).toMatchObject({status:"matched",marketId:"total-cards-points",selectionId:"under",line});
+      expect(registry.resolve("nesine",rawLine+" Kart Puanı Alt/Üst","Üst",line)).toMatchObject({status:"matched",marketId:"total-cards-points",selectionId:"over",line});
+    }
+    expect(registry.resolve("nesine","6,5 Kart Puanı Alt/Üst","Üst",6.5).status).toBe("unknown");
+  });
+
   it("resolves the observed first-half card-points line without inventing other lines",()=>{
     const registry=createProductionBettingMappingRegistry();
     expect(registry.resolve("nesine","1. Yarı 1,5 Kart Puanı Alt/Üst","Alt",1.5)).toMatchObject({status:"matched",marketId:"first-half-total-cards-over-under",selectionId:"under",line:1.5});
