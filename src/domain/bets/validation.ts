@@ -171,7 +171,7 @@ export function validateProductionMapping(
 }
 
 /** Detect one raw operator label being assigned to multiple canonical outcomes. */
-export function findConflictingRawLabels(mappings: readonly SourceMarketLabel[]): SourceMarketLabel[] {
+export function findConflictingRawLabels(mappings: readonly SourceMarketLabel[], catalog?: readonly CanonicalMarket[]): SourceMarketLabel[] {
   if (!Array.isArray(mappings)) return [];
   const validMappings = mappings.filter((mapping): mapping is SourceMarketLabel =>
     typeof mapping === "object" && mapping !== null &&
@@ -194,7 +194,20 @@ export function findConflictingRawLabels(mappings: readonly SourceMarketLabel[])
     set.add(destination);
     destinations.set(key, set);
   }
-  return validMappings.filter((mapping) => (destinations.get(keyOf(mapping))?.size ?? 0) > 1);
+  const conflictingKeys=[...destinations.entries()].filter(([,set])=>set.size>1).map(([key])=>key);
+  const safeDynamicKeys=new Set<string>();
+  if(catalog){
+    for(const key of conflictingKeys){
+      const rows=validMappings.filter(mapping=>keyOf(mapping)===key);
+      const models=rows.map(mapping=>catalog.find(market=>market.id===mapping.marketId)?.selectionModel);
+      const modelSet=new Set(models);
+      const scopeSpecificDynamicPair=rows.length===2 &&
+        rows.every(mapping=>mapping.rawSelectionName==="*") &&
+        modelSet.size===2 && modelSet.has("player_threshold") && modelSet.has("match_threshold");
+      if(scopeSpecificDynamicPair)safeDynamicKeys.add(key);
+    }
+  }
+  return validMappings.filter((mapping) => (destinations.get(keyOf(mapping))?.size ?? 0) > 1 && !safeDynamicKeys.has(keyOf(mapping)));
 }
 
 
