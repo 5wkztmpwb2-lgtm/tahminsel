@@ -120,6 +120,12 @@ export function importWorldFootballDatabaseCsv(
       providerSeasonId: sourceSeason,
       providerHomeTeamId: homeName,
       providerAwayTeamId: awayName,
+      evidence: {
+        upstreamSource: csvCell(cells, indexes, "upstream_source").trim() || null,
+        upstreamSourceUrl: csvCell(cells, indexes, "upstream_source_url").trim() || null,
+        upstreamLicence: csvCell(cells, indexes, "upstream_licence").trim() || null,
+        notes: csvCell(cells, indexes, "notes").trim() || null,
+      },
       competitionKey,
       seasonKey,
       homeTeamId,
