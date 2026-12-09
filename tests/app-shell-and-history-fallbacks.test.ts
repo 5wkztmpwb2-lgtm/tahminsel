@@ -10,6 +10,10 @@ const analysisSource = readFileSync(
   new URL("../supabase/functions/tahminsel-match-analysis/index.ts", import.meta.url),
   "utf8",
 );
+const leagueHistoryMigration = readFileSync(
+  new URL("../supabase/migrations/20261209042448_tahminsel_league_history_stats.sql", import.meta.url),
+  "utf8",
+);
 
 describe("Tahminsel V2 app shell", () => {
   it("keeps a visible football logo and a searchable fixture list", () => {
@@ -48,5 +52,11 @@ describe("historical match analysis fallbacks", () => {
     expect(analysisSource).toContain('metric==="cards"||metric==="card_points"');
     expect(analysisSource).toContain("y+2*r");
     expect(analysisSource).toContain('if(id.includes("card-points"))return "card_points"');
+  });
+
+  it("keeps league-history statistics available to the fallback model", () => {
+    expect(leagueHistoryMigration).toContain("e.stats");
+    expect(leagueHistoryMigration).not.toContain("null::jsonb");
+    expect(leagueHistoryMigration).toContain("tahminsel_match_history_index");
   });
 });
