@@ -32,6 +32,13 @@ describe("production bookmaker mapping registry", () => {
     }
   });
 
+  it("resolves the observed first-half card-points line without inventing other lines",()=>{
+    const registry=createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine","1. Yarı 1,5 Kart Puanı Alt/Üst","Alt",1.5)).toMatchObject({status:"matched",marketId:"first-half-total-cards-over-under",selectionId:"under",line:1.5});
+    expect(registry.resolve("nesine","1. Yarı 1,5 Kart Puanı Alt/Üst","Üst",1.5)).toMatchObject({status:"matched",marketId:"first-half-total-cards-over-under",selectionId:"over",line:1.5});
+    expect(registry.resolve("nesine","1. Yarı 1,5 Kart Puanı Alt/Üst","Üst",1.75).status).toBe("unknown");
+  });
+
   it("resolves official Nesine live remaining-match and next-goal markets",()=>{
     const registry=createProductionBettingMappingRegistry();
     expect(registry.resolve("nesine","Maçın Kalanını Kim Kazanır","1")).toMatchObject({status:"matched",marketId:"remaining-match-result",selectionId:"1"});
