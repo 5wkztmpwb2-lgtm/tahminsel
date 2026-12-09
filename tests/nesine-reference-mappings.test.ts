@@ -321,8 +321,8 @@ describe("Nesine official UI reference mappings",()=>{
   expect(productionRegistry.resolve("nesine","Oyuncu Asist Yapar (Uzt. Dahil)","Hücumcu A")).toMatchObject({status:"unknown"});
   expect(productionRegistry.resolve("nesine","Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)","Kaleci A 3+")).toMatchObject({status:"matched",marketId:"player-goalkeeper-saves",selectionId:"player",threshold:3,subjectName:"Kaleci A"});
   expect(productionRegistry.resolve("nesine","Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)","Kaleci A 2.5").status).toBe("unknown");
-  const rows=getProductionMarketMappingReadiness(["nesine"]).filter(row=>["player-to-assist","player-goalkeeper-saves","player-shots","player-shots-on-target","player-offside","player-tackles","player-fouls-committed"].includes(row.marketId));
-  expect(rows).toHaveLength(7);
+  const rows=getProductionMarketMappingReadiness(["nesine"]).filter(row=>["player-to-assist","player-goalkeeper-saves","player-shots","player-shots-on-target","player-offside","player-tackles","player-fouls-committed","player-to-score-or-assist","player-to-score-and-assist"].includes(row.marketId));
+  expect(rows).toHaveLength(9);
   expect(rows.every(row=>row.status==="ready")).toBe(true);
  });;
  it("maps the remaining Taraf source labels for first-half chance, winning margin, extra time and shootout",()=>{
