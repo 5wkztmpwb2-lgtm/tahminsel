@@ -17,6 +17,7 @@ export interface FootballChartsOpenDatasetOptions {
   teamIdByLeagueAndExactSourceName: Readonly<Record<string, string>>;
 }
 export interface FootballChartsGoalTimingRecord {
+  sourceId: string;
   sourceEventId: string;
   minutes: number[];
   firstGoalMinute: number;
@@ -173,7 +174,7 @@ export function importFootballChartsOpenDatasetCsv(
       if (!validMinutes || sorted.length !== totalGoals || firstGoalMinute === undefined || firstGoalMinute !== sorted[0]) {
         rejectedGoalTimingRows.push({ row, reason: "goal_timing_count_or_first_goal_mismatch" });
       } else {
-        goalTimingRecords.push({ sourceEventId: rowKey, minutes: sorted, firstGoalMinute });
+        goalTimingRecords.push({ sourceId, sourceEventId: rowKey, minutes: sorted, firstGoalMinute });
       }
     } else if (firstGoalRaw) {
       rejectedGoalTimingRows.push({ row, reason: "first_goal_present_without_complete_goal_timing_list" });
