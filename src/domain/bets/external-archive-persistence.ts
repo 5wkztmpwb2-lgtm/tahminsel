@@ -220,7 +220,12 @@ export function createPostgresExternalArchivePersistence(executor: ExternalArchi
         throw new Error("External archive identity RPC did not return an identity UUID");
       }
       identityUuids.push(identityRow.identity_uuid);
-      if (identityRow.identity_status === "quarantined") quarantinedCount += 1;
+      if (identityRow.identity_status === "quarantined") {
+        quarantinedCount += 1;
+        // Never overwrite an existing archive snapshot with data whose source ID
+        // has just been proven to describe conflicting fixture metadata.
+        continue;
+      }
 
       const halfTime = record.halfTimeScore;
       const archiveResult = await target.query(
