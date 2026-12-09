@@ -56,7 +56,11 @@ export const CARD_MARKET_RULES = {
     metric:"nesine_card_points", metricDefinitionId:"nesine_card_points_v1",
     unit:"points", scope:"team", teamId:"away",
   },
-} as const;;
+  "red-card-occurs": {
+    metric:"red_card_events", metricDefinitionId:"red_card_events_v1",
+    unit:"events", scope:"paired",
+  },
+} as const;
 
 const MATCH_STAT_MARKETS = MATCH_STATISTICS_MARKET_IDS;
 
@@ -289,10 +293,11 @@ function runObservationBot(
       sourceIds: [...new Set(cited.map((item) => item.sourceId))], evidenceIds,
     });
   }
-  if (forecasts.length === 0 || forecasts.every(item => item.status === "insufficient_data")) {
-    const reason = forecasts[0]?.rationaleCodes[0] ?? "no_eligible_verified_statistics_markets";
+  if (forecasts.length === 0) {
     return { contractVersion: "1", botId, matchId: input.match.matchId,
-      generatedAt: options.generatedAt, status: "skipped", reason, forecasts: [], warnings: ["statistics_data_not_prediction_ready"] };
+      generatedAt: options.generatedAt, status: "skipped",
+      reason: "no_eligible_verified_statistics_markets", forecasts: [],
+      warnings: ["statistics_markets_not_present"] };
   }
 
   const status = forecasts.length === 0 ? "blocked"
