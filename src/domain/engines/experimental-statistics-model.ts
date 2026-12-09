@@ -31,7 +31,10 @@ export interface ExperimentalStatisticsModelOptions {
   allowedAuthorities?: readonly ObservationAuthority[];
 }
 
-/** Experimental paired-frequency baseline for corner totals. */
+/**
+ * Experimental paired-frequency baseline for corner totals.
+ * Official evidence is the default; secondary evidence is opt-in for archive diagnostics only.
+ */
 export function createExperimentalStatisticsModel(
   options: ExperimentalStatisticsModelOptions = {},
 ): ObservationBotModel {
