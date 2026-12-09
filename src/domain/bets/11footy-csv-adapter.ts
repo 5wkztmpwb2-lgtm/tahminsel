@@ -106,7 +106,11 @@ function selectedStatsLayer(
     if (home.layer === "feed" && away.layer === "feed") return "feed";
     return undefined;
   }
-  if (home.layer === "feed" && away.layer === "feed") return "feed";
+  if (kind === "cup" || kind === "nations") {
+    if (home.layer === "feed" && away.layer === "feed") return "feed";
+    return undefined;
+  }
+  // Unknown competition type is not guessed to be a cup or league.
   return undefined;
 }
 
