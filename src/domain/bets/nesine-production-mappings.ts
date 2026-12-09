@@ -438,5 +438,7 @@ export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
   row("Gol Hangi Aralıkta Olur","00:00-25:00 Dakika Aralığında Gol Olur","goal-time","minute_00_25",undefined,nesineGoalTimeEvidence),
   row("Gol Hangi Aralıkta Olur","00:00-30:00 Dakika Aralığında Gol Olur","goal-time","minute_00_30",undefined,nesineGoalTimeEvidence),
   row("Oyuncu Asist Yapar","*","player-to-assist","player"),
+  row("Oyuncu Gol Atar","*","player-to-score","player"),
+  row("Oyuncu İlk Golü Atar","*","player-first-goalscorer","player"),
   row("Kaleci En Az Kaç Kurtarış Yapar?","*","player-goalkeeper-saves","player")
 ];
