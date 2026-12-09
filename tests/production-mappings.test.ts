@@ -32,6 +32,14 @@ describe("production bookmaker mapping registry", () => {
     }
   });
 
+  it("resolves the two observed VAR monitor lines and rejects unlisted lines",()=>{
+    const registry=createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine","Hakem VAR Monitörüne Gider 0,5 Alt/Üst","Alt",0.5)).toMatchObject({status:"matched",marketId:"referee-var-review-count-over-under",selectionId:"under",line:0.5});
+    expect(registry.resolve("nesine","Hakem VAR Monitörüne Gider 0,5 Alt/Üst","Üst",0.5)).toMatchObject({status:"matched",marketId:"referee-var-review-count-over-under",selectionId:"over",line:0.5});
+    expect(registry.resolve("nesine","Hakem VAR Monitörüne Gider 1,5 Alt/Üst","Üst",1.5)).toMatchObject({status:"matched",marketId:"referee-var-review-count-over-under",selectionId:"over",line:1.5});
+    expect(registry.resolve("nesine","Hakem VAR Monitörüne Gider 1,5 Alt/Üst","Üst",1.75).status).toBe("unknown");
+  });
+
   it("resolves the observed first-half card-points line without inventing other lines",()=>{
     const registry=createProductionBettingMappingRegistry();
     expect(registry.resolve("nesine","1. Yarı 1,5 Kart Puanı Alt/Üst","Alt",1.5)).toMatchObject({status:"matched",marketId:"first-half-total-cards-over-under",selectionId:"under",line:1.5});
@@ -70,6 +78,7 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine","Oyuncu Kaleyi Bulan Şut Çeker (Uzt. Dahil)","Yunus Akgün 2+")).toMatchObject({status:"matched",marketId:"player-shots-on-target",selectionId:"player",threshold:2,subjectName:"Yunus Akgün"});
     expect(registry.resolve("nesine","Oyuncu Ofsayta Düşer (Uzt. Dahil)","Zini 1+")).toMatchObject({status:"matched",marketId:"player-offside",selectionId:"player",threshold:1,subjectName:"Zini"});
     expect(registry.resolve("nesine","Oyuncu Top Çalar (Uzt. Dahil)","Mario Lemina 2+")).toMatchObject({status:"matched",marketId:"player-tackles",selectionId:"player",threshold:2,subjectName:"Mario Lemina"});
+    expect(registry.resolve("nesine","Oyuncu Faul Yapar (Uzt. Dahil)","Luka Jovic 2+")).toMatchObject({status:"matched",marketId:"player-fouls-committed",selectionId:"player",threshold:2,subjectName:"Luka Jovic"});
     expect(registry.resolve("nesine","Oyuncu Asist Yapar (Uzt. Dahil)","Yunus Akgün 1+")).toMatchObject({status:"matched",marketId:"player-to-assist",selectionId:"player",threshold:1,subjectName:"Yunus Akgün"});
     expect(registry.resolve("nesine","Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)","Thomas Strakosha 3+")).toMatchObject({status:"matched",marketId:"player-goalkeeper-saves",selectionId:"player",threshold:3,subjectName:"Thomas Strakosha"});
     expect(registry.resolve("nesine","Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)","Toplam 6+")).toMatchObject({status:"matched",marketId:"total-goalkeeper-saves",selectionId:"at-least",threshold:6,subjectName:"Toplam",subjectType:"match"});
