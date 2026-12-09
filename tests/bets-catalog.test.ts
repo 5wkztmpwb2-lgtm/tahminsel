@@ -3,7 +3,7 @@ import {describeFirstHalfResultAndBttsSelection} from "../src/domain/bets/first-
 import {FIRST_HALF_RESULT_AND_BTTS,HALF_TIME_FULL_TIME_MARKET,INITIAL_MARKET_CATALOG,auditCanonicalMarketCatalog,hasVerifiedCatalogEvidence,normalizeMatchResultSelection,normalizeFirstHalfResultSelection,normalizeHalfTimeFullTimeSelection} from "../src/domain/bets/index.js";
 describe("canonical betting vocabulary",()=>{
  it("verifies only the three Nesine player-goalscorer markets with dynamic player identities",()=>{
-  for(const id of ["player-to-score","player-first-goalscorer","player-last-goalscorer","player-to-assist","player-to-assist","player-next-goalscorer"]) {
+  for(const id of ["player-to-score","player-first-goalscorer","player-last-goalscorer","player-next-goalscorer"]) {
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market).toMatchObject({verification:"verified",selectionModel:"player_selection",timeScope:"regulation_90_plus_stoppage",selections:[]});
    expect(market.selectionTemplates).toEqual([expect.objectContaining({id:"player",verification:"verified"})]);
@@ -837,12 +837,12 @@ describe("canonical betting vocabulary",()=>{
    expect(market.labelTr).toContain("Kendi Kalesine Gol Hariç");
    expect(market.evidence?.some(e=>e.sourceUrl.endsWith("oyuncu-bahisleri-17034") && (e.notes ?? "").includes("kendi kalesine goller") && (e.notes ?? "").includes("1.00"))).toBe(true);
   }
-  const extraTimePlayerMarkets=["player-scores-both-halves","player-hat-trick","player-to-score-and-team-win","player-header-goal","player-outside-box-goal","player-free-kick-goal","player-to-be-carded","player-to-score-and-carded","player-to-score-or-assist","player-passes","player-special-action","player-combo","player-right-foot-shot-on-target","player-left-foot-shot-on-target","player-header-shot-on-target","player-shot-on-target-both-halves","player-two-plus-goals","player-assist-to-player-goal","player-commits-and-wins-foul","player-perfect-hat-trick-shots","player-perfect-hat-trick-shots-on-target","player-score-and-correct-match-score","player-right-foot-goal","player-left-foot-goal","player-scores-after-missing-penalty","goalkeepers-face-penalty","either-player-assists","player-wins-penalty","player-substituted-off","player-outside-box-shot-on-target","player-shots-and-goals-combo","player-shots-shots-on-target-goals-combo","player-shots-on-target-and-goals-combo","player-shots-on-target-and-team-win-combo","player-goals-and-team-win-combo","player-goals-team-win-and-match-over-combo"];
+  const extraTimePlayerMarkets=["player-shots","player-shots-on-target","player-tackles","player-offside","player-goalkeeper-saves","player-to-assist","player-scores-both-halves","player-hat-trick","player-to-score-and-team-win","player-header-goal","player-outside-box-goal","player-free-kick-goal","player-to-be-carded","player-to-score-and-carded","player-to-assist","player-to-score-or-assist","player-passes","player-special-action","player-combo","player-right-foot-shot-on-target","player-left-foot-shot-on-target","player-header-shot-on-target","player-shot-on-target-both-halves","player-two-plus-goals","player-assist-to-player-goal","player-commits-and-wins-foul","player-perfect-hat-trick-shots","player-perfect-hat-trick-shots-on-target","player-score-and-correct-match-score","player-right-foot-goal","player-left-foot-goal","player-scores-after-missing-penalty","goalkeepers-face-penalty","either-player-assists","player-wins-penalty","player-substituted-off","player-outside-box-shot-on-target","player-shots-and-goals-combo","player-shots-shots-on-target-goals-combo","player-shots-on-target-and-goals-combo","player-shots-on-target-and-team-win-combo","player-goals-and-team-win-combo","player-goals-team-win-and-match-over-combo"];
   for(const id of extraTimePlayerMarkets){
    expect(INITIAL_MARKET_CATALOG.find(x=>x.id===id)?.timeScope).toBe("regulation_plus_extra_time");
   }
   const saves=INITIAL_MARKET_CATALOG.find(x=>x.id==="player-goalkeeper-saves")!;
-  expect(saves.timeScope).toBe("regulation_90_plus_stoppage");
+  expect(saves.timeScope).toBe("regulation_plus_extra_time");
   expect(saves.evidence?.some(e=>e.bookmaker==="nesine" && (e.notes ?? "").includes("kurtarış"))).toBe(true);
  });
  it("catalogs player markets separately without fabricating live player selections",()=>{
@@ -857,7 +857,7 @@ describe("canonical betting vocabulary",()=>{
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market).toBeDefined();
    expect(market.family).toBe("player_stats");
-   const numericPlayerMarkets=new Set(["player-shots","player-shots-on-target","player-goalkeeper-saves","player-passes-completed","player-passes","player-tackles","player-two-plus-goals","player-fouls-committed","player-offside","player-fouls-won"]);
+   const numericPlayerMarkets=new Set(["player-shots","player-shots-on-target","player-goalkeeper-saves","player-to-assist","player-passes-completed","player-passes","player-tackles","player-two-plus-goals","player-fouls-committed","player-offside","player-fouls-won"]);
    expect(market.selectionModel).toBe(numericPlayerMarkets.has(id)?"player_threshold":"player_selection");
    expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["player"]);
    if(numericPlayerMarkets.has(id)) expect(market.thresholdPolicy).toBe("integer_at_least");
