@@ -238,15 +238,12 @@ describe("market mapping readiness audit", () => {
       expect(row.missingSelectionIds).toHaveLength(2);
     }
   });
-  it("requires exact Nesine bulletin lines for period-scoped team statistics",()=>{
-    const ids=["first-half-offsides-over-under","first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed","first-half-passes-completed","second-half-passes-completed","first-half-team-possession","second-half-team-possession"];
-    const rows=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>ids.includes(market.id)),[],["nesine"]);
+  it("keeps superseded stat scopes quarantined instead of exposing duplicate markets",()=>{
+    const ids=["first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","second-half-throw-ins","total-throw-ins","home-team-fouls","away-team-fouls","first-half-fouls-committed","second-half-fouls-committed","total-fouls"];
+    const rows=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>ids.includes(market.id)),PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
     expect(rows).toHaveLength(ids.length);
-    for(const row of rows){
-      expect(row).toMatchObject({bookmaker:"nesine",status:"missing",catalogVerified:true,mappedSelectionIds:[],requiredSelectionIds:["over","under"],missingSelectionIds:["over","under"]});
-    }
-  });
-  it("requires exact Nesine yes/no selections for the verified VAR monitor market",()=>{
+    expect(rows.every(row=>row.status==="catalog_unverified" && !row.catalogVerified)).toBe(true);
+  });  it("requires exact Nesine yes/no selections for the verified VAR monitor market",()=>{
     const row=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id==="var-review"),[],["nesine"])[0]!;
     expect(row).toMatchObject({status:"missing",catalogVerified:true,requiredSelectionIds:["no","yes"],mappedSelectionIds:[],missingSelectionIds:["no","yes"]});
   });
