@@ -314,6 +314,15 @@ describe("Nesine official UI reference mappings",()=>{
   for(const [selection,selectionId] of cases) expect(productionRegistry.resolve("nesine","Maç Sonucu ve Karşılıklı Gol",selection)).toMatchObject({status:"matched",marketId:"match-result-and-btts",selectionId});
  });
 
+ it("maps observed Nesine dynamic player markets without hardcoding player names",()=>{
+  expect(productionRegistry.resolve("nesine","Oyuncu Asist Yapar","Hücumcu A")).toMatchObject({status:"matched",marketId:"player-to-assist",selectionId:"player"});
+  expect(productionRegistry.resolve("nesine","Oyuncu Asist Yapar","Hücumcu A",undefined,1).status).toBe("unknown");
+  expect(productionRegistry.resolve("nesine","Kaleci En Az Kaç Kurtarış Yapar?","Kaleci A",undefined,3)).toMatchObject({status:"matched",marketId:"player-goalkeeper-saves",selectionId:"player",threshold:3});
+  expect(productionRegistry.resolve("nesine","Kaleci En Az Kaç Kurtarış Yapar?","Kaleci A",undefined,2.5).status).toBe("unknown");
+  const rows=getProductionMarketMappingReadiness(["nesine"]).filter(row=>["player-to-assist","player-goalkeeper-saves"].includes(row.marketId));
+  expect(rows).toHaveLength(2);
+  expect(rows.every(row=>row.status==="ready")).toBe(true);
+ });
  it("maps the remaining Taraf source labels for first-half chance, winning margin, extra time and shootout",()=>{
   const cases:readonly [string,string,string,string][]=[
    ["İlk Yarı Sonucu","0","first-half-result","X"],
