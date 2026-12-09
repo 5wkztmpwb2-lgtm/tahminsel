@@ -11,6 +11,12 @@ describe("cross-provider match identity safety", () => {
     expect(sourceIdentityKey({ ...base, providerMatchId: "123" })).not.toBe(sourceIdentityKey({ ...base, provider: "openligadb", providerMatchId: "123" }));
     expect(sourceIdentityKey({ ...base, providerMatchId: "123", providerScope: "league-a:2026" })).not.toBe(sourceIdentityKey({ ...base, providerMatchId: "123", providerScope: "league-b:2026" }));
   });
+  it("defaults an untyped source identifier to the derived namespace", () => {
+    const untyped = { ...base, providerMatchIdKind: undefined };
+    expect(sourceIdentityKey(untyped)).toBe(sourceIdentityKey({ ...base, providerMatchIdKind: "derived" }));
+    expect(sourceIdentityKey(untyped)).not.toBe(sourceIdentityKey({ ...base, providerMatchIdKind: "provider" }));
+  });
+
   it("does not confuse a derived row key with a provider-issued ID", () => {
     expect(compareExternalMatchIdentities(
       { ...base, providerMatchIdKind: "provider" },
