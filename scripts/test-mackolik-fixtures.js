@@ -26,6 +26,7 @@ assert.equal(parsed.mackolikId,"90001");
 assert.equal(parsed.home,"Galatasaray");
 assert.equal(parsed.away,"Fenerbahçe");
 assert.equal(parsed.date,"2026-12-01T17:00:00.000Z");
+assert.equal(parsed.season,"2026/2027","Maçkolik sezon kimliği eşleştirme için korunmalı.");
 assert.equal(parsed.completed,true);
 assert.equal(parsed.homeScore,2);
 assert.equal(parsed.awayScore,1);
