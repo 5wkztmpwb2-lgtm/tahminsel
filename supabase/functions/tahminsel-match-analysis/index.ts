@@ -72,8 +72,8 @@ function statValue(m:ArchiveMatch,teamId:string,metric:string,period?:string):nu
  const side=m.homeId===teamId?"home":m.awayId===teamId?"away":null;if(!side)return null;
  const bucket=period?m.stats?.[period]:m.stats;
  const s=bucket?.[side];if(!s||typeof s!=="object")return null;
- if(metric==="cards"){
-  const y=n(s.yellow_cards),r=n(s.red_cards);return y===null||r===null?null:y+r;
+ if(metric==="cards"||metric==="card_points"){
+  const y=n(s.yellow_cards),r=n(s.red_cards);return y===null||r===null?null:metric==="card_points"?y+2*r:y+r;
  }
  if(metric==="red_cards")return n(s.red_cards);
  const keys:Record<string,string>={corners:"corner_kicks",shots:"total_shots",shots_on_target:"shots_on_target",fouls:"fouls",offsides:"offsides",possession:"ball_possession",throw_ins:"throw_ins",goal_kicks:"goal_kicks",tackles:"tackles",interceptions:"interceptions",saves:"goalkeeper_saves",woodwork:"hit_woodwork"};
@@ -492,7 +492,7 @@ function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number
 }
 function statMetricForMarket(id:string):string|null{
  if(id==="red-card-occurs")return "red_cards";
- if(id.includes("card-points")||id==="team-most-card-points")return null;
+ if(id.includes("card-points"))return "card_points";
  if(id.includes("corner"))return "corners";
  if(id.includes("card"))return "cards";
  if(id.includes("shot"))return id.includes("target")?"shots_on_target":"shots";
@@ -506,23 +506,31 @@ function statMetricForMarket(id:string):string|null{
  if(id.includes("save"))return "saves";
  return null;
 }
+function statValuesForSide(ctx:any,side:"home"|"away",metric:string,period?:string):number[]{
+ const team=side==="home"?ctx.home:ctx.away;
+ const teamValues=team?statValues(team,metric,period):[];
+ if(teamValues.length>=3)return teamValues;
+ const rows=Array.isArray(ctx.baselineRows)?ctx.baselineRows as ArchiveMatch[]:[];
+ return rows.map(m=>statValue(m,side==="home"?m.homeId:m.awayId,metric,period)).filter((v):v is number=>v!==null&&v>=0);
+}
 function statProbability(selection:any,ctx:any,metric:string):{p:number;sample:number}|null{
- if(!ctx.home||!ctx.away)return null;
  const id=selection.marketId;
  if(id.includes("time-window")||id.endsWith("-time"))return null;
  const period=id.includes("first-half")?"first_half":id.includes("second-half")?"second_half":undefined;
  if(metric==="possession"){
   const threshold=n(selection.threshold)??n(selection.line);
   if(threshold===null||!selection.teamName)return null;
-  const team=teamKey(selection.teamName)===teamKey(ctx.homeName??"")?ctx.home:
-    teamKey(selection.teamName)===teamKey(ctx.awayName??"")?ctx.away:null;
-  if(!team)return null;
-  const values=statValues(team,"possession",period);
+  const side=teamKey(selection.teamName)===teamKey(ctx.homeName??"")?"home":
+    teamKey(selection.teamName)===teamKey(ctx.awayName??"")?"away":null;
+  if(!side)return null;
+  const values=statValuesForSide(ctx,side,"possession",period);
   if(values.length<3)return null;
   return {p:values.filter(v=>v>=threshold).length/values.length,sample:values.length};
  }
- const homeStat=statMean(ctx.home,metric,period),awayStat=statMean(ctx.away,metric,period);
- if(!homeStat||!awayStat)return null;
+ const homeValues=statValuesForSide(ctx,"home",metric,period),awayValues=statValuesForSide(ctx,"away",metric,period);
+ const minimumTeamSamples=(ctx.home||ctx.away)?3:10;
+ if(homeValues.length<minimumTeamSamples||awayValues.length<minimumTeamSamples)return null;
+ const homeStat={mean:avg(homeValues)!,sample:homeValues.length},awayStat={mean:avg(awayValues)!,sample:awayValues.length};
  const teamName=selection.teamName?teamKey(selection.teamName):"";
  let sample=Math.min(homeStat.sample,awayStat.sample);
  let lambda=homeStat.mean+awayStat.mean;
@@ -535,6 +543,15 @@ function statProbability(selection:any,ctx:any,metric:string):{p:number;sample:n
   else return null;
  }
  const dist=poisson(lambda,40),line=n(selection.line),threshold=n(selection.threshold);
+ if(id==="team-most-card-points"){
+  const homeDist=poisson(homeStat.mean,40),awayDist=poisson(awayStat.mean,40);
+  let home=0,draw=0,away=0;
+  for(let h=0;h<homeDist.length;h++)for(let a=0;a<awayDist.length;a++){
+   const p=homeDist[h]*awayDist[a];if(h>a)home+=p;else if(h===a)draw+=p;else away+=p;
+  }
+  const p=selection.selectionId==="1"?home:selection.selectionId==="X"?draw:selection.selectionId==="2"?away:NaN;
+  return Number.isFinite(p)?{p,sample}:null;
+ }
  if(id==="nesine-two-way-corner-handicap"||id==="nesine-first-half-two-way-corner-handicap"){
   if(line===null)return null;
   const homeDist=poisson(homeStat.mean,40),awayDist=poisson(awayStat.mean,40);
