@@ -239,7 +239,7 @@ describe("market mapping readiness audit", () => {
     }
   });
   it("keeps superseded stat scopes quarantined instead of exposing duplicate markets",()=>{
-    const ids=["first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","second-half-throw-ins","total-throw-ins","home-team-fouls","away-team-fouls","first-half-fouls-committed","second-half-fouls-committed","total-fouls"];
+    const ids=["total-goal-kicks","first-half-offsides-over-under","total-offsides-over-under","first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","second-half-throw-ins","total-throw-ins","home-team-fouls","away-team-fouls","first-half-fouls-committed","second-half-fouls-committed","total-fouls"];
     const rows=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>ids.includes(market.id)),PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
     expect(rows).toHaveLength(ids.length);
     expect(rows.every(row=>row.status==="catalog_unverified" && !row.catalogVerified)).toBe(true);
@@ -248,7 +248,7 @@ describe("market mapping readiness audit", () => {
     expect(row).toMatchObject({status:"missing",catalogVerified:true,requiredSelectionIds:["no","yes"],mappedSelectionIds:[],missingSelectionIds:["no","yes"]});
   });
   it("marks observed dynamic team-stat markets ready only with verified source mappings",()=>{
-    const ids=["team-shots","team-shots-on-target","team-fouls","team-offsides","team-throw-ins"];
+    const ids=["team-shots","team-shots-on-target","team-fouls","team-offsides","team-throw-ins","team-goal-kicks"];
     const rows=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>ids.includes(market.id)),PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
     expect(rows).toHaveLength(ids.length);
     expect(rows.every(row=>row.status==="ready" && row.catalogVerified && row.mappedSelectionIds.includes("at-least"))).toBe(true);
