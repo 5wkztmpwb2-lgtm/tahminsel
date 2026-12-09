@@ -119,7 +119,14 @@ export function importOpenMatchdayResultsCsv(
     };
   }
 
-  const headers = rows[0].map((header) => header.trim().replace(/^\uFEFF/, ""));
+  const headerRow = rows[0];
+  if (!headerRow) {
+    return {
+      records: [], observations: [], acceptedRecords: 0,
+      rejectedRecords: [], rejectedRows: [{ row: 0, reason: "csv_header_missing" }],
+    };
+  }
+  const headers = headerRow.map((header) => header.trim().replace(/^\uFEFF/, ""));
   const headerIndex = new Map(headers.map((header, index) => [header, index]));
   const required = ["date", "home", "away", "ft_home", "ft_away"];
   const missing = required.filter((key) => !headerIndex.has(key));
