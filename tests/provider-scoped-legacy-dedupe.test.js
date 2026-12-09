@@ -77,3 +77,54 @@ test("legacy fixture fallback rejects known season conflicts", () => {
   const b = { ...a, season: "2026-2027" };
   assert.equal(sameFixture(a, b), false);
 });
+
+test("Maçkolik fixture ID conflict is quarantined instead of overwriting another match", () => {
+  const { applyFixtures } = require("../scripts/mackolik-fixtures");
+  const wrong = {
+    id: "mackolik-123", mackolikId: "123", sourceProvider: "Maçkolik",
+    leagueSlug: "eng.1", home: "Arsenal", away: "Chelsea",
+    date: "2026-12-10T20:00:00Z"
+  };
+  const result = applyFixtures({
+    latest: { matches: [wrong], history: [] },
+    archive: { matches: [] },
+    publicArchive: { matches: [] },
+    leagues: [{ slug: "eng.1", country: "England", name: "Premier League" }],
+    rawMatches: [{
+      mackolikId: "123", country: "England", mackolikLeague: "Premier League",
+      season: "2026-2027", home: "Manchester United", away: "Liverpool",
+      date: "2026-12-10T20:00:00Z", status: "FT", completed: true,
+      homeScore: 1, awayScore: 0, winner: "home",
+      halfTimeHomeScore: 0, halfTimeAwayScore: 0
+    }]
+  });
+  assert.equal(result.identityConflicts.length, 1);
+  assert.equal(result.identityConflicts[0].reason, "provider_id_fixture_conflict");
+  assert.equal(result.latest.matches.length, 1);
+  assert.equal(result.latest.matches[0].home, "Arsenal");
+});
+
+test("Maçkolik fixture ID mapping merges only when fixture facts agree", () => {
+  const { applyFixtures } = require("../scripts/mackolik-fixtures");
+  const existing = {
+    id: "mackolik-123", mackolikId: "123", sourceProvider: "Maçkolik",
+    leagueSlug: "eng.1", home: "Manchester United", away: "Liverpool",
+    date: "2026-12-10T20:00:00Z"
+  };
+  const result = applyFixtures({
+    latest: { matches: [existing], history: [] },
+    archive: { matches: [] },
+    publicArchive: { matches: [] },
+    leagues: [{ slug: "eng.1", country: "England", name: "Premier League" }],
+    rawMatches: [{
+      mackolikId: "123", country: "England", mackolikLeague: "Premier League",
+      season: "2026-2027", home: "Manchester United", away: "Liverpool",
+      date: "2026-12-10T20:00:00Z", status: "FT", completed: false,
+      homeScore: null, awayScore: null, winner: null,
+      halfTimeHomeScore: null, halfTimeAwayScore: null
+    }]
+  });
+  assert.equal(result.identityConflicts.length, 0);
+  assert.equal(result.merged, 1);
+  assert.equal(result.latest.matches.length, 1);
+});
