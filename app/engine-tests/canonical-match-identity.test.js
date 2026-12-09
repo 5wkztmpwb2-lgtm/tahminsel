@@ -126,3 +126,9 @@ test("uses configured kickoff tolerance when validating an existing provider map
   }, { kickoffToleranceMs: 10 * 60 * 1000 });
   assert.equal(result.status, "matched");
 });
+
+test("rejects a fixture whose home and away identities are the same", () => {
+  const result = resolveFixtureIdentity({ ...base, away: base.home }, { matches: [] });
+  assert.equal(result.status, "quarantined");
+  assert.equal(result.reason, "required_fixture_identity_missing");
+});
