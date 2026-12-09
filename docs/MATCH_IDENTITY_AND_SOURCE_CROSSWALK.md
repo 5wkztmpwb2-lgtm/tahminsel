@@ -39,7 +39,7 @@ review candidate and requires explicit evidence and approval before verification
 | Source | ID treatment | Initial use |
 |---|---|---|
 | Nesine | provider-scoped event ID | Preserve exact source ID |
-| 11footy dataset | dataset ID plus dataset/version scope | Historical candidate source; validate ID stability and license |
+| 11footy dataset | global match_id, source scope global; release build stored as provenance | Stable across split files/releases per VDF 1; historical import candidate |
 | OpenLigaDB | match ID plus league/season scope | League-specific cross-check |
 | football-data.org | match ID plus competition/season scope | Fixture cross-check |
 | API-Football | fixture ID plus provider scope | Optional licensed provider; separate quota |
@@ -67,3 +67,24 @@ fixtures can share those fields, and similarity must not silently collapse them.
 Do not populate verified cross-provider links until provider fields, team mapping,
 competition mapping, kickoff precision, source rights, and evidence are reviewed.
 Do not call BSD APIs or consume BSD quota as part of this work.
+
+
+## 11footy VDF 1 specifics
+
+The published VDF 1 contract documents match_id as a dataset-owned integer that is
+unique per table and stable between releases; match IDs are global across the split
+competition files. Import either the combined 11footy file or split competition
+files, never both, because the same matches would be present twice. Use
+provider=11footy, provider_scope=global, provider_match_id=matches.match_id;
+store format_version.built_at as sourceVersion/evidence, not as part of the ID.
+
+The source documents kickoff_precision values minute and date. Neither is treated
+as exact by the cross-provider matcher; a date or minute timestamp cannot silently
+link an event to a different provider. Only rows with status=played and final scores
+are imported by the adapter. For league stats, report is preferred; cups/nations use
+feed. Feed stub rows with both teams' corners and fouls equal to zero have those
+fields omitted, while card fields remain available.
+
+The dataset is CC BY-NC 4.0 and requires attribution to 11footy. It is non-commercial
+only. Its public format documentation does not identify every upstream match-data
+provider, so imported records remain secondary and require independent validation.
