@@ -2,7 +2,7 @@
   "updated_at": "2026-12-09T03:10:50.545Z",
   "source": "ESPN public soccer API",
   "description": "Tamamlanmış maçların kalıcı skor ve istatistik arşivi",
-  "total_matches": 2247,
+  "total_matches": 2248,
   "matches_with_statistics": 1602,
   "matches_waiting_for_statistics": 625,
   "matches": [
@@ -2720982,6 +2720982,42 @@
       "completed": true,
       "homeScore": 2,
       "awayScore": 2,
+      "winner": "draw",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "statistics": {
+        "available": false,
+        "statisticsStatus": "missing",
+        "source": null,
+        "teamStatistics": [],
+        "playerStatistics": [],
+        "playerEvents": []
+      }
+    },
+    {
+      "id": "mackolik-4581742",
+      "eventId": null,
+      "mackolikId": "4581742",
+      "mackolikUrl": "https://arsiv.mackolik.com/Futbol-Mac/4581742",
+      "sourceProvider": "Maçkolik",
+      "sourceProviders": [
+        "Maçkolik"
+      ],
+      "fixtureSource": "Maçkolik",
+      "league": "Avrupa · UEFA Gençlik Ligi",
+      "country": "Avrupa",
+      "leagueName": "UEFA Gençlik Ligi",
+      "leagueSlug": "uefa.youth",
+      "home": "PAOK U19",
+      "away": "Hoffenheim U19",
+      "date": "2026-12-09T15:30:00.000Z",
+      "status": "FT",
+      "completed": true,
+      "homeScore": 0,
+      "awayScore": 0,
       "winner": "draw",
       "halfTimeScore": {
         "home": 0,
