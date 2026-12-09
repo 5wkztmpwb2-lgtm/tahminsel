@@ -2,7 +2,7 @@
   "updated_at": "2026-12-09T03:10:50.545Z",
   "source": "ESPN public soccer API",
   "description": "Tamamlanmış maçların kalıcı skor ve istatistik arşivi",
-  "total_matches": 2231,
+  "total_matches": 2232,
   "matches_with_statistics": 1602,
   "matches_waiting_for_statistics": 625,
   "matches": [
@@ -2720407,6 +2720407,42 @@
       "homeScore": 0,
       "awayScore": 1,
       "winner": "away",
+      "halfTimeScore": {
+        "home": 0,
+        "away": 0,
+        "source": "Maçkolik"
+      },
+      "statistics": {
+        "available": false,
+        "statisticsStatus": "missing",
+        "source": null,
+        "teamStatistics": [],
+        "playerStatistics": [],
+        "playerEvents": []
+      }
+    },
+    {
+      "id": "mackolik-4508193",
+      "eventId": null,
+      "mackolikId": "4508193",
+      "mackolikUrl": "https://arsiv.mackolik.com/Futbol-Mac/4508193",
+      "sourceProvider": "Maçkolik",
+      "sourceProviders": [
+        "Maçkolik"
+      ],
+      "fixtureSource": "Maçkolik",
+      "league": "Ukrayna · Premier Lig",
+      "country": "Ukrayna",
+      "leagueName": "Premier Lig",
+      "leagueSlug": "ukr.1",
+      "home": "Kolos Kovalivka",
+      "away": "Polessya",
+      "date": "2026-12-09T11:00:00.000Z",
+      "status": "FT",
+      "completed": true,
+      "homeScore": 1,
+      "awayScore": 0,
+      "winner": "home",
       "halfTimeScore": {
         "home": 0,
         "away": 0,
