@@ -32,16 +32,22 @@ describe("production bookmaker mapping registry", () => {
     }
   });
 
-  it("resolves dynamic player identities only for the three verified Nesine scorer markets",()=>{
+  it("resolves dynamic scorer identities and exact player-stat thresholds without hardcoded players",()=>{
     const registry=createProductionBettingMappingRegistry();
-    expect(registry.resolve("nesine","Gol Atan Oyuncu","Arda Güler")).toMatchObject({status:"matched",marketId:"player-to-score",selectionId:"player"});
-    expect(registry.resolve("nesine","İlk Golü Atan Oyuncu","Kylian Mbappé")).toMatchObject({status:"matched",marketId:"player-first-goalscorer",selectionId:"player"});
-    expect(registry.resolve("nesine","Son Golü Atan Oyuncu","Erling Haaland")).toMatchObject({status:"matched",marketId:"player-last-goalscorer",selectionId:"player"});
-    expect(registry.resolve("nesine","Sıradaki Golü Atan Oyuncu","Hakan Çalhanoğlu")).toMatchObject({status:"matched",marketId:"player-next-goalscorer",selectionId:"player"});
+    expect(registry.resolve("nesine","Gol Atan Oyuncu","Arda Güler")).toMatchObject({status:"matched",marketId:"player-to-score",selectionId:"player",subjectName:"Arda Güler"});
+    expect(registry.resolve("nesine","İlk Golü Atan Oyuncu","Kylian Mbappé")).toMatchObject({status:"matched",marketId:"player-first-goalscorer",selectionId:"player",subjectName:"Kylian Mbappé"});
+    expect(registry.resolve("nesine","Son Golü Atan Oyuncu","Erling Haaland")).toMatchObject({status:"matched",marketId:"player-last-goalscorer",selectionId:"player",subjectName:"Erling Haaland"});
+    expect(registry.resolve("nesine","Sıradaki Golü Atan Oyuncu","Hakan Çalhanoğlu")).toMatchObject({status:"matched",marketId:"player-next-goalscorer",selectionId:"player",subjectName:"Hakan Çalhanoğlu"});
+    expect(registry.resolve("nesine","Oyuncu Şut Çeker (Uzt. Dahil)","Luka Jovic 3+")).toMatchObject({status:"matched",marketId:"player-shots",selectionId:"player",threshold:3,subjectName:"Luka Jovic"});
+    expect(registry.resolve("nesine","Oyuncu Kaleyi Bulan Şut Çeker (Uzt. Dahil)","Yunus Akgün 2+")).toMatchObject({status:"matched",marketId:"player-shots-on-target",selectionId:"player",threshold:2,subjectName:"Yunus Akgün"});
+    expect(registry.resolve("nesine","Oyuncu Ofsayta Düşer (Uzt. Dahil)","Zini 1+")).toMatchObject({status:"matched",marketId:"player-offside",selectionId:"player",threshold:1,subjectName:"Zini"});
+    expect(registry.resolve("nesine","Oyuncu Top Çalar (Uzt. Dahil)","Mario Lemina 2+")).toMatchObject({status:"matched",marketId:"player-tackles",selectionId:"player",threshold:2,subjectName:"Mario Lemina"});
+    expect(registry.resolve("nesine","Oyuncu Asist Yapar (Uzt. Dahil)","Yunus Akgün 1+")).toMatchObject({status:"matched",marketId:"player-to-assist",selectionId:"player",threshold:1,subjectName:"Yunus Akgün"});
+    expect(registry.resolve("nesine","Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)","Thomas Strakosha 3+")).toMatchObject({status:"matched",marketId:"player-goalkeeper-saves",selectionId:"player",threshold:3,subjectName:"Thomas Strakosha"});
+    expect(registry.resolve("nesine","Oyuncu Şut Çeker (Uzt. Dahil)","Luka Jovic 1.5").status).toBe("unknown");
     expect(registry.resolve("nesine","Maç Sonucu","Arda Güler").status).toBe("unknown");
     expect(registry.resolve("iddaa","Gol Atan Oyuncu","Arda Güler").status).toBe("unknown");
   });
-
   it("keeps Iddaa first-half result + BTTS partial until its conflicting outcome is resolved", () => {
     const row = getProductionMarketMappingReadiness(["iddaa"]).find(
       item => item.marketId === "first-half-result-and-btts",
