@@ -15,6 +15,7 @@ export interface CanonicalMatchLink { canonicalMatchId: string; identity: Extern
 export type IdentityDecision =
   | { decision: "same_source_record"; reason: "same_namespaced_provider_id" }
   | { decision: "review_candidate"; reason: "cross_source_fingerprint_matches"; fields: string[] }
+  | { decision: "quarantine"; reason: "same_provider_id_identity_metadata_conflict" | "same_provider_id_kickoff_conflict" }
   | { decision: "do_not_link"; reason: string };
 function clean(value: string): string { return value.trim().toLocaleLowerCase("en-US"); }
 export function sourceIdentityKey(identity: ExternalMatchIdentity): string {
@@ -43,11 +44,11 @@ export function compareExternalMatchIdentities(left: ExternalMatchIdentity, righ
       ["providerAwayTeamId", left.providerAwayTeamId, right.providerAwayTeamId],
     ] as const;
     if (identityFields.some(([, a, b]) => Boolean(a && b && a !== b))) {
-      return { decision: "do_not_link", reason: "same_provider_id_identity_metadata_conflict" };
+      return { decision: "quarantine", reason: "same_provider_id_identity_metadata_conflict" };
     }
     const leftExact = validExactKickoff(left), rightExact = validExactKickoff(right);
     if (leftExact && rightExact && leftExact !== rightExact) {
-      return { decision: "do_not_link", reason: "same_provider_id_kickoff_conflict" };
+      return { decision: "quarantine", reason: "same_provider_id_kickoff_conflict" };
     }
     return { decision: "same_source_record", reason: "same_namespaced_provider_id" };
   }
