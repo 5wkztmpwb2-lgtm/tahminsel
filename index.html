@@ -38,7 +38,7 @@ footer{margin-top:26px;border-top:1px solid #1f3148;padding-top:12px;color:#7187
 <button class="back" id="back">← Maçlara dön</button>
 <div class="match-hero"><div class="hero-time" id="detail-time"></div><div class="hero-teams" id="detail-teams"></div><div class="hero-league" id="detail-league"></div></div>
 <div class="eyebrow">Tahminsel karar merkezi</div><h2 style="font-size:22px;margin-bottom:5px">Botların Tahminleri</h2><p class="sub">Üç uzman botun değerlendirmeleri ve en güçlü tercihleri.</p>
-<div id="recommendations" class="recommendations hidden"><h3>Öne Çıkan Tercihler</h3><div id="recommendation-list"></div></div>
+<div id="recommendations" class="recommendations hidden"><h3>En Yüksek Olasılıklar</h3><div id="recommendation-list"></div></div>
 <div class="section-title">Uzman Botlar</div>
 <div class="bot-list" id="bot-list">
 <div class="bot" data-bot="goals-and-result"><button class="bot-button"><span class="bot-icon">⚽</span><span class="bot-copy"><b>Gol ve Maç Sonucu Botu</b><small>İY/MS · KG · Her iki yarı KG · Gol marketleri</small></span><span class="bot-arrow">›</span></button><div class="bot-body hidden"><div class="bot-status">Tahminler yükleniyor…</div><div class="forecasts"></div></div></div>
@@ -47,7 +47,7 @@ footer{margin-top:26px;border-top:1px solid #1f3148;padding-top:12px;color:#7187
 </div>
 </section>
 </main>
-<footer>Tahminsel · Yüzdeler yalnızca doğrulanmış ve kalibrasyonu ölçülmüş tahminlerden gösterilir.</footer>
+<footer>Tahminsel · Yüzdeler geçmiş maç arşivinden üretilen ön model tahminleridir. Kalibrasyon doğrulanana kadar kesin oyna önerisi verilmez.</footer>
 </div>
 <script>
 const SUPABASE_URL='https://jgobbtvdczeurbeoojsv.supabase.co';
@@ -96,10 +96,15 @@ async function loadMatches(){
 function renderForecast(target,item){
  const row=node('div','forecast'),left=node('div',''),right=node('div','forecast-side');
  left.append(node('b','',item.marketLabel||item.market||'Market'),node('small','',(item.selectionLabel||item.selection||'')+(item.rationale?' · '+item.rationale:'')));
- const probability=Number(item.probability);
- right.append(node('div','forecast-pct',Number.isFinite(probability)?Math.round(probability*100)+'%':'—'));
- const decision=String(item.decision||'bekle');
- right.append(node('span','decision '+(decision==='uzak_dur'?'avoid':decision==='takip'?'wait':''),decision==='oyna'?'Oyna önerisi':decision==='uzak_dur'?'Uzak dur':'Takip et'));
+ const probability=typeof item.probability==='number'&&Number.isFinite(item.probability)?item.probability:null;
+ right.append(node('div','forecast-pct',probability===null?'Veri yok':Math.round(probability*100)+'%'));
+ if(probability!==null){
+  const confidence=item.confidence==='medium'?'orta':item.confidence==='high'?'yüksek':'düşük';
+  right.append(node('small','',('Örneklem '+(item.sampleSize??'—')+' · Güven '+confidence)));
+ }
+ const decision=String(item.decision||'veri');
+ const label=decision==='oyna'?'Oyna önerisi':decision==='uzak_dur'?'Uzak dur':decision==='takip'?'Takip et':'Veri bekleniyor';
+ right.append(node('span','decision '+(decision==='uzak_dur'?'avoid':decision==='takip'?'wait':''),label));
  row.append(left,right);target.append(row);
 }
 function renderAnalysis(data){
@@ -132,7 +137,7 @@ async function openMatch(f){
   if(!response.ok)throw new Error('Tahmin servisi henüz hazır değil ('+response.status+')');
   const data=await response.json();renderAnalysis(data);
  }catch(error){
-  for(const card of document.querySelectorAll('.bot')){card.querySelector('.bot-status').textContent='Bu maçın bot analizi henüz üretime bağlanmadı.';card.querySelector('.forecasts').replaceChildren(node('div','empty','Doğrulanmış model çıktısı gelmeden yüzde veya bahis önerisi gösterilmeyecek.'))}
+  for(const card of document.querySelectorAll('.bot')){card.querySelector('.bot-status').textContent='Bu maçın bot analizi henüz üretime bağlanmadı.';card.querySelector('.forecasts').replaceChildren(node('div','empty','Analiz servisi şu anda yanıt vermedi. Biraz sonra tekrar deneyebilirsin.'))}
  }
 }
 $('back').addEventListener('click',showMatches);
