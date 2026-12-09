@@ -47,7 +47,7 @@ footer{margin-top:26px;border-top:1px solid #1f3148;padding-top:12px;color:#7187
 </div>
 </section>
 </main>
-<footer>Tahminsel · Yüzdeler geçmiş maç arşivinden üretilen ön model tahminleridir. Kalibrasyon doğrulanana kadar kesin oyna önerisi verilmez.</footer>
+<footer>Tahminsel · Oyna önerisi yalnızca geriye dönük test edilmiş, yeterli örneklemli ve oran karşılaştırmasında avantaj gösteren marketlerde sunulur.</footer>
 </div>
 <script>
 const SUPABASE_URL='https://jgobbtvdczeurbeoojsv.supabase.co';
@@ -100,7 +100,8 @@ function renderForecast(target,item){
  right.append(node('div','forecast-pct',probability===null?'Veri yok':Math.round(probability*100)+'%'));
  if(probability!==null){
   const confidence=item.confidence==='medium'?'orta':item.confidence==='high'?'yüksek':'düşük';
-  right.append(node('small','',('Örneklem '+(item.sampleSize??'—')+' · Güven '+confidence)));
+  const edgeLabel=typeof item.edge==='number'?' · Oran farkı '+(item.edge>=0?'+':'')+(item.edge*100).toFixed(1)+' puan':'';
+  right.append(node('small','',('Örneklem '+(item.sampleSize??'—')+' · Güven '+confidence)+edgeLabel));
  }
  const decision=String(item.decision||'veri');
  const label=decision==='oyna'?'Oyna önerisi':decision==='uzak_dur'?'Uzak dur':decision==='takip'?'Takip et':'Veri bekleniyor';

@@ -56,8 +56,8 @@ function meanOf(rows:ArchiveMatch[],teamId:string,side:"home"|"away",field:"gf"|
 function profile(teamId:string,currentSide:"home"|"away",history:ArchiveMatch[],cutoff:number):Profile|null{
  const all=history.filter(m=>m.date<cutoff&&(m.homeId===teamId||m.awayId===teamId)).sort((a,b)=>b.date-a.date);
  const venue=all.filter(m=>currentSide==="home"?m.homeId===teamId:m.awayId===teamId);
- const rows=(venue.length>=4?venue:all).slice(0,12);
- if(rows.length<5)return null;
+ if(venue.length<5)return null;
+ const rows=venue.slice(0,10);
  const isHome=(m:ArchiveMatch)=>m.homeId===teamId;
  const gf=rows.map(m=>isHome(m)?m.homeGoals:m.awayGoals);
  const ga=rows.map(m=>isHome(m)?m.awayGoals:m.homeGoals);
@@ -75,7 +75,7 @@ function statValue(m:ArchiveMatch,teamId:string,metric:string):number|null{
   const y=n(s.yellow_cards),r=n(s.red_cards);return y===null||r===null?null:y+r;
  }
  if(metric==="red_cards")return n(s.red_cards);
- const keys:Record<string,string>={corners:"corner_kicks",shots:"total_shots",shots_on_target:"shots_on_target",fouls:"fouls",offsides:"offsides",possession:"ball_possession"};
+ const keys:Record<string,string>={corners:"corner_kicks",shots:"total_shots",shots_on_target:"shots_on_target",fouls:"fouls",offsides:"offsides",possession:"ball_possession",throw_ins:"throw_ins",goal_kicks:"goal_kicks",tackles:"tackles",interceptions:"interceptions",saves:"saves"};
  return n(s[keys[metric]??metric]);
 }
 function statValues(profile:Profile,metric:string):number[]{
@@ -85,15 +85,101 @@ function statMean(profile:Profile,metric:string):{mean:number;sample:number}|nul
  const vals=statValues(profile,metric);
  if(vals.length<5)return null;return {mean:avg(vals)!,sample:vals.length};
 }
+function primaryLeagueIdForTeam(teamId:string|null,history:ArchiveMatch[],kickoff:number):string|null{
+ if(!teamId)return null;const counts=new Map<string,number>();
+ for(const match of history){if(match.date>=kickoff)continue;if(match.homeId===teamId||match.awayId===teamId)counts.set(match.leagueId,(counts.get(match.leagueId)??0)+1);}
+ return [...counts.entries()].sort((a,b)=>b[1]-a[1])[0]?.[0]??null;
+}
+function baselineRowsFor(homeId:string|null,awayId:string|null,history:ArchiveMatch[],kickoff:number):ArchiveMatch[]{
+ const ids=[...new Set([primaryLeagueIdForTeam(homeId,history,kickoff),primaryLeagueIdForTeam(awayId,history,kickoff)].filter((v):v is string=>Boolean(v)))];
+ if(ids.length===0)return [];
+ return history.filter(m=>m.date<kickoff&&ids.includes(m.leagueId)).sort((a,b)=>b.date-a.date).slice(0,2000);
+}
+function baselineProbability(selection:any,ctx:any):{p:number;sample:number}|null{
+ const rows=(ctx.baselineRows??[]) as ArchiveMatch[];
+ const id=selection.marketId,sel=String(selection.selectionId).toLowerCase();
+ const line=n(selection.line),threshold=n(selection.threshold);
+ const ft=rows.filter(m=>m.homeGoals>=0&&m.awayGoals>=0);
+ const ht=rows.filter(m=>m.homeHt!==null&&m.awayHt!==null);
+ const rate=(items:ArchiveMatch[],predicate:(m:ArchiveMatch)=>boolean):{p:number;sample:number}|null=>{
+  if(items.length<50)return null;return {p:items.filter(predicate).length/items.length,sample:items.length};
+ };
+ const result=(m:ArchiveMatch,period:"ft"|"ht"|"sh")=>{
+  const h=period==="ft"?m.homeGoals:period==="ht"?m.homeHt!:m.homeGoals-m.homeHt!;
+  const a=period==="ft"?m.awayGoals:period==="ht"?m.awayHt!:m.awayGoals-m.awayHt!;
+  return h>a?"1":h<a?"2":"X";
+ };
+ const yesNo=(p:{p:number;sample:number}|null)=>p?{p:sel==="yes"||sel==="var"||sel==="evet"?p.p:sel==="no"||sel==="yok"||sel==="hayir"?1-p.p:NaN,sample:p.sample}:null;
+ if(id==="match-result")return rate(ft,m=>result(m,"ft")===sel.toUpperCase());
+ if(id==="first-half-result")return rate(ht,m=>result(m,"ht")===sel.toUpperCase());
+ if(id==="double-chance"){
+  const p=rate(ft,m=>sel==="1x"?result(m,"ft")!=="2":sel==="x2"?result(m,"ft")!=="1":sel==="12"?result(m,"ft")!=="X":false);
+  return p;
+ }
+ if(id==="both-teams-to-score")return yesNo(rate(ft,m=>m.homeGoals>0&&m.awayGoals>0));
+ if(id==="first-half-btts")return yesNo(rate(ht,m=>m.homeHt!>0&&m.awayHt!>0));
+ if(id==="second-half-btts")return yesNo(rate(ht,m=>m.homeGoals-m.homeHt!>0&&m.awayGoals-m.awayHt!>0));
+ if(id==="both-halves-btts")return yesNo(rate(ht,m=>m.homeHt!>0&&m.awayHt!>0&&m.homeGoals-m.homeHt!>0&&m.awayGoals-m.awayHt!>0));
+ if(id==="first-second-half-btts-combination"){
+  const p=rate(ht,m=>{
+   const first=m.homeHt!>0&&m.awayHt!>0,second=m.homeGoals-m.homeHt!>0&&m.awayGoals-m.awayHt!>0;
+   return sel==="yes-yes"?first&&second:sel==="yes-no"?first&&!second:sel==="no-yes"?!first&&second:sel==="no-no"?!first&&!second:false;
+  });return p;
+ }
+ if(id==="total-goals-over-under"&&line!==null)return rate(ft,m=>sel==="over"?m.homeGoals+m.awayGoals>line:m.homeGoals+m.awayGoals<=line);
+ if(id==="first-half-goals-over-under"&&line!==null)return rate(ht,m=>sel==="over"?m.homeHt!+m.awayHt!>line:m.homeHt!+m.awayHt!<=line);
+ if((id==="home-team-first-half-goals-over-under"||id==="away-team-first-half-goals-over-under")&&line!==null){
+  return rate(ht,m=>{const goals=id.startsWith("home-")?m.homeHt!:m.awayHt!;return sel==="over"?goals>line:goals<=line;});
+ }
+ if(id==="home-team-scores-both-halves"||id==="away-team-scores-both-halves"){
+  const p=rate(ht,m=>{const h=id.startsWith("home-");const first=h?m.homeHt!:m.awayHt!;const second=h?m.homeGoals-m.homeHt!:m.awayGoals-m.awayHt!;return first>0&&second>0;});return yesNo(p);
+ }
+ if(id==="total-goals-range")return rate(ft,m=>{const g=m.homeGoals+m.awayGoals;return sel==="0-1"?g<=1:sel==="2-3"?g>=2&&g<=3:sel==="4-5"?g>=4&&g<=5:sel==="6-plus"?g>=6:false;});
+ if(id==="home-full_time-clean-sheet"||id==="away-full_time-clean-sheet")return yesNo(rate(ft,m=>id.startsWith("home-")?m.awayGoals===0:m.homeGoals===0));
+ if(id==="which-team-scores"){
+  const label=String(selection.selectionLabelTr).toLocaleLowerCase("tr-TR");
+  return rate(ft,m=>label.includes("yalnız 1")?m.homeGoals>0&&m.awayGoals===0:label.includes("yalnız 2")?m.awayGoals>0&&m.homeGoals===0:label.includes("her ikisi")?m.homeGoals>0&&m.awayGoals>0:label.includes("hiçbiri")?m.homeGoals===0&&m.awayGoals===0:false);
+ }
+ if((id==="any-team-goals-threshold"||id==="both-teams-goals-threshold")&&(threshold!==null||line!==null)){
+  const t=threshold??line!;return rate(ft,m=>id==="any-team-goals-threshold"?Math.max(m.homeGoals,m.awayGoals)>=t:m.homeGoals>=t&&m.awayGoals>=t);
+ }
+ if(id==="half-time-full-time"){
+  const match=String(selection.selectionLabelTr).match(/(1|X|2)\s*[/–-]\s*(1|X|2)/i);
+  if(!match)return null;return rate(ht,m=>result(m,"ht")===match[1].toUpperCase()&&result(m,"ft")===match[2].toUpperCase());
+ }
+ if(id==="match-score"||id==="first-half-score"){
+  const score=String(selection.scoreline??selection.selectionLabelTr).match(/(\d{1,2})\s*[:：-]\s*(\d{1,2})/);
+  if(!score)return null;const h=Number(score[1]),a=Number(score[2]),source=id==="match-score"?ft:ht;
+  return rate(source,m=>(id==="match-score"?m.homeGoals:m.homeHt)===h&&(id==="match-score"?m.awayGoals:m.awayHt)===a);
+ }
+ if(id==="first-half-match-score"){
+  const match=sel.match(/^ht-(\d+)-(\d+)-ft-(\d+)-(\d+)$/);if(!match)return null;
+  const [h1,a1,hf,af]=match.slice(1).map(Number);
+  return rate(ht,m=>m.homeHt===h1&&m.awayHt===a1&&m.homeGoals===hf&&m.awayGoals===af);
+ }
+ return null;
+}
+function calibrationStatus(selection:any,model:any,ctx:any):string{
+ const id=selection.marketId,sel=String(selection.selectionId).toLowerCase();
+ if(!ctx.baselineComparable)return "experimental";
+ if(id==="match-result")return model?"backtested_blend":"experimental";
+ if(["both-teams-to-score","first-half-btts","second-half-btts","both-halves-btts"].includes(id))return "backtested_baseline";
+ if(id==="first-second-half-btts-combination"&&sel==="yes-yes")return "backtested_baseline";
+ if(id==="total-goals-over-under"&&Number(selection.line)===2.5)return "backtested_baseline";
+ return "experimental";
+}
 function buildContext(fixture:any,history:ArchiveMatch[]){
  const kickoff=Date.parse(fixture.fixture_date.split(".").reverse().join("-")+"T"+fixture.kickoff+":00+03:00");
  const ids=new Map<string,Set<string>>();
  for(const m of history){for(const [name,id] of [[m.homeName,m.homeId],[m.awayName,m.awayId]] as const){const key=teamKey(name);const set=ids.get(key)??new Set<string>();set.add(id);ids.set(key,set);}}
  const getId=(name:string)=>{const found=ids.get(teamKey(name));return found&&found.size===1?[...found][0]:null;};
  const homeId=getId(fixture.home_team),awayId=getId(fixture.away_team);
- if(!homeId||!awayId)return {kickoff,homeId,awayId,home:null,away:null,history,homeName:fixture.home_team,awayName:fixture.away_team};
+ const homeLeagueId=primaryLeagueIdForTeam(homeId,history,kickoff),awayLeagueId=primaryLeagueIdForTeam(awayId,history,kickoff);
+ const baselineComparable=Boolean(homeLeagueId&&awayLeagueId&&homeLeagueId===awayLeagueId);
+ const baselineRows=baselineRowsFor(homeId,awayId,history,kickoff);
+ if(!homeId||!awayId)return {kickoff,homeId,awayId,home:null,away:null,history,baselineRows,homeLeagueId,awayLeagueId,baselineComparable,homeName:fixture.home_team,awayName:fixture.away_team};
  const home=profile(homeId,"home",history,kickoff),away=profile(awayId,"away",history,kickoff);
- return {kickoff,homeId,awayId,home,away,history,homeName:fixture.home_team,awayName:fixture.away_team};
+ return {kickoff,homeId,awayId,home,away,history,baselineRows,homeLeagueId,awayLeagueId,baselineComparable,homeName:fixture.home_team,awayName:fixture.away_team};
 }
 function makeGoalModel(ctx:any){
  if(!ctx.home||!ctx.away)return null;
@@ -114,9 +200,17 @@ function makeGoalModel(ctx:any){
   sample:Math.min(home.sample,away.sample)};
 }
 function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number}|null{
- if(!model)return null;
  const id=selection.marketId,sel=String(selection.selectionId).toLowerCase(),line=n(selection.line),threshold=n(selection.threshold);
  if(selection.period==="unknown")return null;
+ const baseline=baselineProbability(selection,ctx);
+ if(id==="match-result"&&baseline&&model){
+  const rows=model.ft as {h:number;a:number;p:number}[];
+  const modelP=rows.reduce((v,r)=>v+(resultOf(r.h,r.a)===sel.toUpperCase()?r.p:0),0);
+  return {p:.7*modelP+.3*baseline.p,sample:Math.min(model.sample,baseline.sample)};
+ }
+ const baselineOnly=new Set(["match-result","double-chance","first-half-result","both-teams-to-score","first-half-btts","second-half-btts","both-halves-btts","first-second-half-btts-combination","total-goals-over-under","first-half-goals-over-under","home-team-first-half-goals-over-under","away-team-first-half-goals-over-under","home-team-scores-both-halves","away-team-scores-both-halves","total-goals-range","home-full_time-clean-sheet","away-full_time-clean-sheet","which-team-scores","any-team-goals-threshold","both-teams-goals-threshold","half-time-full-time"]);
+ if(baseline&&baseline.sample>=50&&baselineOnly.has(id))return baseline;
+ if(!model)return null;
  const ft=model.ft as {h:number;a:number;p:number}[],ht=model.ht as any[]|null,sh=model.sh as any[]|null;
  const sum=(rows:any[],fn:(r:any)=>boolean)=>rows.reduce((v,r)=>v+(fn(r)?r.p:0),0);
  const binary=(p:number)=>sel==="yes"||sel==="var"||sel==="evet"?p:sel==="no"||sel==="yok"||sel==="hayir"?1-p:null;
@@ -127,12 +221,13 @@ function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number
  const halfResult=(rows:any[],outcome:string)=>sum(rows,r=>resultOf(r.h,r.a)===outcome);
  const pHomeScore=1-Math.exp(-model.homeLambda),pAwayScore=1-Math.exp(-model.awayLambda);
  const pBtts=pHomeScore*pAwayScore;
- if(id==="match-result"||id==="first-half-result"){
-  const rows=id==="match-result"?ft:ht;if(!rows)return null;
+ if(id==="match-result"||id==="first-half-result"||id==="second-half-result"){
+  const rows=id==="match-result"?ft:id==="first-half-result"?ht:sh;if(!rows)return null;
   const p=halfResult(rows,sel.toUpperCase());return {p,sample:model.sample};
  }
- if(id==="double-chance"){
-  const p=sel==="1x"?halfResult(ft,"1")+halfResult(ft,"X"):sel==="x2"?halfResult(ft,"X")+halfResult(ft,"2"):sel==="12"?halfResult(ft,"1")+halfResult(ft,"2"):NaN;
+ if(id==="double-chance"||id==="first-half-double-chance"||id==="second-half-double-chance"){
+  const rows=id==="double-chance"?ft:id==="first-half-double-chance"?ht:sh;if(!rows)return null;
+  const p=sel==="1x"?halfResult(rows,"1")+halfResult(rows,"X"):sel==="x2"?halfResult(rows,"X")+halfResult(rows,"2"):sel==="12"?halfResult(rows,"1")+halfResult(rows,"2"):NaN;
   return Number.isFinite(p)?{p,sample:model.sample}:null;
  }
  if(id==="half-time-full-time"){
@@ -142,9 +237,34 @@ function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number
   const p=(ht as any[]).reduce((total,h)=>total+((sh as any[]).reduce((v,s)=>v+(resultOf(h.h+s.h,h.a+s.a)===m[2].toUpperCase()?h.p*s.p:0),0)*(resultOf(h.h,h.a)===m[1].toUpperCase()?1:0)),0);
   return {p,sample:model.sample};
  }
- if(id==="both-teams-to-score"||id==="first-half-btts"||id==="second-half-btts"){
-  const rows=id==="both-teams-to-score"?ft:id==="first-half-btts"?ht:sh;if(!rows)return null;
+ if(id==="both-teams-to-score"||id==="first-half-btts"||id==="second-half-btts"||id==="both-halves-btts"){
+  if(id==="both-halves-btts"){
+   if(!ht||!sh)return null;
+   const first=sum(ht,r=>r.h>0&&r.a>0),second=sum(sh,r=>r.h>0&&r.a>0);
+   const p=first*second,v=binary(p);return v===null?null:{p:v,sample:model.sample};
+  }
+  const rows=id==="both-teams-to-score"?ft:id==="first-half-btts"?ht:sh;
+  if(!rows)return null;
   const p=sum(rows,r=>r.h>0&&r.a>0),v=binary(p);return v===null?null:{p:v,sample:model.sample};
+ }
+ if(id==="first-half-result-and-btts"||id==="match-result-and-btts"){
+  const rows=id==="first-half-result-and-btts"?ht:ft;if(!rows)return null;
+  const [outcome,yesNo]=sel.split("-");if(!["1","x","2"].includes(outcome)||!["yes","no"].includes(yesNo))return null;
+  const result=halfResult(rows,outcome.toUpperCase());
+  const both=sum(rows,r=>resultOf(r.h,r.a)===outcome.toUpperCase()&&r.h>0&&r.a>0);
+  return {p:yesNo==="yes"?both:Math.max(0,result-both),sample:model.sample};
+ }
+ if(id==="first-half-result-and-total-goals"){
+  if(!ht||line===null)return null;
+  const [outcome,side]=sel.split("-");if(!["1","x","2"].includes(outcome)||!["under","over"].includes(side))return null;
+  const p=sum(ht,r=>resultOf(r.h,r.a)===outcome.toUpperCase()&&(side==="over"?r.h+r.a>line:r.h+r.a<=line));
+  return {p,sample:model.sample};
+ }
+ if(id==="total-goals-over-under-and-btts"){
+  if(line===null)return null;
+  const [side,yesNo]=sel.split("-");if(!["under","over"].includes(side)||!["yes","no"].includes(yesNo))return null;
+  const p=sum(ft,r=>(side==="over"?r.h+r.a>line:r.h+r.a<=line)&&(yesNo==="yes"?(r.h>0&&r.a>0):!(r.h>0&&r.a>0)));
+  return {p,sample:model.sample};
  }
  if(id==="first-second-half-btts-combination"){
   if(!ht||!sh)return null;
@@ -152,9 +272,13 @@ function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number
   const ps:Record<string,number>={"yes-yes":p1*p2,"yes-no":p1*(1-p2),"no-yes":(1-p1)*p2,"no-no":(1-p1)*(1-p2)};
   return ps[sel]===undefined?null:{p:ps[sel],sample:model.sample};
  }
- if(id==="total-goals-over-under"||id==="first-half-goals-over-under"){
-  const rows=id==="total-goals-over-under"?ft:ht;if(!rows||line===null)return null;
+ if(id==="total-goals-over-under"||id==="first-half-goals-over-under"||id==="second-half-goals-over-under"){
+  const rows=id==="total-goals-over-under"?ft:id==="first-half-goals-over-under"?ht:sh;if(!rows||line===null)return null;
   const p=sum(rows,r=>r.h+r.a>line);return {p:sel==="over"?p:sel==="under"?1-p:NaN,sample:model.sample};
+ }
+ if(id==="home-team-total-goals-over-under"||id==="away-team-total-goals-over-under"){
+  if(line===null)return null;const homeSide=id.startsWith("home-");
+  const p=sum(ft,r=>(homeSide?r.h:r.a)>line);return {p:sel==="over"?p:sel==="under"?1-p:NaN,sample:model.sample};
  }
  if(id==="home-team-first-half-goals-over-under"||id==="away-team-first-half-goals-over-under"){
   if(!ht||line===null)return null;
@@ -166,12 +290,42 @@ function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number
   const p1=sum(ht,r=>(homeSide?r.h:r.a)>0),p2=sum(sh,r=>(homeSide?r.h:r.a)>0),p=p1*p2,v=binary(p);
   return v===null?null:{p:v,sample:model.sample};
  }
+ if(id==="home-team-wins-both-halves"||id==="away-team-wins-both-halves"){
+  if(!ht||!sh)return null;const outcome=id.startsWith("home-")?"1":"2";
+  const p=sum(ht,r=>resultOf(r.h,r.a)===outcome)*sum(sh,r=>resultOf(r.h,r.a)===outcome);
+  const v=binary(p);return v===null?null:{p:v,sample:model.sample};
+ }
+ if(id==="home-team-wins-a-half"||id==="away-team-wins-a-half"){
+  if(!ht||!sh)return null;const outcome=id.startsWith("home-")?"1":"2";
+  const p=1-(1-sum(ht,r=>resultOf(r.h,r.a)===outcome))*(1-sum(sh,r=>resultOf(r.h,r.a)===outcome));
+  const v=binary(p);return v===null?null:{p:v,sample:model.sample};
+ }
+ if(id==="most-goals-half"||id==="home-team-most-goals-half"||id==="away-team-most-goals-half"){
+  if(!ht||!sh)return null;
+  const homeOnly=id==="home-team-most-goals-half",awayOnly=id==="away-team-most-goals-half";
+  const val=(r:any)=>homeOnly?r.h:awayOnly?r.a:r.h+r.a;
+  let first=0,equal=0,second=0;
+  for(const h of ht)for(const x of sh){const a=val(h),b=val(x),p=h.p*x.p;if(a>b)first+=p;else if(a===b)equal+=p;else second+=p;}
+  const p=sel==="first_half"?first:sel==="equal"?equal:sel==="second_half"?second:NaN;
+  return Number.isFinite(p)?{p,sample:model.sample}:null;
+ }
+ if(id==="both-halves-over"||id==="both-halves-under"){
+  if(!ht||!sh||!selection.halfLines)return null;
+  const firstLine=selection.halfLines.firstHalf,secondLine=selection.halfLines.secondHalf;
+  const p1=sum(ht,r=>id==="both-halves-over"?r.h+r.a>firstLine:r.h+r.a<=firstLine);
+  const p2=sum(sh,r=>id==="both-halves-over"?r.h+r.a>secondLine:r.h+r.a<=secondLine);
+  const p=p1*p2,v=binary(p);return v===null?null:{p:v,sample:model.sample};
+ }
  if(id==="total-goals-range"){
   const p=sum(ft,r=>sel==="0-1"?r.h+r.a<=1:sel==="2-3"?r.h+r.a>=2&&r.h+r.a<=3:sel==="4-5"?r.h+r.a>=4&&r.h+r.a<=5:sel==="6-plus"?r.h+r.a>=6:false);
   return {p,sample:model.sample};
  }
- if(id==="home-full_time-clean-sheet"||id==="away-full_time-clean-sheet"){
-  const homeClean=id.startsWith("home-");const p=sum(ft,r=>homeClean?r.a===0:r.h===0),v=binary(p);
+ if(id==="home-full_time-clean-sheet"||id==="away-full_time-clean-sheet"||id==="home-full_time-to-score"||id==="away-full_time-to-score"||
+    id==="home-first_half-to-score"||id==="away-first_half-to-score"||id==="home-first_half-clean-sheet"||id==="away-first_half-clean-sheet"||
+    id==="home-second_half-to-score"||id==="away-second_half-to-score"||id==="home-second_half-clean-sheet"||id==="away-second_half-clean-sheet"){
+  const homeSide=id.startsWith("home-"),isClean=id.includes("clean-sheet");
+  const rows=id.includes("first_half")?ht:id.includes("second_half")?sh:ft;if(!rows)return null;
+  const p=sum(rows,r=>isClean?(homeSide?r.a===0:r.h===0):(homeSide?r.h>0:r.a>0)),v=binary(p);
   return v===null?null:{p:v,sample:model.sample};
  }
  if(id==="match-score"||id==="first-half-score"){
@@ -209,17 +363,23 @@ function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number
 }
 function statMetricForMarket(id:string):string|null{
  if(id==="red-card-occurs")return "red_cards";
+ if(id.includes("card-points")||id==="team-most-card-points")return null;
  if(id.includes("corner"))return "corners";
- if(id.includes("card")&&id!=="total-card-points-over-under"&&id!=="first-half-card-points-over-under")return "cards";
+ if(id.includes("card"))return "cards";
  if(id.includes("shot"))return id.includes("target")?"shots_on_target":"shots";
  if(id.includes("foul"))return "fouls";
  if(id.includes("offside"))return "offsides";
  if(id.includes("possession"))return "possession";
+ if(id.includes("throw-in"))return "throw_ins";
+ if(id.includes("goal-kick"))return "goal_kicks";
+ if(id.includes("tackle"))return "tackles";
+ if(id.includes("interception"))return "interceptions";
+ if(id.includes("save"))return "saves";
  return null;
 }
 function statProbability(selection:any,ctx:any,metric:string):{p:number;sample:number}|null{
  if(!ctx.home||!ctx.away)return null;
- if(selection.marketId.includes("first-half"))return null;
+ if(selection.marketId.includes("first-half")||selection.marketId.includes("second-half"))return null;
  if(metric==="possession"){
   const threshold=n(selection.threshold)??n(selection.line);
   if(threshold===null||!selection.teamName)return null;
@@ -253,13 +413,14 @@ function statProbability(selection:any,ctx:any,metric:string):{p:number;sample:n
 }
 function botFor(market:any):string|null{
  const family=market?.family;if(family==="player_stats"||String(market?.id??"").startsWith("player-"))return null;
- if(["corners","cards","offsides","shots","throw_ins","fouls","passes","possession"].includes(family))return "match-statistics";
- if(["team_goals","first_last_goal","match_events","team_stats","live_match"].includes(family))return "team-performance";
+ if(["corners","cards","offsides","shots","throw_ins","fouls","passes","possession","team_stats"].includes(family))return "match-statistics";
+ if(["team_goals","first_last_goal","match_events","live_match"].includes(family))return "team-performance";
  return "goals-and-result";
 }
 function forecastReason(selection:any,ctx:any,model:any){
  if(!ctx.home||!ctx.away)return "Takım geçmişi eşleştirilemedi";
  if(!model)return "Yeterli geçmiş maç yok";
+ if(selection.period==="unknown"&&selection.marketId.includes("both-halves"))return "İki yarının ayrı çizgileri bültende bulunamadı";
  if(selection.period==="unknown")return "Marketin maç süresi doğrulanamadı";
  if(selection.marketId.includes("first-half")||selection.marketId.includes("second-half")||selection.marketId.includes("both-halves")||selection.marketId.includes("half")){
   if(!model.ht||!model.sh)return "İlk/ikinci yarı geçmiş verisi yetersiz";
@@ -278,30 +439,34 @@ Deno.serve(async (req:Request)=>{
   if(fixtureError||!fixture)return new Response(JSON.stringify({error:"Fixture not found in supplied snapshot"}),{status:404,headers:cors});
   const [{data:markets,error:marketError},{data:quotes,error:quoteError}]=await Promise.all([
    db.from("nesine_markets").select("market_index,market_name,market_display_name,line,raw_sov,raw_sov2,raw_sov3,period,category").eq("snapshot_id",snapshotId).eq("source_event_id",sourceEventId),
-   db.from("nesine_selections").select("market_index,selection_index,source_selection_id,selection_name,decimal_odds,odds_availability").eq("snapshot_id",snapshotId).eq("source_event_id",sourceEventId).eq("odds_availability","open")
+   db.from("nesine_selections").select("market_index,selection_index,source_selection_id,selection_name,decimal_odds,odds_availability").eq("snapshot_id",snapshotId).eq("source_event_id",sourceEventId)
   ]);
-  if(marketError||quoteError)throw new Error("Could not load the open Nesine market selections");
-  const archive:ArchiveMatch[]=[];const seen=new Map<string,ArchiveMatch>();
-  for(let offset=0;offset<10000;offset+=1000){
-   const {data,error}=await db.from("bsd_archive_events").select("source_event_id,league_id,fetched_at,home_team:sections->event->>home_team,away_team:sections->event->>away_team,home_team_id:sections->event->>home_team_id,away_team_id:sections->event->>away_team_id,event_date:sections->event->>event_date,home_score:sections->event->>home_score,away_score:sections->event->>away_score,home_score_ht:sections->event->>home_score_ht,away_score_ht:sections->event->>away_score_ht,stats:sections->stats->stats").eq("match_status","finished").order("fetched_at",{ascending:false}).range(offset,offset+999);
-   if(error)throw new Error("Historical archive read failed: "+error.message);
-   for(const row of data??[]){
-    const id=String(row.source_event_id??"");const date=Date.parse(row.event_date??"");
-    const hg=n(row.home_score),ag=n(row.away_score),homeId=String(row.home_team_id??""),awayId=String(row.away_team_id??"");
-    if(!id||!Number.isFinite(date)||hg===null||ag===null||!homeId||!awayId||!row.home_team||!row.away_team)continue;
-    const item:ArchiveMatch={id,leagueId:String(row.league_id??""),date,homeName:String(row.home_team),awayName:String(row.away_team),homeId,awayId,homeGoals:hg,awayGoals:ag,homeHt:n(row.home_score_ht),awayHt:n(row.away_score_ht),stats:row.stats??null};
-    if(!seen.has(id))seen.set(id,item);
-   }
-   if((data??[]).length<1000)break;
-  }
-  archive.push(...seen.values());
+  if(marketError||quoteError)throw new Error("Could not load the Nesine market selections");
+  const openQuotes=(quotes??[]).filter((q:any)=>q.odds_availability==="open"&&n(q.decimal_odds)!==null&&n(q.decimal_odds)!>1);
+  const quoteGroups=new Map<number,any[]>();
+  for(const q of quotes??[]){const group=quoteGroups.get(q.market_index)??[];group.push(q);quoteGroups.set(q.market_index,group);}
+  const impliedProbability=(quote:any):number|null=>{
+   const group=quoteGroups.get(quote.market_index)??[];
+   if(group.length<2||group.some((q:any)=>q.odds_availability!=="open"||n(q.decimal_odds)===null||n(q.decimal_odds)!<=1))return null;
+   const inv=group.map((q:any)=>1/n(q.decimal_odds)!);const total=inv.reduce((a:number,b:number)=>a+b,0);
+   return total>0?(1/n(quote.decimal_odds)!)/total:null;
+  };
+  const {data:archiveRows,error:archiveError}=await db.rpc("tahminsel_match_history",{p_snapshot_id:snapshotId,p_source_event_id:sourceEventId});
+  if(archiveError)throw new Error("Historical archive read failed: "+archiveError.message);
+  const archive:ArchiveMatch[]=(archiveRows??[]).flatMap((row:any)=>{
+   const id=String(row.source_event_id??"");
+   const date=Date.parse(row.event_date??"");
+   const hg=n(row.home_score),ag=n(row.away_score),homeId=String(row.home_team_id??""),awayId=String(row.away_team_id??"");
+   if(!id||!Number.isFinite(date)||hg===null||ag===null||!homeId||!awayId||!row.home_team||!row.away_team)return [];
+   return [{id,leagueId:String(row.league_id??""),date,homeName:String(row.home_team),awayName:String(row.away_team),homeId,awayId,homeGoals:hg,awayGoals:ag,homeHt:n(row.home_score_ht),awayHt:n(row.away_score_ht),stats:row.stats??null}];
+  });
   const ctx=buildContext(fixture,archive);
   const model=makeGoalModel(ctx);
   const grouped:Record<string,any[]>={"goals-and-result":[],"match-statistics":[],"team-performance":[]};
-  const counts={open:quotes?.length??0,mapped:0,unmapped:0,excludedPlayers:0};
+  const counts={open:openQuotes.length,mapped:0,unmapped:0,excludedPlayers:0};
   const marketsByIndex=new Map((markets??[]).map((m:any)=>[m.market_index,m]));
   const dedupe=new Set<string>();
-  for(const quote of quotes??[]){
+  for(const quote of openQuotes){
    const market:any=marketsByIndex.get(quote.market_index);if(!market)continue;
    const rawName=String(market.market_name??"").trim();
    const displayName=String(market.market_display_name??"").trim();
@@ -325,7 +490,12 @@ Deno.serve(async (req:Request)=>{
    }else result=probabilityFor(selection,ctx,model);
    const enough=result&&Number.isFinite(result.p)&&result.p>=0&&result.p<=1&&result.sample>=5;
    const sampleSize=enough?result!.sample:Math.min(ctx.home?.sample??0,ctx.away?.sample??0);
-   const confidence=sampleSize>=10?"medium":"low";
+   const confidence=sampleSize>=150?"high":sampleSize>=80?"medium":"low";
+   const calibrated=calibrationStatus(selection,model,ctx);
+   const implied=impliedProbability(quote);
+   const edge=enough&&implied!==null?result!.p-implied:null;
+   const decision=!enough?"veri_yetersiz":calibrated!=="experimental"&&sampleSize>=80&&edge!==null
+    ?edge>=.03?"oyna":edge<=-.04?"uzak_dur":"takip":"takip";
    const item:any={
     marketId:selection.marketId,selectionId:selection.selectionId,marketLabel:selection.marketLabelTr,
     selectionLabel:selection.selectionLabelTr, ...(selection.line!==undefined?{line:selection.line}:{}),
@@ -333,9 +503,10 @@ Deno.serve(async (req:Request)=>{
     ...(selection.teamName?{teamName:selection.teamName}:{}),
     status:enough?"estimated":"insufficient_data",
     ...(enough?{probability:Math.max(0,Math.min(1,result!.p))}:{}),
-    confidence:enough?confidence:"low",sampleSize:enough?sampleSize:sampleSize,
-    decision:"takip",modelStatus:"experimental",
-    rationale:enough?"Geçmiş maç dağılımından hesaplandı; model kalibrasyonu sürüyor.":forecastReason(selection,ctx,model)
+    ...(implied!==null?{impliedProbability:implied}:{}),...(edge!==null?{edge}:{}),
+    confidence:enough?confidence:"low",sampleSize,
+    decision,calibrationStatus:calibrated,modelStatus:calibrated==="experimental"?"experimental":"backtested",
+    rationale:enough?(calibrated==="experimental"?"Geçmiş maç verisinden hesaplanan ön tahmin; kalibrasyon sürüyor.":"Geriye dönük test edilmiş olasılık; oran karşılaştırması yapıldı.") : forecastReason(selection,ctx,model)
    };
    grouped[botId].push(item);
   }
@@ -344,8 +515,8 @@ Deno.serve(async (req:Request)=>{
    id,name:botNames[id],summary:forecasts.length+" anlamlandırılmış açık seçim değerlendirildi · "+forecasts.filter(x=>x.status==="estimated").length+" tahmin üretildi",
    status:forecasts.some(x=>x.status==="estimated")?"partial":"blocked",forecasts
   }));
-  const recommendations=bots.flatMap(b=>b.forecasts.filter((f:any)=>f.status==="estimated"&&f.probability>=0.65&&f.sampleSize>=8).map((f:any)=>({...f,matchLabel:f.marketLabel})))
-   .sort((a:any,b:any)=>b.probability-a.probability).slice(0,8);
+  const recommendations=bots.flatMap(b=>b.forecasts.filter((f:any)=>f.status==="estimated"&&f.decision==="oyna").map((f:any)=>({...f,matchLabel:f.marketLabel})))
+   .sort((a:any,b:any)=>(b.edge??0)-(a.edge??0)).slice(0,8);
   return new Response(JSON.stringify({
    match:{sourceEventId,homeTeam:fixture.home_team,awayTeam:fixture.away_team,league:fixture.league_name},
    generatedAt:new Date().toISOString(),model:{id:"historical-team-form-poisson",version:"0.1.0",calibrationStatus:"experimental"},
