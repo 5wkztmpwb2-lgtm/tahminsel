@@ -25,11 +25,6 @@ function teamIdentity(match, side) {
   if (canonicalId !== undefined && canonicalId !== null && String(canonicalId).trim()) {
     return "team:" + String(canonicalId).trim();
   }
-  const providerId = match[side + "TeamProviderId"];
-  const provider = match.provider;
-  if (providerId !== undefined && providerId !== null && String(providerId).trim() && provider) {
-    return "provider-team:" + normalizeToken(provider) + ":" + String(providerId).trim();
-  }
   const name = normalizeToken(match[side]);
   return name ? "name:" + name : null;
 }
@@ -71,6 +66,15 @@ function resolveFixtureIdentity(incoming, registry, options = {}) {
   if (mappedUuid) {
     const mappedMatch = matches.find(item => item.matchUuid === mappedUuid);
     if (!mappedMatch) return { status: "quarantined", reason: "provider_mapping_target_missing", sourceKey };
+    const mappedFingerprint = fixtureFingerprint(mappedMatch);
+    const incomingFingerprint = fixtureFingerprint(incoming);
+    const sameFixture = mappedFingerprint
+      && mappedFingerprint.competition === incomingFingerprint.competition
+      && mappedFingerprint.season === incomingFingerprint.season
+      && mappedFingerprint.home === incomingFingerprint.home
+      && mappedFingerprint.away === incomingFingerprint.away
+      && Math.abs(mappedFingerprint.kickoff - incomingFingerprint.kickoff) <= DEFAULT_KICKOFF_TOLERANCE_MS;
+    if (!sameFixture) return { status: "quarantined", reason: "provider_id_mapping_conflict", sourceKey, mappedUuid };
     return { status: "matched", matchUuid: mappedUuid, sourceKey, match: mappedMatch, via: "provider_id" };
   }
 
@@ -99,17 +103,13 @@ function resolveFixtureIdentity(incoming, registry, options = {}) {
   }
 
   if (options.allowCreate === true) {
-    return {
-      status: "created",
-      matchUuid: options.matchUuid || randomUUID(),
-      sourceKey,
-      canonicalMatch: {
-        ...incoming,
-        matchUuid: options.matchUuid || undefined,
-        provider: undefined,
-        providerMatchId: undefined
-      }
-    };
+    const matchUuid = options.matchUuid || randomUUID();
+    const canonicalMatch = { ...incoming, matchUuid };
+    delete canonicalMatch.provider;
+    delete canonicalMatch.providerMatchId;
+    delete canonicalMatch.homeTeamProviderId;
+    delete canonicalMatch.awayTeamProviderId;
+    return { status: "created", matchUuid, sourceKey, canonicalMatch };
   }
 
   return { status: "quarantined", reason: "no_confident_fixture_match", sourceKey };
