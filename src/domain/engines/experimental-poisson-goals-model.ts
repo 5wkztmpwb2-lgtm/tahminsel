@@ -15,6 +15,7 @@ const SUPPORTED_MARKETS = [
   "match-result",
   "both-teams-to-score",
   "total-goals-over-under",
+  "match-score",
 ] as const;
 
 interface HistoricalGoalValue {
@@ -165,6 +166,18 @@ function goalsMarketProbability(
   away: readonly number[],
   context: GoalResultModelContext,
 ): number | null {
+  if (context.marketId === "match-score") {
+    // Exact score is a joint probability, not a winner/BTTS proxy.
+    // "other" is intentionally not guessed because its bucket depends on
+    // the provider's exact published score list.
+    const score = /^(\\d{1,2}):(\\d{1,2})$/.exec(context.scoreline ?? "");
+    if (!score || context.line !== undefined || context.threshold !== undefined) return null;
+    const homeGoals = Number(score[1]);
+    const awayGoals = Number(score[2]);
+    if (homeGoals >= home.length || awayGoals >= away.length) return 0;
+    return home[homeGoals]! * away[awayGoals]!;
+  }
+
   if (context.marketId === "both-teams-to-score") {
     if (context.selectionId !== "yes" && context.selectionId !== "no") return null;
     const bothScore = (1 - home[0]!) * (1 - away[0]!);
@@ -196,8 +209,8 @@ export interface ExperimentalPoissonGoalsOptions {
 }
 
 /**
- * Experimental independent-Poisson baseline for match result, BTTS and
- * European half-goal totals. It is deliberately not calibrated for production.
+ * Experimental independent-Poisson baseline for match result, exact score,
+ * BTTS and European half-goal totals. It is deliberately not calibrated for production.
  */
 export function createExperimentalPoissonGoalsModel(
   options: ExperimentalPoissonGoalsOptions = {},
@@ -219,6 +232,8 @@ export function createExperimentalPoissonGoalsModel(
           (context.line !== undefined || context.threshold !== undefined || context.scoreline !== undefined)) return null;
       if (context.marketId === "both-teams-to-score" &&
           (context.line !== undefined || context.threshold !== undefined || context.scoreline !== undefined)) return null;
+      if (context.marketId === "match-score" &&
+          (!context.scoreline || context.line !== undefined || context.threshold !== undefined)) return null;
 
       const rates = deriveGoalRates(context, allowedAuthorities);
       if (!rates) return null;
