@@ -5,7 +5,7 @@
  */
 export type KickoffPrecision = "exact" | "minute" | "date_only" | "unknown";
 export interface ExternalMatchIdentity {
-  provider: string; providerMatchId: string; providerScope: string; sourceVersion?: string;
+  provider: string; providerMatchId: string; providerScope: string; providerMatchIdKind?: "provider" | "derived"; sourceVersion?: string;
   providerCompetitionId?: string; providerSeasonId?: string; providerHomeTeamId?: string; providerAwayTeamId?: string;
   evidence?: Readonly<Record<string, string | number | boolean | null>>;
   competitionKey: string; seasonKey: string; homeTeamId: string; awayTeamId: string;
@@ -18,7 +18,7 @@ export type IdentityDecision =
   | { decision: "do_not_link"; reason: string };
 function clean(value: string): string { return value.trim().toLocaleLowerCase("en-US"); }
 export function sourceIdentityKey(identity: ExternalMatchIdentity): string {
-  return [clean(identity.provider), clean(identity.providerScope), identity.providerMatchId.trim()].join("::");
+  return [clean(identity.provider), clean(identity.providerScope), identity.providerMatchIdKind ?? "provider", identity.providerMatchId.trim()].join("::");
 }
 function validExactKickoff(identity: ExternalMatchIdentity): string | undefined {
   if (identity.kickoffPrecision !== "exact" || !identity.kickoffAt) return undefined;
