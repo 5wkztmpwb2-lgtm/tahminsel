@@ -133,3 +133,33 @@ stoppage time, so goal minutes are never split at minute 45. Goal-time lists are
 accepted only when their count agrees with the FT score; corrupt timing rows do not
 invalidate an otherwise valid result. Credit football-charts.com and the dataset DOI.
 The open snapshot is a historical supplement, not a live feed or an odds source.
+
+
+## OpenLigaDB and Nesine provider identities
+
+OpenLigaDB matchID is stored as a provider-issued ID scoped by leagueShortcut and
+leagueSeason; the adapter requires exact source teamId mappings, a completed match,
+an explicit full-time resultTypeID and a valid matchDateTimeUTC. It ignores
+unfinished fixtures rather than creating 0-0 records. OpenLigaDB data is community
+entered, has no editorial review, and can contain gaps or errors. Its data licence
+is ODbL 1.0: credit OpenLigaDB; if a modified database is publicly redistributed,
+share-alike applies. API access is separate from data licensing. Cache responses,
+use getlastchangedate for change detection, and keep retrieval modest; the adapter
+itself performs no HTTP requests.
+
+Nesine eventCode is treated as a provider-issued ID only after the event code,
+competition, teams, explicit mappings and source-provided UTC kickoff are validated.
+The local display time is retained as evidence but never converted into UTC by the
+adapter. The fixture-reference helper builds a public link; it is not an automated
+scraper, odds API or permission to bulk-extract page data.
+
+## 11footy source licence and coverage
+
+The 11footy dataset is CC BY-NC 4.0: use only in non-commercial personal work and
+retain attribution. Its VDF 1 contract documents a global match_id stable across
+releases and split competition files; source IDs are stored with provider scope
+ global and release build metadata separately. The importer reads only status=played
+rows, requires exact source team ID, competition and season mappings, and preserves
+minute/date kickoff precision as non-exact. The dataset has uneven stats coverage;
+missing fields stay absent. Its upstream provider lineage is not fully enumerated
+in the published schema, so it remains secondary evidence.
