@@ -61,3 +61,9 @@ test("requires stable match and historical identity fields", () => {
     ...base, playedAt: "not-a-date"
   }).reason, "invalid_played_at");
 });
+
+test("rejects halftime scores greater than full-time scores", () => {
+  assert.equal(contract.normalizeMatchHistory("Maçkolik", {
+    ...base, halfTimeScore: { home: 2, away: 0 }, fullTimeScore: { home: 1, away: 0 }
+  }).reason, "half_time_score_exceeds_full_time_score");
+});
