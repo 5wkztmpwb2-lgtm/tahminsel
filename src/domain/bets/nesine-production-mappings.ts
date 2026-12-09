@@ -29,6 +29,13 @@ const nesineDynamicTeamStatsEvidence = [
  {bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3361292",checkedAt:"2026-12-09T01:16:00Z",sourceVersion:"Nesine resmî futbol bülteni, takım istatistikleri",notes:"Resmî Nesine bülteninde Takım Şut, Takım İsabetli Şut, Takım Faul, Takım Ofsayt ve Takım Taç Atışı marketleri; takım adı + tam sayı eşiği ve Toplam + tam sayı eşiği seçimleriyle görünür. İY öneki bulunan seçimler ilk yarı kapsamındadır; diğerleri maç geneli kapsamındadır. Eşikler maç bülteninden aynen okunur."},
  {bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3361395",checkedAt:"2026-12-09T01:16:00Z",sourceVersion:"Nesine resmî futbol bülteni, takım istatistikleri",notes:"Aynı resmi market etiketleri farklı maç bülteninde de teyit edilir; takım ve Toplam seçimleri dinamik tam sayı eşikleridir, sabit takım adı veya eşik üretilmez."}
 ];
+const nesineLiveRemainingEvidence = [{
+ bookmaker:"nesine" as const,
+ sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3361292",
+ checkedAt:"2026-12-09T01:16:00Z",
+ sourceVersion:"Nesine resmî futbol bülteni, canlı kalan süre marketleri",
+ notes:"Resmî Nesine futbol bülteni market listesinde Maçın Kalanını Kim Kazanır, İlk Yarı Kalanını Kim Kazanır ve Sıradaki Golü Kim Atar başlıkları bulunur. 1/X/2 ve 1/Olmaz/2 seçenekleri marketin ev sahibi/beraberlik/deplasman veya gol olmaz anlamına göre ayrı canonical seçimlere eşlenir."
+}];
 const row = (rawMarketName: string, rawSelectionName: string, marketId: string, selectionId: string, line?: number, evidence=nesineEvidence): SourceMarketLabel => ({
   bookmaker: "nesine",
   rawMarketName,
@@ -46,6 +53,15 @@ const row = (rawMarketName: string, rawSelectionName: string, marketId: string, 
  * Additional markets must be added only with exact source labels and evidence.
  */
 export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
+  row("Maçın Kalanını Kim Kazanır", "1", "remaining-match-result", "1", undefined, nesineLiveRemainingEvidence),
+  row("Maçın Kalanını Kim Kazanır", "X", "remaining-match-result", "X", undefined, nesineLiveRemainingEvidence),
+  row("Maçın Kalanını Kim Kazanır", "2", "remaining-match-result", "2", undefined, nesineLiveRemainingEvidence),
+  row("İlk Yarı Kalanını Kim Kazanır", "1", "remaining-first-half-result", "1", undefined, nesineLiveRemainingEvidence),
+  row("İlk Yarı Kalanını Kim Kazanır", "X", "remaining-first-half-result", "X", undefined, nesineLiveRemainingEvidence),
+  row("İlk Yarı Kalanını Kim Kazanır", "2", "remaining-first-half-result", "2", undefined, nesineLiveRemainingEvidence),
+  row("Sıradaki Golü Kim Atar", "1", "next-goal-team", "home", undefined, nesineLiveRemainingEvidence),
+  row("Sıradaki Golü Kim Atar", "Olmaz", "next-goal-team", "no-goal", undefined, nesineLiveRemainingEvidence),
+  row("Sıradaki Golü Kim Atar", "2", "next-goal-team", "away", undefined, nesineLiveRemainingEvidence),
   row("Takım Şut", "*", "team-shots", "at-least", undefined, nesineDynamicTeamStatsEvidence),
   row("Takım İsabetli Şut", "*", "team-shots-on-target", "at-least", undefined, nesineDynamicTeamStatsEvidence),
   row("Takım Faul", "*", "team-fouls", "at-least", undefined, nesineDynamicTeamStatsEvidence),
