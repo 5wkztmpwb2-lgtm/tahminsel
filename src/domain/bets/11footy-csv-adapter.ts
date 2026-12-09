@@ -246,6 +246,14 @@ export function importElevenFootyCsv(
     const awayStats = layer === "report" ? awayReport : layer === "feed" ? awayFeed : undefined;
     const homeValues = { ...(homeStats?.values ?? {}) };
     const awayValues = { ...(awayStats?.values ?? {}) };
+    // The report layer is preferred for league counts, but the source defines
+    // offsides/possession/saves only in the feed layer; supplement only those.
+    if (layer === "report" && homeFeed && awayFeed) {
+      for (const metric of ["offsides", "possession", "saves"] as const) {
+        if (homeFeed.values[metric] !== undefined) homeValues[metric] = homeFeed.values[metric];
+        if (awayFeed.values[metric] !== undefined) awayValues[metric] = awayFeed.values[metric];
+      }
+    }
     if (layer === "feed" && homeValues.corners === 0 && homeValues.fouls === 0 &&
         awayValues.corners === 0 && awayValues.fouls === 0) {
       delete homeValues.corners; delete homeValues.fouls;
