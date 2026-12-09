@@ -316,6 +316,8 @@ describe("Nesine official UI reference mappings",()=>{
 
  it("maps observed Nesine dynamic player markets without hardcoding player names",()=>{
   expect(productionRegistry.resolve("nesine","Oyuncu Asist Yapar","Hücumcu A")).toMatchObject({status:"matched",marketId:"player-to-assist",selectionId:"player"});
+  expect(productionRegistry.resolve("nesine","Oyuncu Gol Atar","Forvet B")).toMatchObject({status:"matched",marketId:"player-to-score",selectionId:"player"});
+  expect(productionRegistry.resolve("nesine","Oyuncu İlk Golü Atar","Forvet B")).toMatchObject({status:"matched",marketId:"player-first-goalscorer",selectionId:"player"});
   expect(productionRegistry.resolve("nesine","Oyuncu Asist Yapar","Hücumcu A",undefined,1).status).toBe("unknown");
   expect(productionRegistry.resolve("nesine","Kaleci En Az Kaç Kurtarış Yapar?","Kaleci A",undefined,3)).toMatchObject({status:"matched",marketId:"player-goalkeeper-saves",selectionId:"player",threshold:3});
   expect(productionRegistry.resolve("nesine","Kaleci En Az Kaç Kurtarış Yapar?","Kaleci A",undefined,2.5).status).toBe("unknown");
