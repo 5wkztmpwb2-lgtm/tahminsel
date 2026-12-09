@@ -1,0 +1,26 @@
+name: Canonical Match Identity Tests
+
+on:
+  pull_request:
+    paths:
+      - "scripts/lib/canonical-match-identity.js"
+      - "scripts/mackolik-fixtures.js"
+      - "tests/canonical-match-identity.test.js"
+      - "tests/provider-scoped-legacy-dedupe.test.js"
+      - ".github/workflows/canonical-match-identity-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  identity-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run canonical identity and legacy deduplication tests
+        run: node --test tests/canonical-match-identity.test.js tests/provider-scoped-legacy-dedupe.test.js
