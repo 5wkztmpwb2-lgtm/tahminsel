@@ -56,6 +56,15 @@ describe("11footy VDF 1 CSV import", () => {
     })).toEqual({ decision: "do_not_link", reason: "exact_kickoff_required_date_only_is_unsafe" });
   });
 
+  it("does not retain minute precision when the source timestamp is missing", () => {
+    const rows = [
+      matches.split("\\n")[0],
+      "88004,2026,PL,,minute,2026-12-10,10,20,played,1,0,1,0",
+    ].join("\\n");
+    const result = importElevenFootyCsv(rows, undefined, options);
+    expect(result.sourceIdentities[0]?.kickoffPrecision).toBe("unknown");
+  });
+
   it("rejects scheduled matches, unresolved source team IDs and duplicate global match IDs", () => {
     const rows = [
       matches.split("\n")[0],
