@@ -58,3 +58,4 @@ export * from "./nesine-fixture-reference.js";
 export * from "./goal-kick-reconciliation.js";
 export * from "./nesine-combo-settlement.js";
 export * from "./open-matchday-csv-adapter.js";
+export * from "./match-identity-registry.js";
