@@ -89,7 +89,7 @@ export function mapMackolikReviewedPagesToObservations(
       sourceId,
     });
     sourceEvidenceByArchiveMatchId.set(
-      `archive:${sourceId}::${sourceEventId}:${matchId}`,
+      `archive:${sourceId}::${record.sourceEventIdKind ?? "derived"}::${sourceEventId}:${matchId}`,
       { sourcePageUrl: record.sourcePageUrl, reviewedAt: new Date(record.reviewedAt).toISOString() },
     );
   }
