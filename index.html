@@ -1,149 +1,147 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090f1d"><meta name="description" content="Tahminsel V2 futbol analiz ve karar platformu"><title>Tahminsel V2</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08111f">
+<meta name="description" content="Tahminsel - Futbol maçları ve üç uzman botun tahminleri">
+<title>Tahminsel</title>
 <style>
-:root{color-scheme:dark;--bg:#080e19;--line:#243650;--muted:#8fa2bc;--text:#edf4ff;--blue:#69aaff;--green:#48d6a2;--amber:#f2bd62;--red:#ff8e87}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#1b3c65 0,transparent 46%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}.shell{max-width:1120px;margin:auto;padding:26px 24px 55px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:13px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(140deg,#3886ed,#38d3a5);display:grid;place-items:center;color:#061323;font-weight:900;font-size:24px}.brand h1{font-size:19px;letter-spacing:.11em;margin:0}.sub{display:block;color:var(--muted);font-size:11px}.pill{border:1px solid #394d68;border-radius:99px;background:#111e30;color:#c4d5eb;padding:8px 12px;font-size:12px}
-nav{display:flex;gap:7px;padding:6px;background:#0d1726;border:1px solid var(--line);border-radius:15px;width:max-content;max-width:100%;overflow:auto}nav button{border:0;background:transparent;color:var(--muted);padding:10px 16px;border-radius:10px;white-space:nowrap;cursor:pointer;font-size:13px}nav button.active{background:#1b3555;color:#fff;box-shadow:inset 0 0 0 1px #31577e}
-main{padding-top:27px}.page[hidden]{display:none}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:20px}.eyebrow{color:var(--blue);font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.heading h2{font-size:27px;letter-spacing:-.04em;margin:5px 0}.heading p{margin:0;color:var(--muted);font-size:13px}.stamp{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:7px 10px;border-radius:9px}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{background:linear-gradient(155deg,#142238,#0f1928);border:1px solid var(--line);border-radius:17px;padding:18px;min-width:0}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s12{grid-column:span 12}.label{font-size:12px;color:var(--muted)}.metric{font-size:21px;font-weight:750;letter-spacing:-.035em;margin:8px 0 3px}.desc{font-size:12px;color:var(--muted);margin:0}.state{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--amber);margin-top:12px}.state.ok{color:var(--green)}.state.bad{color:var(--red)}.dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}.card h3{font-size:14px;margin:0 0 13px}.rows{display:grid}.item{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid #22334a;font-size:13px}.item:first-child{border-top:0}.item span:last-child{color:var(--muted);font-size:11px;text-align:right}.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.stage{padding:13px;border:1px solid #2a405e;background:#101e31;border-radius:12px}.stage b{display:block;font-size:12px}.stage small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.stage.active{border-color:#3c76a9;background:#142b46}.notice{padding:14px 16px;border:1px solid #69532e;background:#241f17;color:#e9d5ad;border-radius:13px;font-size:12px;margin-bottom:14px}.notice strong{color:#ffe0a3}.bothead{display:flex;align-items:center;gap:11px;margin-bottom:12px}.boticon{width:36px;height:36px;border-radius:11px;background:#203753;display:grid;place-items:center;font-size:17px}.bothead h3{margin:0 0 2px}.bothead small{font-size:11px;color:var(--muted)}.empty{padding:34px 20px;text-align:center;border:1px dashed #344a66;border-radius:16px;color:var(--muted)}.empty b{display:block;color:var(--text);font-size:15px;margin-bottom:6px}.leagues{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.league{background:#101e30;border:1px solid #263b55;border-radius:10px;padding:10px 12px;font-size:12px;display:flex;justify-content:space-between;gap:8px}.league em{font-style:normal;color:var(--muted);font-size:10px}.foot{color:#71849d;font-size:11px;margin-top:28px;padding-top:15px;border-top:1px solid var(--line)}
-.progress{height:7px;background:#20334c;border-radius:99px;overflow:hidden;margin:9px 0 7px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#428be8,#45d5a5);border-radius:99px;transition:width .3s ease}.market-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.market-group{border:1px solid #263b55;background:#0d1929;border-radius:12px;padding:12px;min-width:0}.market-group h4{font-size:12px;margin:0 0 8px;color:#a9c9ee;display:flex;justify-content:space-between;gap:8px}.market-line{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:7px 0;border-top:1px solid #203149;font-size:11px}.market-line:first-of-type{border-top:0}.market-line span:first-child{min-width:0}.market-status{font-size:10px;white-space:nowrap;color:var(--muted)}.market-status.ready{color:var(--green)}.market-status.partial{color:var(--amber)}.market-status.conflicted,.market-status.unverified,.market-status.catalog_unverified{color:var(--red)}.market-status.blocked{color:var(--amber)}.market-empty{color:var(--muted);font-size:12px;padding:12px 0}
-.feed-meta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 14px;color:var(--muted);font-size:11px}
-.feed-meta span{border:1px solid #2a405e;background:#101e31;padding:6px 9px;border-radius:9px}
-.feed-league{margin:14px 0 7px;color:#9fc7f3;font-size:12px;font-weight:750;display:flex;align-items:center;gap:8px}
-.feed-match{border:1px solid #2a405e;background:#0d1929;border-radius:12px;margin:7px 0;overflow:hidden}
-.feed-match>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 14px}
-.feed-match>summary::-webkit-details-marker{display:none}
-.feed-time{font-variant-numeric:tabular-nums;color:#82baff;font-weight:750;min-width:52px}
-.feed-teams{min-width:0;flex:1;font-weight:700}
-.feed-teams small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:2px}
-.feed-match-count{color:var(--muted);font-size:10px;white-space:nowrap}
-.feed-match-body{padding:0 12px 12px;border-top:1px solid #203149}
-.feed-category{margin-top:9px;border:1px solid #243a55;border-radius:10px;padding:0 10px;background:#101d2d}
-.feed-category>summary,.feed-market>summary{cursor:pointer;list-style:none;padding:9px 0;font-size:11px;font-weight:700;color:#a9c9ee}
-.feed-category>summary::-webkit-details-marker,.feed-market>summary::-webkit-details-marker{display:none}
-.feed-market{border-top:1px solid #24354a;padding:0 8px}
-.feed-market>summary{color:#e3edf9;font-weight:600}
-.feed-market-aliases{color:var(--muted);font-size:9px;padding:0 0 6px}
-.feed-market-name{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.feed-market-name small{color:var(--muted);font-size:9px;font-weight:400}
-.feed-selections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0 0 9px}
-.feed-selection{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid #293e58;border-radius:8px;padding:7px 9px;font-size:10px}
-.feed-selection strong{font-variant-numeric:tabular-nums;color:var(--green);white-space:nowrap}
-.feed-selection .closed{color:var(--amber)}
-.feed-selection .invalid{color:var(--red)}
-.feed-empty{padding:18px;border:1px dashed #344a66;border-radius:12px;color:var(--muted);font-size:12px;text-align:center}
-.feed-error{color:var(--red)}
-@media(max-width:560px){.feed-match>summary{gap:8px;padding:11px 10px}.feed-match-count{font-size:9px}.feed-selections{grid-template-columns:1fr}.feed-teams{font-size:12px}}
-
-@media(max-width:800px){.s3{grid-column:span 6}.s4,.s5,.s7{grid-column:span 6}.pipeline{grid-template-columns:repeat(2,1fr)}.leagues{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.market-groups{grid-template-columns:1fr}.shell{padding:17px 14px 35px}.top{margin-bottom:18px}.brand h1{font-size:16px}.sub{font-size:10px}.pill{font-size:10px;padding:7px 9px}nav{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;padding:4px}nav button{padding:10px 3px;font-size:11px}.heading{align-items:flex-start;flex-direction:column;gap:8px}.heading h2{font-size:23px}.stamp{display:none}.grid{gap:10px}.card{padding:15px;border-radius:14px}.s3,.s4,.s5,.s6,.s7{grid-column:span 12}.pipeline{grid-template-columns:repeat(2,1fr)}.leagues{grid-template-columns:1fr 1fr}.metric{font-size:19px}}
-</style></head>
-<body><div class="shell">
-<header class="top"><div class="brand"><div class="logo">T</div><div><h1>TAHMİNSEL <span style="color:#70b6ff">V2</span></h1><span class="sub">Futbol analiz ve karar platformu</span></div></div><div class="pill">● V2 test yayını</div></header>
-<nav aria-label="Ana menü"><button class="active" data-tab="system" aria-current="page">Sistem Durumu</button><button data-tab="bot">Tahmin Botu</button><button data-tab="coupons">Hazır Kuponlar</button><button data-tab="pool">Veri Havuzu</button></nav><main>
-<section id="system" class="page"><div class="heading"><div><div class="eyebrow">Kontrol merkezi</div><h2>Sistem Durumu</h2><p>Projenin kritik parçaları ve sıradaki işler tek ekranda.</p></div><span class="stamp">V2 · 3 uzman bot · Geliştirme yayını</span></div><div class="grid">
-<article class="card s12"><h3>Bahis anlamlandırma · Nesine kaynak eşlemesi</h3><div class="grid">
-<div class="card s3"><div class="label">Toplam market</div><div class="metric" id="market-total">—</div></div>
-<div class="card s3"><div class="label">Production eşleşmesi</div><div class="metric" id="market-ready">—</div></div>
-<div class="card s3"><div class="label">Doğrulanmış eşleşme yok</div><div class="metric" id="market-incomplete">—</div></div>
-<div class="card s3"><div class="label">Karantina / doğrulanmamış</div><div class="metric" id="market-unverified">—</div></div>
-</div><p class="desc" id="market-report-status">Kaynak raporu bekleniyor. Nesine kaynak kanıtı bulunmayan marketler tahmin botlarına aktarılmaz.</p><div id="market-groups" class="market-groups" aria-live="polite"><div class="market-empty">Pazar bazında doğrulama raporu yükleniyor…</div></div><p class="desc">Kaynakta sunulmayan marketler listelenmez; anlamı doğrulanmayan seçenekler gizli tutulur. “Hazır” durumu yalnızca pazar anlamı ve kaynak etiketi eşleşmesini gösterir. Maçta seçenek, güncel oran ve yeterli veri yoksa o pazar yine tahmine girmez.</p></article>
-<article class="card s12" id="nesine-feed-panel"><h3>Nesine canlı bülten · Önümüzdeki 48 saat</h3><p class="desc">Nesine futbol bülteni 15 dakikada bir güncellenir. Yaklaşan maçlar saat sırasına ve lige göre listelenir; maçı açınca o karşılaşmadaki bütün marketler, seçenekler ve gerçek oranlar yüklenir.</p><div class="feed-meta" id="nesine-feed-meta"><span>Bülten bekleniyor…</span></div><div id="nesine-feed-list" aria-live="polite"><div class="feed-empty">Nesine maç akışı yükleniyor…</div></div></article>
-<article class="card s3"><div class="label">Bahis anlamlandırma</div><div class="metric" id="meaning-status-value">Rapor bekleniyor</div><p class="desc" id="meaning-status-desc">Nesine kaynak raporu yükleniyor.</p><div class="state" id="meaning-status-state"><i class="dot"></i><span>Kaynak raporu bekleniyor</span></div></article>
-<article class="card s3"><div class="label">Tarihsel veri havuzu</div><div class="metric" id="pool-status-value">Rapor bekleniyor</div><p class="desc" id="pool-status-desc">10 liglik arşiv kapsamı yükleniyor.</p><div class="state" id="pool-status-state"><i class="dot"></i><span>Supabase raporu bekleniyor</span></div></article>
-<article class="card s3"><div class="label">Uzman botlar</div><div class="metric">3 uzman</div><p class="desc">Gol ve maç sonucu · Maç istatistikleri · Oyuncu performansı</p><div class="state"><i class="dot"></i> Üç uzman bot ayrı çalışır</div></article>
-<article class="card s3"><div class="label">Kupon uzlaşım motoru</div><div class="metric">Hesaplama hazır</div><p class="desc">Tekli, sistem ve bankolu kuponlarda toplam getiri / kâr-zarar hesabı</p><div class="state"><i class="dot"></i> Üretim için bot ve oran bağlantısı bekliyor</div></article>
-<article class="card s7"><h3>Sistemin çalışma sırası <span class="label">· V2 mimarisi</span></h3><div class="pipeline"><div class="stage active"><b>01 · Veri havuzu</b><small>Maç, istatistik, oran</small></div><div class="stage active"><b>02 · Anlam motoru</b><small>Etiket ve sonuç anlamı</small></div><div class="stage"><b>03 · Uzman botlar</b><small>Üç ayrı uzman analiz</small></div><div class="stage"><b>04 · Merkez karar</b><small>Seçim ve kupon</small></div></div></article>
-<article class="card s5"><h3>Şu an odaklandığımız işler</h3><div class="rows"><div class="item"><b>Backfill doğrulaması</b><span>Aktarım raporu</span></div><div class="item"><b>Ham bahis etiketleri</b><span>Kaynak eşlemesi</span></div><div class="item"><b>Veri kapsamı</b><span>Eksik alan analizi</span></div></div></article>
-<article class="card s12"><h3>Temel kural</h3><p class="desc">Kaynağı ve anlamı doğrulanmayan bahis, oran veya istatistik tahmine girmez. Eksik veri tahminle doldurulmaz; belirsiz seçimler karantinada tutulur.</p></article></div></section>
-<section id="bot" class="page" hidden><div class="heading"><div><div class="eyebrow">Analiz merkezi</div><h2>Tahmin Botu</h2><p>Uzman botlar ayrı analiz eder; merkez karar motoru sonuçları denetler.</p></div></div><div class="notice"><strong>Tahmin üretimi şu an kapalı.</strong> Gerçek kaynak eşleşmeleri ve kalibre edilmiş modeller tamamlanmadan tahmin gösterilmeyecek.</div><div class="grid">
-<article class="card s4"><div class="bothead"><div class="boticon">⚽</div><div><h3>Gol ve maç sonucu</h3><small>Uzman bot 01</small></div></div><p class="desc">Gol beklentisi, maç sonucu ve gol pazarları. Mevcut temel model deneysel aşamada.</p><div class="state"><i class="dot"></i> Kalibrasyon bekliyor</div></article>
-<article class="card s4"><div class="bothead"><div class="boticon">▥</div><div><h3>Maç istatistikleri</h3><small>Uzman bot 02</small></div></div><p class="desc">Korner, kart ve desteklenen takım/maç istatistikleri.</p><div class="state"><i class="dot"></i> Model geliştirme</div></article>
-<article class="card s4"><div class="bothead"><div class="boticon">✦</div><div><h3>Oyuncu performansı</h3><small>Uzman bot 03</small></div></div><p class="desc">Gol, şut, isabetli şut, asist, kart ve diğer oyuncu marketleri; yalnızca doğrulanmış kadro, oyuncu kimliği ve oyuncu bazlı kanıtla.</p><div class="state"><i class="dot"></i> Oyuncu veri / kadro bağlantısı bekliyor</div></article>\n
-
-<article class="card s12"><div class="bothead"><div class="boticon">✦</div><div><h3>Merkez Karar Motoru</h3><small>Ortak denetim ve seçim kontrolü</small></div></div><p class="desc">Botların veri güvenini, pazar anlamını, oranı ve birbiriyle tutarlılığını denetler. Yalnızca bütün kapıları geçen seçimleri kupon motoruna aktarır.</p></article></div></section>
-<section id="coupons" class="page" hidden><div class="heading"><div><div class="eyebrow">Otomatik kupon</div><h2>Hazır Kuponlar</h2><p>Yalnızca sistemin onayladığı bot seçimleri.</p></div></div><div class="grid"><article class="card s6"><div class="label">Kupon uzlaşımı</div><div class="metric">Hazır</div><p class="desc">Tekli kupon, sistem kuponu, bankolu kolonlar, misli, iptal seçimlerde 1.00 oran ve toplam getiri / net kâr-zarar hesabı uygulanır.</p></article><article class="card s6"><div class="label">Otomatik kupon üretimi</div><div class="metric">Beklemede</div><p class="desc">Üç uzman bottan doğrulanmış seçimler, gerçek Nesine oranları ve kalıcı kupon kaydı bağlanmadan kupon oluşturulmaz.</p></article><article class="card s12"><div class="empty"><b>Henüz hazır kupon yok</b>Bu durum kupon hesaplama motorunun eksik olduğu anlamına gelmez. Tahmin + oran + kalıcı kayıt bağlantısı tamamlanana kadar gerçek kupon gösterilmez.<br><span class="state"><i class="dot"></i> Veri doğrulama kapısı aktif</span></div></article></div></section>
-<section id="pool" class="page" hidden><div class="heading"><div><div class="eyebrow">Arşiv ve veri kalitesi</div><h2>Veri Havuzu</h2><p>Supabase'e arşivlenen tarihsel maçlar ve lig bazında kayıt sayıları.</p></div></div><div class="grid">
-<article class="card s3"><div class="label">Arşivlenen maç</div><div class="metric" id="pool-total">—</div><p class="desc">Supabase kayıt sayısı · salt okunur rapor</p></article><article class="card s3"><div class="label">Onaylı lig</div><div class="metric" id="pool-league-count">— / 10</div><p class="desc">Supabase arşiv raporunda bulunan ligler</p></article><article class="card s3"><div class="label">Keşfedilen tarihsel maç</div><div class="metric" id="pool-expected">—</div><p class="desc">Bulunan sezonlardaki bitmiş maç toplamı</p></article><article class="card s3"><div class="label">Havuz doluluk oranı</div><div class="metric" id="pool-progress">—</div><div class="progress" role="progressbar" aria-label="Tarihsel veri havuzu doluluk oranı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="pool-progress-bar"></span></div><p class="desc">Arşivlenen / keşfedilen bitmiş maç</p></article>
-<article class="card s12"><h3>Lig bazında arşivlenen maçlar <span class="label">· Canlı Supabase sayımı · <span id="pool-updated">son rapor yükleniyor</span></span></h3><div class="notice"><strong>Canlı veritabanı sayımı.</strong> Sayılar Supabase’den salt okunur sorguyla yüklenir; veri alınamazsa ekranda son başarılı rapor kalır.</div><div class="leagues">
-<div class="league" data-league-id="11">Türkiye · Süper Lig <em data-count>—</em></div><div class="league" data-league-id="1">İngiltere · Premier League <em data-count>—</em></div><div class="league" data-league-id="3">İspanya · La Liga <em data-count>—</em></div><div class="league" data-league-id="5">Almanya · Bundesliga <em data-count>—</em></div><div class="league" data-league-id="4">İtalya · Serie A <em data-count>—</em></div><div class="league" data-league-id="6">Fransa · Ligue 1 <em data-count>—</em></div><div class="league" data-league-id="14">Belçika · Pro League <em data-count>—</em></div><div class="league" data-league-id="10">Hollanda · Eredivisie <em data-count>—</em></div><div class="league" data-league-id="84">Danimarka · Superliga <em data-count>—</em></div><div class="league" data-league-id="55">Finlandiya · Veikkausliiga <em data-count>—</em></div></div><p class="desc" id="pool-integrity">Arşiv bütünlüğü ve lig kapsamı raporla doğrulanacak. Bu panel BSD API kotası tüketmez.</p></article>
-<article class="card s6"><h3>Veri kuralları</h3><div class="rows"><div class="item"><b>Tamamlanan maç</b><span>Arşivle, sonra listeden kaldır</span></div><div class="item"><b>Eksik istatistik</b><span>Boş bırak, uydurma</span></div><div class="item"><b>Oran bulunamazsa</b><span>Tahmin/kupon üretme</span></div></div></article>
-<article class="card s6"><h3>Kaynak durumu</h3><div class="rows"><div class="item"><b>BSD geçmiş maç verisi</b><span>Canlı Supabase raporu bekleniyor</span></div><div class="item"><b>Operatör bahis etiketleri</b><span>Doğrulama bekliyor</span></div><div class="item"><b>Oran ve pazar kapsamı</b><span>Kaynak verisi geldikçe doğrulanacak</span></div></div></article></div></section>
-</main><footer class="foot">Tahminsel V2 · Güvenilir veri yoksa tahmin yok. Veri Havuzu sayıları Supabase’den salt okunur raporla beslenir.</footer></div>
-<script>const buttons=[...document.querySelectorAll("nav button")],pages=[...document.querySelectorAll(".page")];buttons.forEach(b=>b.addEventListener("click",()=>{buttons.forEach(x=>{const active=x===b;x.classList.toggle("active",active);if(active)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});pages.forEach(p=>p.hidden=p.id!==b.dataset.tab)}));(async()=>{const updated=document.getElementById("pool-updated");try{const response=await fetch("./pool-stats.json",{cache:"no-store"});if(!response.ok)throw new Error("pool stats unavailable");const data=await response.json();if(data.status!=="success"||!Array.isArray(data.leagues))throw new Error("invalid pool stats");const fmt=new Intl.NumberFormat("tr-TR");document.getElementById("pool-total").textContent=fmt.format(data.totalArchivedMatches);document.getElementById("pool-league-count").textContent=fmt.format(data.verifiedLeagueCount)+" / 10";document.getElementById("pool-expected").textContent=fmt.format(data.totalExpectedFinishedMatches);const progress=data.totalExpectedFinishedMatches>0?Math.min(100,data.totalArchivedMatches/data.totalExpectedFinishedMatches*100):0;document.getElementById("pool-progress").textContent=progress.toLocaleString("tr-TR",{maximumFractionDigits:1})+"%";document.getElementById("pool-progress-bar").style.width=progress+"%";document.querySelector(".progress").setAttribute("aria-valuenow",String(Math.round(progress)));for(const league of data.leagues){const el=document.querySelector(`[data-league-id="${league.leagueId}"] [data-count]`);if(el)el.textContent=fmt.format(league.archivedMatches)+" maç"}const integrity=document.getElementById("pool-integrity");integrity.textContent="Arşiv bütünlüğü: "+(data.integrity?.issueCount===0?"temiz":fmt.format(data.integrity?.issueCount??0)+" tutarlılık sorunu")+" · "+fmt.format(data.integrity?.auditedSeasonCount??0)+" sezon denetlendi. Bu panel BSD API kotası tüketmez.";const poolStatusValue=document.getElementById("pool-status-value");if(poolStatusValue)poolStatusValue.textContent=fmt.format(data.totalArchivedMatches)+" maç";const poolStatusDesc=document.getElementById("pool-status-desc");if(poolStatusDesc)poolStatusDesc.textContent=fmt.format(data.verifiedLeagueCount)+" / 10 lig doğrulandı · "+progress.toLocaleString("tr-TR",{maximumFractionDigits:1})+"% arşiv kapsamı";const poolStatus=document.getElementById("pool-status-state");if(poolStatus){const clean=(data.integrity?.issueCount??0)===0;poolStatus.classList.toggle("ok",clean);poolStatus.classList.toggle("bad",!clean);const label=poolStatus.querySelector("span");if(label)label.textContent=clean?"Arşiv bütünlüğü temiz":fmt.format(data.integrity?.issueCount??0)+" tutarlılık sorunu"}updated.textContent=new Date(data.updatedAt).toLocaleString("tr-TR",{dateStyle:"short",timeStyle:"short"})+" · canlı rapor"}catch(error){updated.textContent="Canlı veri alınamadı · son kayıtlı değerler"}})();(async()=>{const status=document.getElementById("market-report-status");try{const response=await fetch("./market-readiness.json",{cache:"no-store"});if(!response.ok)throw new Error("market report unavailable");const data=await response.json();const row=data.summary?.find(item=>item.bookmaker==="nesine");if(data.status!=="success"||!row)throw new Error("invalid market report");const fmt=new Intl.NumberFormat("tr-TR");document.getElementById("market-total").textContent=fmt.format(data.totalCatalogMarkets??row.totalMarkets);document.getElementById("market-ready").textContent=fmt.format(row.verifiedMappedMarketCount??row.ready);document.getElementById("market-incomplete").textContent=fmt.format(row.verifiedUnmappedMarketCount??row.missing);document.getElementById("market-unverified").textContent=fmt.format(row.quarantinedMarketCount??(row.catalogUnverified+(row.blocked??0)+(data.hiddenNotOfferedMarketCount??0)));const readyMarkets=row.verifiedMappedMarketCount??row.ready??0;const missingMarkets=row.verifiedUnmappedMarketCount??row.missing??0;const quarantinedMarkets=row.quarantinedMarketCount??(row.catalogUnverified??0)+(row.blocked??0)+(data.hiddenNotOfferedMarketCount??0);const meaningValue=document.getElementById("meaning-status-value");if(meaningValue)meaningValue.textContent=row.productionReady?"Tam doğrulandı":fmt.format(readyMarkets)+" hazır";const meaningDesc=document.getElementById("meaning-status-desc");if(meaningDesc)meaningDesc.textContent=fmt.format(readyMarkets)+" hazır · "+fmt.format(missingMarkets)+" eşleşme eksik · "+fmt.format(quarantinedMarkets)+" karantinada";const meaningState=document.getElementById("meaning-status-state");if(meaningState){meaningState.classList.toggle("ok",row.productionReady);meaningState.classList.toggle("bad",!row.productionReady);const label=meaningState.querySelector("span");if(label)label.textContent=row.productionReady?"Tüm marketler doğrulandı":"Eksik / belirsiz marketler kapalı"}status.textContent=(row.productionReady?"Tüm marketler doğrulandı.":"Üretim kapalı: yalnızca kaynak ve seçim bazında doğrulanan pazarlar açılır.")+" · "+new Date(data.updatedAt).toLocaleString("tr-TR",{dateStyle:"short",timeStyle:"short"});const groups=document.getElementById("market-groups");groups.replaceChildren();const grouped=new Map();for(const market of data.markets??[]){const key=market.categoryLabel??"Genel";if(!grouped.has(key))grouped.set(key,[]);grouped.get(key).push(market)}const labels={ready:"Hazır",partial:"Kısmi",missing:"Eşleşme yok",unverified:"Kanıt eksik",conflicted:"Çelişkili",catalog_unverified:"Anlamı doğrulanmadı · gizli",blocked:"Anlamı doğrulanmadı · gizli"};for(const [category,markets] of grouped){const section=document.createElement("section");section.className="market-group";const heading=document.createElement("h4");const title=document.createElement("span");title.textContent=category;const count=document.createElement("span");count.textContent=fmt.format(markets.length);heading.append(title,count);section.append(heading);for(const market of markets){const line=document.createElement("div");line.className="market-line";const name=document.createElement("span");name.textContent=market.label??market.id;const state=document.createElement("span");state.className="market-status "+market.status;state.textContent=fmt.format(market.mappedSelectionCount??0)+"/"+fmt.format(market.requiredSelectionCount??0)+" · "+(labels[market.status]??market.status);state.title=market.reason??(market.mappedSelectionCount+"/"+market.requiredSelectionCount+" seçim eşleşti");line.append(name,state);section.append(line)}groups.append(section)}}catch(error){status.textContent="Market eşleme raporu alınamadı; güvenlik gereği tahmin üretimi kapalı kalır."}})();
-(async()=>{
- const root=document.getElementById('nesine-feed-list'),meta=document.getElementById('nesine-feed-meta');
- const base='https://jgobbtvdczeurbeoojsv.supabase.co/rest/v1';
- const key='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impnb2JidHZkY3pldXJiZW9vanN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTMzMzUsImV4cCI6MjExMTk2OTMzNX0.svWpOZ4AkVSkvtGFdN4h25L9JR9S5YzwCnDAyjzz3IU';
- const headers={apikey:key,Authorization:'Bearer '+key},fmt=new Intl.NumberFormat('tr-TR');
- const flags={Türkiye:'🇹🇷',Turkey:'🇹🇷',England:'🏴',İngiltere:'🏴',Spain:'🇪🇸',İspanya:'🇪🇸',Germany:'🇩🇪',Almanya:'🇩🇪',Italy:'🇮🇹',İtalya:'🇮🇹',France:'🇫🇷',Fransa:'🇫🇷',Netherlands:'🇳🇱',Hollanda:'🇳🇱',Belgium:'🇧🇪',Belçika:'🇧🇪',Denmark:'🇩🇰',Danimarka:'🇩🇰',Portugal:'🇵🇹',Portekiz:'🇵🇹',Austria:'🇦🇹',Avusturya:'🇦🇹',Scotland:'🏴',İskoçya:'🏴',Switzerland:'🇨🇭',İsviçre:'🇨🇭',Greece:'🇬🇷',Yunanistan:'🇬🇷',Czechia:'🇨🇿',Çekya:'🇨🇿',Norway:'🇳🇴',Norveç:'🇳🇴',Sweden:'🇸🇪',İsveç:'🇸🇪',Finland:'🇫🇮',Finlandiya:'🇫🇮',Iceland:'🇮🇸',İzlanda:'🇮🇸'};
- const fetchRows=async(path)=>{const r=await fetch(base+path,{headers,cache:'no-store'});if(!r.ok)throw new Error('Supabase HTTP '+r.status);return r.json()};
- const node=(tag,cls,txt)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el};
- const parseKickoff=(date,time)=>{const parts=String(date||'').split('.').map(Number),clock=String(time||'').split(':').map(Number);if(parts.length!==3||clock.length<2)return null;const day=parts[0],month=parts[1],year=parts[2];if(!day||!month||!year||clock[0]===undefined||clock[1]===undefined)return null;const d=new Date(year,month-1,day,clock[0],clock[1]);return Number.isNaN(d.getTime())?null:d};
- try{
-  const snapshots=await fetchRows('/nesine_bulletin_snapshots?select=id,captured_at,fixture_count,market_count,selection_count,league_count&status=eq.complete&order=captured_at.desc&limit=1');
-  if(!snapshots.length)throw new Error('Henüz tamamlanmış Nesine bülteni yok');
-  const snapshot=snapshots[0],params=new URLSearchParams({select:'snapshot_id,source_event_id,event_name,fixture_date,kickoff,home_team,away_team,league_source_id,league_name,country',snapshot_id:'eq.'+snapshot.id,order:'fixture_date.asc,kickoff.asc',limit:'500'});
-  const fixtures=await fetchRows('/nesine_fixtures?'+params.toString()),now=Date.now(),end=now+48*60*60*1000;
-  const upcoming=fixtures.map(f=>({...f,startsAt:parseKickoff(f.fixture_date,f.kickoff)})).filter(f=>f.startsAt&&f.startsAt.getTime()>=now&&f.startsAt.getTime()<=end&&f.home_team&&f.away_team).sort((a,b)=>a.startsAt-b.startsAt);
-  meta.replaceChildren();
-  ['Son çekim '+new Date(snapshot.captured_at).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'}),fmt.format(snapshot.fixture_count)+' bülten etkinliği',fmt.format(snapshot.league_count)+' lig',fmt.format(snapshot.market_count)+' market',fmt.format(snapshot.selection_count)+' seçenek',upcoming.length+' maç · 48 saat'].forEach(v=>meta.append(node('span','',v)));
-  root.replaceChildren();
-  if(!upcoming.length){root.append(node('div','feed-empty','Önümüzdeki 48 saatte bültende doğrulanmış başlangıç saati bulunan maç yok.'));return}
-  const groups=new Map();for(const fixture of upcoming){const league=fixture.league_name||'Lig bilgisi yok';if(!groups.has(league))groups.set(league,[]);groups.get(league).push(fixture)}
-  for(const [league,matches] of groups){
-   const section=node('section',''),country=matches.find(m=>m.country)?.country;
-   section.append(node('div','feed-league',(flags[country]||'🌍')+' '+league+' · '+matches.length+' maç'));
-   for(const fixture of matches){
-    const details=node('details','feed-match'),summary=node('summary',''),body=node('div','feed-match-body');
-    summary.append(node('span','feed-time',fixture.startsAt.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})));
-    const teams=node('span','feed-teams',fixture.home_team+' – '+fixture.away_team);
-    teams.append(node('small','',fixture.startsAt.toLocaleDateString('tr-TR',{weekday:'short',day:'2-digit',month:'short'})+' · Maç kodu '+fixture.source_event_id));
-    summary.append(teams,node('span','feed-match-count','Marketleri aç'));body.append(node('div','feed-empty','Bu maçın bütün bahis marketleri yükleniyor…'));details.append(summary,body);
-    let loaded=false;
-    details.addEventListener('toggle',async()=>{
-     if(!details.open||loaded)return;loaded=true;body.replaceChildren(node('div','feed-empty','Bütün marketler ve seçenekler alınıyor…'));
-     try{
-      const mp=new URLSearchParams({select:'market_index,source_market_id,source_market_type_id,source_market_record_id,source_market_number,market_name,market_display_name,market_coupon_title,market_bulten_title,market_name_source,market_type_group,raw_market_name,outcome_group_name,outcome_group_aliases,category,period,line,raw_sov,raw_sov2,raw_sov3',snapshot_id:'eq.'+snapshot.id,source_event_id:'eq.'+fixture.source_event_id,order:'market_index.asc',limit:'1000'});
-      const sp=new URLSearchParams({select:'market_index,selection_index,source_selection_id,selection_name,raw_odds,decimal_odds,odds_availability',snapshot_id:'eq.'+snapshot.id,source_event_id:'eq.'+fixture.source_event_id,order:'market_index.asc,selection_index.asc',limit:'5000'});
-      const [markets,selections]=await Promise.all([fetchRows('/nesine_markets?'+mp.toString()),fetchRows('/nesine_selections?'+sp.toString())]);
-      const byMarket=new Map();for(const selection of selections){if(!byMarket.has(selection.market_index))byMarket.set(selection.market_index,[]);byMarket.get(selection.market_index).push(selection)}
-      body.replaceChildren();const count=node('div','feed-meta');count.append(node('span','',markets.length+' market'),node('span','',selections.length+' seçenek'),node('span','',selections.filter(x=>x.odds_availability==='open').length+' açık oran'));body.append(count);
-      const categories=new Map();for(const market of markets){const category=market.category||market.market_type_group||market.outcome_group_name||'Diğer / kaynak kategorisi yok';if(!categories.has(category))categories.set(category,[]);categories.get(category).push(market)}
-      for(const [category,items] of categories){
-       const cat=node('details','feed-category');cat.open=true;cat.append(node('summary','',category+' · '+items.length+' market'));
-       for(const market of items){
-        const m=node('details','feed-market'),opts=byMarket.get(market.market_index)||[];
-        const title=market.market_display_name||market.market_name||market.raw_market_name||('Kaynak market etiketi yok · MTID '+(market.source_market_id||'—')+' / MST '+(market.source_market_type_id||'—')+' / NO '+(market.source_market_number||'—'));
-        const titleRow=node('span','feed-market-name');titleRow.append(node('span','',title),node('small','',opts.length+' seçenek'));
-        const mSummary=node('summary','');mSummary.append(titleRow);m.append(mSummary);
-        if(Array.isArray(market.outcome_group_aliases)&&market.outcome_group_aliases.length>1)m.append(node('div','feed-market-aliases','Kaynak adları: '+market.outcome_group_aliases.join(' · ')));
-        if(market.market_bulten_title||market.market_coupon_title)m.append(node('div','feed-market-aliases','Bülten: '+(market.market_bulten_title||'—')+' · Kupon: '+(market.market_coupon_title||'—')));
-        if(market.line&&market.line!=='0')m.append(node('div','feed-market-name','Bülten çizgisi: '+market.line));
-        const outcomes=node('div','feed-selections');
-        for(const option of opts){
-         const row=node('div','feed-selection');row.append(node('span','',option.selection_name||('Seçenek #'+(option.source_selection_id||option.selection_index+1))));
-         let oddsText='Oran doğrulanamadı',oddsClass='invalid';
-         if(option.odds_availability==='open'&&option.decimal_odds!==null){oddsText=Number(option.decimal_odds).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});oddsClass=''}
-         else if(option.odds_availability==='not_opened'){oddsText='Oran açılmadı';oddsClass='closed'}
-         row.append(node('strong',oddsClass,oddsText));outcomes.append(row);
-        }
-        if(!opts.length)outcomes.append(node('div','feed-empty','Bu markette henüz seçenek verisi yok.'));
-        m.append(outcomes);cat.append(m);
-       }
-       body.append(cat);
-      }
-      if(!markets.length)body.append(node('div','feed-empty','Bu maç için market kaydı bulunamadı.'));
-      const badge=summary.querySelector('.feed-match-count');if(badge)badge.textContent=markets.length+' market · '+selections.length+' seçenek';
-     }catch(error){body.replaceChildren(node('div','feed-empty feed-error','Market akışı alınamadı: '+error.message))}
-    });
-    section.append(details);
-   }
-   root.append(section);
+:root{color-scheme:dark;--bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#263b58;--muted:#91a5bf;--text:#edf4ff;--blue:#77b7ff;--green:#4bd6a4;--amber:#f4c46d;--red:#ff8989}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#1a416c 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}.shell{max-width:820px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(140deg,#438df1,#43d4a5);display:grid;place-items:center;color:#061323;font-weight:950;font-size:23px}.brand h1{font-size:18px;letter-spacing:.12em;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.04em}.live-pill{border:1px solid #315274;background:#11243a;border-radius:99px;padding:7px 10px;color:#b9d9ff;font-size:10px;white-space:nowrap}
+h2{font-size:26px;letter-spacing:-.04em;margin:4px 0}.sub{color:var(--muted);font-size:12px;margin:0}.eyebrow{font-size:10px;letter-spacing:.16em;color:var(--blue);font-weight:800;text-transform:uppercase}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:17px}.refresh{border:1px solid var(--line);background:#112138;border-radius:10px;padding:8px 11px;font-size:11px;color:#c6d9ef}
+.datebar{display:flex;gap:8px;overflow:auto;padding:0 0 12px;margin-bottom:8px}.date-chip{border:1px solid var(--line);background:#0d1a2b;border-radius:10px;padding:7px 11px;color:var(--muted);font-size:11px;white-space:nowrap}.date-chip.active{background:#193657;border-color:#3e76ad;color:#fff}
+.league{margin:16px 0 8px;color:#a9cefa;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:space-between}.league small{color:var(--muted);font-weight:500}
+.match{width:100%;text-align:left;display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);background:linear-gradient(145deg,#14253b,#0f1b2c);border-radius:14px;padding:13px 14px;margin:8px 0;transition:border-color .15s,transform .15s}.match:active{transform:scale(.99)}.match:hover{border-color:#4777a8}.time{color:var(--blue);font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}.teams{font-size:13px;font-weight:750;min-width:0}.teams small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}.chevron{color:#7893b2;font-size:21px}
+.empty{padding:28px 18px;text-align:center;border:1px dashed #354b68;border-radius:15px;color:var(--muted);font-size:12px;margin-top:14px}.empty strong{display:block;color:var(--text);font-size:14px;margin-bottom:5px}
+.hidden{display:none!important}.back{border:0;background:transparent;color:#a9cefa;padding:6px 0;margin:0 0 13px;font-size:12px}.match-hero{border:1px solid #315071;background:linear-gradient(145deg,#193454,#101d30);border-radius:18px;padding:18px;margin-bottom:19px}.hero-time{font-size:11px;color:#a8c9ec}.hero-teams{font-size:21px;font-weight:850;line-height:1.25;margin:7px 0 4px}.hero-league{font-size:11px;color:var(--muted)}
+.section-title{font-size:14px;font-weight:850;margin:20px 0 10px}.recommendations{border:1px solid #315b50;background:linear-gradient(145deg,#112b2a,#10202c);border-radius:15px;padding:14px;margin-bottom:15px}.recommendations h3{font-size:13px;margin:0 0 9px}.recommendation{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #24453f;padding:10px 0;font-size:12px}.recommendation:first-of-type{border-top:0}.recommendation b{display:block}.recommendation small{color:var(--muted);font-size:10px}.percent{color:var(--green);font-weight:850;font-size:15px;white-space:nowrap}
+.bot-list{display:grid;gap:10px}.bot{border:1px solid var(--line);background:linear-gradient(145deg,#14243a,#0e1a2b);border-radius:15px;overflow:hidden}.bot-button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:0;background:transparent;padding:14px}.bot-icon{width:38px;height:38px;border-radius:12px;background:#203b5b;display:grid;place-items:center;font-size:18px;flex:none}.bot-copy{flex:1;min-width:0}.bot-copy b{display:block;font-size:13px}.bot-copy small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.bot-arrow{color:#87a2c2;font-size:20px}.bot-body{border-top:1px solid #263b58;padding:12px 14px 14px}.bot-status{color:var(--muted);font-size:11px;padding:6px 0 10px}.forecast{border-top:1px solid #253a55;padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.forecast:first-of-type{border-top:0}.forecast b{display:block;font-size:12px}.forecast small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.forecast-side{text-align:right}.forecast-pct{font-size:14px;font-weight:850;color:var(--green)}.decision{display:inline-block;border-radius:99px;padding:3px 7px;font-size:9px;margin-top:3px;background:#1a493d;color:#8cf0c9}.decision.avoid{background:#482d2d;color:#ffb2aa}.decision.wait{background:#453a25;color:#f4d38e}
+.loading{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px;padding:20px 4px}.spinner{width:15px;height:15px;border:2px solid #37516e;border-top-color:#8bc3ff;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+footer{margin-top:26px;border-top:1px solid #1f3148;padding-top:12px;color:#7187a3;font-size:10px;text-align:center}
+@media(min-width:650px){.shell{padding-left:24px;padding-right:24px}.match{padding:15px 17px}.hero-teams{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><div class="logo">T</div><div><h1>TAHMİNSEL</h1><small>ÜÇ UZMAN BOT · FUTBOL TAHMİNLERİ</small></div></div><div class="live-pill">● GÜNCEL MAÇLAR</div></header>
+<main>
+<section id="matches-view">
+<div class="heading"><div><div class="eyebrow">Maç akışı</div><h2>Güncel Maçlar</h2><p class="sub">Maçını seç, botların bütün tercihlerini gör.</p></div><button class="refresh" id="refresh">Yenile ↻</button></div>
+<div class="datebar"><span class="date-chip active">Önümüzdeki 48 saat</span></div>
+<div id="match-list"><div class="loading"><span class="spinner"></span>Maçlar yükleniyor…</div></div>
+</section>
+<section id="detail-view" class="hidden">
+<button class="back" id="back">← Maçlara dön</button>
+<div class="match-hero"><div class="hero-time" id="detail-time"></div><div class="hero-teams" id="detail-teams"></div><div class="hero-league" id="detail-league"></div></div>
+<div class="eyebrow">Tahminsel karar merkezi</div><h2 style="font-size:22px;margin-bottom:5px">Botların Tahminleri</h2><p class="sub">Üç uzman botun değerlendirmeleri ve en güçlü tercihleri.</p>
+<div id="recommendations" class="recommendations hidden"><h3>Öne Çıkan Tercihler</h3><div id="recommendation-list"></div></div>
+<div class="section-title">Uzman Botlar</div>
+<div class="bot-list" id="bot-list">
+<div class="bot" data-bot="goals-and-result"><button class="bot-button"><span class="bot-icon">⚽</span><span class="bot-copy"><b>Gol ve Maç Sonucu Botu</b><small>İY/MS · KG · Her iki yarı KG · Gol marketleri</small></span><span class="bot-arrow">›</span></button><div class="bot-body hidden"><div class="bot-status">Tahminler yükleniyor…</div><div class="forecasts"></div></div></div>
+<div class="bot" data-bot="match-statistics"><button class="bot-button"><span class="bot-icon">▥</span><span class="bot-copy"><b>Maç İstatistikleri Botu</b><small>Korner · Kart · Şut · Faul ve diğer istatistikler</small></span><span class="bot-arrow">›</span></button><div class="bot-body hidden"><div class="bot-status">Tahminler yükleniyor…</div><div class="forecasts"></div></div></div>
+<div class="bot" data-bot="team-performance"><button class="bot-button"><span class="bot-icon">✦</span><span class="bot-copy"><b>Takım Performansı Botu</b><small>Takım formu · Oyun senaryosu · Performans tercihleri</small></span><span class="bot-arrow">›</span></button><div class="bot-body hidden"><div class="bot-status">Tahminler yükleniyor…</div><div class="forecasts"></div></div></div>
+</div>
+</section>
+</main>
+<footer>Tahminsel · Yüzdeler yalnızca doğrulanmış ve kalibrasyonu ölçülmüş tahminlerden gösterilir.</footer>
+</div>
+<script>
+const SUPABASE_URL='https://jgobbtvdczeurbeoojsv.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impnb2JidHZkY3pldXJiZW9vanN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTMzMzUsImV4cCI6MjExMTk2OTMzNX0.svWpOZ4AkVSkvtGFdN4h25L9JR9S5YzwCnDAyjzz3IU';
+const headers={apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY};
+const $=id=>document.getElementById(id);
+const list=$('match-list');
+let fixtures=[],currentFixture=null,currentAnalysis=null;
+const fmt=new Intl.NumberFormat('tr-TR');
+const esc=value=>String(value??'');
+function parseKickoff(date,time){
+ const p=String(date||'').split('.').map(Number),t=String(time||'').split(':').map(Number);
+ if(p.length!==3||t.length<2||!p[0]||!p[1]||!p[2]||!Number.isFinite(t[0])||!Number.isFinite(t[1]))return null;
+ const d=new Date(p[2],p[1]-1,p[0],t[0],t[1]);return Number.isNaN(d.getTime())?null:d;
+}
+function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
+async function db(path){const r=await fetch(SUPABASE_URL+'/rest/v1/'+path,{headers,cache:'no-store'});if(!r.ok)throw new Error('Maç akışı alınamadı ('+r.status+')');return r.json()}
+function showMatches(){ $('matches-view').classList.remove('hidden');$('detail-view').classList.add('hidden');currentFixture=null; }
+function renderMatches(){
+ list.replaceChildren();
+ if(!fixtures.length){list.append(node('div','empty','Önümüzdeki 48 saat içinde listelenecek maç bulunamadı.'));return}
+ const groups=new Map();
+ for(const f of fixtures){const league=f.league_name||'Diğer Ligler';if(!groups.has(league))groups.set(league,[]);groups.get(league).push(f)}
+ for(const [league,matches] of groups){
+  const section=node('section',''),title=node('div','league',league);title.append(node('small','',matches.length+' maç'));section.append(title);
+  for(const f of matches){
+   const button=node('button','match'),time=node('span','time',f.startsAt.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})),teams=node('span','teams',f.home_team+' – '+f.away_team);
+   teams.append(node('small','',f.startsAt.toLocaleDateString('tr-TR',{weekday:'long',day:'2-digit',month:'long'})));
+   button.append(time,teams,node('span','chevron','›'));button.addEventListener('click',()=>openMatch(f));section.append(button);
   }
- }catch(error){root.replaceChildren(node('div','feed-empty feed-error','Nesine canlı akışı yüklenemedi: '+error.message));meta.replaceChildren(node('span','','Veri bağlantısı beklemede'))}
-})();
-</script></body></html>
+  list.append(section);
+ }
+}
+async function loadMatches(){
+ list.replaceChildren(node('div','loading','Maç akışı yenileniyor…'));
+ try{
+  const snapshots=await db('nesine_bulletin_snapshots?select=id,captured_at,fixture_count&status=eq.complete&order=captured_at.desc&limit=1');
+  if(!snapshots.length)throw new Error('Tamamlanmış maç bülteni bulunamadı');
+  const snapshot=snapshots[0];
+  const rows=await db('nesine_fixtures?select=snapshot_id,source_event_id,event_name,fixture_date,kickoff,home_team,away_team,league_name,country&snapshot_id=eq.'+snapshot.id+'&order=fixture_date.asc,kickoff.asc&limit=600');
+  const now=Date.now(),end=now+48*60*60*1000;
+  fixtures=rows.map(f=>({...f,startsAt:parseKickoff(f.fixture_date,f.kickoff)})).filter(f=>f.startsAt&&f.startsAt.getTime()>=now&&f.startsAt.getTime()<=end&&f.home_team&&f.away_team).sort((a,b)=>a.startsAt-b.startsAt);
+  renderMatches();
+ }catch(error){list.replaceChildren(node('div','empty',error.message))}
+}
+function renderForecast(target,item){
+ const row=node('div','forecast'),left=node('div',''),right=node('div','forecast-side');
+ left.append(node('b','',item.marketLabel||item.market||'Market'),node('small','',(item.selectionLabel||item.selection||'')+(item.rationale?' · '+item.rationale:'')));
+ const probability=Number(item.probability);
+ right.append(node('div','forecast-pct',Number.isFinite(probability)?Math.round(probability*100)+'%':'—'));
+ const decision=String(item.decision||'bekle');
+ right.append(node('span','decision '+(decision==='uzak_dur'?'avoid':decision==='takip'?'wait':''),decision==='oyna'?'Oyna önerisi':decision==='uzak_dur'?'Uzak dur':'Takip et'));
+ row.append(left,right);target.append(row);
+}
+function renderAnalysis(data){
+ currentAnalysis=data;
+ const bots=Array.isArray(data.bots)?data.bots:[];
+ for(const card of document.querySelectorAll('.bot')){
+  const id=card.dataset.bot,bot=bots.find(x=>x.id===id||x.botId===id),body=card.querySelector('.bot-body'),status=card.querySelector('.bot-status'),target=card.querySelector('.forecasts');
+  target.replaceChildren();
+  if(!bot){status.textContent='Bu bot için henüz doğrulanmış tahmin çıktısı yok.';continue}
+  status.textContent=bot.summary||bot.statusLabel||'Değerlendirme tamamlandı.';
+  for(const forecast of (bot.forecasts||[]))renderForecast(target,forecast);
+  if(!(bot.forecasts||[]).length)target.append(node('div','empty','Bu bot için yeterli doğrulanmış veri bulunmadığından tahmin gösterilmiyor.'));
+ }
+ const picks=Array.isArray(data.recommendations)?data.recommendations:[];
+ const panel=$('recommendations'),target=$('recommendation-list');target.replaceChildren();
+ if(picks.length){
+  panel.classList.remove('hidden');
+  for(const pick of picks.slice(0,8)){const row=node('div','recommendation'),left=node('div',''),right=node('strong','percent',Math.round(Number(pick.probability)*100)+'%');left.append(node('b','',pick.matchLabel||pick.marketLabel||'Tercih'),node('small','',pick.selectionLabel||pick.selection||''));row.append(left,right);target.append(row)}
+ }else panel.classList.add('hidden');
+}
+async function openMatch(f){
+ currentFixture=f;$('matches-view').classList.add('hidden');$('detail-view').classList.remove('hidden');
+ $('detail-time').textContent=f.startsAt.toLocaleDateString('tr-TR',{weekday:'long',day:'2-digit',month:'long'})+' · '+f.startsAt.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
+ $('detail-teams').textContent=f.home_team+' – '+f.away_team;$('detail-league').textContent=f.league_name||'';
+ currentAnalysis=null;$('recommendations').classList.add('hidden');
+ for(const card of document.querySelectorAll('.bot')){card.querySelector('.bot-body').classList.add('hidden');card.querySelector('.bot-status').textContent='Tahminler yükleniyor…';card.querySelector('.forecasts').replaceChildren()}
+ const first=document.querySelector('.bot[data-bot="goals-and-result"] .bot-body');first.classList.remove('hidden');
+ try{
+  const response=await fetch(SUPABASE_URL+'/functions/v1/tahminsel-match-analysis',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({snapshotId:f.snapshot_id,sourceEventId:f.source_event_id})});
+  if(!response.ok)throw new Error('Tahmin servisi henüz hazır değil ('+response.status+')');
+  const data=await response.json();renderAnalysis(data);
+ }catch(error){
+  for(const card of document.querySelectorAll('.bot')){card.querySelector('.bot-status').textContent='Bu maçın bot analizi henüz üretime bağlanmadı.';card.querySelector('.forecasts').replaceChildren(node('div','empty','Doğrulanmış model çıktısı gelmeden yüzde veya bahis önerisi gösterilmeyecek.'))}
+ }
+}
+$('back').addEventListener('click',showMatches);
+$('refresh').addEventListener('click',loadMatches);
+for(const card of document.querySelectorAll('.bot'))card.querySelector('.bot-button').addEventListener('click',()=>{
+ const body=card.querySelector('.bot-body');body.classList.toggle('hidden');
+});
+loadMatches();
+setInterval(()=>{if(!$('detail-view').classList.contains('hidden'))return;loadMatches()},900000);
+</script>
+</body>
+</html>
