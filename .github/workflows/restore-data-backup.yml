@@ -43,6 +43,8 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Yedek bütünlüğünü doğrula ve geri yükle
         run: node scripts/restore-backup.js backup-output data
+      - name: Büyük JSON veri dosyalarını kompaktlaştır
+        run: node scripts/compact-large-data-json.js
       - name: Geri yüklenen veriyi doğrula ve raporla
         run: |
           if ! node scripts/validate-data.js data || ! node scripts/report-data-health.js; then
