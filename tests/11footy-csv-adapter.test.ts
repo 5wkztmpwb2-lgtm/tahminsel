@@ -15,8 +15,8 @@ const matches = [
 ].join("\n");
 const stats = [
   "match_id,team_id,layer,shots,shots_on_target,corners,fouls,offsides,yellow_cards,red_cards,possession_percent",
-  "88001,10,report,14,7,6,11,2,1,0,58.5",
-  "88001,20,report,8,3,4,15,1,3,0,41.5",
+  "88001,10,report,14,7,6,11,,1,0,",
+  "88001,20,report,8,3,4,15,,3,0,",
   "88001,10,feed,15,8,7,12,2,1,0,59",
   "88001,20,feed,9,4,5,16,1,3,0,41",
 ].join("\n");
@@ -39,6 +39,9 @@ describe("11footy VDF 1 CSV import", () => {
     }));
     expect(result.observations).toContainEqual(expect.objectContaining({
       metric: "corners", subjectId: "team-chelsea", value: 4,
+    }));
+    expect(result.observations).toContainEqual(expect.objectContaining({
+      metric: "offsides", subjectId: "team-liverpool", value: 2,
     }));
   });
 
