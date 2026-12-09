@@ -10,11 +10,15 @@ const MAXIMUM_LINE = 99.5;
 const MARKET_FEATURES: Readonly<Record<string, { metric: string; period: "first_half" | "second_half" | "full_time" }>> = {
   "total-corners-over-under": { metric: "corners", period: "full_time" },
   "first-half-corners-over-under": { metric: "corners", period: "first_half" },
+  "total-shots-on-target-over-under": { metric: "shots_on_target", period: "full_time" },
+  "first-half-shots-on-target-over-under": { metric: "shots_on_target", period: "first_half" },
 };
 
 const SUPPORTED_MARKETS = [
   "total-corners-over-under",
   "first-half-corners-over-under",
+  "total-shots-on-target-over-under",
+  "first-half-shots-on-target-over-under",
 ] as const;
 
 function parseSelection(selectionId: string): { side: "over" | "under"; line: number } | null {
@@ -32,7 +36,7 @@ export interface ExperimentalStatisticsModelOptions {
 }
 
 /**
- * Experimental paired-frequency baseline for corner totals.
+ * Experimental paired-frequency baseline for corner and shots-on-target totals.
  * Official evidence is the default; secondary evidence is opt-in for archive diagnostics only.
  */
 export function createExperimentalStatisticsModel(
@@ -46,7 +50,7 @@ export function createExperimentalStatisticsModel(
 
   return {
     modelId: "historical-stat-frequency",
-    modelVersion: "1.2.0",
+    modelVersion: "1.3.0",
     calibrationStatus: "experimental",
     supportedMarketIds: [...SUPPORTED_MARKETS],
     predict({ match, selection, observations }): ObservationBotPrediction | null {
@@ -114,7 +118,7 @@ export function createExperimentalStatisticsModel(
         probability,
         confidence: "low",
         rationaleCodes: [
-          "experimental_historical_corner_frequency",
+          "experimental_historical_paired_stat_frequency",
           "paired_home_away_match_samples",
           "same_source_definition_and_timestamp",
           `sample_size_${samples.length}`,
