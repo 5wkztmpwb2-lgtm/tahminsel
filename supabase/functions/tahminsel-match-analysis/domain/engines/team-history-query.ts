@@ -53,7 +53,7 @@ export function normalizeTeamHistoryKey(value: string): string {
     .replace(/å/g, "a")
     .replace(/ß/g, "ss")
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "");
   return KEY_ALIASES[normalized] ?? normalized;
 }
