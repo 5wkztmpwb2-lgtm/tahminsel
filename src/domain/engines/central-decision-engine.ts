@@ -234,10 +234,16 @@ export function runCentralDecisionEngine(
       const hasOwnedSelection = input.selections.some(selection =>
         OWNED_MARKETS[output.botId].has(selection.marketId),
       );
+      // Player markets remain outside the active app scope. Still surface a
+      // skipped diagnostic if a legacy/test payload carries one; never admit it.
+      const hasInactivePlayerSelection = output.botId === "player-performance" &&
+        input.selections.some(selection => Object.prototype.hasOwnProperty.call(
+          PLAYER_MARKET_METRICS, selection.marketId,
+        ));
       // A skipped specialist is acceptable only when it had no selections to
       // evaluate. Otherwise surface the no-prediction state, including generic
       // no_supported_* skips, so the engine cannot report a false ready state.
-      if (hasOwnedSelection || !output.reason.startsWith("no_supported_")) {
+      if (hasOwnedSelection || hasInactivePlayerSelection || !output.reason.startsWith("no_supported_")) {
         warnings.push(`${output.botId}:skipped:${output.reason}`);
       }
       continue;
