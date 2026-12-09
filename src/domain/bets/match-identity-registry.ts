@@ -29,8 +29,27 @@ function validExactKickoff(identity: ExternalMatchIdentity): string | undefined 
 /** Cross-provider agreement can only create a review candidate, never an auto-link. */
 export function compareExternalMatchIdentities(left: ExternalMatchIdentity, right: ExternalMatchIdentity): IdentityDecision {
   if (clean(left.provider) === clean(right.provider)) {
-    if (sourceIdentityKey(left) === sourceIdentityKey(right)) return { decision: "same_source_record", reason: "same_namespaced_provider_id" };
-    return { decision: "do_not_link", reason: "same_provider_ids_or_scopes_differ" };
+    if (sourceIdentityKey(left) !== sourceIdentityKey(right)) {
+      return { decision: "do_not_link", reason: "same_provider_ids_or_scopes_differ" };
+    }
+    const identityFields = [
+      ["competitionKey", left.competitionKey, right.competitionKey],
+      ["seasonKey", left.seasonKey, right.seasonKey],
+      ["homeTeamId", left.homeTeamId, right.homeTeamId],
+      ["awayTeamId", left.awayTeamId, right.awayTeamId],
+      ["providerCompetitionId", left.providerCompetitionId, right.providerCompetitionId],
+      ["providerSeasonId", left.providerSeasonId, right.providerSeasonId],
+      ["providerHomeTeamId", left.providerHomeTeamId, right.providerHomeTeamId],
+      ["providerAwayTeamId", left.providerAwayTeamId, right.providerAwayTeamId],
+    ] as const;
+    if (identityFields.some(([, a, b]) => Boolean(a && b && a !== b))) {
+      return { decision: "do_not_link", reason: "same_provider_id_identity_metadata_conflict" };
+    }
+    const leftExact = validExactKickoff(left), rightExact = validExactKickoff(right);
+    if (leftExact && rightExact && leftExact !== rightExact) {
+      return { decision: "do_not_link", reason: "same_provider_id_kickoff_conflict" };
+    }
+    return { decision: "same_source_record", reason: "same_namespaced_provider_id" };
   }
   if (!left.competitionKey.trim() || left.competitionKey !== right.competitionKey) return { decision: "do_not_link", reason: "competition_mismatch_or_missing" };
   if (!left.seasonKey.trim() || left.seasonKey !== right.seasonKey) return { decision: "do_not_link", reason: "season_mismatch_or_missing" };
