@@ -5,6 +5,8 @@ on:
     paths:
       - "scripts/lib/canonical-match-identity.js"
       - "scripts/mackolik-fixtures.js"
+      - "scripts/merge-bsd-fixtures.js"
+      - "scripts/test-merge-bsd-fixtures.js"
       - "tests/canonical-match-identity.test.js"
       - "tests/provider-scoped-legacy-dedupe.test.js"
       - ".github/workflows/canonical-match-identity-tests.yml"
@@ -24,3 +26,5 @@ jobs:
           node-version: "22"
       - name: Run canonical identity and legacy deduplication tests
         run: node --test tests/canonical-match-identity.test.js tests/provider-scoped-legacy-dedupe.test.js
+      - name: Run strict cross-provider fixture matching tests
+        run: node scripts/test-merge-bsd-fixtures.js
