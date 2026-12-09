@@ -39,6 +39,17 @@ This pilot does not add another match-statistics provider.
 
 **Conclusion:** the existence of Maçkolik match statistics is confirmed; reliable and permitted automated retrieval of historical statistics is not yet confirmed. Do not mark any Maçkolik field mapping as verified until an actual response/schema and permitted access route are checked.
 
+## Publicly documented statistics coverage
+
+Further review of Maçkolik's own published materials confirms that its match-statistics UI supports time filters for **all match / first half / second half**. An official 2026 company report includes a match-statistics example with possession, xG, total shots, shots on target, off-target shots, blocked shots, woodwork, missed big chances, touches in the opposition box, corners and offsides. Maçkolik's own feature announcement also documents first-half, second-half and overall ball-in-play time. Official team/league statistics pages expose season aggregates such as shots and shots on target per match.
+
+Sources:
+- https://yatirimci.mackolik.com/wp-content/uploads/2026/05/01.01.2026-31.03.2026-Yonetim-Kurulu-Faaliyet-Raporu.pdf
+- https://www.mackolik.com/diger/haber/topun-oyunda-kalma-suresi/b96a7ee5-7134-4af6-9223-f8c71751fc1d
+- https://www.mackolik.com/puan-durumu/t%C3%BCrkiye-trendyol-s%C3%BCper-lig/2026-2027/istatistik/482ofyysbdbeoxauk19yg7tdt
+
+This confirms visible product coverage, not a machine-readable schema, historical depth for every league, or permission for automated bulk retrieval. Until a permitted structured feed is available, only values actually reviewed on the page may be imported. Keep xG and any metric not yet represented by the canonical archive contract in the source review sheet; do not coerce it into a count field.
+
 ## Required Maçkolik history per pilot fixture
 
 For each target match, resolve the exact Maçkolik match identity and both team identities. Retrieve each team's prior matches only (strictly before the target kickoff), with home/away context. The first evaluation window is the latest 10 eligible matches per team; do not silently substitute fewer matches.
@@ -83,6 +94,19 @@ For each Nesine market, the bot must return one of:
 A market with no supporting Maçkolik statistic receives no prediction. The bot must not manufacture a proxy statistic or a probability.
 
 The pilot succeeds only after all five fixtures complete this pipeline, market coverage is reported per fixture, and chronological out-of-sample evaluation beats the relevant simple baseline. A successful pilot is then eligible for a wider league rollout; it does not automatically certify every league or market.
+
+## Implementation update — 2026-12-09
+
+A first Maçkolik-specific archive adapter now exists:
+
+- `src/domain/bets/mackolik-reviewed-page-adapter.ts` accepts facts entered after a human reviews a publicly viewable Maçkolik match page.
+- It validates HTTPS source URLs on the Maçkolik domain and a review timestamp.
+- It reuses the existing archive observation mapper, preserves the source page URL in each observation's evidence reference, and leaves missing fields absent.
+- It does not make network requests, scrape pages, discover endpoints, or bypass access controls.
+- All resulting observations remain `secondary`; this adapter does not unlock production forecasts under the current official-and-complete evidence gate.
+- Six focused tests now cover source URL validation, credential-bearing URLs, malformed event/match identities, missing statistics and the secondary-authority rule. The adapter rejects malformed identities without throwing. The tests are committed but have not yet been executed in a repository test environment.
+
+This creates a traceable Data Pool import path while the automated-access and production-evidence questions remain unresolved.
 
 ## Existing Tahminsel integration points
 

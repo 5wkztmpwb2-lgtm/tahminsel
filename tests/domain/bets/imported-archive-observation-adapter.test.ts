@@ -4,6 +4,7 @@ import { mapImportedArchiveToObservations, type ImportedArchiveMatch } from "../
 const baseRecord: ImportedArchiveMatch = {
   sourceId: "community-csv",
   sourceEventId: "event-100",
+  sourceEventIdKind: "derived",
   matchId: "match-100",
   playedAt: "2026-04-12T16:00:00Z",
   homeTeamId: "team-home",
@@ -77,6 +78,15 @@ describe("mapImportedArchiveToObservations", () => {
 
     expect(result.observations.some((item) => item.metric === "corners")).toBe(false);
     // A zero derived from a verified score is real evidence, not a fabricated missing statistic.\n    expect(result.observations.some((item) => item.metric === "team_goals_scored" && item.value === 0 && item.period === "first_half")).toBe(true);
+  });
+
+  it("keeps provider-issued IDs separate from identical derived row keys", () => {
+    const result = mapImportedArchiveToObservations([
+      { ...baseRecord, sourceEventId: "same-text-id", sourceEventIdKind: "provider" },
+      { ...baseRecord, sourceEventId: "same-text-id", sourceEventIdKind: "derived" },
+    ]);
+    expect(result.acceptedRecords).toBe(2);
+    expect(result.rejectedRecords).toEqual([]);
   });
 
   it("rejects duplicate source event identities", () => {

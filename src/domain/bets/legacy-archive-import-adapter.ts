@@ -122,6 +122,7 @@ export function normalizeLegacyArchiveMatches(
     records.push({
       sourceId: options.sourceId.trim(),
       sourceEventId: eventKey,
+      sourceEventIdKind: "derived",
       matchId: eventKey,
       playedAt,
       homeTeamId,

@@ -6,6 +6,7 @@
   "scripts": {
     "test": "vitest run",
     "report:market-readiness": "tsx scripts/publish-market-readiness.ts",
+    "archive:import": "tsx scripts/import-external-archive.ts",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit"
   },
