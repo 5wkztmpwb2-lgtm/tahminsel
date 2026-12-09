@@ -52,9 +52,6 @@ jobs:
           node-version: 20
       - name: Maç verilerini güncelle
         run: node scripts/update-data.js
-      - name: Maçkolik ana fikstür ve yakın geçmiş kaynağını dene
-        run: node scripts/mackolik-fixtures.js
-        continue-on-error: true
       - name: Nesine futbol bahis pazarlarını ve oranlarını yenile
         id: nesine_odds
         run: node scripts/nesine-market-odds.js
