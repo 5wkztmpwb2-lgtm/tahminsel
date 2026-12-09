@@ -1,0 +1,69 @@
+# Tahminsel canonical match identity and source crosswalk
+
+## Non-negotiable identity rule
+
+Tahminsel owns its own UUID (match_uuid). A provider fixture/event ID is an
+external identifier only. Never copy a provider ID into Tahminsel's canonical ID.
+
+External identity is namespaced by provider name, provider scope
+(competition/season or the source's documented ID scope), and provider match ID.
+This prevents collisions where providers publish the same numeric ID or a
+provider reuses an ID in another competition/season.
+
+## Cross-provider matching
+
+Cross-provider comparison is candidate generation, not automatic linking.
+A review candidate requires exact agreement on:
+1. Tahminsel competition key
+2. season key
+3. resolved home team ID
+4. resolved away team ID (home/away order is significant)
+5. exact kickoff timestamp normalized to UTC
+
+Date-only CSV rows, unknown kickoff precision, fuzzy team names, missing team
+IDs, reversed home/away order, or any disagreement are not auto-linked. They
+remain unmatched or quarantined. Even a complete fingerprint match is only a
+review candidate and requires explicit evidence and approval before verification.
+
+## Different real matches must remain different
+
+- Do not merge a league fixture and a cup fixture because the teams are the same.
+- Do not merge first and second legs.
+- Do not merge postponed/replayed matches based on team names or approximate dates.
+- Do not assume a provider numeric ID is globally unique without its documented scope.
+- A rescheduled fixture keeps its canonical identity only when a provider stable
+  event identity and change history establish continuity; otherwise review.
+
+## Sources currently considered
+
+| Source | ID treatment | Initial use |
+|---|---|---|
+| Nesine | provider-scoped event ID | Preserve exact source ID |
+| 11footy dataset | dataset ID plus dataset/version scope | Historical candidate source; validate ID stability and license |
+| OpenLigaDB | match ID plus league/season scope | League-specific cross-check |
+| football-data.org | match ID plus competition/season scope | Fixture cross-check |
+| API-Football | fixture ID plus provider scope | Optional licensed provider; separate quota |
+| Sportmonks | fixture ID plus provider scope | Optional paid provider; separate quota |
+| StatsBomb Open Data | match_id plus competition/season | Selected competition research |
+| Open-Matchday / Football-Data CSV | no guaranteed universal event ID | Date-only archive rows; never auto-link |
+
+These are integration candidates, not confirmation that data has been downloaded,
+licensed for production use, or mapped.
+
+## Database controls
+
+Migration 20261209120000_tahminsel_canonical_match_identity.sql creates:
+- tahminsel_canonical_matches: Tahminsel-owned canonical UUID records.
+- tahminsel_source_match_identities: provider-scoped external IDs and review state.
+- A unique provider + provider scope + provider ID index.
+- A verified-link constraint requiring a canonical match UUID.
+- Service-role-only access; no client access policies.
+
+There is intentionally no unique constraint on team/date fingerprint: two genuine
+fixtures can share those fields, and similarity must not silently collapse them.
+
+## Operational gate
+
+Do not populate verified cross-provider links until provider fields, team mapping,
+competition mapping, kickoff precision, source rights, and evidence are reviewed.
+Do not call BSD APIs or consume BSD quota as part of this work.
