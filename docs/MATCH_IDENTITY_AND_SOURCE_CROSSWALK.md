@@ -40,6 +40,7 @@ review candidate and requires explicit evidence and approval before verification
 |---|---|---|
 | Nesine | provider-scoped event ID | Preserve exact source ID |
 | 11footy dataset | global match_id, source scope global; release build stored as provenance | Stable across split files/releases per VDF 1; historical import candidate |
+| World Football Database | match_id scoped to immutable dataset release | Exact competition/season/team-name maps; date-only, scores/HT only; no auto-link |
 | OpenLigaDB | match ID plus league/season scope | League-specific cross-check |
 | football-data.org | match ID plus competition/season scope | Fixture cross-check |
 | API-Football | fixture ID plus provider scope | Optional licensed provider; separate quota |
@@ -48,11 +49,13 @@ review candidate and requires explicit evidence and approval before verification
 | Open-Matchday / Football-Data CSV | no guaranteed universal event ID | Date-only archive rows; never auto-link |
 
 These are integration candidates, not confirmation that data has been downloaded,
-licensed for production use, or mapped.
+licensed for production use, or mapped. Football API (footballapi.org) documents
+permanent match IDs, but its complimentary key is limited to the current Premier
+League and 50 calls/day; it is a separate optional source, not silently enabled.
 
 ## Database controls
 
-Migration 20261209120000_tahminsel_canonical_match_identity.sql creates:
+Migration 20261209210000_tahminsel_canonical_match_identity.sql creates:
 - tahminsel_canonical_matches: Tahminsel-owned canonical UUID records.
 - tahminsel_source_match_identities: provider-scoped external IDs and review state.
 - A unique provider + provider scope + provider ID index.
@@ -88,3 +91,20 @@ fields omitted, while card fields remain available.
 The dataset is CC BY-NC 4.0 and requires attribution to 11footy. It is non-commercial
 only. Its public format documentation does not identify every upstream match-data
 provider, so imported records remain secondary and require independent validation.
+
+## World Football Database subset
+
+The 2026-11-21 v1.0.0 release contains 114,654 completed results across 57
+competitions (1888-89 through 2025-26). Its CSV schema includes match_id,
+competition_id, season, date, home/away team names, FT/HT scores, and row-level
+upstream source URL/licence. It does not include team IDs or match statistics.
+
+The published schema does not promise match_id stability across dataset releases.
+Therefore the adapter scopes each external identity to the immutable release ID
+and gives archive observations a release-qualified source namespace. Team names,
+competition IDs, and season strings require exact curator-supplied mappings; no
+fuzzy matching or generated aliases are permitted. Date-only rows remain unlinked
+to other providers. Per-row upstream provenance is retained in identity evidence.
+The dataset release is CC BY 4.0; only CC0 upstream rows are included. Attribute
+Matt Crawford / World Football Database and retain the row-level upstream credits.
+Do not use this dataset as a substitute for stats or current fixtures.
