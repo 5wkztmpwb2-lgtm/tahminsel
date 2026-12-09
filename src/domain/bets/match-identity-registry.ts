@@ -5,7 +5,8 @@
  */
 export type KickoffPrecision = "exact" | "minute" | "date_only" | "unknown";
 export interface ExternalMatchIdentity {
-  provider: string; providerMatchId: string; providerScope: string; sourceVersion?: string;\n  providerCompetitionId?: string; providerSeasonId?: string; providerHomeTeamId?: string; providerAwayTeamId?: string;
+  provider: string; providerMatchId: string; providerScope: string; sourceVersion?: string;
+  providerCompetitionId?: string; providerSeasonId?: string; providerHomeTeamId?: string; providerAwayTeamId?: string;
   competitionKey: string; seasonKey: string; homeTeamId: string; awayTeamId: string;
   kickoffAt?: string; kickoffPrecision: KickoffPrecision;
 }
