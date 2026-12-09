@@ -11,6 +11,7 @@ const teamForm = require("./team-form-analytics");
 const matchContext = require("./match-context-builder");
 const providerMarkets = require("./provider-market-adapter");
 const coupons = require("./coupon-engine");
+const probabilities = require("./probability-engine");
 
 // Tahminsel policy: player markets are intentionally excluded from the product.
 const markets = Object.freeze(catalog.ALL_FOOTBALL_MARKETS.filter(market => !market.requires_player));
@@ -25,7 +26,7 @@ function getMarketsForMatch(match) {
   });
 }
 module.exports = Object.freeze({
-  identity, betRules, catalog, providerFixtures, providerMarkets, coupons, observations, providers, fieldOwnership, matchHistory, teamForm, matchContext,
+  identity, betRules, catalog, providerFixtures, providerMarkets, coupons, probabilities, observations, providers, fieldOwnership, matchHistory, teamForm, matchContext,
   MARKETS: markets,
   getMarketById: id => marketById.get(id) || null,
   getMarketsForMatch
