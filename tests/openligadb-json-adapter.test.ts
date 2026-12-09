@@ -57,6 +57,12 @@ describe("OpenLigaDB match ID adapter", () => {
     expect(result.rejectedRows).toContainEqual({ row: 1, reason: "invalid_identity_or_match_not_finished" });
   });
 
+  it("rejects finished matches without an explicit full-time result", () => {
+    const result = importOpenLigaDbMatches([{ ...match, matchResults: [] }], options);
+    expect(result.acceptedRecords).toBe(0);
+    expect(result.rejectedRows).toContainEqual({ row: 1, reason: "finished_match_missing_explicit_full_time_result" });
+  });
+
   it("rejects repeated IDs inside the same competition-season scope", () => {
     const result = importOpenLigaDbMatches([match, match], options);
     expect(result.acceptedRecords).toBe(1);
