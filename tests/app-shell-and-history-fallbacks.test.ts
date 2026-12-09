@@ -3,7 +3,7 @@ import { Script } from "node:vm";
 import { describe, expect, it } from "vitest";
 
 const appHtml = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const appScripts = [...appHtml.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+const appScripts = [...appHtml.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
   .map((match) => match[1] ?? "")
   .filter((source) => source.trim().length > 0);
 const analysisSource = readFileSync(
