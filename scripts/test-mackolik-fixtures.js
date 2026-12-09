@@ -44,6 +44,15 @@ const uefaEuropa=resolveLeague({country:"UEFA Avrupa Ligi",mackolikLeague:"Lig A
  {slug:"uefa.europa",country:"Avrupa",name:"Avrupa Ligi"}
 ]);
 assert.equal(uefaEuropa.slug,"uefa.europa","UEFA Avrupa Ligi lig aşaması eşleşmeli.");
+assert.equal(resolveLeague({country:"UEFA",mackolikLeague:"Champions League"},[
+ {slug:"uefa.champions",country:"Avrupa",name:"Şampiyonlar Ligi"}
+]).slug,"uefa.champions","UEFA ülke etiketi ve Champions League organizasyon adı birlikte çözülmeli.");
+assert.equal(resolveLeague({country:"Avrupa",mackolikLeague:"Europa League"},[
+ {slug:"uefa.europa",country:"Avrupa",name:"Avrupa Ligi"}
+]).slug,"uefa.europa","Avrupa ülke etiketi ve Europa League organizasyon adı birlikte çözülmeli.");
+assert.equal(resolveLeague({country:"UEFA",mackolikLeague:"Europa Conference League"},[
+ {slug:"uefa.europa.conf",country:"Avrupa",name:"Konferans Ligi"}
+]).slug,"uefa.europa.conf","UEFA Konferans Ligi ayrı yarışma olarak çözülmeli.");
 const catalog=[
  {slug:"uefa.youth",country:"Avrupa",name:"UEFA Gençlik Ligi"},
  {slug:"afc.champions.elite",country:"Asya",name:"AFC Şampiyonlar Ligi Elite"},
