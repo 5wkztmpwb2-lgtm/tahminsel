@@ -1,0 +1,92 @@
+# Maçkolik × Nesine — Serie B five-match pilot
+
+**Status:** source-contract verification pending; no live Maçkolik statistics feed is wired yet.  
+**Pilot date:** 2026-12-09  
+**Target competition:** Italy, Serie B, 2026/27, round 16.
+
+## Pilot fixtures
+
+The five fixtures are confirmed by the Lega B official calendar:
+
+| Home | Away | Official local kickoff |
+|---|---|---:|
+| Hellas Verona | Avellino | 19:00 |
+| Arezzo | Cesena | 20:00 |
+| Catanzaro | Virtus Entella | 20:00 |
+| Empoli | Südtirol | 20:00 |
+| Palermo | Cremonese | 20:00 |
+
+Official schedule: https://www.legab.it/seriebkt/calendario/2026-2027/stagione-regolare
+
+## Intended source split
+
+- **Maçkolik:** historical match/team performance, scores and match statistics.
+- **Nesine:** the exact available market catalogue, selections, European lines and odds.
+- **Tahminsel:** verified market meaning, evidence matching, specialist forecasts and central decision.
+
+This pilot does not add another match-statistics provider.
+
+## What has been verified about Maçkolik access
+
+1. Maçkolik publicly displays match-statistics pages. An indexed example exposes possession, duels, passes, offsides, corners, total shots, shots on target, xG, fouls and yellow cards:
+   https://www.mackolik.com/index.php/mac/be%C5%9Fikta%C5%9F-vs-%C3%A7orum-fk/istatistik/cbg0sf5891jlay0327vuheal0
+2. An independent read-only integration documents Maçkolik's public fixture/result feed and match-detail lookup, but its documented tool list does not include a historical team-form or match-statistics endpoint:
+   https://github.com/mohammad-abbasi-sh/mackolik-mcp
+3. That integration reported HTTP 403 automated-access blocking from its own environment on 2026-11-12. This is not proof of a universal block, but it means we must not assume the feed is reliably automatable.
+4. A public statistics page is evidence that the data is viewable; it is not proof of a stable, permitted, documented bulk API.
+
+**Conclusion:** the existence of Maçkolik match statistics is confirmed; reliable and permitted automated retrieval of historical statistics is not yet confirmed. Do not mark any Maçkolik field mapping as verified until an actual response/schema and permitted access route are checked.
+
+## Required Maçkolik history per pilot fixture
+
+For each target match, resolve the exact Maçkolik match identity and both team identities. Retrieve each team's prior matches only (strictly before the target kickoff), with home/away context. The first evaluation window is the latest 10 eligible matches per team; do not silently substitute fewer matches.
+
+Capture only fields actually present in the source:
+
+- full-time and half-time score;
+- corners;
+- total shots and shots on target;
+- fouls and offsides;
+- yellow and red cards;
+- possession and passes where present;
+- saves and xG where present;
+- first-half/full-time periods only when the source explicitly provides those periods.
+
+Missing values remain missing. Never turn null, absent, or unreported statistics into zero. Never copy match-total statistics onto both teams. Preserve provider match ID, team IDs, competition/season, kickoff timestamp/timezone, fetch timestamp, source URL, and observed schema version.
+
+## Nesine market handling
+
+For each of the five fixtures:
+1. Capture the exact Nesine match and all open markets.
+2. Pass only runtime-issued, meaning-verified selections to the bots.
+3. Keep each market's exact settlement period, line, selection and team identity.
+4. Keep only the European lines already supported by the app; never create quarter-lines or default selections.
+5. Do not reactivate player markets.
+6. Do not infer that a market is open because it exists in the canonical catalogue.
+
+## Pilot bot evaluation
+
+A fixture is considered data-ready only when:
+- both teams and the target match are resolved unambiguously;
+- the prior-match window is genuinely available and time-safe;
+- each observation has a stable source identity, match identity, metric definition, period, unit, timestamp and evidence reference;
+- source health is available at forecast generation time;
+- each market is routed to exactly one specialist owner.
+
+For each Nesine market, the bot must return one of:
+- a forecast backed by eligible, pre-kickoff evidence and a calibrated model;
+- insufficient data;
+- blocked due to identity, meaning, source or settlement ambiguity.
+
+A market with no supporting Maçkolik statistic receives no prediction. The bot must not manufacture a proxy statistic or a probability.
+
+The pilot succeeds only after all five fixtures complete this pipeline, market coverage is reported per fixture, and chronological out-of-sample evaluation beats the relevant simple baseline. A successful pilot is then eligible for a wider league rollout; it does not automatically certify every league or market.
+
+## Existing Tahminsel integration points
+
+- `src/domain/bets/stat-provider-adapter.ts` already recognizes `mackolik` as a provider ID, but no Maçkolik field mapping is currently verified.
+- `src/domain/bets/imported-archive-observation-adapter.ts` can normalize per-team historical observations; imported observations are currently secondary and are not production-eligible.
+- `src/domain/engines/experimental-statistics-model.ts` is experimental. It is not a production prediction model.
+- Production bot contracts currently require official, complete, provenance-backed observations.
+
+Do not weaken these gates to make the pilot appear successful. The next implementation step is to obtain and validate a real Maçkolik historical-statistics response through a permitted access route, then add exact field mappings and fixture-based parser tests without editing existing tests.
