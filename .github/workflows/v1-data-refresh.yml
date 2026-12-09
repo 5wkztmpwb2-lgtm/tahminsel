@@ -1,8 +1,6 @@
 name: Tahminsel V1 - Saatlik Maçkolik ve BSD Veri Yenileme
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "17 * * * *"
 permissions:
   contents: write
 concurrency:
@@ -10,6 +8,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
+    # Disabled because this legacy job automatically collects Maçkolik pages.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     steps:
       - name: V1 kodunu indir
