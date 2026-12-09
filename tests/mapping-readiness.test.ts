@@ -257,7 +257,7 @@ describe("market mapping readiness audit", () => {
     expect(rows.every(row=>row.status==="ready" && row.catalogVerified && row.mappedSelectionIds.includes("at-least"))).toBe(true);
   });
   it("requires live player identity and threshold mappings for unobserved Nesine player markets",()=>{
-    const readyIds=["player-shots","player-shots-on-target","player-goalkeeper-saves","player-tackles","player-offside","player-to-assist"];
+    const readyIds=["player-shots","player-shots-on-target","player-goalkeeper-saves","player-tackles","player-offside","player-to-assist","total-goalkeeper-saves"];
     const missingIds=["player-fouls-committed","player-fouls-won","player-passes-completed","player-man-of-the-match"];
     const ready=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>readyIds.includes(market.id)),PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
     const missing=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>missingIds.includes(market.id)),PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
