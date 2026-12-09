@@ -20,7 +20,7 @@ create index if not exists tahminsel_canonical_match_fixture_lookup_idx on publi
 create table if not exists public.tahminsel_source_match_identities (
   identity_uuid uuid primary key default gen_random_uuid(),
   match_uuid uuid references public.tahminsel_canonical_matches(match_uuid) on delete restrict,
-  provider text not null, provider_scope text not null, provider_match_id text not null,
+  provider text not null, provider_scope text not null, provider_match_id text not null,\n  source_version text, provider_competition_id text, provider_season_id text,\n  provider_home_team_id text, provider_away_team_id text,
   competition_key text, season_key text, home_team_id text, away_team_id text,
   kickoff_at timestamptz,
   kickoff_precision text not null default 'unknown' check (kickoff_precision in ('exact','minute','date_only','unknown')),
