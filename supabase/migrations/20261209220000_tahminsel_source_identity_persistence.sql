@@ -138,7 +138,7 @@ begin
     where tahminsel_source_match_identities.identity_uuid = v_existing.identity_uuid;
   else
     update public.tahminsel_source_match_identities
-    set source_version = coalesce(source_version, p_source_version),
+    set source_version = coalesce(p_source_version, source_version),
         provider_competition_id = coalesce(provider_competition_id, p_provider_competition_id),
         provider_season_id = coalesce(provider_season_id, p_provider_season_id),
         provider_home_team_id = coalesce(provider_home_team_id, p_provider_home_team_id),
@@ -149,7 +149,9 @@ begin
         away_team_id = coalesce(away_team_id, p_away_team_id),
         kickoff_at = coalesce(kickoff_at, p_kickoff_at),
         kickoff_precision = case
-          when kickoff_precision in ('unknown', 'date_only') then p_kickoff_precision
+          when kickoff_precision = 'unknown' then p_kickoff_precision
+          when kickoff_precision = 'date_only' and p_kickoff_precision in ('minute', 'exact') then p_kickoff_precision
+          when kickoff_precision = 'minute' and p_kickoff_precision = 'exact' then 'exact'
           else kickoff_precision
         end,
         evidence = evidence || v_evidence,
