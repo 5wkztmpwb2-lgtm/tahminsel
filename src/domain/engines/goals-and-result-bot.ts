@@ -1,5 +1,5 @@
 import { isRuntimeIssuedMeaningSelection } from "./meaning-verified-selection.js";
-import { GOALS_AND_RESULT_MARKET_IDS } from "./market-ownership.js";
+import { GOALS_AND_RESULT_BOT_ROUTABLE_IDS } from "./market-ownership.js";
 import {
   meaningSelectionIdentityFields,
   validateExpertBotOutput,
@@ -41,7 +41,7 @@ export interface GoalsAndResultBotOptions {
   model?: GoalResultModel;
 }
 
-const SUPPORTED_MARKETS = GOALS_AND_RESULT_MARKET_IDS;
+const SUPPORTED_MARKETS = GOALS_AND_RESULT_BOT_ROUTABLE_IDS;
 
 function blockedForecast(
   selection: MeaningSelectionIdentityFields,
