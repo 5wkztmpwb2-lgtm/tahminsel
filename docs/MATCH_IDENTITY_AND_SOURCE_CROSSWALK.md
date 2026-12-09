@@ -46,7 +46,7 @@ review candidate and requires explicit evidence and approval before verification
 | API-Football | fixture ID plus provider scope | Optional licensed provider; separate quota |
 | Sportmonks | fixture ID plus provider scope | Optional paid provider; separate quota |
 | StatsBomb Open Data | match_id plus competition/season | Selected competition research |
-| Open-Matchday / Football-Data CSV | no guaranteed universal event ID | Date-only archive rows; never auto-link |
+| Open-Matchday / Football-Data CSV | no guaranteed universal event ID | Date-only archive rows; never auto-link |\n| World Football Database open subset | release-scoped dataset match_id | Exact team-name mapping, row-level CC0 provenance, date-only; never auto-link |
 
 These are integration candidates, not confirmation that data has been downloaded,
 licensed for production use, or mapped. Football API (footballapi.org) documents
@@ -108,3 +108,21 @@ to other providers. Per-row upstream provenance is retained in identity evidence
 The dataset release is CC BY 4.0; only CC0 upstream rows are included. Attribute
 Matt Crawford / World Football Database and retain the row-level upstream credits.
 Do not use this dataset as a substitute for stats or current fixtures.
+
+
+## World Football Database open subset
+
+The v1.0.0 public subset contains 114,654 completed results across 57 competitions
+(1888-89 to 2025-26). It is CC BY 4.0 and its documented scope includes only rows
+whose upstream source is public-domain CC0 1.0. The importer therefore requires
+non-empty upstream source and HTTPS URL fields and a CC0 1.0 licence on every row;
+non-CC0 or missing provenance rows are rejected. The original source names, URLs,
+licences and notes are retained in evidence.
+
+The dataset's match_id is scoped to the immutable release in this adapter because
+cross-release stability is not promised. The release identifier is part of the
+provider scope, so a same-looking ID in a later release is not assumed to be the
+same event. Dates are date-only and cannot cross-link to another provider. This
+subset has no match statistics or odds, and its selected competition coverage is
+not a substitute for full Süper Lig, Belgium or all top-flight coverage.
+Credit: Matt Crawford, World Football Database; DOI 10.5281/zenodo.24420784.
