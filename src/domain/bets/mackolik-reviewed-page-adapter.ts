@@ -52,7 +52,7 @@ export function mapMackolikReviewedPagesToObservations(
   const validRecords: ImportedArchiveMatch[] = [];
   const rejectedRecords: MackolikReviewedPageResult["rejectedRecords"] = [];
   const evidenceUrls = new Map<string, string>();
-  const sourcePageUrlByArchiveMatchId = new Map<string, string>();
+  const sourceEvidenceByArchiveMatchId = new Map<string, { sourcePageUrl: string; reviewedAt: string }>();
 
   for (const record of records) {
     if (!isMackolikPublicPageUrl(record?.sourcePageUrl) ||
@@ -87,17 +87,22 @@ export function mapMackolikReviewedPagesToObservations(
       ...match,
       sourceId,
     });
-    sourcePageUrlByArchiveMatchId.set(
+    sourceEvidenceByArchiveMatchId.set(
       `archive:${sourceId}::${record.sourceEventId.trim()}:${record.matchId.trim()}`,
-      record.sourcePageUrl,
+      { sourcePageUrl: record.sourcePageUrl, reviewedAt: new Date(record.reviewedAt).toISOString() },
     );
   }
 
   const mapped = mapImportedArchiveToObservations(validRecords);
-  const observations = mapped.observations.map((observation) => ({
-    ...observation,
-    evidenceId: `${sourcePageUrlByArchiveMatchId.get(observation.matchId) ?? "https://www.mackolik.com"}#${observation.evidenceId}`,
-  }));
+  const observations = mapped.observations.map((observation) => {
+    const evidence = sourceEvidenceByArchiveMatchId.get(observation.matchId);
+    return {
+      ...observation,
+      evidenceId: evidence
+        ? `${evidence.sourcePageUrl}#reviewedAt=${encodeURIComponent(evidence.reviewedAt)}&evidence=${encodeURIComponent(observation.evidenceId)}`
+        : observation.evidenceId,
+    };
+  });
 
   return {
     observations,
