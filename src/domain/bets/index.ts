@@ -64,3 +64,4 @@ export * from "./world-football-database-csv-adapter.js";
 export * from "./openligadb-json-adapter.js";
 export * from "./football-charts-open-dataset-adapter.js";
 export * from "./source-match-identity-persistence.js";
+export * from "./external-archive-persistence.js";
