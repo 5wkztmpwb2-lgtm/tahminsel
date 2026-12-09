@@ -77,6 +77,7 @@ describe("World Football Database CSV import", () => {
     const result = importWorldFootballDatabaseCsv([csv.split("\n")[0], csv.split("\n")[1], secondCompetition.split("\n")[1]].join("\n"), options);
     expect(result.rejectedRows).toEqual([]);
     expect(result.records).toHaveLength(2);
+    expect(result.acceptedRecords).toBe(2);
     expect(result.sourceIdentities.map(x => x.providerScope)).toEqual([
       "release:v1.0.0-2026-11-21:competition:39",
       "release:v1.0.0-2026-11-21:competition:140",
