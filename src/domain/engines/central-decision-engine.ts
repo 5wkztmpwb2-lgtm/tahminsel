@@ -44,7 +44,7 @@ type CardEvidenceRule = {
   metric: "nesine_card_points" | "red_card_events";
   metricDefinitionId: "nesine_card_points_v1" | "red_card_events_v1";
   unit: "points" | "events";
-  scope: "paired" | "team";
+  scope: "paired" | "team" | "both_teams";
   teamSide?: "home" | "away";
 };
 
@@ -59,7 +59,7 @@ const CARD_EVIDENCE_RULES: Readonly<Record<string, CardEvidenceRule>> = {
   },
   "team-most-card-points": {
     metric:"nesine_card_points",metricDefinitionId:"nesine_card_points_v1",
-    unit:"points",scope:"paired",
+    unit:"points",scope:"both_teams",
   },
   "home-team-card-points-over-under": {
     metric:"nesine_card_points",metricDefinitionId:"nesine_card_points_v1",
@@ -134,6 +134,19 @@ function cardForecastEvidenceFailure(
       return "card_observation_contract_failed";
     }
   }
+  if (rule.scope === "both_teams") {
+    const homeRows = selected.filter(item =>
+      item.subjectId === input.match.homeTeamId && item.teamSide === "home");
+    const awayRows = selected.filter(item =>
+      item.subjectId === input.match.awayTeamId && item.teamSide === "away");
+    if (selected.length !== 2 || homeRows.length !== 1 || awayRows.length !== 1 ||
+        homeRows[0]!.sourceId !== awayRows[0]!.sourceId ||
+        homeRows[0]!.observedAt !== awayRows[0]!.observedAt) {
+      return "card_home_away_team_history_incomplete_or_mismatched";
+    }
+    return null;
+  }
+
   const byMatch = new Map<string, ExpertDataObservation[]>();
   for (const item of selected) {
     const rows = byMatch.get(item.matchId) ?? [];
