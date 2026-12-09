@@ -27,7 +27,7 @@ function fakeExecutor(rows: unknown[] = [{
   const calls: Array<{ sql: string; values?: readonly unknown[] }> = [];
   const executor: SourceIdentitySqlExecutor = {
     async query(sql, values) {
-      calls.push({ sql, values });
+      calls.push({ sql, ...(values ? { values } : {}) });
       return { rows };
     },
   };
