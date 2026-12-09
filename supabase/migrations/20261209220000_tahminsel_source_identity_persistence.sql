@@ -37,10 +37,10 @@ begin
      nullif(btrim(p_provider_match_id), '') is null then
     raise exception 'Provider, provider scope and source match ID are required';
   end if;
-  if p_provider_match_id_kind not in ('provider', 'derived') then
+  if p_provider_match_id_kind is null or p_provider_match_id_kind not in ('provider', 'derived') then
     raise exception 'Invalid provider match ID kind';
   end if;
-  if p_kickoff_precision not in ('exact', 'minute', 'date_only', 'unknown') then
+  if p_kickoff_precision is null or p_kickoff_precision not in ('exact', 'minute', 'date_only', 'unknown') then
     raise exception 'Invalid kickoff precision';
   end if;
   if p_kickoff_precision in ('exact', 'minute') and p_kickoff_at is null then
@@ -78,8 +78,7 @@ begin
     p_competition_key, p_season_key, p_home_team_id, p_away_team_id,
     p_kickoff_at, p_kickoff_precision, v_evidence, 'unmatched'
   )
-  on conflict (lower(provider), lower(provider_scope), provider_match_id_kind, provider_match_id)
-  do nothing
+  on conflict do nothing
   returning tahminsel_source_match_identities.identity_uuid,
             tahminsel_source_match_identities.identity_status,
             tahminsel_source_match_identities.match_uuid
