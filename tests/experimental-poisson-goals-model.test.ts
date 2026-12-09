@@ -77,11 +77,11 @@ describe("experimental Poisson goals model", () => {
   it("calculates exact match-score probabilities from the joint home and away goal distributions", () => {
     const model = createExperimentalPoissonGoalsModel();
     const context = buildContext();
-    const twoOne = model.predict({
+    const threeOne = model.predict({
       ...context,
       marketId: "match-score",
       selectionId: "score",
-      scoreline: "2:1",
+      scoreline: "3:1",
     });
     const oneOne = model.predict({
       ...context,
@@ -90,10 +90,10 @@ describe("experimental Poisson goals model", () => {
       scoreline: "1:1",
     });
 
-    expect(twoOne?.probability).toBeGreaterThan(0);
-    expect(twoOne?.probability).toBeLessThan(1);
+    expect(threeOne?.probability).toBeGreaterThan(0);
+    expect(threeOne?.probability).toBeLessThan(1);
     expect(oneOne?.probability).toBeGreaterThan(0);
-    expect(twoOne?.probability).not.toBe(oneOne?.probability);
+    expect(threeOne?.probability).not.toBe(oneOne?.probability);
     expect(model.predict({
       ...context,
       marketId: "match-score",
