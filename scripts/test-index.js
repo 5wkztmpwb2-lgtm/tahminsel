@@ -348,9 +348,11 @@ for (const workflow of ["bot-performance.yml","market-odds.yml","update-data.yml
   const content = fs.readFileSync(".github/workflows/" + workflow, "utf8");
   assert.ok(content.includes("git add -A data/"), workflow + " tüm veri değişikliklerini ve dosya silinmelerini birlikte stage etmeli.");
 }
-for (const workflow of ["provider-connectivity-audit.yml","test-bsd-api.yml","test-provider-registry.yml","update-data.yml"]) {
+for (const workflow of ["provider-connectivity-audit.yml","test-provider-registry.yml","update-data.yml"]) {
   assert.ok(fs.readFileSync(".github/workflows/" + workflow, "utf8").includes("push:\n    branches: [main]"), workflow + " yalnızca main pushlarında tetiklenmeli.");
 }
+const bsdDisabledWorkflow = fs.readFileSync(".github/workflows/test-bsd-api.yml", "utf8");
+assert.ok(bsdDisabledWorkflow.includes("workflow_dispatch:") && !bsdDisabledWorkflow.includes("push:"), "BSD kota koruma iş akışı yalnızca manuel doğrulama için kalmalı.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /function couponMarketLabel/, "İlk yarı ev/deplasman gol kuponu doğru taraf adıyla gösterilmeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /registration\.showNotification\(title, options\)/, "PWA kupon bildirimleri Service Worker üzerinden gösterilmeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /KUPON YAP · EN FAZLA 10 MAÇ/, "Kupon merkezi V3 tek tıkla 10 maçlık kupon düğmesini göstermeli.");
