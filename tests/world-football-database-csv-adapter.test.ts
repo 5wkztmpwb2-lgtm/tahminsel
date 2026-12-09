@@ -77,7 +77,7 @@ describe("World Football Database CSV import", () => {
 
   it("keeps equal match IDs separate when their competition IDs differ", () => {
     const otherCompetition = csv.replace("wfd-9001,39,", "wfd-9001,40,");
-    const result = importWorldFootballDatabaseCsv(csv + "\\n" + otherCompetition.split("\\n")[1], {
+    const result = importWorldFootballDatabaseCsv(csv + "\n" + otherCompetition.split("\n")[1], {
       ...options,
       competitionKeyBySourceId: { "39": "ENG_1", "40": "ENG_2" },
     });
