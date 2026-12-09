@@ -12,7 +12,7 @@ export interface WorldFootballDatabaseImportOptions {
   /** Exact source competition_id -> Tahminsel competition key. */
   competitionKeyBySourceId: Readonly<Record<string, string>>;
   /** Exact source season string -> Tahminsel season key. */
-  seasonKeyBySourceSeason: Readonly<Record<string, string>>;
+  seasonKeyByCompetitionAndSourceSeason: Readonly<Record<string, string>>;
   /** Exact source team name -> Tahminsel team UUID. No fuzzy/alias matching. */
   teamIdByExactSourceName: Readonly<Record<string, string>>;
 }
@@ -56,7 +56,7 @@ export function importWorldFootballDatabaseCsv(
   options: WorldFootballDatabaseImportOptions,
 ): WorldFootballDatabaseImportResult {
   if (!csv.trim() || !options?.datasetRelease?.trim() ||
-      !options.competitionKeyBySourceId || !options.seasonKeyBySourceSeason ||
+      !options.competitionKeyBySourceId || !options.seasonKeyByCompetitionAndSourceSeason ||
       !options.teamIdByExactSourceName) return blank("invalid_csv_or_import_options");
   let rows: string[][];
   try { rows = parseCsvRows(csv); } catch { return blank("malformed_wfd_csv"); }
@@ -84,7 +84,7 @@ export function importWorldFootballDatabaseCsv(
     const homeTeamId = options.teamIdByExactSourceName[homeName];
     const awayTeamId = options.teamIdByExactSourceName[awayName];
     const competitionKey = options.competitionKeyBySourceId[competitionId];
-    const seasonKey = options.seasonKeyBySourceSeason[sourceSeason];
+    const seasonKey = options.seasonKeyByCompetitionAndSourceSeason[competitionId + "::" + sourceSeason];
     const fullTimeScore = scorePair(csvCell(cells, indexes, "home_goals"), csvCell(cells, indexes, "away_goals"));
     const upstreamSource = csvCell(cells, indexes, "upstream_source").trim();
     const upstreamSourceUrl = csvCell(cells, indexes, "upstream_source_url").trim();
