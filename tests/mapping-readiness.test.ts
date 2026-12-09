@@ -256,7 +256,7 @@ describe("market mapping readiness audit", () => {
   it("requires live player identity and threshold mappings for unobserved Nesine player markets",()=>{
     const readyIds=["player-shots","player-shots-on-target","player-goalkeeper-saves","player-tackles","player-offside","player-to-assist","player-fouls-committed","player-to-score-or-assist","player-to-score-and-assist","total-goalkeeper-saves"];
     const liveIds=["remaining-match-result","remaining-first-half-result","next-goal-team"];
-    const cardIds=["first-half-total-cards-over-under"];
+    const cardIds=["first-half-total-cards-over-under","total-cards-points"];
     const missingIds=["player-fouls-won","player-passes-completed","player-man-of-the-match"];
     const ready=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>readyIds.includes(market.id)),PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
     const missing=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>missingIds.includes(market.id)),PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
@@ -268,7 +268,7 @@ describe("market mapping readiness audit", () => {
     expect(live).toHaveLength(liveIds.length);
     expect(live.every(row=>row.status==="ready" && row.missingSelectionIds.length===0)).toBe(true);
     const cards=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>cardIds.includes(market.id)),PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
-    expect(cards).toHaveLength(1);
+    expect(cards).toHaveLength(2);
     expect(cards[0]).toMatchObject({status:"ready",missingSelectionIds:[]});
     expect(cards[0]?.mappedSelectionIds).toEqual(expect.arrayContaining(["under","over"]));
     const varRows=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id==="referee-var-review-count-over-under"),PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
