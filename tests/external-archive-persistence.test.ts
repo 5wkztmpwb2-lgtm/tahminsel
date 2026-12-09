@@ -75,9 +75,16 @@ describe("external archive identity pairing and persistence", () => {
   });
 
   it("attaches validated goal timing only to its exact source event", () => {
-    const timing = { sourceEventId: "wfd-9001", minutes: [12, 47, 80], firstGoalMinute: 12 };
+    const timing = { sourceId: record.sourceId, sourceEventId: "wfd-9001", minutes: [12, 47, 80], firstGoalMinute: 12 };
     const result = pairExternalArchiveRecords([record], [identity], [timing]);
     expect(result.items[0]?.goalTiming).toEqual(timing);
+  });
+
+  it("does not attach same-looking goal timing from another provider namespace", () => {
+    const timing = { sourceId: "another-provider@release-1", sourceEventId: "wfd-9001", minutes: [12], firstGoalMinute: 12 };
+    const result = pairExternalArchiveRecords([record], [identity], [timing]);
+    expect(result.items[0]?.goalTiming).toBeUndefined();
+    expect(result.rejected).toContainEqual({ row: 0, reason: "goal_timing_without_archive_record" });
   });
 
   it("rejects duplicate identities and duplicate archive records", () => {
@@ -94,7 +101,7 @@ describe("external archive identity pairing and persistence", () => {
     const executor: ExternalArchivePostgresExecutor = {
       async query(sql, values) {
         calls.push({ sql, values });
-        if (sql.includes("INSERT INTO public.tahminsel_source_match_identities")) {
+        if (sql.includes("upsert_tahminsel_source_match_identity")) {
           return { rows: [{ identity_uuid: "identity-uuid-1", identity_status: "unmatched" }] };
         }
         return { rows: [{ archive_record_uuid: "archive-uuid-1" }] };
@@ -106,8 +113,7 @@ describe("external archive identity pairing and persistence", () => {
       persistedCount: 1, quarantinedCount: 0, identityUuids: ["identity-uuid-1"],
     });
     expect(calls).toHaveLength(2);
-    expect(calls[0]?.sql).toContain("ON CONFLICT");
-    expect(calls[0]?.sql).toContain("THEN 'quarantined'");
+    expect(calls[0]?.sql).toContain("upsert_tahminsel_source_match_identity");
     expect(calls[0]?.sql).not.toContain("match_uuid");
     expect(calls[1]?.sql).toContain("'secondary'");
     expect(calls[1]?.values?.[7]).toBe("{}");
