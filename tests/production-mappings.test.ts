@@ -32,6 +32,17 @@ describe("production bookmaker mapping registry", () => {
     }
   });
 
+  it("resolves exact Nesine team-stat labels into dynamic team or match thresholds",()=>{
+    const registry=createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine","Takım Şut","İY Sabah 5+")).toMatchObject({status:"matched",marketId:"team-shots",selectionId:"at-least",threshold:5,subjectName:"Sabah",subjectType:"team",period:"first_half"});
+    expect(registry.resolve("nesine","Takım Şut","Toplam 34+")).toMatchObject({status:"matched",marketId:"team-shots",selectionId:"at-least",threshold:34,subjectName:"Toplam",subjectType:"match",period:"full_match"});
+    expect(registry.resolve("nesine","Takım İsabetli Şut","Galatasaray 6+")).toMatchObject({status:"matched",marketId:"team-shots-on-target",threshold:6,subjectName:"Galatasaray",subjectType:"team"});
+    expect(registry.resolve("nesine","Takım Faul","İY Sabah 6+")).toMatchObject({status:"matched",marketId:"team-fouls",threshold:6,subjectName:"Sabah",subjectType:"team",period:"first_half"});
+    expect(registry.resolve("nesine","Takım Ofsayt","Toplam 5+")).toMatchObject({status:"matched",marketId:"team-offsides",threshold:5,subjectType:"match"});
+    expect(registry.resolve("nesine","Takım Taç Atışı","İY Toplam 17+")).toMatchObject({status:"matched",marketId:"team-throw-ins",threshold:17,subjectType:"match",period:"first_half"});
+    expect(registry.resolve("nesine","Takım Şut","Toplam 31.5").status).toBe("unknown");
+  });
+
   it("resolves dynamic scorer identities and exact player-stat thresholds without hardcoded players",()=>{
     const registry=createProductionBettingMappingRegistry();
     expect(registry.resolve("nesine","Gol Atan Oyuncu","Arda Güler")).toMatchObject({status:"matched",marketId:"player-to-score",selectionId:"player",subjectName:"Arda Güler"});
