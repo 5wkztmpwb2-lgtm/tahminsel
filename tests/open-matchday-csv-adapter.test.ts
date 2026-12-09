@@ -94,6 +94,9 @@ describe("importOpenMatchdayResultsCsv", () => {
     ].join("\n");
     const result = importOpenMatchdayResultsCsv(csv, {
       sourceId: options.sourceId,
+      competitionKey: options.competitionKey,
+      seasonKey: options.seasonKey,
+      sourceVersion: options.sourceVersion,
       teamIdByNormalizedName: {
         "galatasaray, a.ş.": "team-gs",
         'fenerbahçe "b"': "team-fb",
