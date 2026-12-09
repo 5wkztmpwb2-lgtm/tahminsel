@@ -72,6 +72,13 @@ test("legacy fixture fallback keeps home and away orientation", () => {
   assert.equal(sameFixture(a, b), false);
 });
 
+test("legacy fixture fallback quarantines a missing season on either side", () => {
+  const known = { leagueSlug: "eng.1", home: "A", away: "B", season: "2026-2027", date: "2026-12-10T20:00:00Z" };
+  const missing = { ...known, season: "" };
+  assert.equal(sameFixture(known, missing), false);
+  assert.equal(sameFixture(missing, known), false);
+});
+
 test("legacy fixture fallback rejects known season conflicts", () => {
   const a = { leagueSlug: "eng.1", home: "A", away: "B", season: "2025-2026", date: "2026-12-10T20:00:00Z" };
   const b = { ...a, season: "2026-2027" };
