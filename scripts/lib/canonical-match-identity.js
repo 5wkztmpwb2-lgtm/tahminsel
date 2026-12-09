@@ -61,6 +61,9 @@ function resolveFixtureIdentity(incoming, registry, options = {}) {
     ? registry.providerIds
     : {};
   const sourceKey = providerIdentityKey(incoming.provider, incoming.providerMatchId);
+  const tolerance = Number.isFinite(options.kickoffToleranceMs)
+    ? Math.max(0, options.kickoffToleranceMs)
+    : DEFAULT_KICKOFF_TOLERANCE_MS;
   const mappedUuid = providerIds[sourceKey];
 
   if (mappedUuid) {
@@ -79,9 +82,6 @@ function resolveFixtureIdentity(incoming, registry, options = {}) {
   }
 
   const incomingFingerprint = fixtureFingerprint(incoming);
-  const tolerance = Number.isFinite(options.kickoffToleranceMs)
-    ? Math.max(0, options.kickoffToleranceMs)
-    : DEFAULT_KICKOFF_TOLERANCE_MS;
 
   const candidates = matches.filter(candidate => {
     if (!candidate?.matchUuid) return false;
