@@ -80,6 +80,8 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine","Oyuncu Top Çalar (Uzt. Dahil)","Mario Lemina 2+")).toMatchObject({status:"matched",marketId:"player-tackles",selectionId:"player",threshold:2,subjectName:"Mario Lemina"});
     expect(registry.resolve("nesine","Oyuncu Faul Yapar (Uzt. Dahil)","Luka Jovic 2+")).toMatchObject({status:"matched",marketId:"player-fouls-committed",selectionId:"player",threshold:2,subjectName:"Luka Jovic"});
     expect(registry.resolve("nesine","Oyuncu Asist Yapar (Uzt. Dahil)","Yunus Akgün 1+")).toMatchObject({status:"matched",marketId:"player-to-assist",selectionId:"player",threshold:1,subjectName:"Yunus Akgün"});
+    expect(registry.resolve("nesine","Oyuncu Gol Atar veya Asist Yapar (Uzt. Dahil)","Yunus Akgün")).toMatchObject({status:"matched",marketId:"player-to-score-or-assist",selectionId:"player",subjectName:"Yunus Akgün"});
+    expect(registry.resolve("nesine","Oyuncu Gol Atar ve Asist Yapar (Uzt. Dahil)","Luka Jovic")).toMatchObject({status:"matched",marketId:"player-to-score-and-assist",selectionId:"player",subjectName:"Luka Jovic"});
     expect(registry.resolve("nesine","Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)","Thomas Strakosha 3+")).toMatchObject({status:"matched",marketId:"player-goalkeeper-saves",selectionId:"player",threshold:3,subjectName:"Thomas Strakosha"});
     expect(registry.resolve("nesine","Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)","Toplam 6+")).toMatchObject({status:"matched",marketId:"total-goalkeeper-saves",selectionId:"at-least",threshold:6,subjectName:"Toplam",subjectType:"match"});
     expect(registry.resolve("nesine","Oyuncu Şut Çeker (Uzt. Dahil)","Luka Jovic 1.5").status).toBe("unknown");
