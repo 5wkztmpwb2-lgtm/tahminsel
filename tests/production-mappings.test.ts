@@ -9,7 +9,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(493);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(485);
     const totalGoals = createProductionBettingMappingRegistry();
     for (const line of [0.5, 1.5, 2.5, 3.5]) {
       const marketName = `${line.toLocaleString("tr-TR")} Gol Alt/Üst`;
