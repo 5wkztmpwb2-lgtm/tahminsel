@@ -705,6 +705,16 @@ Deno.serve(async (req:Request)=>{
   }
   const ctx=buildContext(fixture,archive,leagueArchive,globalArchive);
   const model=makeGoalModel(ctx);
+  const scoreMass=model?.ft.reduce((total,row)=>total+row.p,0)??0;
+  const scorePredictions=model&&scoreMass>0?{
+   status:"estimated",
+   expectedGoals:{home:model.homeLambda,away:model.awayLambda},
+   items:[...model.ft].sort((a,b)=>b.p-a.p).slice(0,8).map(row=>({
+    scoreline:row.h+":"+row.a,
+    probability:row.p/scoreMass,
+    sampleSize:model.sample
+   }))
+  }:{status:"insufficient_data",expectedGoals:null,items:[]};
   const grouped:Record<string,any[]>={"goals-and-result":[],"match-statistics":[],"team-performance":[]};
   const counts={open:openQuotes.length,mapped:0,unmapped:0,excludedPlayers:0};
   const unmappedSamples:any[]=[];
@@ -816,6 +826,7 @@ Deno.serve(async (req:Request)=>{
   return new Response(JSON.stringify({
    match:{sourceEventId,homeTeam:fixture.home_team,awayTeam:fixture.away_team,league:fixture.league_name},
    generatedAt:new Date().toISOString(),model:{id:"historical-team-form-poisson",version:"0.2.0",calibrationStatus:"mixed_backtested"},
+   scorePredictions,
    coverage:{...counts,teamHistoryMatches:archive.length,baselineMatches:ctx.baselineRows.length,homeHistory:ctx.home?.sample??0,awayHistory:ctx.away?.sample??0},
    unmappedSamples,bots,recommendations
   }),{status:200,headers:cors});

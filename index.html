@@ -19,7 +19,7 @@ h2{font-size:26px;letter-spacing:-.04em;margin:4px 0}.sub{color:var(--muted);fon
 .match{width:100%;text-align:left;display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);background:linear-gradient(145deg,#14253b,#0f1b2c);border-radius:14px;padding:13px 14px;margin:8px 0;transition:border-color .15s,transform .15s}.match:active{transform:scale(.99)}.match:hover{border-color:#4777a8}.time{color:var(--blue);font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}.teams{font-size:13px;font-weight:750;min-width:0}.teams small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}.chevron{color:#7893b2;font-size:21px}
 .empty{padding:28px 18px;text-align:center;border:1px dashed #354b68;border-radius:15px;color:var(--muted);font-size:12px;margin-top:14px}.empty strong{display:block;color:var(--text);font-size:14px;margin-bottom:5px}
 .hidden{display:none!important}.back{border:0;background:transparent;color:#a9cefa;padding:6px 0;margin:0 0 13px;font-size:12px}.match-hero{border:1px solid #315071;background:linear-gradient(145deg,#193454,#101d30);border-radius:18px;padding:18px;margin-bottom:19px}.hero-time{font-size:11px;color:#a8c9ec}.hero-teams{font-size:21px;font-weight:850;line-height:1.25;margin:7px 0 4px}.hero-league{font-size:11px;color:var(--muted)}
-.section-title{font-size:14px;font-weight:850;margin:20px 0 10px}.recommendations{border:1px solid #315b50;background:linear-gradient(145deg,#112b2a,#10202c);border-radius:15px;padding:14px;margin-bottom:15px}.recommendations h3{font-size:13px;margin:0 0 9px}.recommendation{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #24453f;padding:10px 0;font-size:12px}.recommendation:first-of-type{border-top:0}.recommendation b{display:block}.recommendation small{color:var(--muted);font-size:10px}.percent{color:var(--green);font-weight:850;font-size:15px;white-space:nowrap}
+.section-title{font-size:14px;font-weight:850;margin:20px 0 10px}.recommendations{border:1px solid #315b50;background:linear-gradient(145deg,#112b2a,#10202c);border-radius:15px;padding:14px;margin-bottom:15px}.recommendations h3{font-size:13px;margin:0 0 9px}.score-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #24453f;padding:9px 0;font-size:12px}.score-row:first-of-type{border-top:0}.score-main{font-weight:850;font-size:15px}.score-meta{display:block;color:var(--muted);font-size:10px}.score-prob{font-size:15px;font-weight:850;color:var(--green);white-space:nowrap}.recommendation{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid #24453f;padding:10px 0;font-size:12px}.recommendation:first-of-type{border-top:0}.recommendation b{display:block}.recommendation small{color:var(--muted);font-size:10px}.percent{color:var(--green);font-weight:850;font-size:15px;white-space:nowrap}
 .bot-list{display:grid;gap:10px}.bot{border:1px solid var(--line);background:linear-gradient(145deg,#14243a,#0e1a2b);border-radius:15px;overflow:hidden}.bot-button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:0;background:transparent;padding:14px}.bot-icon{width:38px;height:38px;border-radius:12px;background:#203b5b;display:grid;place-items:center;font-size:18px;flex:none}.bot-copy{flex:1;min-width:0}.bot-copy b{display:block;font-size:13px}.bot-copy small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.bot-arrow{color:#87a2c2;font-size:20px}.bot-body{border-top:1px solid #263b58;padding:12px 14px 14px}.bot-status{color:var(--muted);font-size:11px;padding:6px 0 10px}.forecast{border-top:1px solid #253a55;padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}.forecast:first-of-type{border-top:0}.forecast b{display:block;font-size:12px}.forecast small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.forecast-side{text-align:right}.forecast-pct{font-size:14px;font-weight:850;color:var(--green)}.decision{display:inline-block;border-radius:99px;padding:3px 7px;font-size:9px;margin-top:3px;background:#1a493d;color:#8cf0c9}.decision.avoid{background:#482d2d;color:#ffb2aa}.decision.wait{background:#453a25;color:#f4d38e}
 .loading{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:11px;padding:20px 4px}.spinner{width:15px;height:15px;border:2px solid #37516e;border-top-color:#8bc3ff;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 footer{margin-top:26px;border-top:1px solid #1f3148;padding-top:12px;color:#7187a3;font-size:10px;text-align:center}
@@ -40,6 +40,7 @@ footer{margin-top:26px;border-top:1px solid #1f3148;padding-top:12px;color:#7187
 <button class="back" id="back">← Maçlara dön</button>
 <div class="match-hero"><div class="hero-time" id="detail-time"></div><div class="hero-teams" id="detail-teams"></div><div class="hero-league" id="detail-league"></div></div>
 <div class="eyebrow">Tahminsel karar merkezi</div><h2 style="font-size:22px;margin-bottom:5px">Botların Tahminleri</h2><p class="sub">Üç uzman botun değerlendirmeleri ve en güçlü tercihleri.</p>
+<div id="score-predictions" class="recommendations hidden"><h3>En Olası Maç Skorları</h3><p class="sub">Gol beklentisinden hesaplanan skor olasılıkları · düşük güvenli ön tahmin</p><div id="score-prediction-list"></div></div>
 <div id="recommendations" class="recommendations hidden"><h3>En Yüksek Model Olasılıkları</h3><p class="sub">Tahmin üretilen açık marketler içinde olasılık sırası. Yüzde tek başına bahis değeri anlamına gelmez.</p><div id="recommendation-list"></div></div>
 <div class="section-title">Uzman Botlar</div>
 <div class="bot-list" id="bot-list">
@@ -119,6 +120,22 @@ function renderForecast(target,item){
 }
 function renderAnalysis(data){
  currentAnalysis=data;
+ const scorePanel=$('score-predictions'),scoreTarget=$('score-prediction-list');
+ scoreTarget.replaceChildren();
+ const scoreData=data.scorePredictions;
+ if(scoreData&&scoreData.status==="estimated"&&Array.isArray(scoreData.items)&&scoreData.items.length){
+  scorePanel.classList.remove('hidden');
+  for(const item of scoreData.items){
+   const row=node('div','score-row'),left=node('div',''),right=node('div','forecast-side');
+   left.append(node('span','score-main',item.scoreline||'—'));
+   left.append(node('small','score-meta','Örneklem '+(item.sampleSize??'—')+' maç · Güven düşük'));
+   right.append(node('strong','score-prob',(Number(item.probability)*100).toFixed(1)+'%'));
+   row.append(left,right);scoreTarget.append(row);
+  }
+ }else{
+  scorePanel.classList.remove('hidden');
+  scoreTarget.append(node('div','empty','Skor tahmini için iki takımın da yeterli geçmiş gol verisi henüz bulunmuyor.'));
+ }
  const bots=Array.isArray(data.bots)?data.bots:[];
  for(const card of document.querySelectorAll('.bot')){
   const id=card.dataset.bot,bot=bots.find(x=>x.id===id||x.botId===id),body=card.querySelector('.bot-body'),status=card.querySelector('.bot-status'),target=card.querySelector('.forecasts');

@@ -59,6 +59,7 @@ describe("experimental Poisson goals model", () => {
       "match-result",
       "both-teams-to-score",
       "total-goals-over-under",
+      "match-score",
     ]);
   });
 
@@ -71,6 +72,39 @@ describe("experimental Poisson goals model", () => {
     expect(prediction?.probability).toBeLessThan(1);
     expect(prediction?.evidenceIds).toHaveLength(20);
     expect(prediction?.rationaleCodes).toContain("independent_poisson_baseline");
+  });
+
+  it("calculates exact match-score probabilities from the joint home and away goal distributions", () => {
+    const model = createExperimentalPoissonGoalsModel();
+    const context = buildContext();
+    const threeOne = model.predict({
+      ...context,
+      marketId: "match-score",
+      selectionId: "score",
+      scoreline: "3:1",
+    });
+    const oneOne = model.predict({
+      ...context,
+      marketId: "match-score",
+      selectionId: "score",
+      scoreline: "1:1",
+    });
+
+    expect(threeOne?.probability).toBeGreaterThan(0);
+    expect(threeOne?.probability).toBeLessThan(1);
+    expect(oneOne?.probability).toBeGreaterThan(0);
+    expect(threeOne?.probability).not.toBe(oneOne?.probability);
+    expect(model.predict({
+      ...context,
+      marketId: "match-score",
+      selectionId: "score",
+      scoreline: "diğer",
+    })).toBeNull();
+    expect(model.predict({
+      ...context,
+      marketId: "match-score",
+      selectionId: "score",
+    })).toBeNull();
   });
 
   it("calculates BTTS and European half-goal total selections", () => {

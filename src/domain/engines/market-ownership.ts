@@ -46,6 +46,7 @@ export const GOALS_AND_RESULT_BOT_ROUTABLE_IDS = new Set([
   ...GOALS_AND_RESULT_MARKET_IDS,
   "both-halves-btts",
   "first-second-half-btts-combination",
+  "match-score",
 ]);
 
 /** Player markets are deliberately absent from the Nesine app scope. */

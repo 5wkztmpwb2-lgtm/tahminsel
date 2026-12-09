@@ -145,14 +145,18 @@ describe("goals and result bot", () => {
     });
   });
 
-  it("blocks experimental models rather than treating them as calibrated", () => {
+  it("publishes experimental probabilities as low-confidence estimates, never as calibrated picks", () => {
     const result = runGoalsAndResultBot(baseInput, {
       generatedAt: "2026-12-04T12:00:00.000Z",
       model: { ...model, calibrationStatus: "experimental" },
     });
 
+    expect(result.status).toBe("complete");
+    expect(result.forecasts).toHaveLength(2);
     expect(result.forecasts.every((item) =>
-      item.status === "blocked" && item.blockedReason === "model_not_calibrated",
+      item.status === "priced" &&
+      item.confidence === "low" &&
+      item.rationaleCodes.includes("experimental_not_calibrated_for_production"),
     )).toBe(true);
   });
 
