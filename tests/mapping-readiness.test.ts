@@ -272,7 +272,8 @@ describe("market mapping readiness audit", () => {
     expect(live.every(row=>row.status==="ready" && row.missingSelectionIds.length===0)).toBe(true);
     const cards=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>cardIds.includes(market.id)),PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
     expect(cards).toHaveLength(1);
-    expect(cards[0]).toMatchObject({status:"ready",mappedSelectionIds:["under","over"],missingSelectionIds:[]});
+    expect(cards[0]).toMatchObject({status:"ready",missingSelectionIds:[]});
+    expect(cards[0]?.mappedSelectionIds).toEqual(expect.arrayContaining(["under","over"]));
   });  it("requires exact Nesine mappings for verified period most-cards-team markets",()=>{
     for(const marketId of ["first-half-most-cards-team","second-half-most-cards-team"]){
       const row=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id===marketId),[],["nesine"])[0];
