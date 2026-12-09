@@ -78,6 +78,8 @@ export const STAT_METRIC_BY_MARKET: Readonly<Record<string, string>> = {
   "first-half-corners-over-under":"corners",
   "team-shots":"shots",
   "team-shots-on-target":"shots_on_target",
+  "total-shots-on-target-over-under":"shots_on_target",
+  "first-half-shots-on-target-over-under":"shots_on_target",
   "team-fouls":"fouls",
   "team-offsides":"offsides",
   "team-throw-ins":"throw_ins",
