@@ -23,6 +23,7 @@ export interface ElevenFootyImportOptions {
 export interface ElevenFootyImportResult extends ImportedArchiveObservationResult {
   records: ImportedArchiveMatch[];
   sourceIdentities: ExternalMatchIdentity[];
+  datasetBuildAt: string;
   rejectedRows: Array<{ row: number; reason: string }>;
   rejectedStatsRows: Array<{ row: number; reason: string }>;
 }
@@ -76,7 +77,7 @@ function kickoffPrecision(value: string | undefined): KickoffPrecision {
 }
 function blankResult(reason: string): ElevenFootyImportResult {
   return {
-    records: [], sourceIdentities: [], observations: [], acceptedRecords: 0,
+    records: [], sourceIdentities: [], datasetBuildAt: "", observations: [], acceptedRecords: 0,
     rejectedRecords: [], rejectedRows: [{ row: 0, reason }], rejectedStatsRows: [],
   };
 }
@@ -183,6 +184,7 @@ export function importElevenFootyCsv(
   });
 
   const statByKey = new Map<string, TeamStatRow>();
+  const duplicateStatsKeys = new Set<string>();
   const rejectedStatsRows: ElevenFootyImportResult["rejectedStatsRows"] = [];
   if (statsCsv?.trim()) {
     let rows: string[][];
@@ -257,7 +259,7 @@ export function importElevenFootyCsv(
       } : {}),
     });
     sourceIdentities.push({
-      provider: "11footy", providerMatchId: match.matchId, providerScope: "global",
+      provider: "11footy", providerMatchId: match.matchId, providerScope: "global", sourceVersion: options.datasetBuildAt,
       competitionKey: options.competitionKeyByCode[match.competitionCode],
       seasonKey: options.seasonKeyBySourceSeasonId[match.sourceSeasonId],
       homeTeamId, awayTeamId,
@@ -267,7 +269,7 @@ export function importElevenFootyCsv(
   }
   const mapped = mapImportedArchiveToObservations(records);
   return {
-    records, sourceIdentities, observations: mapped.observations, acceptedRecords: mapped.acceptedRecords,
+    records, sourceIdentities, datasetBuildAt: options.datasetBuildAt, observations: mapped.observations, acceptedRecords: mapped.acceptedRecords,
     rejectedRecords: mapped.rejectedRecords, rejectedRows, rejectedStatsRows,
   };
 }
