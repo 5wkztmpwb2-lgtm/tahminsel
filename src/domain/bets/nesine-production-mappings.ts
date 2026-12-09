@@ -25,6 +25,7 @@ const nesineDynamicPlayerEvidence = [{
   sourceVersion:"Nesine resmî futbol bülteni, oyuncu marketleri",
   notes:"Nesine bülteninde Oyuncu Gol Atar veya Asist Yapar (Uzt. Dahil), Oyuncu Gol Atar ve Asist Yapar (Uzt. Dahil), Oyuncu Şut Çeker (Uzt. Dahil), Oyuncu Kaleyi Bulan Şut Çeker (Uzt. Dahil), Oyuncu Ofsayta Düşer (Uzt. Dahil), Oyuncu Top Çalar (Uzt. Dahil), Oyuncu Faul Yapar (Uzt. Dahil), Oyuncu Asist Yapar (Uzt. Dahil) ve Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil) market başlıkları ile oyuncu adı + tam sayı eşik (1+, 2+ vb.) seçimleri yayımlanır. Oyuncu adı ve eşik maç bülteninden dinamik okunur; sabit oyuncu veya eşik varsayılmaz. Market adındaki Uzt. Dahil ifadesi uzatma devrelerinin dahil edildiğini belirtir."
 }];
+const nesineGoalKickEvidence = [{bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3361292",checkedAt:"2026-12-09T01:16:00Z",sourceVersion:"Nesine resmî futbol bülteni, kale vuruşu istatistikleri",notes:"Nesine bülteninde Takım Kale Vuruşu başlığı altında takım adı + tam sayı eşiği ve Toplam + tam sayı eşiği seçimleri bulunur. Ham seçimden takım veya maç toplamı kapsamı, eşik ise sayı + biçiminden ayrıştırılır."}];
 const nesineDynamicTeamStatsEvidence = [
  {bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3361292",checkedAt:"2026-12-09T01:16:00Z",sourceVersion:"Nesine resmî futbol bülteni, takım istatistikleri",notes:"Resmî Nesine bülteninde Takım Şut, Takım İsabetli Şut, Takım Faul, Takım Ofsayt ve Takım Taç Atışı marketleri; takım adı + tam sayı eşiği ve Toplam + tam sayı eşiği seçimleriyle görünür. İY öneki bulunan seçimler ilk yarı kapsamındadır; diğerleri maç geneli kapsamındadır. Eşikler maç bülteninden aynen okunur."},
  {bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3361395",checkedAt:"2026-12-09T01:16:00Z",sourceVersion:"Nesine resmî futbol bülteni, takım istatistikleri",notes:"Aynı resmi market etiketleri farklı maç bülteninde de teyit edilir; takım ve Toplam seçimleri dinamik tam sayı eşikleridir, sabit takım adı veya eşik üretilmez."}
@@ -98,6 +99,7 @@ export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
   row("Takım Şut", "*", "team-shots", "at-least", undefined, nesineDynamicTeamStatsEvidence),
   row("Takım İsabetli Şut", "*", "team-shots-on-target", "at-least", undefined, nesineDynamicTeamStatsEvidence),
   row("Takım Faul", "*", "team-fouls", "at-least", undefined, nesineDynamicTeamStatsEvidence),
+  row("Takım Kale Vuruşu", "*", "team-goal-kicks", "at-least", undefined, nesineGoalKickEvidence),
   row("Takım Ofsayt", "*", "team-offsides", "at-least", undefined, nesineDynamicTeamStatsEvidence),
   row("Takım Taç Atışı", "*", "team-throw-ins", "at-least", undefined, nesineDynamicTeamStatsEvidence),
   row("Oyuncu Gol Atar veya Asist Yapar (Uzt. Dahil)", "*", "player-to-score-or-assist", "player", undefined, nesineDynamicPlayerEvidence),
