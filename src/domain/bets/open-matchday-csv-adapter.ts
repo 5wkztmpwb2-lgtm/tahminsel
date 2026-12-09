@@ -211,6 +211,7 @@ export function importOpenMatchdayResultsCsv(
     records.push({
       sourceId: options.sourceId.trim(),
       sourceEventId,
+      sourceEventIdKind: "derived",
       matchId: sourceEventId,
       // Source provides a date-only field; do not invent a kickoff time.
       playedAt: date,
