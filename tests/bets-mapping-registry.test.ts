@@ -150,7 +150,7 @@ describe("exact bookmaker mapping registry",()=>{
   };
   const registry=new BettingMappingRegistry([playerRow],[player]);
   expect(registry.resolve("iddaa","Gol Atacak Oyuncu","Örnek Oyuncu")).toEqual({
-   status:"matched",marketId:"player-to-score",selectionId:"player"
+   status:"matched",marketId:"player-to-score",selectionId:"player",subjectName:"Örnek Oyuncu"
   });
   expect(registry.resolve("iddaa","Gol Atacak Oyuncu","Örnek Oyuncu",undefined,1).status).toBe("unknown");
  });
