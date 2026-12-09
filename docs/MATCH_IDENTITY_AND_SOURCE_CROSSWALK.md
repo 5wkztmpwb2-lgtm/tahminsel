@@ -76,6 +76,23 @@ Do not populate verified cross-provider links until provider fields, team mappin
 competition mapping, kickoff precision, source rights, and evidence are reviewed.
 Do not call BSD APIs or consume BSD quota as part of this work.
 
+## Persistence and manual verification
+
+Migration 20261209220000_tahminsel_source_identity_persistence.sql adds two
+service-role-only functions. upsert_tahminsel_source_match_identity is idempotent
+on provider + scope + ID kind + source ID. It enriches missing metadata but never
+auto-links to a canonical UUID. If the same namespaced ID arrives with conflicting
+competition, season, ordered teams, provider IDs or kickoff, it marks the record
+quarantined, clears any previous canonical link, and retains the conflicting input
+as evidence instead of overwriting the original identity.
+
+verify_tahminsel_source_match_identity is the only supported link operation. It
+requires a canonical match explicitly marked confirmed, exact competition/season/
+ordered-team agreement, compatible kickoff precision, and non-empty human review
+evidence. Quarantined identities cannot be linked. The TypeScript persistence
+adapter calls these functions through a caller-supplied SQL executor; it does not
+read credentials, connect to a database, fetch source data or run migrations.
+
 
 ## 11footy VDF 1 specifics
 
