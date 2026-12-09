@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { importOpenMatchdayResultsCsv } from "../src/domain/bets/open-matchday-csv-adapter.js";
+import { pairExternalArchiveRecords } from "../src/domain/bets/external-archive-persistence.js";
 
 const options = {
   sourceId: "open-matchday:TUR_1_super-lig:2627",
@@ -31,6 +32,9 @@ describe("importOpenMatchdayResultsCsv", () => {
       competitionKey: "TR_1",
       seasonKey: "2026-27",
     }));
+    const paired = pairExternalArchiveRecords(result.records, result.sourceIdentities);
+    expect(paired.items).toHaveLength(1);
+    expect(paired.rejected).toEqual([]);
     expect(result.observations).toContainEqual(expect.objectContaining({
       subjectId: "team-gs", metric: "shots", value: 14, period: "full_time", authority: "secondary",
     }));
