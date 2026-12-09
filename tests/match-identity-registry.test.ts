@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { compareExternalMatchIdentities, findSourceIdentityCollisions, sourceIdentityKey, type ExternalMatchIdentity } from "../src/domain/bets/match-identity-registry.js";
 const base: ExternalMatchIdentity = {
   provider: "11footy", providerMatchId: "match-8841", providerScope: "ENG_1:2026-27",
+  providerCompetitionId: "ENG_1", providerSeasonId: "2026-27", providerHomeTeamId: "source-liv", providerAwayTeamId: "source-che",
   competitionKey: "ENG_1", seasonKey: "2026-27", homeTeamId: "team-liv", awayTeamId: "team-che",
   kickoffAt: "2026-12-10T19:00:00Z", kickoffPrecision: "exact",
 };
