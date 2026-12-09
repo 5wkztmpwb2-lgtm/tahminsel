@@ -250,6 +250,12 @@ describe("market mapping readiness audit", () => {
     const row=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id==="var-review"),[],["nesine"])[0]!;
     expect(row).toMatchObject({status:"missing",catalogVerified:true,requiredSelectionIds:["no","yes"],mappedSelectionIds:[],missingSelectionIds:["no","yes"]});
   });
+  it("marks observed dynamic team-stat markets ready only with verified source mappings",()=>{
+    const ids=["team-shots","team-shots-on-target","team-fouls","team-offsides","team-throw-ins"];
+    const rows=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>ids.includes(market.id)),PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
+    expect(rows).toHaveLength(ids.length);
+    expect(rows.every(row=>row.status==="ready" && row.catalogVerified && row.mappedSelectionIds.includes("at-least"))).toBe(true);
+  });
   it("requires live player identity and threshold mappings for unobserved Nesine player markets",()=>{
     const readyIds=["player-shots","player-shots-on-target","player-goalkeeper-saves","player-tackles","player-offside","player-to-assist"];
     const missingIds=["player-fouls-committed","player-fouls-won","player-passes-completed","player-man-of-the-match"];
