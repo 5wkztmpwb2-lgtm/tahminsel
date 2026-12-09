@@ -61,7 +61,7 @@ describe("external archive identity pairing and persistence", () => {
       matchId: "70001",
     };
     const first = {
-      ...(() => { const { sourceVersion: _sourceVersion, ...withoutVersion } = identity; return withoutVersion; })(),
+      ...(() => { const { sourceVersion: _sourceVersion, ...withoutVersion } = identity; void _sourceVersion; return withoutVersion; })(),
       provider: "openligadb", providerMatchId: "70001", providerScope: "bl1:2025",
     };
     const second = {
