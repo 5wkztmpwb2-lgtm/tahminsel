@@ -21,9 +21,11 @@ describe("cross-provider match identity safety", () => {
     });
   });
   it("refuses date-only feeds", () => {
+    const { kickoffAt: _baseKickoff, ...dateOnlyBase } = base;
+    const { provider: _provider, providerMatchId: _id, ...otherDateOnlyBase } = dateOnlyBase;
     expect(compareExternalMatchIdentities(
-      { ...base, kickoffAt: undefined, kickoffPrecision: "date_only" },
-      { ...base, provider: "football-data", providerMatchId: "fd-77", kickoffAt: undefined, kickoffPrecision: "date_only" },
+      { ...dateOnlyBase, kickoffPrecision: "date_only" },
+      { ...otherDateOnlyBase, provider: "football-data", providerMatchId: "fd-77", kickoffPrecision: "date_only" },
     )).toEqual({ decision: "do_not_link", reason: "exact_kickoff_required_date_only_is_unsafe" });
   });
   it("keeps home/away order significant", () => {
