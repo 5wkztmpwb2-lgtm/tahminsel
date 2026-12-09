@@ -129,6 +129,7 @@ function resolveLeague(match,leagues){
 function providerScopedRecordId(item){
  const id=item&&item.id!==null&&item.id!==undefined?String(item.id):"";
  if(!id)return "";
+ if(id.startsWith("mackolik-"))return "mackolik:"+id.slice("mackolik-".length);
  const provider=item.sourceProvider||item.fixtureSource||
   (Array.isArray(item.sourceProviders)&&item.sourceProviders.length===1?item.sourceProviders[0]:null);
  if(!provider)return "";
