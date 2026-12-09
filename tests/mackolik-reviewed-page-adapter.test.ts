@@ -43,8 +43,6 @@ describe("Maçkolik manually reviewed public-page adapter", () => {
     }));
     expect(result.observations[0]?.evidenceId).toContain("reviewedAt=2026-12-09T12%3A00%3A00.000Z");
     expect(result.observations[0]?.authority).toBe("secondary");
-    /*
-    */
   });
 
   it("does not invent missing first-half values or convert missing stats to zero", () => {
