@@ -528,7 +528,7 @@ function statProbability(selection:any,ctx:any,metric:string):{p:number;sample:n
   return {p:values.filter(v=>v>=threshold).length/values.length,sample:values.length};
  }
  const homeValues=statValuesForSide(ctx,"home",metric,period),awayValues=statValuesForSide(ctx,"away",metric,period);
- const minimumTeamSamples=(ctx.home||ctx.away)?3:10;
+ const minimumTeamSamples=ctx.home&&ctx.away?3:10;
  if(homeValues.length<minimumTeamSamples||awayValues.length<minimumTeamSamples)return null;
  const homeStat={mean:avg(homeValues)!,sample:homeValues.length},awayStat={mean:avg(awayValues)!,sample:awayValues.length};
  const teamName=selection.teamName?teamKey(selection.teamName):"";
@@ -589,11 +589,12 @@ function statProbability(selection:any,ctx:any,metric:string):{p:number;sample:n
   return Number.isFinite(p)?{p,sample}:null;
  }
  if(id==="both-teams-corners-each-half-threshold"&&threshold!==null){
-  const h1=statMean(ctx.home,"corners","first_half"),a1=statMean(ctx.away,"corners","first_half");
-  const h2=statMean(ctx.home,"corners","second_half"),a2=statMean(ctx.away,"corners","second_half");
-  if(!h1||!a1||!h2||!a2)return null;
-  const p=[h1,a1,h2,a2].reduce((v,x)=>v*sumWhere(poisson(x.mean,30),k=>k>=threshold),1);
-  return {p,sample:Math.min(h1.sample,a1.sample,h2.sample,a2.sample)};
+  const h1=statValuesForSide(ctx,"home","corners","first_half"),a1=statValuesForSide(ctx,"away","corners","first_half");
+  const h2=statValuesForSide(ctx,"home","corners","second_half"),a2=statValuesForSide(ctx,"away","corners","second_half");
+  if([h1,a1,h2,a2].some(values=>values.length<minimumTeamSamples))return null;
+  const series=[h1,a1,h2,a2].map(values=>({mean:avg(values)!,sample:values.length}));
+  const p=series.reduce((v,x)=>v*sumWhere(poisson(x.mean,30),k=>k>=threshold),1);
+  return {p,sample:Math.min(...series.map(x=>x.sample))};
  }
  return null;
 }
