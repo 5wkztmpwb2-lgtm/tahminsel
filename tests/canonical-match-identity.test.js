@@ -112,3 +112,11 @@ test("quarantines a stale provider ID mapping that points to a different fixture
   assert.equal(result.status, "quarantined");
   assert.equal(result.reason, "provider_id_mapping_conflict");
 });
+
+test("uses configured kickoff tolerance when validating an existing provider mapping", () => {
+  const result = resolveFixtureIdentity({ ...base, kickoffAt: "2026-12-10T20:10:00Z" }, {
+    matches: [canonical],
+    providerIds: { "espn:991": "canonical-1" }
+  }, { kickoffToleranceMs: 10 * 60 * 1000 });
+  assert.equal(result.status, "matched");
+});
