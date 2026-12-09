@@ -72,7 +72,7 @@ assert.equal(parseMatchRow(row({37:"2"})),null);
 
 const baseMatch={
  id:"espn-123",leagueSlug:"tur.1",league:"Türkiye · Süper Lig",country:"Türkiye",
- leagueName:"Süper Lig",home:"Galatasaray",away:"Fenerbahçe",
+ leagueName:"Süper Lig",home:"Galatasaray",away:"Fenerbahçe",season:"2026/2027",
  date:"2026-12-01T17:00:00.000Z",completed:false,status:"Scheduled",
  homeScore:null,awayScore:null,sourceProvider:"ESPN",sourceProviders:["ESPN"]
 };
