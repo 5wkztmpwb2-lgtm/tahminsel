@@ -42,6 +42,16 @@ assert.ok(["nesine","bsd"].every(key => healthy.providers[key].status === "succe
 assert.deepEqual(Object.keys(healthy.providers).sort(), ["bsd","nesine"], "Only Nesine and BSD are tracked as active sources.");
 assert.equal(healthy.providers.nesine.markets, 2);
 
+const unrecognizedMarkets = buildProviderHealth({
+  odds: {...odds, bsd:{...odds.bsd,unrecognizedMarkets:621}},
+  outcomes: {BSD_OUTCOME:"success"},
+  now: new Date("2026-12-04T00:00:00Z")
+});
+assert.equal(unrecognizedMarkets.providers.bsd.status,"warning",
+  "Anlamlandırılmamış pazarlar bulunan sağlayıcı tam sağlıklı görünmemeli.");
+assert.match(unrecognizedMarkets.providers.bsd.detail,/621 pazar anlamlandırma incelemesinde/);
+
+
 const staleProvider = buildProviderHealth({
   odds,
   outcomes: {NESINE_OUTCOME:"success"},
