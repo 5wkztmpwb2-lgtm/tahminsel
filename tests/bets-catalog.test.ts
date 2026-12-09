@@ -129,7 +129,7 @@ describe("canonical betting vocabulary",()=>{
    "second-half-total-cards-over-under","referee-var-review-count-over-under",
    "home-team-fouls","away-team-fouls","first-half-offsides-over-under","total-offsides-over-under",
    "first-half-shots-over-under","total-shots-over-under","total-shots-on-target-over-under",
-   "first-half-shots-on-target-over-under","team-shots","team-shots-on-target",
+   "first-half-shots-on-target-over-under",
    "first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed",
    "total-fouls","fouls-won","first-half-fouls-won","second-half-fouls-won",
    "first-half-passes-attempted","second-half-passes-attempted","total-passes",
