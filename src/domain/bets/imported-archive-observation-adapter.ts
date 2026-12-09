@@ -117,7 +117,7 @@ export function mapImportedArchiveToObservations(
 
   for (const record of records) {
     const eventKey = validText(record?.sourceId) && validText(record?.sourceEventId)
-      ? `${record.sourceId.trim()}::${record.sourceEventIdKind ?? "unspecified"}::${record.sourceEventId.trim()}`
+      ? `${record.sourceId.trim()}::${record.sourceEventId.trim()}`
       : "";
     if (!eventKey || !validText(record.matchId) || !validText(record.homeTeamId) ||
         !validText(record.awayTeamId) || record.homeTeamId === record.awayTeamId ||
