@@ -15,6 +15,7 @@ describe("team history identity fallback", () => {
     expect(normalizeTeamHistoryKey("Ajax")).toBe("afcajax");
     expect(normalizeTeamHistoryKey("AGF Aarhus")).toBe("agf");
     expect(normalizeTeamHistoryKey("U. S. Gilloise")).toBe("royaleunionsaintgilloise");
+    expect(normalizeTeamHistoryKey("Nordsjælland")).toBe("fcnordsjaelland");
   });
 
   it("queries only exact known archive labels for both teams", () => {
@@ -25,6 +26,7 @@ describe("team history identity fallback", () => {
     expect(teamHistoryNameCandidates("Beşiktaş")).toContain("Beşiktaş JK");
     expect(teamHistoryNameCandidates("Ajax")).toContain("AFC Ajax");
     expect(teamHistoryNameCandidates("U. S. Gilloise")).toContain("Royale Union Saint-Gilloise");
+    expect(teamHistoryNameCandidates("Nordsjælland")).toContain("FC Nordsjælland");
     expect(filter).not.toContain("ilike");
   });
 
