@@ -27,7 +27,7 @@ test("field ownership requires verified provider and exact field allowlist", () 
     testfeed: { id: "testfeed", status: "verified", enabled: true, production: true, roles: ["match_statistics"], allowedFields: ["shots", "corners"] }
   };
   assert.deepEqual(ownership.authorizeObservation({ provider: "testfeed", field: "shots" }, configured), {
-    allowed: true, owner: "testfeed", field: "shots"
+    allowed: true, owner: "testfeed", field: "shots", domain: "match_statistics"
   });
   assert.equal(ownership.authorizeObservation({ provider: "testfeed", field: "xg" }, configured).reason, "field_not_owned_by_provider");
 });
