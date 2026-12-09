@@ -8,7 +8,18 @@ import type { ObservationAuthority } from "./bot-contracts.js";
 const GOALS_FOR = "team_goals_scored";
 const GOALS_AGAINST = "team_goals_conceded";
 const MINIMUM_MATCHES_PER_SERIES = 5;
+const MAX_MATCHES_PER_SERIES = 10;
 const MAX_GOALS = 50;
+const MAX_EXPECTED_GOALS = 8;
+
+interface HistoricalGoalValue {
+  matchId: string;
+  observedAt: number;
+  value: number;
+  evidenceId: string;
+  observationId: string;
+  metricDefinitionId: string;
+}
 
 interface GoalRates {
   homeExpected: number;
@@ -20,82 +31,108 @@ interface GoalRates {
 function isEligibleGoalObservation(
   observation: GoalResultModelContext["observations"][number],
   teamId: string,
+  teamSide: "home" | "away",
+  metric: typeof GOALS_FOR | typeof GOALS_AGAINST,
   allowedAuthorities: ReadonlySet<ObservationAuthority>,
 ): boolean {
   return observation.subjectId === teamId &&
-    (observation.metric === GOALS_FOR || observation.metric === GOALS_AGAINST) &&
+    observation.teamSide === teamSide &&
+    observation.metric === metric &&
     observation.period === "full_time" &&
     observation.unit === "goals" &&
     allowedAuthorities.has(observation.authority) &&
     observation.completeness === "complete" &&
     Number.isInteger(observation.value) &&
     observation.value >= 0 &&
-    observation.value <= 20;
+    observation.value <= 20 &&
+    observation.metricDefinitionId.trim().length > 0 &&
+    observation.observationId.trim().length > 0 &&
+    observation.evidenceId.trim().length > 0 &&
+    observation.sourceId.trim().length > 0;
 }
 
-function mean(values: readonly number[]): number | null {
-  if (values.length < MINIMUM_MATCHES_PER_SERIES) return null;
+function latestTeamSeries(
+  context: GoalResultModelContext,
+  teamId: string,
+  teamSide: "home" | "away",
+  metric: typeof GOALS_FOR | typeof GOALS_AGAINST,
+  kickoffMs: number,
+  allowedAuthorities: ReadonlySet<ObservationAuthority>,
+): HistoricalGoalValue[] | null {
+  const byMatch = new Map<string, GoalResultModelContext["observations"][number][]>();
+
+  for (const observation of context.observations) {
+    if (!isEligibleGoalObservation(observation, teamId, teamSide, metric, allowedAuthorities) ||
+        observation.matchId === context.match.matchId ||
+        observation.matchId.trim().length === 0) continue;
+
+    const observedAt = Date.parse(observation.observedAt);
+    if (!Number.isFinite(observedAt) || observedAt >= kickoffMs) continue;
+
+    const rows = byMatch.get(observation.matchId) ?? [];
+    rows.push(observation);
+    byMatch.set(observation.matchId, rows);
+  }
+
+  // A match with duplicate rows is ambiguous and is excluded in full.
+  const series = [...byMatch.entries()]
+    .filter(([, rows]) => rows.length === 1)
+    .map(([matchId, rows]) => {
+      const row = rows[0]!;
+      return {
+        matchId,
+        observedAt: Date.parse(row.observedAt),
+        value: row.value,
+        evidenceId: row.evidenceId,
+        observationId: row.observationId,
+        metricDefinitionId: row.metricDefinitionId,
+      };
+    })
+    .sort((a, b) => b.observedAt - a.observedAt)
+    .slice(0, MAX_MATCHES_PER_SERIES);
+
+  if (series.length < MINIMUM_MATCHES_PER_SERIES) return null;
+  if (new Set(series.map(row => row.metricDefinitionId)).size !== 1 ||
+      new Set(series.map(row => row.evidenceId)).size !== series.length ||
+      new Set(series.map(row => row.observationId)).size !== series.length) return null;
+
+  return series;
+}
+
+function mean(values: readonly number[]): number {
   return values.reduce((sum, value) => sum + value, 0) / values.length;
 }
 
-function deriveGoalRates(context: GoalResultModelContext, allowedAuthorities: ReadonlySet<ObservationAuthority>): GoalRates | null {
+function deriveGoalRates(
+  context: GoalResultModelContext,
+  allowedAuthorities: ReadonlySet<ObservationAuthority>,
+): GoalRates | null {
   const { homeTeamId, awayTeamId, kickoffAt, matchId } = context.match;
   const kickoffMs = Date.parse(kickoffAt);
-  if (!Number.isFinite(kickoffMs) || !homeTeamId || !awayTeamId || homeTeamId === awayTeamId) {
-    return null;
-  }
+  if (!Number.isFinite(kickoffMs) || !homeTeamId || !awayTeamId ||
+      homeTeamId === awayTeamId || !matchId.trim()) return null;
 
-  const validHistory = context.observations.filter((observation) => {
-    const observedAt = Date.parse(observation.observedAt);
-    return observation.matchId !== matchId &&
-      observation.matchId.trim().length > 0 &&
-      Number.isFinite(observedAt) &&
-      observedAt < kickoffMs &&
-      (isEligibleGoalObservation(observation, homeTeamId, allowedAuthorities) ||
-        isEligibleGoalObservation(observation, awayTeamId, allowedAuthorities)) &&
-      observation.sourceId.trim().length > 0 &&
-      observation.evidenceId.trim().length > 0;
-  });
-
-  const teamValues = (teamId: string, metric: string) => {
-    const byMatch = new Map<string, (typeof validHistory)[number]>();
-    const rows = validHistory
-      .filter((item) => item.subjectId === teamId && item.metric === metric)
-      .sort((a, b) => Date.parse(b.observedAt) - Date.parse(a.observedAt));
-
-    for (const item of rows) {
-      const existing = byMatch.get(item.matchId);
-      if (existing && existing.value !== item.value) return null;
-      if (!existing) byMatch.set(item.matchId, item);
-    }
-    return [...byMatch.values()].slice(0, 10);
-  };
-
-  const homeScored = teamValues(homeTeamId, GOALS_FOR);
-  const homeConceded = teamValues(homeTeamId, GOALS_AGAINST);
-  const awayScored = teamValues(awayTeamId, GOALS_FOR);
-  const awayConceded = teamValues(awayTeamId, GOALS_AGAINST);
+  // Venue-specific history: home team's home games and away team's away games.
+  const homeScored = latestTeamSeries(context, homeTeamId, "home", GOALS_FOR, kickoffMs, allowedAuthorities);
+  const homeConceded = latestTeamSeries(context, homeTeamId, "home", GOALS_AGAINST, kickoffMs, allowedAuthorities);
+  const awayScored = latestTeamSeries(context, awayTeamId, "away", GOALS_FOR, kickoffMs, allowedAuthorities);
+  const awayConceded = latestTeamSeries(context, awayTeamId, "away", GOALS_AGAINST, kickoffMs, allowedAuthorities);
   if (!homeScored || !homeConceded || !awayScored || !awayConceded) return null;
 
-  const homeAttack = mean(homeScored.map((item) => item.value));
-  const homeDefence = mean(homeConceded.map((item) => item.value));
-  const awayAttack = mean(awayScored.map((item) => item.value));
-  const awayDefence = mean(awayConceded.map((item) => item.value));
+  const homeExpected = (mean(homeScored.map(row => row.value)) +
+    mean(awayConceded.map(row => row.value))) / 2;
+  const awayExpected = (mean(awayScored.map(row => row.value)) +
+    mean(homeConceded.map(row => row.value))) / 2;
 
-  if (homeAttack === null || homeDefence === null ||
-      awayAttack === null || awayDefence === null) return null;
+  if (!Number.isFinite(homeExpected) || !Number.isFinite(awayExpected) ||
+      homeExpected < 0 || awayExpected < 0 ||
+      homeExpected > MAX_EXPECTED_GOALS || awayExpected > MAX_EXPECTED_GOALS) return null;
 
-  const evidenceIds = [
-    ...homeScored,
-    ...homeConceded,
-    ...awayScored,
-    ...awayConceded,
-  ].map((item) => item.evidenceId);
-
+  const used = [...homeScored, ...homeConceded, ...awayScored, ...awayConceded];
   return {
-    homeExpected: Math.max(0.05, (homeAttack + awayDefence) / 2),
-    awayExpected: Math.max(0.05, (awayAttack + homeDefence) / 2),
-    evidenceIds: [...new Set(evidenceIds)],
+    homeExpected,
+    awayExpected,
+    evidenceIds: [...new Set(used.map(row => row.evidenceId))],
     sampleSize: Math.min(homeScored.length, homeConceded.length, awayScored.length, awayConceded.length),
   };
 }
@@ -106,104 +143,73 @@ function poisson(lambda: number): number[] {
     probabilities.push((probabilities[goals - 1]! * lambda) / goals);
   }
   const mass = probabilities.reduce((sum, value) => sum + value, 0);
-  return probabilities.map((value) => value / mass);
+  return probabilities.map(value => value / mass);
 }
 
-function calculateProbability(
-  homeExpected: number,
-  awayExpected: number,
-  marketId: string,
-  selectionId: string,
-): number | null {
+function matchResultProbability(homeExpected: number, awayExpected: number, selectionId: string): number | null {
+  if (!["1", "0", "X", "2"].includes(selectionId)) return null;
   const home = poisson(homeExpected);
   const away = poisson(awayExpected);
   let probability = 0;
 
-  if (marketId === "match-result") {
-    if (selectionId !== "1" && selectionId !== "0" && selectionId !== "X" && selectionId !== "2") return null;
-    for (let h = 0; h <= MAX_GOALS; h += 1) {
-      for (let a = 0; a <= MAX_GOALS; a += 1) {
-        if ((selectionId === "1" && h > a) ||
-            ((selectionId === "0" || selectionId === "X") && h === a) ||
-            (selectionId === "2" && h < a)) {
-          probability += home[h]! * away[a]!;
-        }
+  for (let h = 0; h <= MAX_GOALS; h += 1) {
+    for (let a = 0; a <= MAX_GOALS; a += 1) {
+      if ((selectionId === "1" && h > a) ||
+          ((selectionId === "0" || selectionId === "X") && h === a) ||
+          (selectionId === "2" && h < a)) {
+        probability += home[h]! * away[a]!;
       }
     }
-    return probability;
   }
-
-  if (marketId === "both-teams-to-score") {
-    if (selectionId !== "yes" && selectionId !== "no") return null;
-    const bothScore = (1 - home[0]!) * (1 - away[0]!);
-    return selectionId === "yes" ? bothScore : 1 - bothScore;
-  }
-
-  if (marketId === "total-goals-over-under") {
-    const match = /^(over|under):(\d+\.5)$/.exec(selectionId);
-    if (!match) return null;
-    const line = Number(match[2]);
-    if (!Number.isFinite(line) || line < 0.5 || line > 8.5) return null;
-    for (let h = 0; h <= MAX_GOALS; h += 1) {
-      for (let a = 0; a <= MAX_GOALS; a += 1) {
-        const total = h + a;
-        if ((match[1] === "over" && total > line) ||
-            (match[1] === "under" && total < line)) {
-          probability += home[h]! * away[a]!;
-        }
-      }
-    }
-    return probability;
-  }
-
-  return null;
+  return Number.isFinite(probability) ? probability : null;
 }
 
 export interface ExperimentalPoissonGoalsOptions {
-  /** Defaults to official-only; secondary is opt-in for diagnostic previews, never production forecasts. */
+  /** Defaults to official-only; secondary is opt-in for diagnostic archive previews. */
   allowedAuthorities?: readonly ObservationAuthority[];
 }
 
 /**
- * An intentionally experimental independent-Poisson baseline.
- * It is useful for pipeline and backtest development, but must not be enabled
- * for production pricing until out-of-sample calibration is independently
- * demonstrated and the model's calibration status is explicitly upgraded.
+ * Experimental venue-split independent-Poisson model.
+ * Only 1X2 is exposed: the current chronological backtest improved 1X2 Brier
+ * score but did not improve BTTS or O/U 2.5. This model remains experimental
+ * until an independent calibration report validates the exact implementation.
  */
 export function createExperimentalPoissonGoalsModel(
   options: ExperimentalPoissonGoalsOptions = {},
 ): GoalResultModel {
   const allowedAuthorities = new Set<ObservationAuthority>(options.allowedAuthorities ?? ["official"]);
-  if (allowedAuthorities.size === 0 || [...allowedAuthorities].some(value => value !== "official" && value !== "secondary")) {
+  if (allowedAuthorities.size === 0 ||
+      [...allowedAuthorities].some(value => value !== "official" && value !== "secondary")) {
     throw new Error("At least one valid observation authority is required");
   }
+
   return {
-    modelId: "independent-poisson-goals",
-    modelVersion: "1.0.0",
+    modelId: "venue-split-independent-poisson-1x2",
+    modelVersion: "1.1.0",
     calibrationStatus: "experimental",
-    supportedMarketIds: [
-      "match-result",
-      "both-teams-to-score",
-      "total-goals-over-under",
-    ],
+    supportedMarketIds: ["match-result"],
     predict(context: GoalResultModelContext): GoalResultModelPrediction | null {
+      if (context.marketId !== "match-result" ||
+          context.line !== undefined || context.threshold !== undefined ||
+          context.scoreline !== undefined) return null;
+
       const rates = deriveGoalRates(context, allowedAuthorities);
       if (!rates) return null;
 
-      const probability = calculateProbability(
-        rates.homeExpected,
-        rates.awayExpected,
-        context.marketId,
-        context.selectionId,
+      const probability = matchResultProbability(
+        rates.homeExpected, rates.awayExpected, context.selectionId,
       );
-      if (probability === null || !Number.isFinite(probability)) return null;
+      if (probability === null) return null;
 
       return {
         probability: Math.min(1, Math.max(0, probability)),
         confidence: "low",
         rationaleCodes: [
-          "independent_poisson_baseline",
-          `last_five_to_ten_complete_${[...allowedAuthorities].join("_and_")}_team_goal_samples`,
+          "venue_split_independent_poisson",
+          "home_team_home_match_history",
+          "away_team_away_match_history",
+          `five_to_ten_complete_${[...allowedAuthorities].join("_and_")}_team_goal_samples`,
           `sample_size_${rates.sampleSize}`,
         ],
         evidenceIds: rates.evidenceIds,
