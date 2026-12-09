@@ -4,8 +4,8 @@ import { compareExternalMatchIdentities } from "../src/domain/bets/match-identit
 
 const options = {
   datasetRelease: "v1.0.0-2026-11-21",
-  competitionKeyBySourceId: { "39": "ENG_1" },
-  seasonKeyBySourceSeason: { "2025-26": "ENG_1:2025-26" },
+  competitionKeyBySourceId: { "39": "ENG_1", "140": "ESP_1" },
+  seasonKeyByCompetitionAndSourceSeason: { "39::2025-26": "ENG_1:2025-26", "140::2025-26": "ESP_1:2025-26" },
   teamIdByExactSourceName: { "Liverpool": "team-liverpool", "Chelsea": "team-chelsea" },
 };
 const csv = [
@@ -66,6 +66,16 @@ describe("World Football Database CSV import", () => {
     expect(compareExternalMatchIdentities(source, {
       ...source, providerScope: "release:v1.0.1-2026-12-01:competition:39", sourceVersion: "v1.0.1-2026-12-01",
     })).toEqual({ decision: "do_not_link", reason: "same_provider_ids_or_scopes_differ" });
+  });
+
+  it("keeps the same source match ID separate across competition tables", () => {
+    const secondCompetition = csv.replace("39,2025-26", "140,2025-26");
+    const result = importWorldFootballDatabaseCsv([csv.split("\\n")[0], csv.split("\\n")[1], secondCompetition.split("\\n")[1]].join("\\n"), options);
+    expect(result.acceptedRecords).toBe(2);
+    expect(result.sourceIdentities.map(x => x.providerScope)).toEqual([
+      "release:v1.0.0-2026-11-21:competition:39",
+      "release:v1.0.0-2026-11-21:competition:140",
+    ]);
   });
 
   it("rejects rows without documented CC0 upstream provenance", () => {
