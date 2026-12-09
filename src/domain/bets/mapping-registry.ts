@@ -121,6 +121,6 @@ export class BettingMappingRegistry {
   return {status:"matched",marketId:mapping.marketId,selectionId:mapping.selectionId,...(line!==undefined?{line}:{}),...(resolvedThreshold!==undefined?{threshold:resolvedThreshold}:{}),...(halfLines?{firstHalfLine:halfLines.firstHalf,secondHalfLine:halfLines.secondHalf}:{}),...(subjectName?{subjectName}:{}),...(subjectType?{subjectType}:{}),...(subjectType==="team"||subjectType==="match"?{period}:{})};
  }
  getConflicts():SourceMarketLabel[]{
-  return Array.isArray(this.mappings) ? findConflictingRawLabels(this.mappings) : [];
+  return Array.isArray(this.mappings) ? findConflictingRawLabels(this.mappings,this.catalog) : [];
  }
 }
