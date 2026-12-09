@@ -23,7 +23,7 @@ const nesineDynamicPlayerEvidence = [{
   sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3361289",
   checkedAt:"2026-12-09T04:16:00+03:00",
   sourceVersion:"Nesine resmî futbol bülteni, oyuncu marketleri",
-  notes:"Nesine bülteninde Oyuncu Şut Çeker (Uzt. Dahil), Oyuncu Kaleyi Bulan Şut Çeker (Uzt. Dahil), Oyuncu Ofsayta Düşer (Uzt. Dahil), Oyuncu Top Çalar (Uzt. Dahil), Oyuncu Asist Yapar (Uzt. Dahil) ve Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil) market başlıkları ile oyuncu adı + tam sayı eşik (1+, 2+ vb.) seçimleri yayımlanır. Oyuncu adı ve eşik maç bülteninden dinamik okunur; sabit oyuncu veya eşik varsayılmaz. Market adındaki Uzt. Dahil ifadesi uzatma devrelerinin dahil edildiğini belirtir."
+  notes:"Nesine bülteninde Oyuncu Şut Çeker (Uzt. Dahil), Oyuncu Kaleyi Bulan Şut Çeker (Uzt. Dahil), Oyuncu Ofsayta Düşer (Uzt. Dahil), Oyuncu Top Çalar (Uzt. Dahil), Oyuncu Faul Yapar (Uzt. Dahil), Oyuncu Asist Yapar (Uzt. Dahil) ve Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil) market başlıkları ile oyuncu adı + tam sayı eşik (1+, 2+ vb.) seçimleri yayımlanır. Oyuncu adı ve eşik maç bülteninden dinamik okunur; sabit oyuncu veya eşik varsayılmaz. Market adındaki Uzt. Dahil ifadesi uzatma devrelerinin dahil edildiğini belirtir."
 }];
 const nesineDynamicTeamStatsEvidence = [
  {bookmaker:"nesine" as const,sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3361292",checkedAt:"2026-12-09T01:16:00Z",sourceVersion:"Nesine resmî futbol bülteni, takım istatistikleri",notes:"Resmî Nesine bülteninde Takım Şut, Takım İsabetli Şut, Takım Faul, Takım Ofsayt ve Takım Taç Atışı marketleri; takım adı + tam sayı eşiği ve Toplam + tam sayı eşiği seçimleriyle görünür. İY öneki bulunan seçimler ilk yarı kapsamındadır; diğerleri maç geneli kapsamındadır. Eşikler maç bülteninden aynen okunur."},
@@ -43,6 +43,13 @@ const nesineCardPointsEvidence = [{
  sourceVersion:"Nesine resmî futbol bülteni, kart puanı marketleri",
  notes:"Resmî Nesine bülteninde 1. Yarı 1,5 Kart Puanı Alt/Üst marketi Alt ve Üst seçimleriyle açıkça listelenir. Kaynak çizgisi 1,5 olarak bültenden aynen alınır; çeyrek çizgi veya varsayılan çizgi üretilmez."
 }];
+const nesineVarCountEvidence = [{
+ bookmaker:"nesine" as const,
+ sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3361289",
+ checkedAt:"2026-12-09T01:16:00Z",
+ sourceVersion:"Nesine resmî futbol bülteni, VAR monitörüne gitme sayısı",
+ notes:"Nesine bülteninde Hakem VAR Monitörüne Gider 0,5 Alt/Üst ve Hakem VAR Monitörüne Gider 1,5 Alt/Üst marketleri açıkça listelenir. 0,5 ve 1,5 çizgileri ayrı ayrı doğrulanmıştır; diğer çizgiler varsayılmaz."
+}];
 const row = (rawMarketName: string, rawSelectionName: string, marketId: string, selectionId: string, line?: number, evidence=nesineEvidence): SourceMarketLabel => ({
   bookmaker: "nesine",
   rawMarketName,
@@ -60,6 +67,10 @@ const row = (rawMarketName: string, rawSelectionName: string, marketId: string, 
  * Additional markets must be added only with exact source labels and evidence.
  */
 export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
+  row("Hakem VAR Monitörüne Gider 0,5 Alt/Üst", "Alt", "referee-var-review-count-over-under", "under", 0.5, nesineVarCountEvidence),
+  row("Hakem VAR Monitörüne Gider 0,5 Alt/Üst", "Üst", "referee-var-review-count-over-under", "over", 0.5, nesineVarCountEvidence),
+  row("Hakem VAR Monitörüne Gider 1,5 Alt/Üst", "Alt", "referee-var-review-count-over-under", "under", 1.5, nesineVarCountEvidence),
+  row("Hakem VAR Monitörüne Gider 1,5 Alt/Üst", "Üst", "referee-var-review-count-over-under", "over", 1.5, nesineVarCountEvidence),
   row("1. Yarı 1,5 Kart Puanı Alt/Üst", "Alt", "first-half-total-cards-over-under", "under", 1.5, nesineCardPointsEvidence),
   row("1. Yarı 1,5 Kart Puanı Alt/Üst", "Üst", "first-half-total-cards-over-under", "over", 1.5, nesineCardPointsEvidence),
   row("Maçın Kalanını Kim Kazanır", "1", "remaining-match-result", "1", undefined, nesineLiveRemainingEvidence),
@@ -80,6 +91,7 @@ export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
   row("Oyuncu Kaleyi Bulan Şut Çeker (Uzt. Dahil)", "*", "player-shots-on-target", "player", undefined, nesineDynamicPlayerEvidence),
   row("Oyuncu Ofsayta Düşer (Uzt. Dahil)", "*", "player-offside", "player", undefined, nesineDynamicPlayerEvidence),
   row("Oyuncu Top Çalar (Uzt. Dahil)", "*", "player-tackles", "player", undefined, nesineDynamicPlayerEvidence),
+  row("Oyuncu Faul Yapar (Uzt. Dahil)", "*", "player-fouls-committed", "player", undefined, nesineDynamicPlayerEvidence),
   row("Oyuncu Asist Yapar (Uzt. Dahil)", "*", "player-to-assist", "player", undefined, nesineDynamicPlayerEvidence),
   row("Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)", "*", "player-goalkeeper-saves", "player", undefined, nesineDynamicPlayerEvidence),
   row("Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)", "*", "total-goalkeeper-saves", "at-least", undefined, nesineDynamicPlayerEvidence),
