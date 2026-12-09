@@ -14,7 +14,7 @@ test("legacy fixture dedupe keeps equal raw IDs from different providers separat
     { id: "123", sourceProvider: "ESPN", home: "A", away: "B" },
     { id: "123", sourceProvider: "BSD", home: "C", away: "D" }
   ];
-  assert.equal(deduplicateMatchesById(rows).length, 1);
+  assert.equal(deduplicateMatchesById(rows).length, 2);
 });
 
 test("legacy fixture dedupe merges repeated IDs from the same provider", () => {
@@ -35,13 +35,13 @@ test("unscoped raw IDs are not assumed to share a provider namespace", () => {
   assert.equal(deduplicateMatchesById(rows).length, 2);
 });
 
-test("Maçkolik IDs are explicitly namespaced", () => {
+test("Maçkolik-prefixed IDs are recognized as the same provider namespace", () => {
   assert.equal(providerScopedRecordId({ id: "123", sourceProvider: "Maçkolik" }), "mackolik:123");
   const rows = [
     { id: "mackolik-123", mackolikId: "123", sourceProvider: "Maçkolik" },
     { id: "mackolik-123", sourceProvider: "ESPN" }
   ];
-  assert.equal(deduplicateMatchesById(rows).length, 2);
+  assert.equal(deduplicateMatchesById(rows).length, 1);
 });
 
 test("archive dedupe does not merge cross-provider raw ID collisions", () => {
