@@ -30,7 +30,7 @@ describe("11footy VDF 1 CSV import", () => {
       sourceVersion: options.datasetBuildAt, kickoffPrecision: "minute",
     }));
     expect(result.records[0]).toEqual(expect.objectContaining({
-      sourceId: "11footy", sourceEventId: "88001", matchId: "88001",
+      sourceId: "11footy", sourceEventId: "88001", sourceEventIdKind: "provider", matchId: "88001",
       homeTeamId: "team-liverpool", awayTeamId: "team-chelsea",
       fullTimeScore: { home: 2, away: 1 }, halfTimeScore: { home: 1, away: 0 },
     }));
