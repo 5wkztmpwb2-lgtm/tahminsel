@@ -11,7 +11,7 @@ const PROVIDERS = Object.freeze({
     enabled: false, production: false, roles: Object.freeze(["betting_markets", "odds"]), allowedFields: Object.freeze([])
   }),
   bsd: Object.freeze({
-    id: "bsd", displayName: "BSD", status: "blocked_by_user",
+    id: "bsd", displayName: "BSD", status: "planned",
     enabled: false, production: false, roles: Object.freeze([]), allowedFields: Object.freeze([])
   }),
   statsbomb_open: Object.freeze({
