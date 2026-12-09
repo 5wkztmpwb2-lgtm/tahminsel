@@ -85,6 +85,7 @@ describe("importOpenMatchdayResultsCsv", () => {
     });
     expect(result.acceptedRecords).toBe(1);
     expect(result.records[0]?.playedAt).toBe("2026-10-04");
+    expect(result.records[0]?.sourceEventIdKind).toBe("derived");
   });
 
   it("rejects malformed CSV quoting and missing required columns", () => {
