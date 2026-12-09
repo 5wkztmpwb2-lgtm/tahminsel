@@ -49,7 +49,7 @@ export class BettingMappingRegistry {
    const labelThreshold=Number(dynamicPlayer[2]);
    if(resolvedThreshold!==undefined && resolvedThreshold!==labelThreshold)return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:"Requested threshold differs from the exact player bulletin label"};
    resolvedThreshold=labelThreshold;
-  } else if(mapping.rawSelectionName==="*" && market.selectionModel==="player_selection"){
+  } else if(market.selectionModel==="player_selection"){
    subjectName=rawSelectionName.trim();
    if(!subjectName || resolvedThreshold!==undefined)return {status:"unknown",marketId:mapping.marketId,selectionId:mapping.selectionId,reason:"Dynamic player selection requires a player name and no numeric threshold"};
   }
