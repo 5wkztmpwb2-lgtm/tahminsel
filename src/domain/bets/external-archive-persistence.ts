@@ -37,18 +37,16 @@ export function pairExternalArchiveRecords(
     return { items: [], rejected: [{ row: 0, reason: "invalid_archive_pairing_input" }] };
   }
 
-  const identityByKey = new Map<string, ExternalMatchIdentity>();
   const rejected: ExternalArchivePairRejection[] = [];
   const duplicateIdentityKeys = new Set<string>();
+  const seenIdentityKeys = new Set<string>();
   for (const identity of identities) {
     const key = sourceIdentityKey(identity);
-    if (identityByKey.has(key)) {
+    if (seenIdentityKeys.has(key)) {
       duplicateIdentityKeys.add(key);
-      identityByKey.delete(key);
       rejected.push({ row: 0, reason: "duplicate_source_identity_key" });
-    } else if (!duplicateIdentityKeys.has(key)) {
-      identityByKey.set(key, identity);
     }
+    seenIdentityKeys.add(key);
   }
 
   const timingByEventId = new Map<string, ExternalArchiveGoalTiming>();
@@ -69,8 +67,9 @@ export function pairExternalArchiveRecords(
     const kind = record.sourceEventIdKind ?? "derived";
     const sourcePrefixMatches = (identity: ExternalMatchIdentity) =>
       record.sourceId === identity.provider ||
-      record.sourceId.startsWith(identity.provider + "@") ||
-      record.sourceId.startsWith(identity.provider + ":");
+      record.sourceId === identity.provider + "@" + (identity.sourceVersion ?? "") ||
+      record.sourceId === identity.provider + "@" + identity.providerScope ||
+      record.sourceId === identity.provider + ":" + identity.providerScope;
     const candidates = identities.filter((identity) =>
       (identity.providerMatchIdKind ?? "derived") === kind &&
       identity.providerMatchId === record.sourceEventId &&
@@ -195,7 +194,7 @@ export function createPostgresExternalArchivePersistence(executor: ExternalArchi
       const sourceVersion = identity.sourceVersion?.trim() || "unversioned";
       const evidence = JSON.stringify({ history: [identity.evidence ?? {}] });
       const identityResult = await target.query(
-        `INSERT INTO public.tahminsel_source_match_identities (
+        `INSERT INTO public.tahminsel_source_match_identities AS current_identity (
           provider, provider_scope, provider_match_id, provider_match_id_kind,
           source_version, provider_competition_id, provider_season_id,
           provider_home_team_id, provider_away_team_id,
@@ -207,39 +206,39 @@ export function createPostgresExternalArchivePersistence(executor: ExternalArchi
         ON CONFLICT (lower(provider), lower(provider_scope), provider_match_id_kind, provider_match_id)
         DO UPDATE SET
           identity_status = CASE
-            WHEN public.tahminsel_source_match_identities.identity_status = 'quarantined' THEN 'quarantined'
+            WHEN current_identity.identity_status = 'quarantined' THEN 'quarantined'
             WHEN (
-              (public.tahminsel_source_match_identities.competition_key IS NOT NULL AND EXCLUDED.competition_key IS NOT NULL AND public.tahminsel_source_match_identities.competition_key IS DISTINCT FROM EXCLUDED.competition_key) OR
-              (public.tahminsel_source_match_identities.season_key IS NOT NULL AND EXCLUDED.season_key IS NOT NULL AND public.tahminsel_source_match_identities.season_key IS DISTINCT FROM EXCLUDED.season_key) OR
-              (public.tahminsel_source_match_identities.home_team_id IS NOT NULL AND EXCLUDED.home_team_id IS NOT NULL AND public.tahminsel_source_match_identities.home_team_id IS DISTINCT FROM EXCLUDED.home_team_id) OR
-              (public.tahminsel_source_match_identities.away_team_id IS NOT NULL AND EXCLUDED.away_team_id IS NOT NULL AND public.tahminsel_source_match_identities.away_team_id IS DISTINCT FROM EXCLUDED.away_team_id) OR
-              (public.tahminsel_source_match_identities.provider_competition_id IS NOT NULL AND EXCLUDED.provider_competition_id IS NOT NULL AND public.tahminsel_source_match_identities.provider_competition_id IS DISTINCT FROM EXCLUDED.provider_competition_id) OR
-              (public.tahminsel_source_match_identities.provider_season_id IS NOT NULL AND EXCLUDED.provider_season_id IS NOT NULL AND public.tahminsel_source_match_identities.provider_season_id IS DISTINCT FROM EXCLUDED.provider_season_id) OR
-              (public.tahminsel_source_match_identities.provider_home_team_id IS NOT NULL AND EXCLUDED.provider_home_team_id IS NOT NULL AND public.tahminsel_source_match_identities.provider_home_team_id IS DISTINCT FROM EXCLUDED.provider_home_team_id) OR
-              (public.tahminsel_source_match_identities.provider_away_team_id IS NOT NULL AND EXCLUDED.provider_away_team_id IS NOT NULL AND public.tahminsel_source_match_identities.provider_away_team_id IS DISTINCT FROM EXCLUDED.provider_away_team_id) OR
-              (public.tahminsel_source_match_identities.kickoff_at IS NOT NULL AND EXCLUDED.kickoff_at IS NOT NULL AND public.tahminsel_source_match_identities.kickoff_at IS DISTINCT FROM EXCLUDED.kickoff_at)
+              (current_identity.competition_key IS NOT NULL AND EXCLUDED.competition_key IS NOT NULL AND current_identity.competition_key IS DISTINCT FROM EXCLUDED.competition_key) OR
+              (current_identity.season_key IS NOT NULL AND EXCLUDED.season_key IS NOT NULL AND current_identity.season_key IS DISTINCT FROM EXCLUDED.season_key) OR
+              (current_identity.home_team_id IS NOT NULL AND EXCLUDED.home_team_id IS NOT NULL AND current_identity.home_team_id IS DISTINCT FROM EXCLUDED.home_team_id) OR
+              (current_identity.away_team_id IS NOT NULL AND EXCLUDED.away_team_id IS NOT NULL AND current_identity.away_team_id IS DISTINCT FROM EXCLUDED.away_team_id) OR
+              (current_identity.provider_competition_id IS NOT NULL AND EXCLUDED.provider_competition_id IS NOT NULL AND current_identity.provider_competition_id IS DISTINCT FROM EXCLUDED.provider_competition_id) OR
+              (current_identity.provider_season_id IS NOT NULL AND EXCLUDED.provider_season_id IS NOT NULL AND current_identity.provider_season_id IS DISTINCT FROM EXCLUDED.provider_season_id) OR
+              (current_identity.provider_home_team_id IS NOT NULL AND EXCLUDED.provider_home_team_id IS NOT NULL AND current_identity.provider_home_team_id IS DISTINCT FROM EXCLUDED.provider_home_team_id) OR
+              (current_identity.provider_away_team_id IS NOT NULL AND EXCLUDED.provider_away_team_id IS NOT NULL AND current_identity.provider_away_team_id IS DISTINCT FROM EXCLUDED.provider_away_team_id) OR
+              (current_identity.kickoff_at IS NOT NULL AND EXCLUDED.kickoff_at IS NOT NULL AND current_identity.kickoff_at IS DISTINCT FROM EXCLUDED.kickoff_at)
             ) THEN 'quarantined'
-            ELSE public.tahminsel_source_match_identities.identity_status
+            ELSE current_identity.identity_status
           END,
-          competition_key = COALESCE(public.tahminsel_source_match_identities.competition_key, EXCLUDED.competition_key),
-          season_key = COALESCE(public.tahminsel_source_match_identities.season_key, EXCLUDED.season_key),
-          home_team_id = COALESCE(public.tahminsel_source_match_identities.home_team_id, EXCLUDED.home_team_id),
-          away_team_id = COALESCE(public.tahminsel_source_match_identities.away_team_id, EXCLUDED.away_team_id),
-          provider_competition_id = COALESCE(public.tahminsel_source_match_identities.provider_competition_id, EXCLUDED.provider_competition_id),
-          provider_season_id = COALESCE(public.tahminsel_source_match_identities.provider_season_id, EXCLUDED.provider_season_id),
-          provider_home_team_id = COALESCE(public.tahminsel_source_match_identities.provider_home_team_id, EXCLUDED.provider_home_team_id),
-          provider_away_team_id = COALESCE(public.tahminsel_source_match_identities.provider_away_team_id, EXCLUDED.provider_away_team_id),
-          kickoff_at = COALESCE(public.tahminsel_source_match_identities.kickoff_at, EXCLUDED.kickoff_at),
+          competition_key = COALESCE(current_identity.competition_key, EXCLUDED.competition_key),
+          season_key = COALESCE(current_identity.season_key, EXCLUDED.season_key),
+          home_team_id = COALESCE(current_identity.home_team_id, EXCLUDED.home_team_id),
+          away_team_id = COALESCE(current_identity.away_team_id, EXCLUDED.away_team_id),
+          provider_competition_id = COALESCE(current_identity.provider_competition_id, EXCLUDED.provider_competition_id),
+          provider_season_id = COALESCE(current_identity.provider_season_id, EXCLUDED.provider_season_id),
+          provider_home_team_id = COALESCE(current_identity.provider_home_team_id, EXCLUDED.provider_home_team_id),
+          provider_away_team_id = COALESCE(current_identity.provider_away_team_id, EXCLUDED.provider_away_team_id),
+          kickoff_at = COALESCE(current_identity.kickoff_at, EXCLUDED.kickoff_at),
           kickoff_precision = CASE
-            WHEN public.tahminsel_source_match_identities.kickoff_precision = 'exact' THEN 'exact'
+            WHEN current_identity.kickoff_precision = 'exact' THEN 'exact'
             WHEN EXCLUDED.kickoff_precision = 'exact' THEN 'exact'
-            WHEN public.tahminsel_source_match_identities.kickoff_precision = 'unknown' THEN EXCLUDED.kickoff_precision
-            ELSE public.tahminsel_source_match_identities.kickoff_precision
+            WHEN current_identity.kickoff_precision = 'unknown' THEN EXCLUDED.kickoff_precision
+            ELSE current_identity.kickoff_precision
           END,
           source_version = EXCLUDED.source_version,
-          evidence = COALESCE(public.tahminsel_source_match_identities.evidence, '{}'::jsonb) ||
+          evidence = COALESCE(current_identity.evidence, '{}'::jsonb) ||
             jsonb_build_object('history',
-              COALESCE(public.tahminsel_source_match_identities.evidence->'history', '[]'::jsonb) ||
+              COALESCE(current_identity.evidence->'history', '[]'::jsonb) ||
               COALESCE(EXCLUDED.evidence->'history', '[]'::jsonb)),
           updated_at = NOW()
         RETURNING identity_uuid, identity_status`,
