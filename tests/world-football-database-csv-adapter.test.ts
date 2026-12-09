@@ -75,7 +75,8 @@ describe("World Football Database CSV import", () => {
   it("keeps the same source match ID separate across competition tables", () => {
     const secondCompetition = csv.replace("39,2025-26", "140,2025-26");
     const result = importWorldFootballDatabaseCsv([csv.split("\n")[0], csv.split("\n")[1], secondCompetition.split("\n")[1]].join("\n"), options);
-    expect(result.acceptedRecords).toBe(2);
+    expect(result.rejectedRows).toEqual([]);
+    expect(result.records).toHaveLength(2);
     expect(result.sourceIdentities.map(x => x.providerScope)).toEqual([
       "release:v1.0.0-2026-11-21:competition:39",
       "release:v1.0.0-2026-11-21:competition:140",
