@@ -29,9 +29,7 @@ const aliases:Record<string,string> = {
   "bdortmund":"borussiadortmund","atlmadrid":"atleticomadrid","como1907":"como",
   "liverpool":"liverpoolfc","stuttgart":"vfbstuttgart","sbratislava":"slovanbratislava",
   "shakhtard":"shakhtardonetsk","bodoglimt":"fkbodoglimt","lask":"lasklinz",
-  "psv":"psveindhoven","porto":"fcporto",
-  "bleverkusen":"bayer04leverkusen","bayerleverkusen":"bayer04leverkusen",
-  "besiktas":"besiktasjk"
+  "psv":"psveindhoven","porto":"fcporto"
 };
 function norm(s:string){return normalizeTeamHistoryKey(s);}
 function teamKey(s:string){const n=norm(s);return aliases[n]??n;}
@@ -693,6 +691,7 @@ Deno.serve(async (req:Request)=>{
    const historyFilter=buildTeamHistoryNameFilter(fixture.home_team,fixture.away_team);
    const {data:directRows,error:directHistoryError}=await db.from("tahminsel_match_history_index")
     .select("source_event_id,league_id,fetched_at,home_team,away_team,home_team_id,away_team_id,event_date,home_score,away_score,home_score_ht,away_score_ht,stats")
+    .eq("source_id","bsd")
     .lt("event_date",new Date(kickoffMs).toISOString())
     .or(historyFilter)
     .order("event_date",{ascending:false})
