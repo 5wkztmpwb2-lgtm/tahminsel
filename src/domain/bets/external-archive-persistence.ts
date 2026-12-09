@@ -274,3 +274,26 @@ export function createPostgresExternalArchivePersistence(executor: ExternalArchi
     },
   };
 }
+
+
+export interface ExternalArchiveAdapterResult {
+  records: readonly ImportedArchiveMatch[];
+  sourceIdentities: readonly ExternalMatchIdentity[];
+  goalTimingRecords?: readonly ExternalArchiveGoalTiming[];
+}
+
+/** Pair and persist one adapter result without any cross-source or fuzzy matching. */
+export async function persistExternalArchiveAdapterResult(
+  executor: ExternalArchivePostgresExecutor,
+  adapterResult: ExternalArchiveAdapterResult,
+) {
+  const pairing = pairExternalArchiveRecords(
+    adapterResult.records,
+    adapterResult.sourceIdentities,
+    adapterResult.goalTimingRecords ?? [],
+  );
+  const persistence = pairing.items.length > 0
+    ? await createPostgresExternalArchivePersistence(executor).persist(pairing.items)
+    : { persistedCount: 0, quarantinedCount: 0, identityUuids: [] as string[] };
+  return { pairing, persistence };
+}
