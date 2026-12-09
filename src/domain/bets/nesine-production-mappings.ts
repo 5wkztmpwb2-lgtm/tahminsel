@@ -18,6 +18,13 @@ const nesineTeamGoalEvidence = [{
   checkedAt:"2026-12-07T05:45:00+03:00",
   notes:"Nesine resmî futbol programında ev/deplasman maç geneli 0,5, 1,5 ve 2,5 Gol Alt/Üst ile ev/deplasman 1.Y 0,5 Gol Alt/Üst marketlerinin tam kaynak etiketleri."
 }];
+const nesineDynamicPlayerEvidence = [{
+  bookmaker:"nesine" as const,
+  sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3361289",
+  checkedAt:"2026-12-09T04:20:00+03:00",
+  sourceVersion:"Nesine resmî futbol bülteni, oyuncu marketleri",
+  notes:"Nesine bülteninde Oyuncu Şut Çeker (Uzt. Dahil), Oyuncu Kaleyi Bulan Şut Çeker (Uzt. Dahil), Oyuncu Ofsayta Düşer (Uzt. Dahil), Oyuncu Top Çalar (Uzt. Dahil), Oyuncu Asist Yapar (Uzt. Dahil) ve Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil) market başlıkları ile oyuncu adı + tam sayı eşik (1+, 2+ vb.) seçimleri yayımlanır. Oyuncu adı ve eşik maç bülteninden dinamik okunur; sabit oyuncu veya eşik varsayılmaz. Market adındaki Uzt. Dahil ifadesi uzatma devrelerinin dahil edildiğini belirtir."
+}];
 const row = (rawMarketName: string, rawSelectionName: string, marketId: string, selectionId: string, line?: number, evidence=nesineEvidence): SourceMarketLabel => ({
   bookmaker: "nesine",
   rawMarketName,
@@ -35,6 +42,12 @@ const row = (rawMarketName: string, rawSelectionName: string, marketId: string, 
  * Additional markets must be added only with exact source labels and evidence.
  */
 export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
+  row("Oyuncu Şut Çeker (Uzt. Dahil)", "*", "player-shots", "player", undefined, nesineDynamicPlayerEvidence),
+  row("Oyuncu Kaleyi Bulan Şut Çeker (Uzt. Dahil)", "*", "player-shots-on-target", "player", undefined, nesineDynamicPlayerEvidence),
+  row("Oyuncu Ofsayta Düşer (Uzt. Dahil)", "*", "player-offside", "player", undefined, nesineDynamicPlayerEvidence),
+  row("Oyuncu Top Çalar (Uzt. Dahil)", "*", "player-tackles", "player", undefined, nesineDynamicPlayerEvidence),
+  row("Oyuncu Asist Yapar (Uzt. Dahil)", "*", "player-to-assist", "player", undefined, nesineDynamicPlayerEvidence),
+  row("Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)", "*", "player-goalkeeper-saves", "player", undefined, nesineDynamicPlayerEvidence),
   row("Hangi Takım Tur Atlar", "Ev Sahibi Takım", "team-to-qualify", "home"),
   row("Hangi Takım Tur Atlar", "Deplasman Takım", "team-to-qualify", "away"),
   row("Hangi Takım Tur Atlar?", "Ev Sahibi Takım", "team-to-qualify", "home"),
