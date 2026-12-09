@@ -36,7 +36,7 @@ describe("cross-provider match identity safety", () => {
   it("quarantines a reused source ID when its team or competition metadata changes", () => {
     expect(compareExternalMatchIdentities(base, {
       ...base, homeTeamId: "different-team",
-    })).toEqual({ decision: "do_not_link", reason: "same_provider_id_identity_metadata_conflict" });
+    })).toEqual({ decision: "quarantine", reason: "same_provider_id_identity_metadata_conflict" });
     expect(compareExternalMatchIdentities(base, {
       ...base, providerCompetitionId: "different-source-competition",
     })).toEqual({ decision: "do_not_link", reason: "same_provider_id_identity_metadata_conflict" });
@@ -45,7 +45,7 @@ describe("cross-provider match identity safety", () => {
   it("quarantines a reused source ID when its exact kickoff changes", () => {
     expect(compareExternalMatchIdentities(base, {
       ...base, kickoffAt: "2026-12-10T20:00:00Z",
-    })).toEqual({ decision: "do_not_link", reason: "same_provider_id_kickoff_conflict" });
+    })).toEqual({ decision: "quarantine", reason: "same_provider_id_kickoff_conflict" });
   });
 
   it("refuses date-only feeds", () => {
