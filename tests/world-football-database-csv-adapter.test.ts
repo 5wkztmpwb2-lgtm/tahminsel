@@ -18,7 +18,7 @@ describe("World Football Database CSV import", () => {
     const result = importWorldFootballDatabaseCsv(csv, options);
     expect(result.acceptedRecords).toBe(1);
     expect(result.records[0]).toEqual(expect.objectContaining({
-      sourceId: "world-football-database@v1.0.0-2026-11-21",
+      sourceId: "world-football-database@v1.0.0-2026-11-21:competition:39",
       sourceEventId: "wfd-9001",
       sourceEventIdKind: "provider",
       matchId: "wfd-9001",
@@ -31,7 +31,7 @@ describe("World Football Database CSV import", () => {
       provider: "world-football-database",
       providerMatchId: "wfd-9001",
       providerMatchIdKind: "provider",
-      providerScope: "release:v1.0.0-2026-11-21",
+      providerScope: "release:v1.0.0-2026-11-21:competition:39",
       sourceVersion: "v1.0.0-2026-11-21",
       kickoffPrecision: "date_only",
       evidence: expect.objectContaining({
@@ -64,7 +64,7 @@ describe("World Football Database CSV import", () => {
     expect(source).toBeDefined();
     if (!source) throw new Error("Expected source identity");
     expect(compareExternalMatchIdentities(source, {
-      ...source, providerScope: "release:v1.0.1-2026-12-01", sourceVersion: "v1.0.1-2026-12-01",
+      ...source, providerScope: "release:v1.0.1-2026-12-01:competition:39", sourceVersion: "v1.0.1-2026-12-01",
     })).toEqual({ decision: "do_not_link", reason: "same_provider_ids_or_scopes_differ" });
   });
 
