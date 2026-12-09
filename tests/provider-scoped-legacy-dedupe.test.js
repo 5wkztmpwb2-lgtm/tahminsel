@@ -58,3 +58,21 @@ test("archive dedupe still merges records from the same provider", () => {
   ];
   assert.equal(deduplicateArchiveRecords(rows).length, 1);
 });
+
+test("legacy fixture fallback refuses kickoff differences beyond five minutes", () => {
+  const a = { leagueSlug: "eng.1", home: "A", away: "B", date: "2026-12-10T20:00:00Z" };
+  const b = { ...a, date: "2026-12-10T20:06:00Z" };
+  assert.equal(sameFixture(a, b), false);
+});
+
+test("legacy fixture fallback keeps home and away orientation", () => {
+  const a = { leagueSlug: "eng.1", home: "A", away: "B", date: "2026-12-10T20:00:00Z" };
+  const b = { ...a, home: "B", away: "A" };
+  assert.equal(sameFixture(a, b), false);
+});
+
+test("legacy fixture fallback rejects known season conflicts", () => {
+  const a = { leagueSlug: "eng.1", home: "A", away: "B", season: "2025-2026", date: "2026-12-10T20:00:00Z" };
+  const b = { ...a, season: "2026-2027" };
+  assert.equal(sameFixture(a, b), false);
+});
