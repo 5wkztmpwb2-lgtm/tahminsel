@@ -160,7 +160,8 @@ function sameFixture(a,b){
  if(normalize(a.home)!==normalize(b.home)||normalize(a.away)!==normalize(b.away))return false;
  const aKickoff=Date.parse(a.date),bKickoff=Date.parse(b.date);
  if(!Number.isFinite(aKickoff)||!Number.isFinite(bKickoff))return false;
- if(a.season&&b.season&&normalize(a.season)!==normalize(b.season))return false;
+ if(!a.season||!b.season||!normalize(a.season)||!normalize(b.season))return false;
+ if(normalize(a.season)!==normalize(b.season))return false;
  return Math.abs(aKickoff-bKickoff)<=5*60*1000;
 }
 function archiveStatsWeight(stats){
