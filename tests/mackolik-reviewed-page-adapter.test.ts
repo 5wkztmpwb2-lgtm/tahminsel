@@ -38,7 +38,7 @@ describe("Maçkolik manually reviewed public-page adapter", () => {
       value: 2,
       period: "first_half",
       authority: "secondary",
-      sourceId: "archive:mackolik-public-page-manual-review::derived",
+      sourceId: "archive:mackolik-public-page-manual-review",
       evidenceId: expect.stringContaining(reviewedPage.sourcePageUrl),
     }));
     expect(result.observations[0]?.evidenceId).toContain("reviewedAt=2026-12-09T12%3A00%3A00.000Z");
