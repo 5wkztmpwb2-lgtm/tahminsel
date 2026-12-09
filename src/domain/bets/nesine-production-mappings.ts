@@ -57,6 +57,7 @@ export const NESINE_PRODUCTION_MAPPINGS: readonly SourceMarketLabel[] = [
   row("Oyuncu Top Çalar (Uzt. Dahil)", "*", "player-tackles", "player", undefined, nesineDynamicPlayerEvidence),
   row("Oyuncu Asist Yapar (Uzt. Dahil)", "*", "player-to-assist", "player", undefined, nesineDynamicPlayerEvidence),
   row("Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)", "*", "player-goalkeeper-saves", "player", undefined, nesineDynamicPlayerEvidence),
+  row("Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)", "*", "total-goalkeeper-saves", "at-least", undefined, nesineDynamicPlayerEvidence),
   row("Hangi Takım Tur Atlar", "Ev Sahibi Takım", "team-to-qualify", "home"),
   row("Hangi Takım Tur Atlar", "Deplasman Takım", "team-to-qualify", "away"),
   row("Hangi Takım Tur Atlar?", "Ev Sahibi Takım", "team-to-qualify", "home"),
