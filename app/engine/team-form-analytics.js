@@ -44,8 +44,12 @@ function calculateTeamForm(matches, teamName, options = {}) {
     const points = goalsFor > goalsAgainst ? 3 : goalsFor === goalsAgainst ? 1 : 0;
     const halfFor = match.halfTimeScore ? scoreValue(match.halfTimeScore, isHome ? "home" : "away") : null;
     const halfAgainst = match.halfTimeScore ? scoreValue(match.halfTimeScore, isHome ? "away" : "home") : null;
-    const secondHalfFor = halfFor === null ? null : goalsFor - halfFor;
-    const secondHalfAgainst = halfAgainst === null ? null : goalsAgainst - halfAgainst;
+    const validHalfTime = halfFor !== null && halfAgainst !== null &&
+      halfFor <= goalsFor && halfAgainst <= goalsAgainst;
+    const firstHalfGoalsFor = validHalfTime ? halfFor : null;
+    const firstHalfGoalsAgainst = validHalfTime ? halfAgainst : null;
+    const secondHalfFor = validHalfTime ? goalsFor - halfFor : null;
+    const secondHalfAgainst = validHalfTime ? goalsAgainst - halfAgainst : null;
     const stats = {};
     for (const metric of OPTIONAL_METRICS) {
       const sides = match.statistics?.full_time?.[metric];
@@ -55,7 +59,7 @@ function calculateTeamForm(matches, teamName, options = {}) {
     return {
       matchUuid: match.matchUuid, playedAt: new Date(match.playedAt).toISOString(),
       opponent, venue: isHome ? "home" : "away", goalsFor, goalsAgainst, points,
-      firstHalfGoalsFor: halfFor, firstHalfGoalsAgainst: halfAgainst,
+      firstHalfGoalsFor, firstHalfGoalsAgainst,
       secondHalfGoalsFor: secondHalfFor, secondHalfGoalsAgainst: secondHalfAgainst,
       statistics: stats
     };
