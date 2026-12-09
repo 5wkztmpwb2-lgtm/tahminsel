@@ -4,7 +4,7 @@ create table if not exists public.tahminsel_canonical_matches (
   competition_key text not null, season_key text not null,
   home_team_id text not null, away_team_id text not null,
   kickoff_at timestamptz,
-  kickoff_precision text not null default 'unknown' check (kickoff_precision in ('exact','date_only','unknown')),
+  kickoff_precision text not null default 'unknown' check (kickoff_precision in ('exact','minute','date_only','unknown')),
   match_state text not null default 'pending' check (match_state in ('pending','confirmed','quarantined')),
   created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
   constraint tahminsel_canonical_distinct_teams check (home_team_id <> away_team_id)
