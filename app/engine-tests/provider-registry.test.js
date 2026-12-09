@@ -51,3 +51,27 @@ test("filters observations without silently merging conflicting field sources", 
   assert.equal(result.accepted.length, 1);
   assert.equal(result.quarantined.length, 1);
 });
+
+test("only the designated source domains may provide match facts versus odds", () => {
+  const configured = {
+    mackolik: { id: "mackolik", status: "verified", enabled: true, production: true,
+      roles: ["fixtures", "results", "live_scores", "match_statistics", "historical_match_statistics"],
+      allowedFields: ["shots", "corners", "goals", "live_score"] },
+    nesine: { id: "nesine", status: "verified", enabled: true, production: true,
+      roles: ["betting_markets", "odds"], allowedFields: ["odds", "betting_market"] }
+  };
+  assert.equal(ownership.authorizeObservation({ provider: "mackolik", field: "shots" }, configured).allowed, true);
+  assert.equal(ownership.authorizeObservation({ provider: "nesine", field: "shots" }, configured).reason,
+    "provider_not_authorized_for_data_domain");
+  assert.equal(ownership.authorizeObservation({ provider: "nesine", field: "odds" }, configured).allowed, true);
+  assert.equal(ownership.authorizeObservation({ provider: "mackolik", field: "odds" }, configured).reason,
+    "provider_not_authorized_for_data_domain");
+});
+test("unknown fields are quarantined instead of being assigned a guessed owner", () => {
+  const configured = {
+    mackolik: { id: "mackolik", status: "verified", enabled: true, production: true,
+      roles: ["match_statistics"], allowedFields: ["xg"] }
+  };
+  assert.equal(ownership.authorizeObservation({ provider: "mackolik", field: "some_new_metric" }, configured).reason,
+    "unknown_field_domain");
+});
