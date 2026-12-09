@@ -27,7 +27,7 @@ describe("11footy VDF 1 CSV import", () => {
     expect(result.acceptedRecords).toBe(1);
     expect(result.sourceIdentities).toContainEqual(expect.objectContaining({
       provider: "11footy", providerMatchId: "88001", providerScope: "global",
-      sourceVersion: options.datasetBuildAt, kickoffPrecision: "minute",
+      sourceVersion: options.datasetBuildAt, providerCompetitionId: "PL", providerSeasonId: "2026",\n      providerHomeTeamId: "10", providerAwayTeamId: "20", kickoffPrecision: "minute",
     }));
     expect(result.records[0]).toEqual(expect.objectContaining({
       sourceId: "11footy", sourceEventId: "88001", sourceEventIdKind: "provider", matchId: "88001",
