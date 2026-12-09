@@ -25,7 +25,7 @@ const identity: ExternalMatchIdentity = {
   evidence: { upstreamLicence: "CC0-1.0" },
 };
 const record: ImportedArchiveMatch = {
-  sourceId: "world-football-database@v1.0.0:competition:39",
+  sourceId: "world-football-database@release:v1.0.0:competition:39",
   sourceEventId: "wfd-9001",
   sourceEventIdKind: "provider",
   matchId: "wfd-9001",
