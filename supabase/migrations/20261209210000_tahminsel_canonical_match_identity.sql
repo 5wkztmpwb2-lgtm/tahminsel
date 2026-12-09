@@ -7,7 +7,14 @@ create table if not exists public.tahminsel_canonical_matches (
   kickoff_precision text not null default 'unknown' check (kickoff_precision in ('exact','minute','date_only','unknown')),
   match_state text not null default 'pending' check (match_state in ('pending','confirmed','quarantined')),
   created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
-  constraint tahminsel_canonical_distinct_teams check (home_team_id <> away_team_id)
+  constraint tahminsel_canonical_distinct_teams check (home_team_id <> away_team_id),
+  constraint tahminsel_canonical_nonempty_identity check (
+    btrim(competition_key) <> '' and btrim(season_key) <> '' and
+    btrim(home_team_id) <> '' and btrim(away_team_id) <> ''
+  ),
+  constraint tahminsel_canonical_kickoff_precision check (
+    kickoff_precision not in ('exact','minute') or kickoff_at is not null
+  )
 );
 create index if not exists tahminsel_canonical_match_fixture_lookup_idx on public.tahminsel_canonical_matches (competition_key, season_key, home_team_id, away_team_id, kickoff_at);
 create table if not exists public.tahminsel_source_match_identities (
@@ -20,7 +27,18 @@ create table if not exists public.tahminsel_source_match_identities (
   identity_status text not null default 'unmatched' check (identity_status in ('unmatched','candidate','verified','quarantined')),
   evidence jsonb not null default '{}'::jsonb, reviewed_at timestamptz,
   created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
-  constraint tahminsel_source_identity_verified_has_match check (identity_status <> 'verified' or match_uuid is not null)
+  constraint tahminsel_source_identity_verified_has_match check (
+    identity_status <> 'verified' or (
+      match_uuid is not null and competition_key is not null and season_key is not null and
+      home_team_id is not null and away_team_id is not null and home_team_id <> away_team_id
+    )
+  ),
+  constraint tahminsel_source_identity_nonempty_fields check (
+    btrim(provider) <> '' and btrim(provider_scope) <> '' and btrim(provider_match_id) <> ''
+  ),
+  constraint tahminsel_source_identity_kickoff_precision check (
+    kickoff_precision not in ('exact','minute') or kickoff_at is not null
+  )
 );
 create unique index if not exists tahminsel_source_identity_provider_scope_id_uidx on public.tahminsel_source_match_identities (lower(provider), lower(provider_scope), provider_match_id);
 create index if not exists tahminsel_source_identity_match_idx on public.tahminsel_source_match_identities(match_uuid);
