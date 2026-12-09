@@ -261,7 +261,7 @@ for (const workflow of ["update-data.yml","market-odds.yml","mackolik-live.yml"]
 const liveSyncSource = fs.readFileSync("scripts/mackolik-live.js", "utf8");
 assert.doesNotThrow(() => new vm.Script(liveSyncSource), "Maçkolik canlı senkron kodunda sözdizimi hatası var.");
 const liveWorkflowSource = fs.readFileSync(".github/workflows/mackolik-live.yml", "utf8");
-assert.ok(liveWorkflowSource.includes('cron: "1,6,11,16,21,26,31,36,41,46,51,56 * * * *"'), "Maçkolik canlı verileri beş dakikada bir güncellenmeli.");
+assert.ok(liveWorkflowSource.includes("workflow_dispatch:") && liveWorkflowSource.includes("if: ${{ false }}") && !liveWorkflowSource.includes("cron:"), "Maçkolik otomatik canlı toplama, yazılı izin veya lisanslı akış doğrulanana kadar kapalı kalmalı.");
 const updateWorkflowSource = fs.readFileSync(".github/workflows/update-data.yml", "utf8");
 assert.ok(updateWorkflowSource.includes('cron: "7,22,37,52 * * * *"'), "Ana veri hattı 15 dakikada bir, yoğun dakikalardan uzakta çalışmalı.");
 const dataWriterWorkflows = ["bot-performance.yml", "discover-markets.yml", "mackolik-live.yml", "market-odds.yml", "restore-data-backup.yml", "system-status.yml", "update-data.yml"];
@@ -272,8 +272,10 @@ for (const workflow of dataWriterWorkflows) {
 }
 for (const workflow of ["test-bsd-api.yml", "bsd-ten-league-backfill.yml"]) {
   const source = fs.readFileSync(".github/workflows/" + workflow, "utf8");
-  assert.match(source, /disabled by quota policy/i, workflow + " BSD kota politikası nedeniyle devre dışı olmalı.");
-  assert.doesNotMatch(source, /BSD_API_KEY|sports\.bzzoiro|schedule:/i, workflow + " BSD API isteği veya zamanlanmış tetikleyici içermemeli.");
+  const disabledByPolicy = workflow === "test-bsd-api.yml"
+    ? /BSD API collection is disabled by project policy/i.test(source) && !/BSD_API_KEY|sports\.bzzoiro|schedule:/i.test(source)
+    : source.includes("if: ${{ false }}") && /disabled by the user's explicit BSD API quota prohibition/i.test(source) && !/schedule:/i.test(source);
+  assert.ok(disabledByPolicy, workflow + " BSD kota politik nedeniyle kapalı kalmalı.");
 }
 const watchdogWorkflow = fs.readFileSync(".github/workflows/data-watchdog.yml", "utf8");
 const watchdogSource = fs.readFileSync("scripts/data-watchdog.js", "utf8");
@@ -327,9 +329,10 @@ assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /BUGÜNÜN KUPON R
 const centralDataWorkflow = fs.readFileSync(".github/workflows/update-data.yml", "utf8");
 assert.ok(centralDataWorkflow.includes('cron: "7,22,37,52 * * * *"'), "Fikstür, oran, bot ve arşiv ana veri hattı 15 dakikada bir çalışmalı.");
 assert.ok(centralDataWorkflow.includes("node scripts/audit-league-metadata.js"), "Her veri yayını ülke ve lig metadata denetiminden geçmeli.");
-for (const script of ["mackolik-fixtures.js","merge-bsd-fixtures.js","nesine-market-odds.js","bsd-market-odds.js","the-odds-api.js","update-bot-performance.js","generate-coupons.js"]) {
-  assert.ok(centralDataWorkflow.includes("node scripts/" + script), script + " otomatik merkezi veri hattında çalışmalı.");
+for (const script of ["update-data.js","nesine-market-odds.js","the-odds-api.js","record-provider-health.js","report-market-counts.js","sofascore-player-data.js","build-player-insights.js","build-match-features.js","test-build-match-features.js","report-data-health.js","dedupe-latest-matches.js","audit-league-metadata.js","update-bot-performance.js","fetch-nesine-popularity.js","generate-coupons.js","validate-data.js data","build-client-data.js","system-status.js","compact-large-data-json.js"]) {
+  assert.ok(centralDataWorkflow.includes("node scripts/" + script), script + " merkezi veri hattında çalışmalı.");
 }
+assert.doesNotMatch(centralDataWorkflow, /node scripts\/(?:mackolik-fixtures|merge-bsd-fixtures|bsd-market-odds)\.js/, "Maçkolik ve BSD kolektörleri izin/kota onayı olmadan merkezi hatta çalışmamalı.");
 const marketOddsWorkflow = fs.readFileSync(".github/workflows/market-odds.yml", "utf8");
 const performanceWorkflow = fs.readFileSync(".github/workflows/bot-performance.yml", "utf8");
 const discoveryWorkflow = fs.readFileSync(".github/workflows/discover-markets.yml", "utf8");
@@ -339,15 +342,17 @@ assert.ok(discoveryWorkflow.includes("workflow_dispatch:") && !discoveryWorkflow
 const liveWorkflow = fs.readFileSync(".github/workflows/mackolik-live.yml", "utf8");
 assert.ok(watchdogSource.includes('dispatch(repository, "update-data.yml")'), "Veri güncellik gözcüsü gerektiğinde ana veri hattını başlatmalı.");
 assert.ok(watchdogSource.includes('dispatch(repository, "mackolik-live.yml")'), "Veri güncellik gözcüsü gerektiğinde Maçkolik canlı akışını başlatmalı.");
-assert.ok(liveWorkflow.includes('cron: "1,6,11,16,21,26,31,36,41,46,51,56 * * * *"'), "Canlı skorlar uygulama kapalıyken beş dakikada bir yenilenmeli.");
+assert.ok(liveWorkflow.includes("workflow_dispatch:") && liveWorkflow.includes("if: ${{ false }}") && !liveWorkflow.includes("cron:"), "Maçkolik canlı toplama yazılı izin veya lisanslı akış doğrulanana kadar kapalı kalmalı.");
 assert.ok(liveWorkflow.includes("tahminsel-data-write-pipeline"), "Canlı skor yazımı ana veri hattıyla aynı sırayı kullanmalı.");
 for (const workflow of ["bot-performance.yml","market-odds.yml","update-data.yml"]) {
   const content = fs.readFileSync(".github/workflows/" + workflow, "utf8");
   assert.ok(content.includes("git add -A data/"), workflow + " tüm veri değişikliklerini ve dosya silinmelerini birlikte stage etmeli.");
 }
-for (const workflow of ["provider-connectivity-audit.yml","test-bsd-api.yml","test-provider-registry.yml","update-data.yml"]) {
+for (const workflow of ["provider-connectivity-audit.yml","test-provider-registry.yml","update-data.yml"]) {
   assert.ok(fs.readFileSync(".github/workflows/" + workflow, "utf8").includes("push:\n    branches: [main]"), workflow + " yalnızca main pushlarında tetiklenmeli.");
 }
+const bsdDisabledWorkflow = fs.readFileSync(".github/workflows/test-bsd-api.yml", "utf8");
+assert.ok(bsdDisabledWorkflow.includes("workflow_dispatch:") && !bsdDisabledWorkflow.includes("push:"), "BSD kota koruma iş akışı yalnızca manuel doğrulama için kalmalı.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /function couponMarketLabel/, "İlk yarı ev/deplasman gol kuponu doğru taraf adıyla gösterilmeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /registration\.showNotification\(title, options\)/, "PWA kupon bildirimleri Service Worker üzerinden gösterilmeli.");
 assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /KUPON YAP · EN FAZLA 10 MAÇ/, "Kupon merkezi V3 tek tıkla 10 maçlık kupon düğmesini göstermeli.");

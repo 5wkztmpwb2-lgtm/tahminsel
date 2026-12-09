@@ -1,7 +1,7 @@
 "use strict";
 
 const assert = require("node:assert/strict");
-const { matchConfiguredLeague, matchesConfiguredLeagueName, enrichMatchLeagueIdentity } = require("./merge-bsd-fixtures");
+const { matchConfiguredLeague, matchesConfiguredLeagueName, sameFixture, getSeasonIdentity, enrichMatchLeagueIdentity } = require("./merge-bsd-fixtures");
 
 const turkey = { name: "Süper Lig", slug: "tur.1", country: "Türkiye" };
 const norwaySecond = { name: "1. Division", slug: "nor.2", country: "Norveç" };
@@ -42,6 +42,25 @@ assert.equal(
   "Türkiye 1. Lig yanlışlıkla Süper Lig olarak eşleşmemeli."
 );
 
+
+
+const fixtureLeague = { slug: "uefa.champions" };
+const fixtureBase = {
+  leagueSlug: "uefa.champions", seasonId: "2026", home: "Real Madrid",
+  away: "Manchester City", date: "2026-12-10T20:00:00.000Z"
+};
+assert.equal(sameFixture(fixtureBase, { ...fixtureBase, date: "2026-12-10T20:04:00.000Z" }, fixtureLeague), true,
+  "Aynı sezon, aynı yön ve beş dakika içindeki fikstür eşleşmeli.");
+assert.equal(sameFixture(fixtureBase, { ...fixtureBase, seasonId: "2025" }, fixtureLeague), false,
+  "Farklı sezonlardaki aynı takımlar birleştirilmemeli.");
+assert.equal(sameFixture(fixtureBase, { ...fixtureBase, seasonId: null }, fixtureLeague), false,
+  "Sezon bilgisi eksik kayıtlar otomatik eşleştirilmemeli.");
+assert.equal(sameFixture(fixtureBase, { ...fixtureBase, date: "2026-12-10T20:06:00.000Z" }, fixtureLeague), false,
+  "Beş dakikadan uzak başlama saatleri otomatik eşleştirilmemeli.");
+assert.equal(sameFixture(fixtureBase, { ...fixtureBase, away: "Real Madrid", home: "Manchester City" }, fixtureLeague), false,
+  "Ev/deplasman yönü ters kayıtlar birleştirilmemeli.");
+assert.equal(getSeasonIdentity({ season: { id: 2026 } }), "2026");
+assert.equal(getSeasonIdentity({ season_id: "2026" }), "2026");
 
 const bsd = {
   id: "por.1-bsd-123",

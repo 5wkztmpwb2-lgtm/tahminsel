@@ -26,6 +26,7 @@ assert.equal(parsed.mackolikId,"90001");
 assert.equal(parsed.home,"Galatasaray");
 assert.equal(parsed.away,"Fenerbahçe");
 assert.equal(parsed.date,"2026-12-01T17:00:00.000Z");
+assert.equal(parsed.season,"2026/2027","Maçkolik sezon kimliği eşleştirme için korunmalı.");
 assert.equal(parsed.completed,true);
 assert.equal(parsed.homeScore,2);
 assert.equal(parsed.awayScore,1);
@@ -43,6 +44,15 @@ const uefaEuropa=resolveLeague({country:"UEFA Avrupa Ligi",mackolikLeague:"Lig A
  {slug:"uefa.europa",country:"Avrupa",name:"Avrupa Ligi"}
 ]);
 assert.equal(uefaEuropa.slug,"uefa.europa","UEFA Avrupa Ligi lig aşaması eşleşmeli.");
+assert.equal(resolveLeague({country:"UEFA",mackolikLeague:"Champions League"},[
+ {slug:"uefa.champions",country:"Avrupa",name:"Şampiyonlar Ligi"}
+]).slug,"uefa.champions","UEFA ülke etiketi ve Champions League organizasyon adı birlikte çözülmeli.");
+assert.equal(resolveLeague({country:"Avrupa",mackolikLeague:"Europa League"},[
+ {slug:"uefa.europa",country:"Avrupa",name:"Avrupa Ligi"}
+]).slug,"uefa.europa","Avrupa ülke etiketi ve Europa League organizasyon adı birlikte çözülmeli.");
+assert.equal(resolveLeague({country:"UEFA",mackolikLeague:"Europa Conference League"},[
+ {slug:"uefa.europa.conf",country:"Avrupa",name:"Konferans Ligi"}
+]).slug,"uefa.europa.conf","UEFA Konferans Ligi ayrı yarışma olarak çözülmeli.");
 const catalog=[
  {slug:"uefa.youth",country:"Avrupa",name:"UEFA Gençlik Ligi"},
  {slug:"afc.champions.elite",country:"Asya",name:"AFC Şampiyonlar Ligi Elite"},
@@ -72,7 +82,7 @@ assert.equal(parseMatchRow(row({37:"2"})),null);
 
 const baseMatch={
  id:"espn-123",leagueSlug:"tur.1",league:"Türkiye · Süper Lig",country:"Türkiye",
- leagueName:"Süper Lig",home:"Galatasaray",away:"Fenerbahçe",
+ leagueName:"Süper Lig",home:"Galatasaray",away:"Fenerbahçe",season:"2026/2027",
  date:"2026-12-01T17:00:00.000Z",completed:false,status:"Scheduled",
  homeScore:null,awayScore:null,sourceProvider:"ESPN",sourceProviders:["ESPN"]
 };
