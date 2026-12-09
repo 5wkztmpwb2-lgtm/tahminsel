@@ -33,6 +33,10 @@ interface MatchRow {
   competitionCode: string;
   homeSourceTeamId: string;
   awaySourceTeamId: string;
+  homeTeamId: string;
+  awayTeamId: string;
+  competitionKey: string;
+  seasonKey: string;
   playedAt: string;
   kickoffAt?: string;
   kickoffPrecision: KickoffPrecision;
@@ -177,7 +181,7 @@ export function importElevenFootyCsv(
     }
     parsedMatches.push({
       matchId, sourceSeasonId: seasonId, competitionCode: code, homeSourceTeamId, awaySourceTeamId,
-      playedAt, ...(kickoffTimestamp ? { kickoffAt: kickoffTimestamp } : {}),
+      homeTeamId, awayTeamId, competitionKey, seasonKey, playedAt, ...(kickoffTimestamp ? { kickoffAt: kickoffTimestamp } : {}),
       kickoffPrecision: precision, fullTimeScore: { home: homeGoals, away: awayGoals },
       ...(htHome !== undefined && htAway !== undefined ? { halfTimeScore: { home: htHome, away: htAway } } : {}),
     });
@@ -229,8 +233,8 @@ export function importElevenFootyCsv(
   const records: ImportedArchiveMatch[] = [];
   const sourceIdentities: ExternalMatchIdentity[] = [];
   for (const match of parsedMatches) {
-    const homeTeamId = options.teamIdBySourceTeamId[match.homeSourceTeamId];
-    const awayTeamId = options.teamIdBySourceTeamId[match.awaySourceTeamId];
+    const homeTeamId = match.homeTeamId;
+    const awayTeamId = match.awayTeamId;
     const homeReport = statByKey.get(match.matchId + "::" + match.homeSourceTeamId + "::report");
     const awayReport = statByKey.get(match.matchId + "::" + match.awaySourceTeamId + "::report");
     const homeFeed = statByKey.get(match.matchId + "::" + match.homeSourceTeamId + "::feed");
@@ -260,8 +264,8 @@ export function importElevenFootyCsv(
     });
     sourceIdentities.push({
       provider: "11footy", providerMatchId: match.matchId, providerScope: "global", sourceVersion: options.datasetBuildAt,
-      competitionKey: options.competitionKeyByCode[match.competitionCode],
-      seasonKey: options.seasonKeyBySourceSeasonId[match.sourceSeasonId],
+      competitionKey: match.competitionKey,
+      seasonKey: match.seasonKey,
       homeTeamId, awayTeamId,
       ...(match.kickoffAt ? { kickoffAt: match.kickoffAt } : {}),
       kickoffPrecision: match.kickoffPrecision,
