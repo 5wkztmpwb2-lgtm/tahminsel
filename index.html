@@ -38,7 +38,7 @@ footer{margin-top:26px;border-top:1px solid #1f3148;padding-top:12px;color:#7187
 <button class="back" id="back">← Maçlara dön</button>
 <div class="match-hero"><div class="hero-time" id="detail-time"></div><div class="hero-teams" id="detail-teams"></div><div class="hero-league" id="detail-league"></div></div>
 <div class="eyebrow">Tahminsel karar merkezi</div><h2 style="font-size:22px;margin-bottom:5px">Botların Tahminleri</h2><p class="sub">Üç uzman botun değerlendirmeleri ve en güçlü tercihleri.</p>
-<div id="recommendations" class="recommendations hidden"><h3>En Yüksek Olasılıklar</h3><div id="recommendation-list"></div></div>
+<div id="recommendations" class="recommendations hidden"><h3>En Yüksek Model Olasılıkları</h3><p class="sub">Tahmin üretilen açık marketler içinde olasılık sırası. Yüzde tek başına bahis değeri anlamına gelmez.</p><div id="recommendation-list"></div></div>
 <div class="section-title">Uzman Botlar</div>
 <div class="bot-list" id="bot-list">
 <div class="bot" data-bot="goals-and-result"><button class="bot-button"><span class="bot-icon">⚽</span><span class="bot-copy"><b>Gol ve Maç Sonucu Botu</b><small>İY/MS · KG · Her iki yarı KG · Gol marketleri</small></span><span class="bot-arrow">›</span></button><div class="bot-body hidden"><div class="bot-status">Tahminler yükleniyor…</div><div class="forecasts"></div></div></div>
@@ -118,11 +118,16 @@ function renderAnalysis(data){
   for(const forecast of (bot.forecasts||[]))renderForecast(target,forecast);
   if(!(bot.forecasts||[]).length)target.append(node('div','empty','Bu bot için yeterli doğrulanmış veri bulunmadığından tahmin gösterilmiyor.'));
  }
- const picks=Array.isArray(data.recommendations)?data.recommendations:[];
+ const picks=bots.flatMap(bot=>(bot.forecasts||[]).filter(f=>f.status==="estimated"&&typeof f.probability==="number"&&Number.isFinite(f.probability)).map(f=>({...f,botName:bot.name})))
+  .sort((a,b)=>b.probability-a.probability);
  const panel=$('recommendations'),target=$('recommendation-list');target.replaceChildren();
  if(picks.length){
   panel.classList.remove('hidden');
-  for(const pick of picks.slice(0,8)){const row=node('div','recommendation'),left=node('div',''),right=node('strong','percent',Math.round(Number(pick.probability)*100)+'%');left.append(node('b','',pick.matchLabel||pick.marketLabel||'Tercih'),node('small','',pick.selectionLabel||pick.selection||''));row.append(left,right);target.append(row)}
+  for(const pick of picks.slice(0,8)){
+   const row=node('div','recommendation'),left=node('div',''),right=node('strong','percent',Math.round(pick.probability*100)+'%');
+   left.append(node('b','',pick.marketLabel||'Market'),node('small','',(pick.selectionLabel||'')+' · '+(pick.botName||'Uzman bot')));
+   row.append(left,right);target.append(row);
+  }
  }else panel.classList.add('hidden');
 }
 async function openMatch(f){
