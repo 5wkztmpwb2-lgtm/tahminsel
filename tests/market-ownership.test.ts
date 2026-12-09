@@ -14,7 +14,7 @@ import {
 
 describe("Nesine specialist market ownership", () => {
   it("assigns every in-scope market to exactly one non-player specialist", () => {
-    expect(NESINE_APP_SCOPE_MARKETS).toHaveLength(114);
+    expect(NESINE_APP_SCOPE_MARKETS).toHaveLength(119);
     expect(GOALS_AND_RESULT_MARKET_IDS.size + MATCH_STATISTICS_MARKET_IDS.size)
       .toBe(NESINE_APP_SCOPE_MARKETS.length);
     expect(PLAYER_PERFORMANCE_MARKET_IDS.size).toBe(0);
