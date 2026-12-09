@@ -38,7 +38,7 @@ function scorePair(home: string, away: string): { home: number; away: number } |
   return h === undefined || a === undefined ? undefined : { home: h, away: a };
 }
 function isCc0License(value: string): boolean {
-  const compact = value.trim().toLowerCase().replace(/[\\s_]/g, "");
+  const compact = value.trim().toLowerCase().replace(/[\s_]/g, "");
   return compact === "cc0-1.0" || compact === "cc01.0" ||
     compact === "cc0-1.0universal" || compact === "cc01.0universal" ||
     compact === "https://creativecommons.org/publicdomain/zero/1.0/";
@@ -90,7 +90,7 @@ export function importWorldFootballDatabaseCsv(
     const upstreamSourceUrl = csvCell(cells, indexes, "upstream_source_url").trim();
     const upstreamLicence = csvCell(cells, indexes, "upstream_licence").trim();
     const validUpstreamEvidence = Boolean(upstreamSource) &&
-      /^https:\\/\\/[^\\s]+$/i.test(upstreamSourceUrl) && isCc0License(upstreamLicence);
+      /^https:\/\/[^\s]+$/i.test(upstreamSourceUrl) && isCc0License(upstreamLicence);
     const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date + "T00:00:00Z"));
     if (!matchId || !competitionId || !sourceSeason || !homeTeamId || !awayTeamId ||
         homeTeamId === awayTeamId || !competitionKey || !seasonKey || !validDate || !fullTimeScore || !validUpstreamEvidence) {
