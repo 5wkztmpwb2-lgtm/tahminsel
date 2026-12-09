@@ -271,7 +271,9 @@ export function importElevenFootyCsv(
       } : {}),
     });
     sourceIdentities.push({
-      provider: "11footy", providerMatchId: match.matchId, providerScope: "global", sourceVersion: options.datasetBuildAt,\n      providerCompetitionId: match.competitionCode, providerSeasonId: match.sourceSeasonId,\n      providerHomeTeamId: match.homeSourceTeamId, providerAwayTeamId: match.awaySourceTeamId,
+      provider: "11footy", providerMatchId: match.matchId, providerScope: "global", sourceVersion: options.datasetBuildAt,
+      providerCompetitionId: match.competitionCode, providerSeasonId: match.sourceSeasonId,
+      providerHomeTeamId: match.homeSourceTeamId, providerAwayTeamId: match.awaySourceTeamId,
       competitionKey: match.competitionKey,
       seasonKey: match.seasonKey,
       homeTeamId, awayTeamId,
