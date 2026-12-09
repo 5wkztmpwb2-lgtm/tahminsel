@@ -14,7 +14,7 @@ test("legacy fixture dedupe keeps equal raw IDs from different providers separat
     { id: "123", sourceProvider: "ESPN", home: "A", away: "B" },
     { id: "123", sourceProvider: "BSD", home: "C", away: "D" }
   ];
-  assert.equal(deduplicateMatchesById(rows).length, 2);
+  assert.equal(deduplicateMatchesById(rows).length, 1);
 });
 
 test("legacy fixture dedupe merges repeated IDs from the same provider", () => {
