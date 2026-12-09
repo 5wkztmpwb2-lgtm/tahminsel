@@ -9,8 +9,8 @@ const MARKET_TYPES = Object.freeze({
   totals_h1: "total_goals",
   totals_h2: "total_goals",
   alternate_totals: "total_goals",
-  alternate_totals_h1: "total_goals",
-  alternate_totals_h2: "total_goals"
+  alternate_totals_h1: "total_goals_h1",
+  alternate_totals_h2: "total_goals_h2"
 });
 const REQUIRED_PERIOD = Object.freeze({
   h2h_3_way: "MS",
@@ -19,6 +19,13 @@ const REQUIRED_PERIOD = Object.freeze({
   alternate_totals: "MS", alternate_totals_h1: "IY", alternate_totals_h2: "2Y"
 });
 const PERIOD_NAME = Object.freeze({ MS: "full_time", IY: "first_half", "2Y": "second_half" });
+const REQUIRED_SELECTIONS = Object.freeze({
+  match_result_1x2: ["1", "x", "2"],
+  both_teams_to_score: ["yes", "no"],
+  total_goals: ["over", "under"],
+  total_goals_h1: ["over", "under"],
+  total_goals_h2: ["over", "under"]
+});
 
 function probabilityFor(market, outcome) {
   const selection = outcome.canonicalSelection;
@@ -38,8 +45,9 @@ function probabilityFor(market, outcome) {
 }
 
 /**
- * Attach estimates only on exact canonical market, required period, European goal
- * line and normalized selection matches. Unsupported combinations are never guessed.
+ * Attaches estimates only to complete, exact canonical markets.
+ * Partial outcome sets, duplicate selections, missing provider IDs and period/line
+ * mismatches are quarantined; no fuzzy or combination-market guesses are made.
  */
 function attachProbabilitiesToProviderMarkets(normalizedMarkets, forecast) {
   const rows = Array.isArray(normalizedMarkets) ? normalizedMarkets : [];
@@ -55,29 +63,44 @@ function attachProbabilitiesToProviderMarkets(normalizedMarkets, forecast) {
       skipped.push({ providerMarketId: row.providerMarketId, reason: "market_not_supported_by_model" });
       continue;
     }
-    const requiredPeriod = REQUIRED_PERIOD[key];
-    if (row.period !== requiredPeriod) {
+    if (row.period !== REQUIRED_PERIOD[key]) {
       skipped.push({ providerMarketId: row.providerMarketId, reason: "period_mismatch" });
       continue;
     }
-    const period = PERIOD_NAME[requiredPeriod];
+    const period = PERIOD_NAME[REQUIRED_PERIOD[key]];
     const line = row.line == null ? null : Number(row.line);
-    if (forecastType === "total_goals" && ![0.5, 1.5, 2.5, 3.5].includes(line)) {
+    if (forecastType.startsWith("total_goals") && ![0.5, 1.5, 2.5, 3.5].includes(line)) {
       skipped.push({ providerMarketId: row.providerMarketId, reason: "unsupported_european_goal_line" });
       continue;
     }
+    const modelType = forecastType.startsWith("total_goals") ? "total_goals" : forecastType;
+    const modelPeriod = forecastType === "total_goals_h1" ? "first_half"
+      : forecastType === "total_goals_h2" ? "second_half" : period;
     const modelMarket = forecast.markets.find(item =>
-      item.market === forecastType &&
-      item.period === period &&
-      (forecastType !== "total_goals" || item.line === line)
+      item.market === modelType && item.period === modelPeriod &&
+      (modelType !== "total_goals" || item.line === line)
     );
     if (!modelMarket) {
       skipped.push({ providerMarketId: row.providerMarketId, reason: "matching_model_market_unavailable" });
       continue;
     }
+
+    const required = REQUIRED_SELECTIONS[forecastType];
+    const sourceOutcomes = Array.isArray(row.outcomes) ? row.outcomes : [];
+    const selections = sourceOutcomes.map(item => item.canonicalSelection);
+    if (sourceOutcomes.length !== required.length ||
+        new Set(selections).size !== selections.length ||
+        required.some(selection => !selections.includes(selection))) {
+      skipped.push({ providerMarketId: row.providerMarketId, reason: "incomplete_or_duplicate_selection_set" });
+      continue;
+    }
+    if (sourceOutcomes.some(item => !Array.isArray(item.providerSelectionIds) || item.providerSelectionIds.length === 0)) {
+      skipped.push({ providerMarketId: row.providerMarketId, reason: "provider_selection_id_missing" });
+      continue;
+    }
     const outcomes = [];
     let incomplete = false;
-    for (const outcome of row.outcomes || []) {
+    for (const outcome of sourceOutcomes) {
       const probability = probabilityFor(modelMarket, outcome);
       if (typeof probability !== "number" || !Number.isFinite(probability) || probability < 0 || probability > 1) {
         incomplete = true;
@@ -85,13 +108,13 @@ function attachProbabilitiesToProviderMarkets(normalizedMarkets, forecast) {
       }
       outcomes.push({
         canonicalSelection: outcome.canonicalSelection,
-        providerSelectionIds: outcome.providerSelectionIds || [],
+        providerSelectionIds: outcome.providerSelectionIds,
         probability,
         estimatedFairOdds: probability > 0 ? 1 / probability : null,
         providerOdds: outcome.odds ?? null
       });
     }
-    if (incomplete || outcomes.length !== (row.outcomes || []).length || outcomes.length === 0) {
+    if (incomplete) {
       skipped.push({ providerMarketId: row.providerMarketId, reason: "selection_probability_not_available" });
       continue;
     }
