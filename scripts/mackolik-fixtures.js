@@ -155,7 +155,12 @@ function deduplicateMatchesById(rows){
  return result;
 }
 function sameFixture(a,b){
- return !!a&&!!b&&a.leagueSlug===b.leagueSlug&&normalize(a.home)===normalize(b.home)&&normalize(a.away)===normalize(b.away)&&Number.isFinite(Date.parse(a.date))&&Number.isFinite(Date.parse(b.date))&&Math.abs(Date.parse(a.date)-Date.parse(b.date))<=4*60*60*1000;
+ if(!a||!b||!a.leagueSlug||a.leagueSlug!==b.leagueSlug)return false;
+ if(normalize(a.home)!==normalize(b.home)||normalize(a.away)!==normalize(b.away))return false;
+ const aKickoff=Date.parse(a.date),bKickoff=Date.parse(b.date);
+ if(!Number.isFinite(aKickoff)||!Number.isFinite(bKickoff))return false;
+ if(a.season&&b.season&&normalize(a.season)!==normalize(b.season))return false;
+ return Math.abs(aKickoff-bKickoff)<=5*60*1000;
 }
 function archiveStatsWeight(stats){
  if(!stats||typeof stats!=="object")return 0;
@@ -168,8 +173,8 @@ function archiveStatsWeight(stats){
 function deduplicateArchiveRecords(rows){
  const result=[],byId=new Map(),byMackolikId=new Map();
  for(const item of Array.isArray(rows)?rows:[]){
-  const id=item&&item.id!==null&&item.id!==undefined?String(item.id):"";
-  const mackolikId=item&&item.mackolikId!==null&&item.mackolikId!==undefined?String(item.mackolikId):"";
+  const id=providerScopedRecordId(item);
+  const mackolikId=item&&item.mackolikId!==null&&item.mackolikId!==undefined?"mackolik:"+String(item.mackolikId):"";
   const index=mackolikId&&byMackolikId.has(mackolikId)?byMackolikId.get(mackolikId):id&&byId.has(id)?byId.get(id):undefined;
   if(index===undefined){
    const nextIndex=result.length;result.push(item);
