@@ -92,24 +92,6 @@ The dataset is CC BY-NC 4.0 and requires attribution to 11footy. It is non-comme
 only. Its public format documentation does not identify every upstream match-data
 provider, so imported records remain secondary and require independent validation.
 
-## World Football Database subset
-
-The 2026-11-21 v1.0.0 release contains 114,654 completed results across 57
-competitions (1888-89 through 2025-26). Its CSV schema includes match_id,
-competition_id, season, date, home/away team names, FT/HT scores, and row-level
-upstream source URL/licence. It does not include team IDs or match statistics.
-
-The published schema does not promise match_id stability across dataset releases.
-Therefore the adapter scopes each external identity to the immutable release ID
-and gives archive observations a release-qualified source namespace. Team names,
-competition IDs, and season strings require exact curator-supplied mappings; no
-fuzzy matching or generated aliases are permitted. Date-only rows remain unlinked
-to other providers. Per-row upstream provenance is retained in identity evidence.
-The dataset release is CC BY 4.0; only CC0 upstream rows are included. Attribute
-Matt Crawford / World Football Database and retain the row-level upstream credits.
-Do not use this dataset as a substitute for stats or current fixtures.
-
-
 ## World Football Database open subset
 
 The v1.0.0 public subset contains 114,654 completed results across 57 competitions
