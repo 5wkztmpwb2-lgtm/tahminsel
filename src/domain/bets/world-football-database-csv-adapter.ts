@@ -37,6 +37,12 @@ function scorePair(home: string, away: string): { home: number; away: number } |
   const h = integer(home), a = integer(away);
   return h === undefined || a === undefined ? undefined : { home: h, away: a };
 }
+function isCc0License(value: string): boolean {
+  const compact = value.trim().toLowerCase().replace(/[\\s_]/g, "");
+  return compact === "cc0-1.0" || compact === "cc01.0" ||
+    compact === "cc0-1.0universal" || compact === "cc01.0universal" ||
+    compact === "https://creativecommons.org/publicdomain/zero/1.0/";
+}
 
 /**
  * Imports the World Football Database openly licensed historical results subset.
@@ -59,7 +65,7 @@ export function importWorldFootballDatabaseCsv(
   const columns = header.map(x => x.trim().replace(/^\uFEFF/, ""));
   if (new Set(columns).size !== columns.length) return blank("duplicate_wfd_headers");
   const indexes = new Map(columns.map((x, i) => [x, i]));
-  const required = ["match_id","competition_id","season","date","home_team","away_team","home_goals","away_goals"];
+  const required = ["match_id","competition_id","season","date","home_team","away_team","home_goals","away_goals","upstream_source","upstream_source_url","upstream_licence"];
   const missing = required.filter(x => !indexes.has(x));
   if (missing.length) return blank("missing_wfd_columns:" + missing.join(","));
 
@@ -80,10 +86,15 @@ export function importWorldFootballDatabaseCsv(
     const competitionKey = options.competitionKeyBySourceId[competitionId];
     const seasonKey = options.seasonKeyBySourceSeason[sourceSeason];
     const fullTimeScore = scorePair(csvCell(cells, indexes, "home_goals"), csvCell(cells, indexes, "away_goals"));
+    const upstreamSource = csvCell(cells, indexes, "upstream_source").trim();
+    const upstreamSourceUrl = csvCell(cells, indexes, "upstream_source_url").trim();
+    const upstreamLicence = csvCell(cells, indexes, "upstream_licence").trim();
+    const validUpstreamEvidence = Boolean(upstreamSource) &&
+      /^https:\\/\\/[^\\s]+$/i.test(upstreamSourceUrl) && isCc0License(upstreamLicence);
     const validDate = /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date + "T00:00:00Z"));
     if (!matchId || !competitionId || !sourceSeason || !homeTeamId || !awayTeamId ||
-        homeTeamId === awayTeamId || !competitionKey || !seasonKey || !validDate || !fullTimeScore) {
-      rejectedRows.push({ row, reason: "unresolved_exact_mapping_or_missing_result_date_score" });
+        homeTeamId === awayTeamId || !competitionKey || !seasonKey || !validDate || !fullTimeScore || !validUpstreamEvidence) {
+      rejectedRows.push({ row, reason: "unresolved_mapping_result_or_cc0_provenance" });
       return;
     }
     if (seen.has(matchId)) {
@@ -121,9 +132,9 @@ export function importWorldFootballDatabaseCsv(
       providerHomeTeamId: homeName,
       providerAwayTeamId: awayName,
       evidence: {
-        upstreamSource: csvCell(cells, indexes, "upstream_source").trim() || null,
-        upstreamSourceUrl: csvCell(cells, indexes, "upstream_source_url").trim() || null,
-        upstreamLicence: csvCell(cells, indexes, "upstream_licence").trim() || null,
+        upstreamSource,
+        upstreamSourceUrl,
+        upstreamLicence,
         notes: csvCell(cells, indexes, "notes").trim() || null,
       },
       competitionKey,
