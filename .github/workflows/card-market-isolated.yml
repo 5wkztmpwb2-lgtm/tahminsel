@@ -27,3 +27,9 @@ jobs:
         run: npm run typecheck
       - name: Audit Nesine market mapping readiness
         run: npm run report:market-readiness
+      - name: Upload Nesine readiness report
+        uses: actions/upload-artifact@v4
+        with:
+          name: nesine-market-readiness
+          path: market-readiness.json
+          if-no-files-found: error
