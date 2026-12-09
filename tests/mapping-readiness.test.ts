@@ -250,15 +250,16 @@ describe("market mapping readiness audit", () => {
     const row=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id==="var-review"),[],["nesine"])[0]!;
     expect(row).toMatchObject({status:"missing",catalogVerified:true,requiredSelectionIds:["no","yes"],mappedSelectionIds:[],missingSelectionIds:["no","yes"]});
   });
-  it("requires live player identity and threshold mappings for verified Nesine player-stat markets",()=>{
-    const ids=["player-shots","player-shots-on-target","player-goalkeeper-saves","player-tackles","player-fouls-committed","player-offside","player-fouls-won","player-passes-completed","player-to-assist","player-man-of-the-match"];
-    const rows=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>ids.includes(market.id)),[],["nesine"]);
-    expect(rows).toHaveLength(ids.length);
-    for(const row of rows){
-      expect(row).toMatchObject({bookmaker:"nesine",status:"missing",catalogVerified:true,mappedSelectionIds:[],requiredSelectionIds:["player"],missingSelectionIds:["player"]});
-    }
-  });
-  it("requires exact Nesine mappings for verified period most-cards-team markets",()=>{
+  it("requires live player identity and threshold mappings for unobserved Nesine player markets",()=>{
+    const readyIds=["player-shots","player-shots-on-target","player-goalkeeper-saves","player-tackles","player-offside","player-to-assist"];
+    const missingIds=["player-fouls-committed","player-fouls-won","player-passes-completed","player-man-of-the-match"];
+    const ready=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>readyIds.includes(market.id)),PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
+    const missing=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>missingIds.includes(market.id)),PRODUCTION_SOURCE_MARKET_MAPPINGS,["nesine"]);
+    expect(ready).toHaveLength(readyIds.length);
+    expect(ready.every(row=>row.status==="ready" && row.missingSelectionIds.length===0)).toBe(true);
+    expect(missing).toHaveLength(missingIds.length);
+    expect(missing.every(row=>row.status==="missing" && row.missingSelectionIds.includes("player"))).toBe(true);
+  });  it("requires exact Nesine mappings for verified period most-cards-team markets",()=>{
     for(const marketId of ["first-half-most-cards-team","second-half-most-cards-team"]){
       const row=buildMarketMappingReadiness(INITIAL_MARKET_CATALOG.filter(market=>market.id===marketId),[],["nesine"])[0];
       expect(row).toMatchObject({status:"missing",catalogVerified:true,requiredSelectionIds:["1","2","X"],mappedSelectionIds:[],missingSelectionIds:["1","2","X"]});
