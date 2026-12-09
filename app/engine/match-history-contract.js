@@ -58,6 +58,10 @@ function normalizeMatchHistory(provider, input) {
     if (!score) return { status: "quarantined", reason: "invalid_full_time_score" };
     result.fullTimeScore = score;
   }
+  if (result.halfTimeScore && result.fullTimeScore &&
+      SCORE_KEYS.some(side => result.halfTimeScore[side] > result.fullTimeScore[side])) {
+    return { status: "quarantined", reason: "half_time_score_exceeds_full_time_score" };
+  }
 
   if (input.statistics !== undefined) {
     if (!input.statistics || typeof input.statistics !== "object" || Array.isArray(input.statistics)) {
