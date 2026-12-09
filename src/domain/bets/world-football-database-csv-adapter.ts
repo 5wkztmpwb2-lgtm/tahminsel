@@ -112,7 +112,7 @@ export function importWorldFootballDatabaseCsv(
       return;
     }
     records.push({
-      sourceId: "world-football-database@" + options.datasetRelease.trim(),
+      sourceId: "world-football-database@" + options.datasetRelease.trim() + ":competition:" + competitionId,
       sourceEventId: matchId,
       sourceEventIdKind: "provider",
       matchId,
@@ -126,7 +126,7 @@ export function importWorldFootballDatabaseCsv(
       provider: "world-football-database",
       providerMatchId: matchId,
       providerMatchIdKind: "provider",
-      providerScope: "release:" + options.datasetRelease.trim(),
+      providerScope: "release:" + options.datasetRelease.trim() + ":competition:" + competitionId,
       sourceVersion: options.datasetRelease.trim(),
       providerCompetitionId: competitionId,
       providerSeasonId: sourceSeason,
