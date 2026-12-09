@@ -1,0 +1,85 @@
+import { describe, expect, it } from "vitest";
+import { importWorldFootballDatabaseCsv } from "../src/domain/bets/world-football-database-csv-adapter.js";
+import { compareExternalMatchIdentities } from "../src/domain/bets/match-identity-registry.js";
+
+const options = {
+  datasetRelease: "v1.0.0-2026-11-21",
+  competitionKeyBySourceId: { "39": "ENG_1" },
+  seasonKeyBySourceSeason: { "2025-26": "ENG_1:2025-26" },
+  teamIdByExactSourceName: { "Liverpool": "team-liverpool", "Chelsea": "team-chelsea" },
+};
+const csv = [
+  "match_id,competition_id,season,date,home_team,away_team,home_goals,away_goals,ht_home_goals,ht_away_goals,upstream_source,upstream_source_url,upstream_licence,notes",
+  "wfd-9001,39,2025-26,2026-03-10,Liverpool,Chelsea,2,1,1,0,openfootball,https://github.com/openfootball,CC0-1.0,",
+].join("\n");
+
+describe("World Football Database CSV import", () => {
+  it("scopes IDs to a fixed dataset release and preserves source lineage", () => {
+    const result = importWorldFootballDatabaseCsv(csv, options);
+    expect(result.acceptedRecords).toBe(1);
+    expect(result.records[0]).toEqual(expect.objectContaining({
+      sourceId: "world-football-database",
+      sourceEventId: "wfd-9001",
+      sourceEventIdKind: "provider",
+      matchId: "wfd-9001",
+      homeTeamId: "team-liverpool",
+      awayTeamId: "team-chelsea",
+      fullTimeScore: { home: 2, away: 1 },
+      halfTimeScore: { home: 1, away: 0 },
+    }));
+    expect(result.sourceIdentities[0]).toEqual(expect.objectContaining({
+      provider: "world-football-database",
+      providerMatchId: "wfd-9001",
+      providerScope: "release:v1.0.0-2026-11-21",
+      sourceVersion: "v1.0.0-2026-11-21",
+      kickoffPrecision: "date_only",
+      evidence: expect.objectContaining({
+        upstreamSource: "openfootball",
+        upstreamSourceUrl: "https://github.com/openfootball",
+        upstreamLicence: "CC0-1.0",
+      }),
+    }));
+    expect(result.observations).toContainEqual(expect.objectContaining({
+      metric: "team_goals_scored", subjectId: "team-liverpool", value: 2, authority: "secondary",
+    }));
+  });
+
+  it("never cross-links date-only records to another provider", () => {
+    const source = importWorldFootballDatabaseCsv(csv, options).sourceIdentities[0];
+    expect(source).toBeDefined();
+    if (!source) throw new Error("Expected source identity");
+    expect(compareExternalMatchIdentities(source, {
+      ...source,
+      provider: "nesine",
+      providerMatchId: "N-2026-001",
+      providerScope: "bulletin-2026-03-10",
+      kickoffAt: "2026-03-10T19:00:00Z",
+      kickoffPrecision: "exact",
+    })).toEqual({ decision: "do_not_link", reason: "exact_kickoff_required_date_only_is_unsafe" });
+  });
+
+  it("does not consider the same source ID from different releases the same record", () => {
+    const source = importWorldFootballDatabaseCsv(csv, options).sourceIdentities[0];
+    expect(source).toBeDefined();
+    if (!source) throw new Error("Expected source identity");
+    expect(compareExternalMatchIdentities(source, {
+      ...source, providerScope: "release:v1.0.1-2026-12-01", sourceVersion: "v1.0.1-2026-12-01",
+    })).toEqual({ decision: "do_not_link", reason: "same_provider_ids_or_scopes_differ" });
+  });
+
+  it("rejects fuzzy team names, missing dates, invalid scores and duplicate IDs", () => {
+    const rows = [
+      csv.split("\n")[0],
+      "wfd-9002,39,2025-26,2026-03-11,Liverpool FC,Chelsea,1,0,1,0,,,,",
+      "wfd-9003,39,2026-03-12,Liverpool,Chelsea,1,0,1,0,,,,",
+      "wfd-9004,39,2025-26,,Liverpool,Chelsea,1,0,1,0,,,,",
+      "wfd-9001,39,2025-26,2026-03-10,Liverpool,Chelsea,2,1,1,0,,,,",
+    ].join("\n");
+    const result = importWorldFootballDatabaseCsv(rows, options);
+    expect(result.acceptedRecords).toBe(1);
+    expect(result.rejectedRows).toContainEqual({ row: 2, reason: "unresolved_exact_mapping_or_missing_result_date_score" });
+    expect(result.rejectedRows).toContainEqual({ row: 3, reason: "unresolved_exact_mapping_or_missing_result_date_score" });
+    expect(result.rejectedRows).toContainEqual({ row: 4, reason: "unresolved_exact_mapping_or_missing_result_date_score" });
+    expect(result.rejectedRows).toContainEqual({ row: 5, reason: "duplicate_match_id_within_dataset_release" });
+  });
+});
