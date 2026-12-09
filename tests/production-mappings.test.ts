@@ -55,6 +55,7 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine","Oyuncu Top Çalar (Uzt. Dahil)","Mario Lemina 2+")).toMatchObject({status:"matched",marketId:"player-tackles",selectionId:"player",threshold:2,subjectName:"Mario Lemina"});
     expect(registry.resolve("nesine","Oyuncu Asist Yapar (Uzt. Dahil)","Yunus Akgün 1+")).toMatchObject({status:"matched",marketId:"player-to-assist",selectionId:"player",threshold:1,subjectName:"Yunus Akgün"});
     expect(registry.resolve("nesine","Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)","Thomas Strakosha 3+")).toMatchObject({status:"matched",marketId:"player-goalkeeper-saves",selectionId:"player",threshold:3,subjectName:"Thomas Strakosha"});
+    expect(registry.resolve("nesine","Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil)","Toplam 6+")).toMatchObject({status:"matched",marketId:"total-goalkeeper-saves",selectionId:"at-least",threshold:6,subjectName:"Toplam",subjectType:"match"});
     expect(registry.resolve("nesine","Oyuncu Şut Çeker (Uzt. Dahil)","Luka Jovic 1.5").status).toBe("unknown");
     expect(registry.resolve("nesine","Maç Sonucu","Arda Güler").status).toBe("unknown");
     expect(registry.resolve("iddaa","Gol Atan Oyuncu","Arda Güler").status).toBe("unknown");
