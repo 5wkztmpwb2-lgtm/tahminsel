@@ -3,7 +3,7 @@
  * Provider IDs are namespaced and are never copied into Tahminsel's canonical match ID.
  * Cross-provider similarities produce review candidates only.
  */
-export type KickoffPrecision = "exact" | "date_only" | "unknown";
+export type KickoffPrecision = "exact" | "minute" | "date_only" | "unknown";
 export interface ExternalMatchIdentity {
   provider: string; providerMatchId: string; providerScope: string;
   competitionKey: string; seasonKey: string; homeTeamId: string; awayTeamId: string;
