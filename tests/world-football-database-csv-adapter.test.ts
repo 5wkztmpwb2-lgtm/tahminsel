@@ -85,8 +85,8 @@ describe("World Football Database CSV import", () => {
     const result = importWorldFootballDatabaseCsv(rows, options);
     expect(result.acceptedRecords).toBe(1);
     expect(result.rejectedRows).toContainEqual({ row: 2, reason: "unresolved_mapping_result_or_cc0_provenance" });
-    expect(result.rejectedRows).toContainEqual({ row: 3, reason: "unresolved_exact_mapping_or_missing_result_date_score" });
-    expect(result.rejectedRows).toContainEqual({ row: 4, reason: "unresolved_exact_mapping_or_missing_result_date_score" });
+    expect(result.rejectedRows).toContainEqual({ row: 3, reason: "unresolved_mapping_result_or_cc0_provenance" });
+    expect(result.rejectedRows).toContainEqual({ row: 4, reason: "unresolved_mapping_result_or_cc0_provenance" });
     expect(result.rejectedRows).toContainEqual({ row: 5, reason: "duplicate_match_id_within_dataset_release" });
   });
 });
