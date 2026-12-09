@@ -91,9 +91,9 @@ function buildContext(fixture:any,history:ArchiveMatch[]){
  for(const m of history){for(const [name,id] of [[m.homeName,m.homeId],[m.awayName,m.awayId]] as const){const key=teamKey(name);const set=ids.get(key)??new Set<string>();set.add(id);ids.set(key,set);}}
  const getId=(name:string)=>{const found=ids.get(teamKey(name));return found&&found.size===1?[...found][0]:null;};
  const homeId=getId(fixture.home_team),awayId=getId(fixture.away_team);
- if(!homeId||!awayId)return {kickoff,homeId,awayId,home:null,away:null,history};
+ if(!homeId||!awayId)return {kickoff,homeId,awayId,home:null,away:null,history,homeName:fixture.home_team,awayName:fixture.away_team};
  const home=profile(homeId,"home",history,kickoff),away=profile(awayId,"away",history,kickoff);
- return {kickoff,homeId,awayId,home,away,history};
+ return {kickoff,homeId,awayId,home,away,history,homeName:fixture.home_team,awayName:fixture.away_team};
 }
 function makeGoalModel(ctx:any){
  if(!ctx.home||!ctx.away)return null;
@@ -295,7 +295,7 @@ Deno.serve(async (req:Request)=>{
    if((data??[]).length<1000)break;
   }
   archive.push(...seen.values());
-  const ctx=buildContext(fixture,archive);ctx.homeName=fixture.home_team;ctx.awayName=fixture.away_team;
+  const ctx=buildContext(fixture,archive);
   const model=makeGoalModel(ctx);
   const grouped:Record<string,any[]>={"goals-and-result":[],"match-statistics":[],"team-performance":[]};
   const counts={open:quotes?.length??0,mapped:0,unmapped:0,excludedPlayers:0};
