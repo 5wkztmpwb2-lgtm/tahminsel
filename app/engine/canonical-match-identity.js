@@ -35,7 +35,7 @@ function fixtureFingerprint(match) {
   const home = teamIdentity(match, "home");
   const away = teamIdentity(match, "away");
   const kickoff = Date.parse(match.kickoffAt || match.date || "");
-  if (!competition || !season || !home || !away || !Number.isFinite(kickoff)) return null;
+  if (!competition || !season || !home || !away || home === away || !Number.isFinite(kickoff)) return null;
   return { competition, season, home, away, kickoff };
 }
 
