@@ -53,6 +53,8 @@ describe("Nesine Taraf market readiness", () => {
       expect(registry.resolve("nesine", "Handikaplı Maç Sonucu", "HMS 0", line))
         .toMatchObject({ status: "matched", marketId: "handicap-match-result", selectionId: "X", line });
     }
+    expect(registry.resolve("nesine", "Handikaplı Maç Sonucu ({{handicap}})", "X", -2))
+      .toMatchObject({ status: "matched", marketId: "handicap-match-result", selectionId: "X", line: -2 });
   });
 
 
