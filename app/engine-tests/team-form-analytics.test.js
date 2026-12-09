@@ -29,6 +29,12 @@ test("calculates recent form and home/away perspective only from Maçkolik compl
   assert.equal(result.averages.secondHalfGoalsFor, 1);
   assert.equal(result.averages.statistics.shots.average, 9);
   assert.equal(result.averages.statistics.shots.sampleSize, 2);
+  assert.equal(result.venueSplits.home.sampleSize, 2);
+  assert.equal(result.venueSplits.home.goalsFor, 1);
+  assert.equal(result.venueSplits.home.goalsAgainst, 1);
+  assert.equal(result.venueSplits.away.sampleSize, 1);
+  assert.equal(result.venueSplits.away.goalsFor, 1);
+  assert.equal(result.venueSplits.away.goalsAgainst, 1);
 });
 
 test("does not turn absent half-time or statistics into zero", () => {
