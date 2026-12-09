@@ -23,7 +23,7 @@ export function previewBsdArchiveStatistics(
   selections: readonly MeaningVerifiedSelection[],
   observations: readonly ExpertDataObservation[],
 ): BsdArchiveStatisticsPreview[] {
-  const model = createExperimentalStatisticsModel();
+  const model = createExperimentalStatisticsModel({ allowedAuthorities: ["secondary"] });
   return selections.filter(selection => model.supportedMarketIds.includes(selection.marketId))
     .map(selection => {
       const prediction = model.predict({ match: match as ExpertMatchIdentity, selection, observations });
