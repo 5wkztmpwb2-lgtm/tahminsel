@@ -125,6 +125,7 @@ export function importWorldFootballDatabaseCsv(
     sourceIdentities.push({
       provider: "world-football-database",
       providerMatchId: matchId,
+      providerMatchIdKind: "provider",
       providerScope: "release:" + options.datasetRelease.trim(),
       sourceVersion: options.datasetRelease.trim(),
       providerCompetitionId: competitionId,
