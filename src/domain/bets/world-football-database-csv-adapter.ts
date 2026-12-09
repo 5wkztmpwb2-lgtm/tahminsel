@@ -73,8 +73,8 @@ export function importWorldFootballDatabaseCsv(
     const competitionId = csvCell(cells, indexes, "competition_id").trim();
     const sourceSeason = csvCell(cells, indexes, "season").trim();
     const date = csvCell(cells, indexes, "date").trim();
-    const homeName = csvCell(cells, indexes, "home_team");
-    const awayName = csvCell(cells, indexes, "away_team");
+    const homeName = csvCell(cells, indexes, "home_team").trim();
+    const awayName = csvCell(cells, indexes, "away_team").trim();
     const homeTeamId = options.teamIdByExactSourceName[homeName];
     const awayTeamId = options.teamIdByExactSourceName[awayName];
     const competitionKey = options.competitionKeyBySourceId[competitionId];
