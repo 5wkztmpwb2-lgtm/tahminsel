@@ -110,7 +110,7 @@ export function importOpenLigaDbMatches(
       ...(hasHalfTime ? { halfTimeScore: { home: halfTime.pointsTeam1 as number, away: halfTime.pointsTeam2 as number } } : {}),
     });
     sourceIdentities.push({
-      provider: "openligadb", providerMatchId: String(match.matchID), providerScope: seasonScope,
+      provider: "openligadb", providerMatchId: String(match.matchID), providerMatchIdKind: "provider", providerScope: seasonScope,
       providerCompetitionId: String(match.leagueId ?? leagueShortcut),
       providerSeasonId: String(match.leagueSeason),
       providerHomeTeamId: String(match.team1.teamId), providerAwayTeamId: String(match.team2.teamId),
