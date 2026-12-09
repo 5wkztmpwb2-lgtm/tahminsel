@@ -6,7 +6,9 @@ Tahminsel owns its own UUID (match_uuid). A provider fixture/event ID is an
 external identifier only. Never copy a provider ID into Tahminsel's canonical ID.
 
 External identity is namespaced by provider name, provider scope
-(competition/season or the source's documented ID scope), and provider match ID.
+(competition/season or the source's documented ID scope), ID kind (provider-issued
+or derived), and source match ID. Derived date/team row keys can never collide with
+an upstream provider-issued ID.
 This prevents collisions where providers publish the same numeric ID or a
 provider reuses an ID in another competition/season.
 
@@ -60,7 +62,7 @@ League and 50 calls/day; it is a separate optional source, not silently enabled.
 Migration 20261209210000_tahminsel_canonical_match_identity.sql creates:
 - tahminsel_canonical_matches: Tahminsel-owned canonical UUID records.
 - tahminsel_source_match_identities: provider-scoped external IDs and review state.
-- A unique provider + provider scope + provider ID index.
+- A unique provider + provider scope + ID kind + source ID index.
 - A verified-link constraint requiring a canonical match UUID.
 - Service-role-only access; no client access policies.
 
