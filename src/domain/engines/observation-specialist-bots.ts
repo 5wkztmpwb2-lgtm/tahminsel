@@ -267,9 +267,20 @@ function runObservationBot(
       });
     }
     if (cardRule?.scope === "both_teams") {
-      const homeRows = acceptedObservations.filter(item =>
+      const byHistoricalMatch = new Map<string, ExpertDataObservation[]>();
+      for (const item of acceptedObservations) {
+        const rows = byHistoricalMatch.get(item.matchId) ?? [];
+        rows.push(item);
+        byHistoricalMatch.set(item.matchId, rows);
+      }
+      // Only explicit one-team history rows may feed this comparison market;
+      // paired match-total snapshots belong to the separate total-card market.
+      const singleTeamRows = [...byHistoricalMatch.values()]
+        .filter(rows => rows.length === 1)
+        .map(rows => rows[0]!);
+      const homeRows = singleTeamRows.filter(item =>
         item.subjectId === input.match.homeTeamId && item.teamSide === "home");
-      const awayRows = acceptedObservations.filter(item =>
+      const awayRows = singleTeamRows.filter(item =>
         item.subjectId === input.match.awayTeamId && item.teamSide === "away");
       acceptedObservations = homeRows.length === 1 && awayRows.length === 1 &&
         homeRows[0]!.sourceId === awayRows[0]!.sourceId &&
