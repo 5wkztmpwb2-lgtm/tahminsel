@@ -30,7 +30,7 @@ Optional columns include:
 - `home_corners_1h`, `away_corners_1h`
 - `home_corners_2h`, `away_corners_2h`
 
-Only values present in the CSV are imported. Blank or invalid optional statistics are not replaced with zero. Team names must resolve through an exact, pre-verified normalized-name-to-team-ID map; no fuzzy matching is performed. Duplicate fixture identities and inconsistent half-time scores are rejected.
+Only values present in the CSV are imported. Blank or invalid optional statistics are not replaced with zero. Team names must resolve through an exact, pre-verified normalized-name-to-team-ID map; no fuzzy matching is performed. Competition and season keys are mandatory explicit Tahminsel mappings; they are never parsed from the dataset name. The generated `date|home|away` key is marked `derived`, not provider-issued, and scoped by the dataset identity. It cannot be confused with an upstream provider match ID. Duplicate fixture identities and inconsistent half-time scores are rejected.
 
 ## Authority and production gate
 
