@@ -74,9 +74,15 @@ test("uses an existing provider-ID mapping before fuzzy fixture resolution", () 
 
 test("does not create a canonical fixture unless explicitly authorized", () => {
   assert.equal(resolveFixtureIdentity(base, { matches: [] }).reason, "no_confident_fixture_match");
-  const created = resolveFixtureIdentity(base, { matches: [] }, { allowCreate: true, matchUuid: "new-uuid" });
+  const unauthorized = resolveFixtureIdentity(base, { matches: [] }, { allowCreate: true, matchUuid: "new-uuid" });
+  assert.equal(unauthorized.status, "quarantined");
+  assert.equal(unauthorized.reason, "provider_not_authorized_to_create");
+  const created = resolveFixtureIdentity(base, { matches: [] }, {
+    allowCreate: true, authoritativeProviders: ["ESPN"], matchUuid: "new-uuid"
+  });
   assert.equal(created.status, "created");
   assert.equal(created.matchUuid, "new-uuid");
+  assert.equal(created.canonicalMatch.matchUuid, "new-uuid");
 });
 
 test("rejects missing provider IDs and missing identity fields", () => {
