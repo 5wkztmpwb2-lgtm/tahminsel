@@ -73,7 +73,7 @@ function resolveFixtureIdentity(incoming, registry, options = {}) {
       && mappedFingerprint.season === incomingFingerprint.season
       && mappedFingerprint.home === incomingFingerprint.home
       && mappedFingerprint.away === incomingFingerprint.away
-      && Math.abs(mappedFingerprint.kickoff - incomingFingerprint.kickoff) <= DEFAULT_KICKOFF_TOLERANCE_MS;
+      && Math.abs(mappedFingerprint.kickoff - incomingFingerprint.kickoff) <= tolerance;
     if (!sameFixture) return { status: "quarantined", reason: "provider_id_mapping_conflict", sourceKey, mappedUuid };
     return { status: "matched", matchUuid: mappedUuid, sourceKey, match: mappedMatch, via: "provider_id" };
   }
@@ -102,7 +102,7 @@ function resolveFixtureIdentity(incoming, registry, options = {}) {
     return { status: "matched", matchUuid: candidates[0].matchUuid, sourceKey, match: candidates[0], via: "fixture_fingerprint" };
   }
 
-  if (options.allowCreate === true) {
+  const authorizedCreators = Array.isArray(options.authoritativeProviders)\n    ? options.authoritativeProviders.map(normalizeToken)\n    : [];\n  if (options.allowCreate === true && authorizedCreators.includes(normalizeToken(incoming.provider))) {
     const matchUuid = options.matchUuid || randomUUID();
     const canonicalMatch = { ...incoming, matchUuid };
     delete canonicalMatch.provider;
@@ -112,7 +112,7 @@ function resolveFixtureIdentity(incoming, registry, options = {}) {
     return { status: "created", matchUuid, sourceKey, canonicalMatch };
   }
 
-  return { status: "quarantined", reason: "no_confident_fixture_match", sourceKey };
+  if (options.allowCreate === true) {\n    return { status: "quarantined", reason: "provider_not_authorized_to_create", sourceKey };\n  }\n  return { status: "quarantined", reason: "no_confident_fixture_match", sourceKey };
 }
 
 function buildProviderIdMapping(provider, providerMatchId, matchUuid) {
