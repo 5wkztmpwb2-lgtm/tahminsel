@@ -9,14 +9,40 @@ export interface TeamHistoryIdentity {
 }
 
 const KEY_ALIASES: Readonly<Record<string, string>> = {
+  agfaarhus: "agf",
+  ajax: "afcajax",
+  anderlecht: "rscanderlecht",
   bleverkusen: "bayer04leverkusen",
   bayerleverkusen: "bayer04leverkusen",
   besiktas: "besiktasjk",
+  brighton: "brightonhovealbion",
+  freiburg: "scfreiburg",
+  hoffenheim: "tsghoffenheim",
+  kuopion: "kuopionpalloseura",
+  monaco: "asmonaco",
+  nordsjaelland: "fcnordsjaelland",
+  rsociedad: "realsociedad",
+  sttruidense: "sinttruidensevv",
+  twente: "fctwente",
+  usgilloise: "royaleunionsaintgilloise",
 };
 
 const NAME_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  agf: ["AGF"],
+  afcajax: ["AFC Ajax"],
+  rscanderlecht: ["RSC Anderlecht"],
   bayer04leverkusen: ["Bayer 04 Leverkusen", "Bayer Leverkusen", "B. Leverkusen"],
   besiktasjk: ["Beşiktaş JK", "Beşiktaş", "Besiktas JK"],
+  brightonhovealbion: ["Brighton & Hove Albion"],
+  scfreiburg: ["SC Freiburg"],
+  tsghoffenheim: ["TSG Hoffenheim"],
+  kuopionpalloseura: ["Kuopion Palloseura"],
+  asmonaco: ["AS Monaco"],
+  fcnordsjaelland: ["FC Nordsjælland"],
+  realsociedad: ["Real Sociedad"],
+  sinttruidensevv: ["Sint-Truidense VV"],
+  fctwente: ["FC Twente"],
+  royaleunionsaintgilloise: ["Royale Union Saint-Gilloise"],
 };
 
 /** Normalizes provider team labels without fuzzy-merging ambiguous clubs. */
