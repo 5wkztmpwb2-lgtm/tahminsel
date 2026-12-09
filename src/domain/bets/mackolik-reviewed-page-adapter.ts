@@ -88,7 +88,7 @@ export function mapMackolikReviewedPagesToObservations(
       sourceId,
     });
     sourcePageUrlByArchiveMatchId.set(
-      `archive:${sourceId}::${record.sourceEventId}:${record.matchId}`,
+      `archive:${sourceId}::${record.sourceEventId.trim()}:${record.matchId.trim()}`,
       record.sourcePageUrl,
     );
   }
