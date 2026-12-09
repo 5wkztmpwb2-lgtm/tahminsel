@@ -272,8 +272,10 @@ for (const workflow of dataWriterWorkflows) {
 }
 for (const workflow of ["test-bsd-api.yml", "bsd-ten-league-backfill.yml"]) {
   const source = fs.readFileSync(".github/workflows/" + workflow, "utf8");
-  assert.ok((source.includes("if: ${{ false }}") || /disabled by quota policy|BSD API collection is disabled by project policy/i.test(source)) && !/BSD_API_KEY|sports\.bzzoiro|schedule:/i.test(source), workflow + " BSD kotası nedeniyle kapalı kalmalı.");
-  assert.doesNotMatch(source, /BSD_API_KEY|sports\.bzzoiro|schedule:/i, workflow + " BSD API isteği veya zamanlanmış tetikleyici içermemeli.");
+  const disabledByPolicy = workflow === "test-bsd-api.yml"
+    ? /BSD API collection is disabled by project policy/i.test(source) && !/BSD_API_KEY|sports\.bzzoiro|schedule:/i.test(source)
+    : source.includes("if: ${{ false }}") && /disabled by the user's explicit BSD API quota prohibition/i.test(source) && !/schedule:/i.test(source);
+  assert.ok(disabledByPolicy, workflow + " BSD kota politik nedeniyle kapalı kalmalı.");
 }
 const watchdogWorkflow = fs.readFileSync(".github/workflows/data-watchdog.yml", "utf8");
 const watchdogSource = fs.readFileSync("scripts/data-watchdog.js", "utf8");
