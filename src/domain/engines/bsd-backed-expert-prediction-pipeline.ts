@@ -17,7 +17,8 @@ import { previewBsdArchiveStatistics } from "./bsd-archive-statistics-preview.js
  * Player markets are routed only when their runtime-issued meaning is verified;
  * the archive loader attaches history only for the explicitly selected player IDs.
  * BSD observations retain secondary authority and cannot be promoted to official
- * lineup or settlement evidence by this pipeline.
+ * lineup or settlement evidence by this pipeline. Goal and statistic previews
+ * are diagnostic-only and remain separate from the central production decision.
  */
 export async function runBsdBackedExpertPredictionPipeline(params: {
   executor: Pick<BsdPostgresExecutor, "query">;
