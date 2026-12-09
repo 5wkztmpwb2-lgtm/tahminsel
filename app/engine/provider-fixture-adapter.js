@@ -62,11 +62,17 @@ function normalizeProviderFixture(provider, record) {
  */
 function ingestProviderFixtures(provider, records, registry, options = {}) {
   if (!Array.isArray(records)) throw new TypeError("records must be an array");
+  const seenSourceKeys = new Set();
   const results = records.map((record, index) => {
     const normalized = normalizeProviderFixture(provider, record);
     if (normalized.status !== "normalized") {
       return { index, ...normalized };
     }
+    const sourceKey = identity.providerIdentityKey(normalized.fixture.provider, normalized.fixture.providerMatchId);
+    if (seenSourceKeys.has(sourceKey)) {
+      return { index, status: "quarantined", reason: "duplicate_provider_match_id_in_batch", sourceKey };
+    }
+    seenSourceKeys.add(sourceKey);
     const resolved = identity.resolveFixtureIdentity(normalized.fixture, registry, options);
     return { index, ...resolved };
   });
