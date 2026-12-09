@@ -58,9 +58,9 @@ describe("11footy VDF 1 CSV import", () => {
 
   it("does not retain minute precision when the source timestamp is missing", () => {
     const rows = [
-      matches.split("\\n")[0],
+      matches.split("\n")[0],
       "88004,2026,PL,,minute,2026-12-10,10,20,played,1,0,1,0",
-    ].join("\\n");
+    ].join("\n");
     const result = importElevenFootyCsv(rows, undefined, options);
     expect(result.sourceIdentities[0]?.kickoffPrecision).toBe("unknown");
   });
