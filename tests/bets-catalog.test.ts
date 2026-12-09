@@ -769,7 +769,7 @@ describe("canonical betting vocabulary",()=>{
   ] as const;
   for(const [id,selectionModel,thresholdPolicy] of cases){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market).toMatchObject({verification:["team-offsides","team-throw-ins","team-shots","team-shots-on-target","team-fouls","team-passes-completed"].includes(id)?"verified":"unverified",selectionModel,thresholdPolicy,selections:[]});
+   expect(market).toMatchObject({verification:["team-offsides","team-throw-ins","team-shots","team-shots-on-target","team-fouls","team-goal-kicks","team-passes-completed"].includes(id)?"verified":"unverified",selectionModel,thresholdPolicy,selections:[]});
   }
  });
  it("blocks dynamic threshold markets that carry guessed static selections or omit their threshold policy",()=>{
