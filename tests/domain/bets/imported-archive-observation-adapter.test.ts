@@ -4,6 +4,7 @@ import { mapImportedArchiveToObservations, type ImportedArchiveMatch } from "../
 const baseRecord: ImportedArchiveMatch = {
   sourceId: "community-csv",
   sourceEventId: "event-100",
+  sourceEventIdKind: "derived",
   matchId: "match-100",
   playedAt: "2026-04-12T16:00:00Z",
   homeTeamId: "team-home",
