@@ -206,8 +206,16 @@ describe("canonical betting vocabulary",()=>{
    if(id==="direct-red-card")expect(market.labelTr).toContain("Öncesinde Sarı Kart Görmeden");
   }
  });
+ it("verifies the official total card-points market with only observed European lines",()=>{
+  const market=INITIAL_MARKET_CATALOG.find(x=>x.id==="total-cards-points")!;
+  expect(market.verification).toBe("verified");
+  expect(market.linePolicy).toBe("european_half");
+  expect(market.settlementPolicy).toBe("source_card_count");
+  expect(market.selections.map(selection=>selection.id)).toEqual(["under","over"]);
+  expect(market.evidence?.some(e=>e.bookmaker==="nesine")).toBe(true);
+ });
  it("keeps undocumented provider markets hidden until a rule source is verified",()=>{
-  for(const id of ["first-half-passes-attempted","second-half-passes-attempted","total-passes","first-half-passes-failed","second-half-passes-failed","total-passes-failed","total-cards-points","var-check","var-decision-changed"]){
+  for(const id of ["first-half-passes-attempted","second-half-passes-attempted","total-passes","first-half-passes-failed","second-half-passes-failed","total-passes-failed","var-check","var-decision-changed"]){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
    expect(market.verification).toBe("unverified");
    expect(market.selections).toEqual([]);
