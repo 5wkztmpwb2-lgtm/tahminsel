@@ -21,7 +21,7 @@ const nesineTeamGoalEvidence = [{
 const nesineDynamicPlayerEvidence = [{
   bookmaker:"nesine" as const,
   sourceUrl:"https://www.nesine.com/iddaa/futbol?code=3361289",
-  checkedAt:"2026-12-09T04:20:00+03:00",
+  checkedAt:"2026-12-09T04:16:00+03:00",
   sourceVersion:"Nesine resmî futbol bülteni, oyuncu marketleri",
   notes:"Nesine bülteninde Oyuncu Şut Çeker (Uzt. Dahil), Oyuncu Kaleyi Bulan Şut Çeker (Uzt. Dahil), Oyuncu Ofsayta Düşer (Uzt. Dahil), Oyuncu Top Çalar (Uzt. Dahil), Oyuncu Asist Yapar (Uzt. Dahil) ve Kaleci En Az Kaç Kurtarış Yapar? (Uzt. Dahil) market başlıkları ile oyuncu adı + tam sayı eşik (1+, 2+ vb.) seçimleri yayımlanır. Oyuncu adı ve eşik maç bülteninden dinamik okunur; sabit oyuncu veya eşik varsayılmaz. Market adındaki Uzt. Dahil ifadesi uzatma devrelerinin dahil edildiğini belirtir."
 }];
