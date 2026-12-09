@@ -78,6 +78,7 @@ describe("World Football Database CSV import", () => {
   it("rejects fuzzy team names, missing dates, invalid scores and duplicate IDs", () => {
     const rows = [
       csv.split("\n")[0],
+      csv.split("\n")[1],
       "wfd-9002,39,2025-26,2026-03-11,Liverpool FC,Chelsea,1,0,1,0,,,,",
       "wfd-9003,39,2026-03-12,Liverpool,Chelsea,1,0,1,0,,,,",
       "wfd-9004,39,2025-26,,Liverpool,Chelsea,1,0,1,0,,,,",
