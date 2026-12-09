@@ -89,7 +89,8 @@ as evidence instead of overwriting the original identity.
 verify_tahminsel_source_match_identity is the only supported link operation. It
 requires a canonical match explicitly marked confirmed, exact competition/season/
 ordered-team agreement, compatible kickoff precision, and non-empty human review
-evidence. Quarantined identities cannot be linked. The TypeScript persistence
+evidence. Date-only/unknown kickoff links additionally require an explicit
+`manual_override: true` review marker. Quarantined identities cannot be linked. The TypeScript persistence
 adapter calls these functions through a caller-supplied SQL executor; it does not
 read credentials, connect to a database, fetch source data or run migrations.
 
