@@ -60,7 +60,7 @@ const list=$('match-list');
 let fixtures=[],currentFixture=null,currentAnalysis=null;
 const fmt=new Intl.NumberFormat('tr-TR');
 let fixtureSearch='';
-const normalizeSearch=value=>String(value??'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,' ').trim().replace(/\\s+/g,' ');
+const normalizeSearch=value=>String(value??'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
 const esc=value=>String(value??'');
 function parseKickoff(date,time){
  const p=String(date||'').split('.').map(Number),t=String(time||'').split(':').map(Number);
