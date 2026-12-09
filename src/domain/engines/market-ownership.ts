@@ -16,9 +16,6 @@ const MATCH_STAT_EXCEPTION_IDS = new Set([
   "red-card-occurs",
   "woodwork-count-threshold",
   "team-woodwork-count-threshold",
-  // Ownership compatibility only: these IDs are not added to the active Nesine scope.
-  "total-shots-on-target-over-under",
-  "first-half-shots-on-target-over-under",
 ]);
 
 /** Every selectable Nesine statistics market has one statistics-bot owner. */
@@ -29,11 +26,24 @@ export const MATCH_STATISTICS_MARKET_IDS = new Set(
 );
 
 /** All remaining in-scope markets belong to the goals/result specialist. */
-export const GOALS_AND_RESULT_MARKET_IDS = new Set([
-  ...NESINE_APP_SCOPE_MARKETS
+export const GOALS_AND_RESULT_MARKET_IDS = new Set(
+  NESINE_APP_SCOPE_MARKETS
     .filter(market => !MATCH_STATISTICS_MARKET_IDS.has(market.id))
     .map(market => market.id),
-  // Ownership compatibility only; runtime meaning issuance still controls availability.
+);
+
+/**
+ * Bot-routing compatibility IDs are deliberately separate from active Nesine
+ * scope. Runtime meaning issuance remains the authority for market availability.
+ */
+export const MATCH_STATISTICS_BOT_ROUTABLE_IDS = new Set([
+  ...MATCH_STATISTICS_MARKET_IDS,
+  "total-shots-on-target-over-under",
+  "first-half-shots-on-target-over-under",
+]);
+
+export const GOALS_AND_RESULT_BOT_ROUTABLE_IDS = new Set([
+  ...GOALS_AND_RESULT_MARKET_IDS,
   "both-halves-btts",
   "first-second-half-btts-combination",
 ]);
