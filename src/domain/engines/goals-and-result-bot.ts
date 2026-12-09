@@ -287,7 +287,11 @@ export function runGoalsAndResultBot(
     };
   }
 
-  if (forecasts.length === 0 || (model !== undefined && forecasts.every(item => item.status === "insufficient_data"))) {
+  const allInsufficientForUnavailableEvidence = forecasts.length > 0 &&
+    forecasts.every(item => item.status === "insufficient_data" &&
+      (item.rationaleCodes[0] === "no_complete_official_observations" ||
+       item.rationaleCodes[0] === "both_halves_evidence_required"));
+  if (forecasts.length === 0 || allInsufficientForUnavailableEvidence) {
     const reason = forecasts[0]?.rationaleCodes[0] ?? "no_eligible_verified_goal_markets";
     return {
       contractVersion: "1",
