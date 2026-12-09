@@ -181,3 +181,16 @@ rows, requires exact source team ID, competition and season mappings, and preser
 minute/date kickoff precision as non-exact. The dataset has uneven stats coverage;
 missing fields stay absent. Its upstream provider lineage is not fully enumerated
 in the published schema, so it remains secondary evidence.
+
+## StatsBomb Open Data
+
+StatsBomb publishes selected competition/season match metadata and event files with
+provider match_id values, competition IDs, season IDs and team IDs. The importer
+accepts only pinned JSON snapshots and exact curator mappings. Its source identity
+scope is competition_id:season_id and the immutable Git commit is stored separately
+as sourceVersion. The published match kick_off value does not establish a timezone;
+the adapter therefore records date-only precision and retains the original local
+kick-off string as evidence. It does not guess UTC or cross-link to another source.
+The open-data terms require attribution to StatsBomb (and use of its logo when
+publishing derived research); verify the current terms before distributing results.
+The dataset covers selected competitions only and is not a global fixtures feed.
