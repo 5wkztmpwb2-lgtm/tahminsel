@@ -94,6 +94,10 @@ describe("World Football Database CSV import", () => {
     const result = importWorldFootballDatabaseCsv(csv + "\n" + otherCompetition.split("\n")[1], {
       ...options,
       competitionKeyBySourceId: { "39": "ENG_1", "40": "ENG_2" },
+      seasonKeyByCompetitionAndSourceSeason: {
+        "39::2025-26": "ENG_1:2025-26",
+        "40::2025-26": "ENG_2:2025-26",
+      },
     });
     expect(result.acceptedRecords).toBe(2);
     expect(result.sourceIdentities[0]?.providerScope).not.toBe(result.sourceIdentities[1]?.providerScope);
