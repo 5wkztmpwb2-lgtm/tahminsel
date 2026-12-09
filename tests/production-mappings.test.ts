@@ -190,8 +190,10 @@ describe("production bookmaker mapping registry", () => {
       .toMatchObject({ status: "matched", marketId: "team-shots", selectionId: "at-least", teamName: "Aston Villa", threshold: 14 });
     expect(registry.resolve("nesine", "Takım Şut", "Toplam 29+"))
       .toMatchObject({ status: "matched", marketId: "team-shots", selectionId: "at-least", teamName: "Toplam", threshold: 29 });
-    expect(registry.resolve("nesine", "Takım Şut", "İY AEK Athens 7+").status).toBe("unknown");
-    expect(registry.resolve("nesine", "Takım Şut", "İY Toplam 13+").status).toBe("unknown");
+    expect(registry.resolve("nesine", "Takım Şut", "İY AEK Athens 7+"))
+      .toMatchObject({ status: "matched", marketId: "first-half-team-shots", selectionId: "at-least", teamName: "AEK Athens", threshold: 7 });
+    expect(registry.resolve("nesine", "Takım Şut", "İY Toplam 13+"))
+      .toMatchObject({ status: "matched", marketId: "first-half-team-shots", selectionId: "at-least", teamName: "Toplam", threshold: 13 });
     expect(registry.resolve("nesine", "Takım Şut", "Aston Villa").status).toBe("unknown");
   });
 
