@@ -1,8 +1,6 @@
 name: Tahminsel V1 - Beş Dakikalık Maçkolik Canlı Akış
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/5 * * * *"
 permissions:
   contents: write
 concurrency:
@@ -10,6 +8,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   live:
+    # Disabled until written permission or a licensed feed authorizes automated collection.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     steps:
       - name: V1 kodunu indir
