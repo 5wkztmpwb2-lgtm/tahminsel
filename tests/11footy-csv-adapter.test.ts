@@ -69,15 +69,16 @@ describe("11footy VDF 1 CSV import", () => {
   it("rejects scheduled matches, unresolved source team IDs and duplicate global match IDs", () => {
     const rows = [
       matches.split("\n")[0],
+      matches.split("\n")[1],
       "88002,2026,PL,2026-12-11T19:00:00Z,minute,2026-12-11,10,20,scheduled,,,",
       "88003,2026,PL,2026-12-12T19:00:00Z,minute,2026-12-12,999,20,played,1,0,1,0",
       "88001,2026,PL,2026-12-10T19:00:00Z,minute,2026-12-10,10,20,played,2,1,1,0",
     ].join("\n");
     const result = importElevenFootyCsv(rows, undefined, options);
     expect(result.acceptedRecords).toBe(1);
-    expect(result.rejectedRows).toContainEqual({ row: 2, reason: "unresolved_identity_or_not_a_played_result" });
     expect(result.rejectedRows).toContainEqual({ row: 3, reason: "unresolved_identity_or_not_a_played_result" });
-    expect(result.rejectedRows).toContainEqual({ row: 4, reason: "duplicate_11footy_global_match_id" });
+    expect(result.rejectedRows).toContainEqual({ row: 4, reason: "unresolved_identity_or_not_a_played_result" });
+    expect(result.rejectedRows).toContainEqual({ row: 5, reason: "duplicate_11footy_global_match_id" });
   });
 
   it("does not guess a statistics layer when competition type is unknown", () => {
