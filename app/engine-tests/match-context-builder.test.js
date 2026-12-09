@@ -29,6 +29,10 @@ test("builds evidence-ready context when both teams meet history threshold", () 
   assert.deepEqual(result.generatedForecasts, []);
   assert.equal(result.sourcePolicy.matchHistory, "mackolik_only");
   assert.equal(result.sourcePolicy.oddsAndMarkets, "nesine_only");
+  assert.equal(result.venueEvidence.homeAtHome.sampleSize, 3);
+  assert.equal(result.venueEvidence.awayAway.sampleSize, 3);
+  assert.equal(result.venueForms.homeAtHome.goalsFor, 2);
+  assert.equal(result.venueForms.awayAway.goalsFor, 1);
 });
 
 test("does not declare readiness when either team history is missing", () => {
