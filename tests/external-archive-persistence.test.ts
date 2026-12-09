@@ -61,8 +61,8 @@ describe("external archive identity pairing and persistence", () => {
       matchId: "70001",
     };
     const first = {
-      ...identity, provider: "openligadb", providerMatchId: "70001", providerScope: "bl1:2025",
-      sourceVersion: undefined,
+      ...(() => { const { sourceVersion: _sourceVersion, ...withoutVersion } = identity; return withoutVersion; })(),
+      provider: "openligadb", providerMatchId: "70001", providerScope: "bl1:2025",
     };
     const second = {
       ...first, providerScope: "eredivisie:2025", competitionKey: "NL_1",
@@ -100,7 +100,7 @@ describe("external archive identity pairing and persistence", () => {
     const calls: Array<{ sql: string; values?: readonly unknown[] }> = [];
     const executor: ExternalArchivePostgresExecutor = {
       async query(sql, values) {
-        calls.push({ sql, values });
+        calls.push({ sql, ...(values ? { values } : {}) });
         if (sql.includes("upsert_tahminsel_source_match_identity")) {
           return { rows: [{ identity_uuid: "identity-uuid-1", identity_status: "unmatched" }] };
         }
@@ -123,7 +123,7 @@ describe("external archive identity pairing and persistence", () => {
   it("reports metadata conflicts quarantined by the database upsert", async () => {
     const executor: ExternalArchivePostgresExecutor = {
       async query(sql) {
-        return sql.includes("INSERT INTO public.tahminsel_source_match_identities")
+        return sql.includes("upsert_tahminsel_source_match_identity")
           ? { rows: [{ identity_uuid: "identity-uuid-2", identity_status: "quarantined" }] }
           : { rows: [{ archive_record_uuid: "archive-uuid-2" }] };
       },
@@ -136,7 +136,7 @@ describe("external archive identity pairing and persistence", () => {
     let transactionCalls = 0;
     const inner: ExternalArchivePostgresExecutor = {
       async query(sql) {
-        return sql.includes("INSERT INTO public.tahminsel_source_match_identities")
+        return sql.includes("upsert_tahminsel_source_match_identity")
           ? { rows: [{ identity_uuid: "identity-uuid-3", identity_status: "unmatched" }] }
           : { rows: [{ archive_record_uuid: "archive-uuid-3" }] };
       },
