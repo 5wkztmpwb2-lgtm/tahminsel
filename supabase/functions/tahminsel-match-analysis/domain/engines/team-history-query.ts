@@ -47,13 +47,16 @@ const NAME_ALIASES: Readonly<Record<string, readonly string[]>> = {
 
 /** Normalizes provider team labels without fuzzy-merging ambiguous clubs. */
 export function normalizeTeamHistoryKey(value: string): string {
-  const normalized = value.normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLocaleLowerCase("en")
+  const normalized = value.toLocaleLowerCase("en")
+    .replace(/æ/g, "ae")
+    .replace(/ø/g, "o")
+    .replace(/å/g, "a")
+    .replace(/ß/g, "ss")
+    .normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "");
   return KEY_ALIASES[normalized] ?? normalized;
 }
-
 /** Exact archive labels that are known aliases of a fixture label. */
 export function teamHistoryNameCandidates(value: string): string[] {
   const label = value.trim();
