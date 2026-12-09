@@ -738,7 +738,7 @@ Deno.serve(async (req:Request)=>{
    const implied=impliedProbability(quote);
    const edge=enough&&implied!==null?result!.p-implied:null;
    const validationSample=enough?(result as any).validationSample??null:null;
-   const minimumValueEdge=ctx.crossLeagueBaseline?.05:.03;
+   const minimumValueEdge=ctx.crossLeagueBaseline ? 0.05 : 0.03;
    const decision=!enough?"veri_yetersiz":calibrated!=="experimental"&&sampleSize>=8&&validationSample!==null&&validationSample>=200&&edge!==null
     ?edge>=minimumValueEdge?"oyna":edge<=-.04?"uzak_dur":"takip":"takip";
    const item:any={
