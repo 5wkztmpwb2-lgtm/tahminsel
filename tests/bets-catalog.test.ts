@@ -710,7 +710,7 @@ describe("canonical betting vocabulary",()=>{
 
 
  it("verifies Nesine rulebook-defined team and match statistical market meanings without inventing source lines",()=>{
-  const directlyDocumented=["first-half-offsides-over-under","first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed","first-half-passes-completed","second-half-passes-completed","first-half-team-possession","second-half-team-possession","team-tackles","team-offsides","team-throw-ins","team-passes-completed","team-possession","home-team-fouls","away-team-fouls","total-fouls","team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","total-offsides-over-under","total-passes-completed","total-goalkeeper-saves","total-throw-ins"];
+  const directlyDocumented=["first-half-offsides-over-under","first-half-shots-over-under","first-half-shots-on-target-over-under","first-half-throw-ins","second-half-throw-ins","first-half-fouls-committed","second-half-fouls-committed","first-half-passes-completed","second-half-passes-completed","first-half-team-possession","second-half-team-possession","team-tackles","team-offsides","team-throw-ins","team-fouls","team-passes-completed","team-possession","home-team-fouls","away-team-fouls","total-fouls","team-shots","team-shots-on-target","total-shots-over-under","total-shots-on-target-over-under","total-offsides-over-under","total-passes-completed","total-goalkeeper-saves","total-throw-ins"];
   for(const id of directlyDocumented){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id);
    expect(market).toBeDefined();
@@ -752,8 +752,11 @@ describe("canonical betting vocabulary",()=>{
 
  it("keeps bookmaker threshold markets dynamic instead of fabricating Alt/Üst selections",()=>{
   const cases=[
-   ["team-offsides","team_threshold","integer_at_least"],
+   ["team-offsides","team_or_total_threshold","integer_at_least"],
    ["team-throw-ins","team_or_total_threshold","integer_at_least"],
+   ["team-shots","team_or_total_threshold","integer_at_least"],
+   ["team-shots-on-target","team_or_total_threshold","integer_at_least"],
+   ["team-fouls","team_or_total_threshold","integer_at_least"],
    
    ["team-goal-kicks","team_or_total_threshold","integer_at_least"],
    ["total-goal-kicks","match_threshold","integer_at_least"],
@@ -763,7 +766,7 @@ describe("canonical betting vocabulary",()=>{
   ] as const;
   for(const [id,selectionModel,thresholdPolicy] of cases){
    const market=INITIAL_MARKET_CATALOG.find(x=>x.id===id)!;
-   expect(market).toMatchObject({verification:["team-offsides","team-throw-ins","team-passes-completed"].includes(id)?"verified":"unverified",selectionModel,thresholdPolicy,selections:[]});
+   expect(market).toMatchObject({verification:["team-offsides","team-throw-ins","team-shots","team-shots-on-target","team-fouls","team-passes-completed"].includes(id)?"verified":"unverified",selectionModel,thresholdPolicy,selections:[]});
   }
  });
  it("blocks dynamic threshold markets that carry guessed static selections or omit their threshold policy",()=>{
