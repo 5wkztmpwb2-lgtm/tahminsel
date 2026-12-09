@@ -189,6 +189,7 @@ export function importElevenFootyCsv(
 
   const statByKey = new Map<string, TeamStatRow>();
   const duplicateStatsKeys = new Set<string>();
+  const duplicateStatsKeys = new Set<string>();
   const rejectedStatsRows: ElevenFootyImportResult["rejectedStatsRows"] = [];
   if (statsCsv?.trim()) {
     let rows: string[][];
@@ -219,9 +220,10 @@ export function importElevenFootyCsv(
             if (value !== undefined) values[mapping.metric] = value;
           }
           const key = matchId + "::" + teamId + "::" + layer;
-          if (statByKey.has(key)) {
+          if (duplicateStatsKeys.has(key) || statByKey.has(key)) {
             rejectedStatsRows.push({ row, reason: "duplicate_match_team_layer_stats" });
             statByKey.delete(key);
+            duplicateStatsKeys.add(key);
             return;
           }
           statByKey.set(key, { matchId, teamId, layer, values });
