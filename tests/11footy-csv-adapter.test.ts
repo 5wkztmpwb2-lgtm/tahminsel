@@ -100,10 +100,12 @@ describe("11footy VDF 1 CSV import", () => {
       "match_id,team_id,layer,shots",
       "88001,10,report,12",
       "88001,10,report,13",
+      "88001,10,report,14",
       "88001,20,report,8",
     ].join("\n");
     const result = importElevenFootyCsv(matches, duplicateStats, options);
     expect(result.rejectedStatsRows).toContainEqual({ row: 3, reason: "duplicate_match_team_layer_stats" });
+    expect(result.rejectedStatsRows).toContainEqual({ row: 4, reason: "duplicate_match_team_layer_stats" });
     expect(result.observations.some(x => x.metric === "shots" && x.subjectId === "team-liverpool")).toBe(false);
   });
 });
