@@ -34,7 +34,7 @@ test("provider IDs are namespaced and cannot collide across sources", () => {
 });
 
 test("matches same fixture despite harmless team-name accents and punctuation", () => {
-  const incoming = { ...base, home: "Manchესტer United".replace("ესტ", "est") };
+  const incoming = { ...base, home: "Manchëster United" };
   const result = resolveFixtureIdentity(incoming, { matches: [canonical] });
   assert.equal(result.status, "matched");
   assert.equal(result.matchUuid, "canonical-1");
