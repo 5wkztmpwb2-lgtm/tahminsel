@@ -329,9 +329,10 @@ assert.match(fs.readFileSync("scripts/coupon-ui.js", "utf8"), /BUGÜNÜN KUPON R
 const centralDataWorkflow = fs.readFileSync(".github/workflows/update-data.yml", "utf8");
 assert.ok(centralDataWorkflow.includes('cron: "7,22,37,52 * * * *"'), "Fikstür, oran, bot ve arşiv ana veri hattı 15 dakikada bir çalışmalı.");
 assert.ok(centralDataWorkflow.includes("node scripts/audit-league-metadata.js"), "Her veri yayını ülke ve lig metadata denetiminden geçmeli.");
-for (const script of ["mackolik-fixtures.js","merge-bsd-fixtures.js","nesine-market-odds.js","bsd-market-odds.js","the-odds-api.js","update-bot-performance.js","generate-coupons.js"]) {
-  assert.ok(centralDataWorkflow.includes("node scripts/" + script), script + " otomatik merkezi veri hattında çalışmalı.");
+for (const script of ["update-data.js","nesine-market-odds.js","the-odds-api.js","record-provider-health.js","report-market-counts.js","sofascore-player-data.js","build-player-insights.js","build-match-features.js","test-build-match-features.js","report-data-health.js","dedupe-latest-matches.js","audit-league-metadata.js","update-bot-performance.js","fetch-nesine-popularity.js","generate-coupons.js","validate-data.js data","build-client-data.js","system-status.js","compact-large-data-json.js"]) {
+  assert.ok(centralDataWorkflow.includes("node scripts/" + script), script + " merkezi veri hattında çalışmalı.");
 }
+assert.doesNotMatch(centralDataWorkflow, /node scripts\/(?:mackolik-fixtures|merge-bsd-fixtures|bsd-market-odds)\.js/, "Maçkolik ve BSD kolektörleri izin/kota onayı olmadan merkezi hatta çalışmamalı.");
 const marketOddsWorkflow = fs.readFileSync(".github/workflows/market-odds.yml", "utf8");
 const performanceWorkflow = fs.readFileSync(".github/workflows/bot-performance.yml", "utf8");
 const discoveryWorkflow = fs.readFileSync(".github/workflows/discover-markets.yml", "utf8");
