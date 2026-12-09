@@ -17,6 +17,7 @@ describe("Tahminsel V2 app shell", () => {
     expect(appHtml).toContain('id="fixture-search"');
     expect(appHtml).toContain('id="clear-search"');
     expect(appHtml).toContain("Takım ara");
+    expect(appHtml).not.toContain("Veri yok");
     expect(appHtml).toContain("visibleFixtures=fixtures.filter");
     expect(appHtml).toContain("normalizeSearch(value).includes(query)");
   });
