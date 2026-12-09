@@ -73,9 +73,9 @@ export class BettingMappingRegistry {
    if(threshold!==undefined || line===undefined || (mapping.selectionId==="X" && !Number.isInteger(line)))return {status:"unknown",reason:"Handicap draw is available only on integer handicap lines"};
   } else if(market.selectionModel!==undefined && market.selectionModel!=="player_selection" && market.selectionModel!=="over_under_line" && market.selectionModel!=="both_halves_over_under"){
    const validThreshold=market.thresholdPolicy==="integer_at_least"
-    ? Number.isInteger(threshold) && threshold! >= 0
+    ? Number.isInteger(resolvedThreshold) && resolvedThreshold! >= 0
     : market.thresholdPolicy==="percentage_point"
-     ? Number.isInteger(threshold) && threshold! >= 0 && threshold! <= 100
+     ? Number.isInteger(resolvedThreshold) && resolvedThreshold! >= 0 && resolvedThreshold! <= 100
      : false;
    if(!validThreshold)return {status:"unknown",reason:"Dynamic numeric threshold is required and must match the market threshold policy"};
   }
