@@ -41,8 +41,8 @@ export class BettingMappingRegistry {
   const genericThreshold=threshold===undefined?[]:lineMatching.filter(m=>m.threshold===undefined);
   let matching=threshold===undefined?lineMatching:(exactThreshold.length>0?exactThreshold:genericThreshold);
   if(dynamicScopeCandidates && matching.length>1){
-   const isMatchTotal=/^Toplam\\s+\\d+\\+$/.test(rawSelectionName.trim());
-   const isPlayerThreshold=/^.+?\\s+\\d+\\+$/.test(rawSelectionName.trim()) && !isMatchTotal;
+   const isMatchTotal=/^Toplam\s+\d+\+$/.test(rawSelectionName.trim());
+   const isPlayerThreshold=/^.+?\s+\d+\+$/.test(rawSelectionName.trim()) && !isMatchTotal;
    matching=matching.filter(m=>{
     const model=this.catalog.find(market=>market.id===m.marketId)?.selectionModel;
     return isMatchTotal ? model==="match_threshold" : isPlayerThreshold ? model==="player_threshold" : false;
