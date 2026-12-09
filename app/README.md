@@ -14,3 +14,6 @@ Mobile-first interface prototype, using the existing Tahminsel SVG brand mark.
 - No cross-provider match/statistics aggregation is permitted. Missing Maçkolik fields remain missing; the engine must not fill them from another provider.
 - BSD is explicitly blocked. No BSD API calls or quota usage are permitted.
 - Research datasets are not production feeds.
+
+- Historical match contract is provider-locked to Maçkolik. It preserves first-half, second-half and full-time data separately; missing values are not inferred.
+- Accepted historical metrics are explicitly enumerated. Unknown metrics (including unverified fields such as xG) are quarantined until their source semantics are confirmed.
