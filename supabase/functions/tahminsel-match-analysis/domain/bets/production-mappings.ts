@@ -728,6 +728,12 @@ export const PRODUCTION_SOURCE_MARKET_MAPPINGS: readonly SourceMarketLabel[] = [
   nesineMapping("Takım Ofsayt", "{{team}} {{threshold}}+", "team-offsides", "at-least"),
   nesineMapping("Takım Şut", "{{team}} {{threshold}}+", "team-shots", "at-least"),
   nesineMapping("Takım Taç Atışı", "{{team}} {{threshold}}+", "team-throw-ins", "at-least"),
+  // First-half team-stat thresholds are explicitly marked with the Nesine "İY" prefix.
+  nesineMapping("Takım Faul", "İY {{team}} {{threshold}}+", "first-half-team-fouls", "at-least"),
+  nesineMapping("Takım İsabetli Şut", "İY {{team}} {{threshold}}+", "first-half-team-shots-on-target", "at-least"),
+  nesineMapping("Takım Ofsayt", "İY {{team}} {{threshold}}+", "first-half-team-offsides", "at-least"),
+  nesineMapping("Takım Şut", "İY {{team}} {{threshold}}+", "first-half-team-shots", "at-least"),
+  nesineMapping("Takım Taç Atışı", "İY {{team}} {{threshold}}+", "first-half-team-throw-ins", "at-least"),
 
   // Live bulletin aliases: these display labels carry the line in the raw {{handicap}} token.
   nesineMapping("Maç Sonucu ve {{handicap}} Alt/Üst", "MS1 & Alt", "match-result-and-total-goals", "1-under"),
