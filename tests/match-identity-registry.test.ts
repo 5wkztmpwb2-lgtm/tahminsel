@@ -39,7 +39,7 @@ describe("cross-provider match identity safety", () => {
     })).toEqual({ decision: "quarantine", reason: "same_provider_id_identity_metadata_conflict" });
     expect(compareExternalMatchIdentities(base, {
       ...base, providerCompetitionId: "different-source-competition",
-    })).toEqual({ decision: "do_not_link", reason: "same_provider_id_identity_metadata_conflict" });
+    })).toEqual({ decision: "quarantine", reason: "same_provider_id_identity_metadata_conflict" });
   });
 
   it("quarantines a reused source ID when its exact kickoff changes", () => {
