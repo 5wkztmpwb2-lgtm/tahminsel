@@ -96,7 +96,7 @@ describe("importOpenMatchdayResultsCsv", () => {
       sourceId: options.sourceId,
       competitionKey: options.competitionKey,
       seasonKey: options.seasonKey,
-      sourceVersion: options.sourceVersion,
+      ...(options.sourceVersion ? { sourceVersion: options.sourceVersion } : {}),
       teamIdByNormalizedName: {
         "galatasaray, a.ş.": "team-gs",
         'fenerbahçe "b"': "team-fb",
