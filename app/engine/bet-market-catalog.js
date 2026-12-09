@@ -46,7 +46,7 @@
     }
     const combos=[["1/1","İlk yarı ve maç sonunda ev sahibi kazanır."],["1/X","İlk yarı ev sahibi önde bitirir, maç berabere biter."],["1/2","İlk yarı ev sahibi önde bitirir, deplasman maçı çevirip kazanır."],["X/1","İlk yarı berabere biter, maçı ev sahibi kazanır."],["X/X","Hem ilk yarı hem maç sonu berabere biter."],["X/2","İlk yarı berabere biter, maçı deplasman kazanır."],["2/1","İlk yarı deplasman önde kapatır, maçı ev sahibi kazanır."],["2/X","İlk yarı deplasman önde kapatır, maç berabere biter."],["2/2","İlk yarı ve maç sonunda deplasman kazanır."]];
     for(const [s,m] of combos)make(`FUT_IYMS_${s.replace("/","")}`,"İlk Yarı / Maç Sonucu","İY/MS","Maç Geneli","İY/MS",s,m);
-    const goalLines={MS:[.5,1.5,2.5,3.5,4.5,5.5,6.5],IY:[.5,1.5,2.5,3.5],"2Y":[.5,1.5,2.5,3.5]};
+    const goalLines={MS:[.5,1.5,2.5,3.5],IY:[.5,1.5,2.5,3.5],"2Y":[.5,1.5,2.5,3.5]};
     for(const [p,desc] of PERIODS)for(const [tc,tl,tp] of TARGETS)for(const line of goalLines[p])for(const [side,word] of [["Alt","altında"],["Üst","üstünde"]])make(`FUT_${p}_${tc}_GOL_AU_${side==="Üst"?"UST":"ALT"}_${line}`,"Gol Alt / Üst",p,tl,`${p} ${tl} Gol A/Ü`,`${line} ${side}`,`${desc} diliminde ${tp} gol sayısının ${line} sınırının ${word} kalması.`);
     const ranges=[["0-1","0 veya 1 gol"],["2-3","2 veya 3 gol"],["4-6","4, 5 veya 6 gol"],["7+","7 veya daha fazla gol"],["0-2","0, 1 veya 2 gol"],["2-4","2, 3 veya 4 gol"]];
     for(const [p,desc] of PERIODS)for(const [tc,tl,tp] of TARGETS)for(const [range,meaning] of ranges)make(`FUT_${p}_${tc}_TG_${range.replace("+","PLUS").replace("-","_")}`,"Toplam Gol Aralığı",p,tl,`${p} ${tl} Gol Aralığı`,range,`${desc} diliminde ${tp} gol sayısının ${meaning} olması.`);
