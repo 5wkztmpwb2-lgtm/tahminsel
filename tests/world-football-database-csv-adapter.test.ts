@@ -82,7 +82,7 @@ describe("World Football Database CSV import", () => {
       "wfd-9002,39,2025-26,2026-03-11,Liverpool FC,Chelsea,1,0,1,0,,,,",
       "wfd-9003,39,2026-03-12,Liverpool,Chelsea,1,0,1,0,,,,",
       "wfd-9004,39,2025-26,,Liverpool,Chelsea,1,0,1,0,,,,",
-      "wfd-9001,39,2025-26,2026-03-10,Liverpool,Chelsea,2,1,1,0,,,,",
+      "wfd-9001,39,2025-26,2026-03-10,Liverpool,Chelsea,2,1,1,0,openfootball,https://github.com/openfootball,CC0-1.0,",
     ].join("\n");
     const result = importWorldFootballDatabaseCsv(rows, options);
     expect(result.acceptedRecords).toBe(1);
