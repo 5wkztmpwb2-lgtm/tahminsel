@@ -35,8 +35,8 @@ An existing provider-ID mapping is not blindly trusted: its target fixture is re
 - Creation requires both `allowCreate: true` and an explicit `authoritativeProviders` allowlist containing the incoming provider. `allowCreate` alone is insufficient.
 - Ambiguous and unmatched enrichment records stay out of the prediction pool.
 - Observation idempotency keys include canonical match UUID, provider, provider entity ID, field, period and participant.
-- The resolver is intentionally not wired into production ingestion yet. Integration requires repository-level tests against current provider payloads and migration/backfill review.
+- Legacy fixture/archive deduplication now namespaces raw IDs by their explicit provider; records without a provider are not deduplicated by raw ID. The legacy fixture fallback was reduced from four hours to five minutes and rejects known season conflicts.\n- The resolver is intentionally not wired into production ingestion yet. Integration requires repository-level tests against current provider payloads and migration/backfill review.
 
 ## Tests
 
-`tests/canonical-match-identity.test.js` covers provider namespace isolation, normalized names, competition/season mismatch, kickoff tolerance, reversed teams, ambiguous matches, provider mapping validation, explicit-only creation and observation idempotency.
+`tests/canonical-match-identity.test.js` covers provider namespace isolation, normalized names, competition/season mismatch, kickoff tolerance, reversed teams, ambiguous matches, provider mapping validation, allowlisted creation and observation idempotency. `tests/provider-scoped-legacy-dedupe.test.js` covers cross-provider raw-ID collisions, same-provider deduplication and the tightened legacy fixture fallback.
