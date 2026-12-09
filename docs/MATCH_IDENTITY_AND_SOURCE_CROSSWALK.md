@@ -41,6 +41,7 @@ review candidate and requires explicit evidence and approval before verification
 | Nesine | provider-scoped event ID | Preserve exact source ID |
 | 11footy dataset | global match_id, source scope global; release build stored as provenance | Stable across split files/releases per VDF 1; historical import candidate |
 | World Football Database | match_id scoped to immutable dataset release | Exact competition/season/team-name maps; date-only, scores/HT only; no auto-link |
+| OpenLigaDB | matchID scoped by league shortcut + season | Exact teamId mapping; UTC kickoff and explicit FT/HT resultType IDs; ODbL 1.0 attribution/share-alike review |
 | OpenLigaDB | match ID plus league/season scope | League-specific cross-check |
 | football-data.org | match ID plus competition/season scope | Fixture cross-check |
 | API-Football | fixture ID plus provider scope | Optional licensed provider; separate quota |
