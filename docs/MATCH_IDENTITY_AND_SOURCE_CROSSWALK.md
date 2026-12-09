@@ -42,15 +42,14 @@ review candidate and requires explicit evidence and approval before verification
 |---|---|---|
 | Nesine | provider-scoped event ID | Preserve exact source ID |
 | 11footy dataset | global match_id, source scope global; release build stored as provenance | Stable across split files/releases per VDF 1; historical import candidate |
-| World Football Database | match_id scoped to immutable dataset release | Exact competition/season/team-name maps; date-only, scores/HT only; no auto-link |
+| World Football Database | match_id scoped to immutable release + competition_id | Exact competition/season/team-name maps; date-only, scores/HT only; row-level CC0 provenance required |
 | OpenLigaDB | matchID scoped by league shortcut + season | Exact teamId mapping; UTC kickoff and explicit FT/HT resultType IDs; ODbL 1.0 attribution/share-alike review |
-| OpenLigaDB | match ID plus league/season scope | League-specific cross-check |
 | football-data.org | match ID plus competition/season scope | Fixture cross-check |
 | API-Football | fixture ID plus provider scope | Optional licensed provider; separate quota |
 | Sportmonks | fixture ID plus provider scope | Optional paid provider; separate quota |
 | StatsBomb Open Data | match_id plus competition/season | Selected competition research |
 | Open-Matchday / Football-Data CSV | no guaranteed universal event ID | Date-only archive rows; never auto-link |
-| World Football Database open subset | release-scoped dataset match_id | Exact team-name mapping, row-level CC0 provenance, date-only; never auto-link |
+| World Football Database open subset | release + competition_id scoped match_id | Exact team-name mapping, row-level CC0 provenance, date-only; never auto-link |
 | Football Charts open snapshot | release-scoped derived row key (no match ID in CSV) | Exact league/team mapping; minute/date kickoff only; goal timing validated separately |
 
 These are integration candidates, not confirmation that data has been downloaded,
@@ -124,10 +123,11 @@ non-empty upstream source and HTTPS URL fields and a CC0 1.0 licence on every ro
 non-CC0 or missing provenance rows are rejected. The original source names, URLs,
 licences and notes are retained in evidence.
 
-The dataset's match_id is scoped to the immutable release in this adapter because
-cross-release stability is not promised. The release identifier is part of the
-provider scope, so a same-looking ID in a later release is not assumed to be the
-same event. Dates are date-only and cannot cross-link to another provider. This
+The dataset schema documents match_id as unique per table, not as a global ID
+across all competition tables, and does not promise cross-release stability. This
+adapter therefore scopes it by both immutable release and competition_id. The
+release-qualified competition scope is retained on the archive record, so identical
+IDs in different competitions or later releases cannot be confused. Dates are date-only and cannot cross-link to another provider. This
 subset has no match statistics or odds, and its selected competition coverage is
 not a substitute for full Süper Lig, Belgium or all top-flight coverage.
 Credit: Matt Crawford, World Football Database; DOI 10.5281/zenodo.24420784.
