@@ -82,14 +82,17 @@ export function mapMackolikReviewedPagesToObservations(
     evidenceUrls.add(evidenceKey);
     const { sourcePageUrl: _sourcePageUrl, reviewedAt: _reviewedAt, ...match } = record;
     const sourceId = "mackolik-public-page-manual-review";
+    const sourceEventIdKind = record.sourceEventIdKind ?? "derived";
+    const archiveMatchId = `archive:${sourceId}::${sourceEventIdKind}::${sourceEventId}:${matchId}`;
     validRecords.push({
       ...match,
       sourceEventId,
+      sourceEventIdKind,
       matchId,
       sourceId,
     });
     sourceEvidenceByArchiveMatchId.set(
-      `archive:${sourceId}::${record.sourceEventIdKind ?? "derived"}::${sourceEventId}:${matchId}`,
+      archiveMatchId,
       { sourcePageUrl: record.sourcePageUrl, reviewedAt: new Date(record.reviewedAt).toISOString() },
     );
   }
