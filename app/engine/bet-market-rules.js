@@ -547,7 +547,8 @@
     const raw=[halfHome,halfAway,fullHome,fullAway];
     if(raw.some(value=>value===null||value===undefined||value===""))return null;
     const values=raw.map(Number);
-    if(values.some(value=>!Number.isFinite(value)))return null;
+    if(values.some(value=>!Number.isFinite(value)||value<0||!Number.isInteger(value)))return null;
+    if(values[0]>values[2]||values[1]>values[3])return null;
     const firstHalf=values[0]>0&&values[1]>0;
     const secondHalf=values[2]-values[0]>0&&values[3]-values[1]>0;
     return (firstHalf?"yes":"no")+"_"+(secondHalf?"yes":"no");
