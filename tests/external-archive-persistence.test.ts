@@ -11,7 +11,7 @@ const identity: ExternalMatchIdentity = {
   provider: "world-football-database",
   providerMatchId: "wfd-9001",
   providerMatchIdKind: "provider",
-  providerScope: "release:v1.0.0",
+  providerScope: "release:v1.0.0:competition:39",
   sourceVersion: "v1.0.0",
   providerCompetitionId: "39",
   providerSeasonId: "2025-26",
@@ -25,7 +25,7 @@ const identity: ExternalMatchIdentity = {
   evidence: { upstreamLicence: "CC0-1.0" },
 };
 const record: ImportedArchiveMatch = {
-  sourceId: "world-football-database@v1.0.0",
+  sourceId: "world-football-database@v1.0.0:competition:39",
   sourceEventId: "wfd-9001",
   sourceEventIdKind: "provider",
   matchId: "wfd-9001",
