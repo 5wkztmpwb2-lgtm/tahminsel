@@ -239,6 +239,11 @@ function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number
   const rows=id==="match-result"?ft:id==="first-half-result"?ht:sh;if(!rows)return null;
   const p=halfResult(rows,sel.toUpperCase());return {p,sample:model.sample};
  }
+ if(id==="handicap-match-result"){
+  if(line===null)return null;
+  const p=sum(ft,r=>resultOf(r.h+line,r.a)===sel.toUpperCase());
+  return {p,sample:model.sample};
+ }
  if(id==="match-result-and-total-goals"){
   if(line===null)return null;
   const [outcome,side]=sel.split("-");
@@ -299,11 +304,41 @@ function probabilityFor(selection:any,ctx:any,model:any):{p:number;sample:number
   const both=sum(rows,r=>resultOf(r.h,r.a)===outcome.toUpperCase()&&r.h>0&&r.a>0);
   return {p:yesNo==="yes"?both:Math.max(0,result-both),sample:model.sample};
  }
- if(id==="first-half-result-and-total-goals"){
-  if(!ht||line===null)return null;
+ if(id==="first-half-result-and-total-goals"||id==="match-result-and-total-goals"){
+  const rows=id==="first-half-result-and-total-goals"?ht:ft;
+  if(!rows||line===null)return null;
   const [outcome,side]=sel.split("-");if(!["1","x","2"].includes(outcome)||!["under","over"].includes(side))return null;
-  const p=sum(ht,r=>resultOf(r.h,r.a)===outcome.toUpperCase()&&(side==="over"?r.h+r.a>line:r.h+r.a<=line));
+  const p=sum(rows,r=>resultOf(r.h,r.a)===outcome.toUpperCase()&&(side==="over"?r.h+r.a>line:r.h+r.a<=line));
   return {p,sample:model.sample};
+ }
+ if(id==="draw-no-bet"){
+  const home=sum(ft,r=>resultOf(r.h,r.a)==="1"),away=sum(ft,r=>resultOf(r.h,r.a)==="2"),decisive=home+away;
+  return decisive>0?{p:sel==="1"?home/decisive:sel==="2"?away/decisive:NaN,sample:model.sample}:null;
+ }
+ if(id==="any-half-draw"){
+  if(!ht||!sh)return null;
+  const first=sum(ht,r=>r.h===r.a),second=sum(sh,r=>r.h===r.a);
+  const p=1-(1-first)*(1-second);
+  return {p:sel==="no"?1-p:p,sample:model.sample};
+ }
+ if(id==="home-team-win-to-nil"||id==="away-team-win-to-nil"){
+  const homeSide=id.startsWith("home-");
+  const p=sum(ft,r=>homeSide?(r.h>r.a&&r.a===0):(r.a>r.h&&r.h===0));
+  const v=sel==="yes"?p:sel==="no"?1-p:null;
+  return v===null?null:{p:v,sample:model.sample};
+ }
+ if(id==="winning-margin"){
+  const p=sum(ft,r=>sel==="X"?r.h===r.a:
+   sel==="home-1"?r.h-r.a===1:sel==="home-2"?r.h-r.a===2:sel==="home-3-plus"?r.h-r.a>=3:
+   sel==="away-1"?r.a-r.h===1:sel==="away-2"?r.a-r.h===2:sel==="away-3-plus"?r.a-r.h>=3:false);
+  return {p,sample:model.sample};
+ }
+ if(["total-goals-odd-even","first-half-score-odd-even","second-half-goals-odd-even","home-team-goals-odd-even","away-team-goals-odd-even"].includes(id)){
+  const rows=id==="total-goals-odd-even"?ft:id==="first-half-score-odd-even"?ht:id==="second-half-goals-odd-even"?sh:ft;
+  if(!rows)return null;
+  const homeOnly=id==="home-team-goals-odd-even",awayOnly=id==="away-team-goals-odd-even";
+  const odd=sum(rows,r=>((homeOnly?r.h:awayOnly?r.a:r.h+r.a)%2)===1);
+  return {p:sel==="odd"?odd:sel==="even"?1-odd:NaN,sample:model.sample};
  }
  if(id==="total-goals-over-under-and-btts"){
   if(line===null)return null;
@@ -451,6 +486,17 @@ function statProbability(selection:any,ctx:any,metric:string):{p:number;sample:n
   else return null;
  }
  const dist=poisson(lambda,40),line=n(selection.line),threshold=n(selection.threshold);
+ if(id==="nesine-two-way-corner-handicap"||id==="nesine-first-half-two-way-corner-handicap"){
+  if(line===null)return null;
+  const homeDist=poisson(homeStat.mean,40),awayDist=poisson(awayStat.mean,40);
+  let home=0,away=0;
+  for(let h=0;h<homeDist.length;h++)for(let a=0;a<awayDist.length;a++){
+   const p=homeDist[h]*awayDist[a];
+   if(h+line>a)home+=p;else if(h+line<a)away+=p;
+  }
+  const p=selection.selectionId==="1"?home:selection.selectionId==="2"?away:NaN;
+  return Number.isFinite(p)?{p,sample}:null;
+ }
  if(selection.selectionId==="at-least"&&threshold!==null)return {p:sumWhere(dist,k=>k>=threshold),sample};
  if(line!==null&&(selection.selectionId==="over"||selection.selectionId==="under")){
   const over=sumWhere(dist,k=>k>line);return {p:selection.selectionId==="over"?over:1-over,sample};
@@ -557,14 +603,34 @@ Deno.serve(async (req:Request)=>{
    if(String(market.category??"").toLocaleUpperCase("tr-TR")==="OYUNCU"){counts.excludedPlayers++;continue;}
    const rawName=String(market.market_name??"").trim();
    const displayName=String(market.market_display_name??"").trim();
-   const lineValue=n(market.line);const line=lineValue!==null&&lineValue!==0?lineValue:undefined;
+   const lineValue=rawName==="İlk Korner"?null:n(market.line);const line=lineValue!==null&&lineValue!==0?lineValue:undefined;
    const sov1=n(market.raw_sov),sov2=n(market.raw_sov2);
    const halfLines=sov1!==null&&sov2!==null&&[0.5,1.5,2.5,3.5].includes(sov1)&&[0.5,1.5,2.5,3.5].includes(sov2)?{firstHalf:sov1,secondHalf:sov2}:undefined;
    const rawSelectionName=String(quote.selection_name??"");
    const issueInput={bookmaker:"nesine" as const,rawSelectionName,...(line!==undefined?{line}:{}),...(halfLines?{halfLines}:{})};
-   let issued=issueMeaningSelectionFromProductionSource({...issueInput,rawMarketName:rawName||displayName});
-   if(issued.status!=="matched"&&displayName&&displayName!==rawName){
-    issued=issueMeaningSelectionFromProductionSource({...issueInput,rawMarketName:displayName});
+   const candidates=new Set<string>();
+   if(rawName)candidates.add(rawName);
+   if(displayName)candidates.add(displayName);
+   const lineText=line===undefined?"":String(line).replace(".",",");
+   if(rawName&&lineText)candidates.add(rawName.replace("{{handicap}}",lineText));
+   if(displayName.startsWith("Handikaplı Maç Sonucu ("))candidates.add("Handikaplı Maç Sonucu");
+   if(displayName.startsWith("Korner Handikap ("))candidates.add("Korner Handikap");
+   if(displayName.startsWith("1. Yarı Korner Handikap ("))candidates.add("1. Yarı Korner Handikap");
+   if(displayName.endsWith(" Korner Alt/Üst")){
+    if(displayName.startsWith("1. Yarı "))candidates.add("1. Yarı Korner Alt/Üst");
+    else candidates.add("Korner Alt/Üst");
+   }
+   if(displayName.startsWith("Maç Sonucu ve ")&&displayName.endsWith(" Alt/Üst"))candidates.add("Maç Sonucu ve Alt/Üst");
+   let issued:any={status:"unknown",reason:"No exact or verified dynamic source-specific mapping exists"};
+   for(const candidate of candidates){
+    issued=issueMeaningSelectionFromProductionSource({...issueInput,rawMarketName:candidate});
+    if(issued.status==="matched")break;
+   }
+   if(issued.status!=="matched"&&line!==undefined){
+    for(const candidate of candidates){
+     const withoutLine=issueMeaningSelectionFromProductionSource({bookmaker:"nesine",rawMarketName:candidate,rawSelectionName,...(halfLines?{halfLines}:{})});
+     if(withoutLine.status==="matched"){issued=withoutLine;break;}
+    }
    }
    if(issued.status!=="matched"){
     counts.unmapped++;
@@ -575,7 +641,10 @@ Deno.serve(async (req:Request)=>{
     });
     continue;
    }
-   const selection:any=issued.selection;const meta:any=catalog.get(selection.marketId);const botId=botFor(meta);
+   const selection:any=issued.selection;const meta:any=catalog.get(selection.marketId);
+   const goalLineMarkets=new Set(["total-goals-over-under","first-half-goals-over-under","match-result-and-total-goals","first-half-result-and-total-goals","total-goals-over-under-and-btts","home-team-total-goals-over-under","away-team-total-goals-over-under","home-team-first-half-goals-over-under","away-team-first-half-goals-over-under"]);
+   if(line!==undefined&&goalLineMarkets.has(selection.marketId)&&![0.5,1.5,2.5,3.5].includes(line)){counts.unmapped++;continue;}
+   const botId=botFor(meta);
    if(!botId){counts.excludedPlayers++;continue;}
    const identity=[selection.marketId,selection.selectionId,selection.line??"",selection.threshold??"",selection.teamName??"",selection.participantName??"",selection.scoreline??""].join("::");
    if(dedupe.has(identity))continue;dedupe.add(identity);counts.mapped++;

@@ -9,7 +9,7 @@ import {
 
 describe("production bookmaker mapping registry", () => {
   it("promotes only exact labels captured from the official live Nesine feed", () => {
-    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(485);
+    expect(PRODUCTION_SOURCE_MARKET_MAPPINGS).toHaveLength(512);
     const totalGoals = createProductionBettingMappingRegistry();
     for (const line of [0.5, 1.5, 2.5, 3.5]) {
       const marketName = `${line.toLocaleString("tr-TR")} Gol Alt/Üst`;
@@ -41,6 +41,28 @@ describe("production bookmaker mapping registry", () => {
     expect(createProductionBettingMappingRegistry()
       .resolve("nesine", "1. Yarı Sonucu ve 1. Yarı Karşılıklı Gol", "1.Y X & Var"))
       .toMatchObject({ status: "matched", marketId: "first-half-result-and-btts", selectionId: "X-yes" });
+  });
+
+  it("maps the exact live Nesine combo, corner, card-point, and handicap aliases", () => {
+    const registry = createProductionBettingMappingRegistry();
+    expect(registry.resolve("nesine", "Maç Sonucu ve {{handicap}} Alt/Üst", "MS1 & Alt", 3.5))
+      .toMatchObject({status:"matched",marketId:"match-result-and-total-goals",selectionId:"1-under",line:3.5});
+    expect(registry.resolve("nesine", "1.Y Sonucu ve 1.Y {{handicap}} Alt/Üst", "1.Y X & Üst", 1.5))
+      .toMatchObject({status:"matched",marketId:"first-half-result-and-total-goals",selectionId:"X-over",line:1.5});
+    expect(registry.resolve("nesine", "{{handicap}} Korner Alt/Üst", "Üst", 10.5))
+      .toMatchObject({status:"matched",marketId:"total-corners-over-under",selectionId:"over",line:10.5});
+    expect(registry.resolve("nesine", "1. Yarı {{handicap}} Korner Alt/Üst", "Alt", 4.5))
+      .toMatchObject({status:"matched",marketId:"first-half-corners-over-under",selectionId:"under",line:4.5});
+    expect(registry.resolve("nesine", "{{handicap}} Kart Puanı Alt/Üst", "Üst", 3.5))
+      .toMatchObject({status:"matched",marketId:"total-card-points-over-under",selectionId:"over",line:3.5});
+    expect(registry.resolve("nesine", "1. Yarı {{handicap}} Kart Puanı Alt/Üst", "Alt", 1.5))
+      .toMatchObject({status:"matched",marketId:"first-half-card-points-over-under",selectionId:"under",line:1.5});
+    expect(registry.resolve("nesine", "Handikaplı Maç Sonucu ({{handicap}})", "X", -1))
+      .toMatchObject({status:"matched",marketId:"handicap-match-result",selectionId:"X",line:-1});
+    expect(registry.resolve("nesine", "Korner Handikap ({{handicap}})", "2", -0.5))
+      .toMatchObject({status:"matched",marketId:"nesine-two-way-corner-handicap",selectionId:"2",line:-0.5});
+    expect(registry.resolve("nesine", "1. Yarı Korner Handikap ({{handicap}})", "1", -0.5))
+      .toMatchObject({status:"matched",marketId:"nesine-first-half-two-way-corner-handicap",selectionId:"1",line:-0.5});
   });
 
   it("maps dynamic Nesine player and team selections from source names and thresholds", () => {
