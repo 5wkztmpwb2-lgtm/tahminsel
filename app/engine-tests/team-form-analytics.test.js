@@ -26,7 +26,7 @@ test("calculates recent form and home/away perspective only from Maçkolik compl
   assert.equal(result.averages.goalsFor, 1);
   assert.equal(result.averages.goalsAgainst, 1);
   assert.equal(result.averages.firstHalfGoalsFor, 0.5);
-  assert.equal(result.averages.secondHalfGoalsFor, 0.5);
+  assert.equal(result.averages.secondHalfGoalsFor, 1);
   assert.equal(result.averages.statistics.shots.average, 9);
   assert.equal(result.averages.statistics.shots.sampleSize, 2);
 });
@@ -48,4 +48,16 @@ test("returns explicit insufficient-data status and respects requested sample si
 
 test("rejects empty team names", () => {
   assert.equal(calculateTeamForm(history, " ").reason, "team_name_missing");
+});
+
+test("does not derive negative second-half goals from impossible halftime data", () => {
+  const impossible = {
+    matchUuid: "bad-half", provider: "mackolik", playedAt: "2026-12-04T18:00:00Z",
+    status: "finished", home: "A", away: "B",
+    halfTimeScore: { home: 3, away: 0 }, fullTimeScore: { home: 2, away: 0 }
+  };
+  const result = calculateTeamForm([impossible], "A");
+  assert.equal(result.averages.firstHalfGoalsFor, null);
+  assert.equal(result.averages.secondHalfGoalsFor, null);
+  assert.equal(result.matches[0].secondHalfGoalsFor, null);
 });
