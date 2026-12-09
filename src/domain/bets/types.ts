@@ -37,5 +37,5 @@ export interface SourceMarketLabel {
   secondHalfLine?: number;
 }
 export interface MarketMappingResult {
-  status: "matched" | "unknown" | "conflicted"; marketId?: string; selectionId?: string; line?: number; threshold?: number; firstHalfLine?: number; secondHalfLine?: number; subjectName?: string; reason?: string;
+  status: "matched" | "unknown" | "conflicted"; marketId?: string; selectionId?: string; line?: number; threshold?: number; firstHalfLine?: number; secondHalfLine?: number; subjectName?: string; subjectType?: "player" | "team" | "match"; period?: "full_match" | "first_half"; reason?: string;
 }
