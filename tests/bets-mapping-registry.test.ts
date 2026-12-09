@@ -19,6 +19,19 @@ describe("exact bookmaker mapping registry",()=>{
   expect(registry.resolve("iddaa","Oyuncu Şut Çeker","Arda Güler 1+")).toEqual({status:"matched",marketId:"dynamic-player-shots",selectionId:"player",threshold:1,subjectName:"Arda Güler"});
   expect(registry.resolve("iddaa","Oyuncu Şut Çeker","Arda Güler 1+",undefined,2).status).toBe("unknown");
  });
+ it("parses exact team and match statistic thresholds including first-half scope",()=>{
+  const teamStats:CanonicalMarket={
+   id:"dynamic-team-shots",family:"team_stats",labelTr:"Takım / Toplam Şut",verification:"verified",
+   timeScope:"regulation_90_plus_stoppage",selectionModel:"team_or_total_threshold",thresholdPolicy:"integer_at_least",
+   selections:[],evidence:[ev],selectionTemplates:[{id:"at-least",labelTr:"En az eşik",verification:"verified",evidence:[ev]}]
+  };
+  const statRow:SourceMarketLabel={bookmaker:"iddaa",rawMarketName:"Takım Şut",rawSelectionName:"*",marketId:"dynamic-team-shots",selectionId:"at-least",verification:"verified",evidence:[ev]};
+  const registry=new BettingMappingRegistry([statRow],[teamStats]);
+  expect(registry.resolve("iddaa","Takım Şut","İY Galatasaray 5+")).toEqual({status:"matched",marketId:"dynamic-team-shots",selectionId:"at-least",threshold:5,subjectName:"Galatasaray",subjectType:"team",period:"first_half"});
+  expect(registry.resolve("iddaa","Takım Şut","Toplam 31+")).toEqual({status:"matched",marketId:"dynamic-team-shots",selectionId:"at-least",threshold:31,subjectName:"Toplam",subjectType:"match",period:"full_match"});
+  expect(registry.resolve("iddaa","Takım Şut","İY Toplam 16+",undefined,17).status).toBe("unknown");
+  expect(registry.resolve("iddaa","Takım Şut","İY Galatasaray 1.5").status).toBe("unknown");
+ });
  it("keeps unverified rows out of production",()=>expect(new BettingMappingRegistry([{...row,verification:"unverified"}],[market]).resolve("iddaa","Maç Sonucu","1").status).toBe("unknown"));
  it("detects conflicting exact mappings",()=>{const other:SourceMarketLabel={...row,selectionId:"X"};expect(new BettingMappingRegistry([row,other],[market]).resolve("iddaa","Maç Sonucu","1").status).toBe("conflicted");});
  it("detects conflicts even when raw labels differ only by whitespace",()=>{const other:SourceMarketLabel={...row,rawMarketName:"Maç   Sonucu",selectionId:"X"};expect(new BettingMappingRegistry([row,other],[market]).resolve("iddaa","Maç Sonucu","1").status).toBe("conflicted");});
