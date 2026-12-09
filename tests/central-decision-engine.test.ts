@@ -90,29 +90,18 @@ describe("central decision engine", () => {
     expect(result.rejected).toEqual([]);
   });
 
-  it("runs all three isolated specialist bots and admits a verified player forecast", () => {
+  it("keeps individual player markets outside the active specialist scope", () => {
     const playerSelection = {
       marketId: "player-to-score", selectionId: "player-17",
       marketLabelTr: "Oyuncu gol atar", selectionLabelTr: "Oyuncu 17 gol atar",
       semanticVersion: "test-v1", period: "match" as const,
     };
     issueTestSelections([playerSelection]);
-    const playerEvidence = {
-      observationId: "obs-player-goals", matchId: "past-player-match", subjectId: "player-17",
-      metricDefinitionId: "player-goals-v1", metric: "player_goals", value: 1, unit: "goals",
-      period: "full_time" as const, authority: "official" as const, completeness: "complete" as const,
-      sourceId: "source-player-performance", evidenceId: "evidence-player-performance",
-      observedAt: "2026-12-04T10:00:00Z",
-    };
     const threeBotInput: SharedExpertBotInput = {
       ...input,
       selections: [...input.selections, playerSelection],
-      observations: [...input.observations, playerEvidence],
-      sources: [...input.sources, {
-        sourceId: "source-player-performance", status: "available", checkedAt: "2026-12-04T11:00:00Z",
-      }],
     };
-    const model = (marketId: string, expectedEvidence: string) => ({
+    const makeModel = (marketId: string, expectedEvidence: string) => ({
       modelId: `validated-${marketId}`, modelVersion: "1.0.0",
       calibrationStatus: "validated" as const, supportedMarketIds: [marketId],
       predict: (context: { observations: readonly { evidenceId: string }[] }) => {
@@ -127,43 +116,20 @@ describe("central decision engine", () => {
     const result = runExpertPredictionPipeline(threeBotInput, {
       goalsAndResult: {
         generatedAt: "2026-12-04T12:00:00Z",
-        model: model("match-result", "evidence-goals-and-result"),
+        model: makeModel("match-result", "evidence-goals-and-result"),
       },
       matchStatistics: {
         generatedAt: "2026-12-04T12:00:00Z",
-        model: model("total-corners-over-under", "evidence-match-statistics"),
-      },
-      playerPerformance: {
-        generatedAt: "2026-12-04T12:00:00Z",
-        squads: [{
-          matchId: "m1", teamId: "h", playerIds: ["player-17"], sourceId: "source-player-performance",
-          checkedAt: "2026-12-04T11:30:00Z", status: "confirmed", authority: "official",
-        }],
-        model: {
-          modelId: "validated-player-to-score", modelVersion: "1.0.0",
-          calibrationStatus: "validated", supportedMarketIds: ["player-to-score"],
-          predict: ({ playerId, observations }) => {
-            expect(playerId).toBe("player-17");
-            expect(observations.map(row => row.evidenceId)).toEqual(["evidence-player-performance"]);
-            return {
-              probability: 0.31, confidence: "medium",
-              rationaleCodes: ["verified_player_goal_history"],
-              evidenceIds: ["evidence-player-performance"],
-            };
-          },
-        },
+        model: makeModel("total-corners-over-under", "evidence-match-statistics"),
       },
     });
-    expect(result.status).toBe("ready");
+    expect(result.status).toBe("partial");
     expect(result.candidates.map(item => item.marketId).sort()).toEqual([
-      "match-result", "player-to-score", "total-corners-over-under",
+      "match-result", "total-corners-over-under",
     ]);
-    expect(result.candidates.find(item => item.marketId === "player-to-score")).toMatchObject({
-      selectionId: "player-17", probability: 0.31, contributingBots: ["player-performance"],
-      sourceIds: ["source-player-performance"], evidenceIds: ["evidence-player-performance"],
-    });
+    expect(result.warnings).toContain("market_without_specialist_owner:player-to-score");
+    expect(result.warnings).toContain("player-performance:skipped:no_supported_player_markets");
     expect(result.rejected).toEqual([]);
-    expect(result.warnings).toEqual([]);
     expect(result).not.toHaveProperty("coupon");
     expect(result).not.toHaveProperty("expectedValue");
   });
