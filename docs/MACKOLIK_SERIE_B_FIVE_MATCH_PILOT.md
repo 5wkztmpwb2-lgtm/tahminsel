@@ -104,7 +104,7 @@ A first Maçkolik-specific archive adapter now exists:
 - It reuses the existing archive observation mapper, preserves the source page URL in each observation's evidence reference, and leaves missing fields absent.
 - It does not make network requests, scrape pages, discover endpoints, or bypass access controls.
 - All resulting observations remain `secondary`; this adapter does not unlock production forecasts under the current official-and-complete evidence gate.
-- Five focused tests were added in `tests/mackolik-reviewed-page-adapter.test.ts`. They are committed but have not yet been executed in a repository test environment.
+- Six focused tests now cover source URL validation, credential-bearing URLs, malformed event/match identities, missing statistics and the secondary-authority rule. The adapter rejects malformed identities without throwing. The tests are committed but have not yet been executed in a repository test environment.
 
 This creates a traceable Data Pool import path while the automated-access and production-evidence questions remain unresolved.
 
