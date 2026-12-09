@@ -3,8 +3,8 @@ import { Script } from "node:vm";
 import { describe, expect, it } from "vitest";
 
 const appHtml = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-const appScripts = [...appHtml.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
-  .map((match) => match[1] ?? "")
+const appScripts = appHtml.split("<script>").slice(1)
+  .map((part) => part.split("</script>")[0] ?? "")
   .filter((source) => source.trim().length > 0);
 const analysisSource = readFileSync(
   new URL("../supabase/functions/tahminsel-match-analysis/index.ts", import.meta.url),
