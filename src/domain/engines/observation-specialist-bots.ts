@@ -1,5 +1,5 @@
 import { isRuntimeIssuedMeaningSelection } from "./meaning-verified-selection.js";
-import { MATCH_STATISTICS_MARKET_IDS } from "./market-ownership.js";
+import { MATCH_STATISTICS_BOT_ROUTABLE_IDS } from "./market-ownership.js";
 import {
   meaningSelectionIdentityFields,
   validateExpertBotOutput,
@@ -62,7 +62,7 @@ export const CARD_MARKET_RULES = {
   },
 } as const;
 
-const MATCH_STAT_MARKETS = MATCH_STATISTICS_MARKET_IDS;
+const MATCH_STAT_MARKETS = MATCH_STATISTICS_BOT_ROUTABLE_IDS;
 
 function blocked(selection: MeaningSelectionIdentityFields, reason: string): ExpertForecast {
   return { ...meaningSelectionIdentityFields(selection), status: "blocked", rationaleCodes: [],
