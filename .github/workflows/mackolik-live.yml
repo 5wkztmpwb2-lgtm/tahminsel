@@ -4,8 +4,6 @@ name: Tahminsel Maçkolik Canlı Maç Güncelleme
 # Fikstür, oran ve arşiv güncellemeleri ana 15 dakikalık veri hattında sürer.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "1,6,11,16,21,26,31,36,41,46,51,56 * * * *"
 
 permissions:
   contents: write
@@ -17,6 +15,8 @@ concurrency:
 
 jobs:
   live:
+    # Disabled until written permission or a licensed feed authorizes automated collection.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     steps:
       - name: Depoyu indir
