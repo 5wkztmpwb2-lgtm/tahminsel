@@ -24,7 +24,7 @@ test("research-only provider cannot enter production observations", () => {
 
 test("field ownership requires verified provider and exact field allowlist", () => {
   const configured = {
-    testfeed: { id: "testfeed", status: "verified", enabled: true, production: true, allowedFields: ["shots", "corners"] }
+    testfeed: { id: "testfeed", status: "verified", enabled: true, production: true, roles: ["match_statistics"], allowedFields: ["shots", "corners"] }
   };
   assert.deepEqual(ownership.authorizeObservation({ provider: "testfeed", field: "shots" }, configured), {
     allowed: true, owner: "testfeed", field: "shots"
@@ -41,8 +41,8 @@ test("unverified providers cannot claim fields even if a field is listed", () =>
 
 test("filters observations without silently merging conflicting field sources", () => {
   const configured = {
-    feeda: { id: "feeda", status: "verified", enabled: true, production: true, allowedFields: ["shots"] },
-    feedb: { id: "feedb", status: "verified", enabled: true, production: true, allowedFields: ["corners"] }
+    feeda: { id: "feeda", status: "verified", enabled: true, production: true, roles: ["match_statistics"], allowedFields: ["shots"] },
+    feedb: { id: "feedb", status: "verified", enabled: true, production: true, roles: ["match_statistics"], allowedFields: ["corners"] }
   };
   const result = ownership.filterAuthorizedObservations([
     { provider: "feeda", field: "shots", value: 4 },
