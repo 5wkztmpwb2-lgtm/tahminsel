@@ -3,6 +3,9 @@ import { importOpenMatchdayResultsCsv } from "../src/domain/bets/open-matchday-c
 
 const options = {
   sourceId: "open-matchday:TUR_1_super-lig:2627",
+  competitionKey: "TR_1",
+  seasonKey: "2026-27",
+  sourceVersion: "2026-12-09",
   teamIdByNormalizedName: {
     "galatasaray": "team-gs",
     "fenerbahçe": "team-fb",
@@ -19,6 +22,15 @@ describe("importOpenMatchdayResultsCsv", () => {
     const result = importOpenMatchdayResultsCsv(csv, options);
     expect(result.acceptedRecords).toBe(1);
     expect(result.rejectedRows).toEqual([]);
+    expect(result.sourceIdentities).toContainEqual(expect.objectContaining({
+      provider: "open-matchday",
+      providerMatchIdKind: "derived",
+      providerScope: "TUR_1_super-lig:2627",
+      sourceVersion: "2026-12-09",
+      kickoffPrecision: "date_only",
+      competitionKey: "TR_1",
+      seasonKey: "2026-27",
+    }));
     expect(result.observations).toContainEqual(expect.objectContaining({
       subjectId: "team-gs", metric: "shots", value: 14, period: "full_time", authority: "secondary",
     }));
