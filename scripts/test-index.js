@@ -261,7 +261,7 @@ for (const workflow of ["update-data.yml","market-odds.yml","mackolik-live.yml"]
 const liveSyncSource = fs.readFileSync("scripts/mackolik-live.js", "utf8");
 assert.doesNotThrow(() => new vm.Script(liveSyncSource), "Maçkolik canlı senkron kodunda sözdizimi hatası var.");
 const liveWorkflowSource = fs.readFileSync(".github/workflows/mackolik-live.yml", "utf8");
-assert.ok(liveWorkflowSource.includes('cron: "1,6,11,16,21,26,31,36,41,46,51,56 * * * *"'), "Maçkolik canlı verileri beş dakikada bir güncellenmeli.");
+assert.ok(liveWorkflowSource.includes("workflow_dispatch:") && liveWorkflowSource.includes("if: ${{ false }}") && !liveWorkflowSource.includes("cron:"), "Maçkolik otomatik canlı toplama, yazılı izin veya lisanslı akış doğrulanana kadar kapalı kalmalı.");
 const updateWorkflowSource = fs.readFileSync(".github/workflows/update-data.yml", "utf8");
 assert.ok(updateWorkflowSource.includes('cron: "7,22,37,52 * * * *"'), "Ana veri hattı 15 dakikada bir, yoğun dakikalardan uzakta çalışmalı.");
 const dataWriterWorkflows = ["bot-performance.yml", "discover-markets.yml", "mackolik-live.yml", "market-odds.yml", "restore-data-backup.yml", "system-status.yml", "update-data.yml"];
