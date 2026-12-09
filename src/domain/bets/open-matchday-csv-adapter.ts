@@ -1,4 +1,5 @@
 import type { ImportedArchiveMatch, ImportedArchiveMetric } from "./imported-archive-observation-adapter.js";
+import type { ExternalMatchIdentity } from "./match-identity-registry.js";
 import { mapImportedArchiveToObservations, type ImportedArchiveObservationResult } from "./imported-archive-observation-adapter.js";
 
 export interface OpenMatchdayImportOptions {
@@ -6,10 +7,17 @@ export interface OpenMatchdayImportOptions {
   sourceId: string;
   /** Exact normalized team-name to stable Tahminsel team ID map. No fuzzy matching. */
   teamIdByNormalizedName: Readonly<Record<string, string>>;
+  /** Explicit Tahminsel competition mapping; never parsed from sourceId. */
+  competitionKey: string;
+  /** Explicit Tahminsel season mapping; never parsed from sourceId. */
+  seasonKey: string;
+  /** Optional immutable dataset release/version. */
+  sourceVersion?: string;
 }
 
 export interface OpenMatchdayImportResult extends ImportedArchiveObservationResult {
   records: ImportedArchiveMatch[];
+  sourceIdentities: ExternalMatchIdentity[];
   rejectedRows: Array<{ row: number; reason: string }>;
 }
 
@@ -95,9 +103,11 @@ export function importOpenMatchdayResultsCsv(
 ): OpenMatchdayImportResult {
   if (typeof csv !== "string" || !csv.trim() ||
       typeof options?.sourceId !== "string" || !options.sourceId.trim() ||
+      !options.sourceId.startsWith("open-matchday:") ||
+      !options.competitionKey?.trim() || !options.seasonKey?.trim() ||
       !options.teamIdByNormalizedName || typeof options.teamIdByNormalizedName !== "object") {
     return {
-      records: [], observations: [], acceptedRecords: 0,
+      records: [], sourceIdentities: [], observations: [], acceptedRecords: 0,
       rejectedRecords: [], rejectedRows: [{ row: 0, reason: "invalid_csv_or_import_options" }],
     };
   }
@@ -107,14 +117,14 @@ export function importOpenMatchdayResultsCsv(
     rows = parseCsvRows(csv);
   } catch {
     return {
-      records: [], observations: [], acceptedRecords: 0,
+      records: [], sourceIdentities: [], observations: [], acceptedRecords: 0,
       rejectedRecords: [], rejectedRows: [{ row: 0, reason: "malformed_csv_quoting" }],
     };
   }
 
   if (rows.length < 2) {
     return {
-      records: [], observations: [], acceptedRecords: 0,
+      records: [], sourceIdentities: [], observations: [], acceptedRecords: 0,
       rejectedRecords: [], rejectedRows: [{ row: 0, reason: "csv_has_no_data_rows" }],
     };
   }
@@ -122,7 +132,7 @@ export function importOpenMatchdayResultsCsv(
   const headerRow = rows[0];
   if (!headerRow) {
     return {
-      records: [], observations: [], acceptedRecords: 0,
+      records: [], sourceIdentities: [], observations: [], acceptedRecords: 0,
       rejectedRecords: [], rejectedRows: [{ row: 0, reason: "csv_header_missing" }],
     };
   }
@@ -132,7 +142,7 @@ export function importOpenMatchdayResultsCsv(
   const missing = required.filter((key) => !headerIndex.has(key));
   if (missing.length > 0 || new Set(headers).size !== headers.length) {
     return {
-      records: [], observations: [], acceptedRecords: 0,
+      records: [], sourceIdentities: [], observations: [], acceptedRecords: 0,
       rejectedRecords: [], rejectedRows: [{
         row: 1,
         reason: missing.length > 0 ? `missing_required_columns:${missing.join(",")}` : "duplicate_csv_columns",
@@ -141,7 +151,15 @@ export function importOpenMatchdayResultsCsv(
   }
 
   const records: ImportedArchiveMatch[] = [];
+  const sourceIdentities: ExternalMatchIdentity[] = [];
   const rejectedRows: OpenMatchdayImportResult["rejectedRows"] = [];
+  const providerScope = options.sourceId.trim().slice("open-matchday:".length);
+  if (!providerScope) {
+    return {
+      records: [], sourceIdentities: [], observations: [], acceptedRecords: 0,
+      rejectedRecords: [], rejectedRows: [{ row: 0, reason: "open_matchday_source_scope_missing" }],
+    };
+  }
   const seen = new Set<string>();
 
   const read = (cells: string[], key: string): string =>
@@ -230,11 +248,32 @@ export function importOpenMatchdayResultsCsv(
           }
         : {}),
     } as ImportedArchiveMatch);
+    sourceIdentities.push({
+      provider: "open-matchday",
+      providerMatchId: sourceEventId,
+      providerMatchIdKind: "derived",
+      providerScope,
+      ...(options.sourceVersion ? { sourceVersion: options.sourceVersion } : {}),
+      providerHomeTeamId: homeName,
+      providerAwayTeamId: awayName,
+      competitionKey: options.competitionKey.trim(),
+      seasonKey: options.seasonKey.trim(),
+      homeTeamId,
+      awayTeamId,
+      kickoffPrecision: "date_only",
+      evidence: {
+        datasetId: options.sourceId.trim(),
+        sourceDate: date,
+        sourceHomeTeamName: homeName,
+        sourceAwayTeamName: awayName,
+      },
+    });
   });
 
   const mapped = mapImportedArchiveToObservations(records);
   return {
     records,
+    sourceIdentities,
     observations: mapped.observations,
     acceptedRecords: mapped.acceptedRecords,
     rejectedRecords: mapped.rejectedRecords,
