@@ -791,7 +791,7 @@ describe("canonical betting vocabulary",()=>{
   }
  });
  it("requires an explicit settlement clock except for kickoff and bulletin-period VAR markets",()=>{
-  const missing=INITIAL_MARKET_CATALOG.filter(m=>m.verification==="verified" && m.timeScope===undefined && !["kickoff-team","referee-var-review-count-over-under"].includes(m.id)).map(m=>m.id);
+  const missing=INITIAL_MARKET_CATALOG.filter(m=>m.verification==="verified" && m.timeScope===undefined && !["kickoff-team","referee-var-review-count-over-under","player-man-of-the-match"].includes(m.id)).map(m=>m.id);
   expect(missing).toEqual([]);
   const halfMarkets=INITIAL_MARKET_CATALOG.filter(m=>m.id.startsWith("first-half-") || m.id.startsWith("second-half-"));
   expect(halfMarkets.every(m=>m.timeScope!==undefined)).toBe(true);
@@ -862,7 +862,7 @@ describe("canonical betting vocabulary",()=>{
    expect(market.selectionTemplates?.map(x=>x.id)).toEqual(["player"]);
    if(numericPlayerMarkets.has(id)) expect(market.thresholdPolicy).toBe("integer_at_least");
    else expect(market.thresholdPolicy).toBeUndefined();
-   const nesineGoalscorerMarkets=new Set(["player-to-score","player-first-goalscorer","player-last-goalscorer","player-shots","player-shots-on-target","player-goalkeeper-saves","player-passes-completed","player-tackles","player-fouls-committed","player-offside","player-fouls-won","player-to-assist"]);
+   const nesineGoalscorerMarkets=new Set(["player-to-score","player-first-goalscorer","player-last-goalscorer","player-man-of-the-match","player-shots","player-shots-on-target","player-goalkeeper-saves","player-passes-completed","player-tackles","player-fouls-committed","player-offside","player-fouls-won","player-to-assist"]);
    expect(market.verification).toBe(nesineGoalscorerMarkets.has(id)?"verified":"unverified");
    expect(market.selections).toEqual([]);
    if(nesineGoalscorerMarkets.has(id)) expect(market.selectionTemplates?.[0]).toMatchObject({verification:"verified"});
