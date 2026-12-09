@@ -33,7 +33,7 @@ export class BettingMappingRegistry {
   if(candidates.length===0)return {status:"unknown",reason:"No exact source-specific mapping exists"};
   const dynamicScopeCandidates=candidates.length>1 &&
    candidates.every(m=>m.rawSelectionName==="*" && ["player_threshold","match_threshold"].includes(this.catalog.find(market=>market.id===m.marketId)?.selectionModel ?? ""));
-  if(findConflictingRawLabels(candidates).length>0 && !dynamicScopeCandidates)return {status:"conflicted",reason:"The same raw operator label points to conflicting canonical destinations"};
+  if(findConflictingRawLabels(candidates,this.catalog).length>0 && !dynamicScopeCandidates)return {status:"conflicted",reason:"The same raw operator label points to conflicting canonical destinations"};
   const exactLine=line===undefined?[]:candidates.filter(m=>m.line===line);
   const generic=candidates.filter(m=>m.line===undefined);
   const lineMatching=exactLine.length>0?exactLine:generic;
