@@ -60,13 +60,18 @@ export function createNesineSourceIdentity(
   mapping: NesineIdentityMapping,
 ): ExternalMatchIdentity {
   const eventId = String(fixture?.eventCode ?? "").trim();
-  if (!/^\\d{5,12}$/.test(eventId)) throw new Error("Invalid Nesine provider event code");
+  if (!/^\d{5,12}$/.test(eventId)) throw new Error("Invalid Nesine provider event code");
+  if (!fixture?.homeTeam?.trim() || !fixture.awayTeam?.trim() || !fixture.competition?.trim() ||
+      !fixture.observedAt || !Number.isFinite(Date.parse(fixture.observedAt))) {
+    throw new Error("Nesine fixture source metadata is incomplete");
+  }
   if (!mapping?.providerScope?.trim() || !mapping.competitionKey?.trim() ||
       !mapping.seasonKey?.trim() || !mapping.homeTeamId?.trim() ||
-      !mapping.awayTeamId?.trim() || mapping.homeTeamId === mapping.awayTeamId) {
+      !mapping.awayTeamId?.trim() || mapping.homeTeamId === mapping.awayTeamId ||
+      (mapping.kickoffPrecision !== "exact" && mapping.kickoffPrecision !== "minute")) {
     throw new Error("Nesine identity requires exact competition, season and distinct team mappings");
   }
-  if (!mapping.kickoffAt || !Number.isFinite(Date.parse(mapping.kickoffAt))) {
+  if (!mapping.kickoffAt || !mapping.kickoffAt.endsWith("Z") || !Number.isFinite(Date.parse(mapping.kickoffAt))) {
     throw new Error("Nesine identity requires a valid source-provided UTC kickoff");
   }
   return {
