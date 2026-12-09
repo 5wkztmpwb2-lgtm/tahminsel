@@ -80,6 +80,13 @@ describe("11footy VDF 1 CSV import", () => {
     expect(result.rejectedRows).toContainEqual({ row: 4, reason: "duplicate_11footy_global_match_id" });
   });
 
+  it("does not guess a statistics layer when competition type is unknown", () => {
+    const { competitionKindByCode: _ignored, ...unknownKindOptions } = options;
+    const result = importElevenFootyCsv(matches, stats, unknownKindOptions);
+    expect(result.acceptedRecords).toBe(1);
+    expect(result.observations.some(x => ["shots", "corners", "yellow_cards"].includes(x.metric))).toBe(false);
+  });
+
   it("uses feed stats for cups and omits uncounted zero corners/fouls but keeps cards", () => {
     const cupOptions = { ...options, competitionKindByCode: { PL: "cup" as const } };
     const cupStats = [
