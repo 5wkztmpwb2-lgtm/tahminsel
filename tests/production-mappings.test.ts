@@ -75,6 +75,8 @@ describe("production bookmaker mapping registry", () => {
     expect(registry.resolve("nesine","Takım Faul","İY Sabah 6+")).toMatchObject({status:"matched",marketId:"team-fouls",threshold:6,subjectName:"Sabah",subjectType:"team",period:"first_half"});
     expect(registry.resolve("nesine","Takım Ofsayt","Toplam 5+")).toMatchObject({status:"matched",marketId:"team-offsides",threshold:5,subjectType:"match"});
     expect(registry.resolve("nesine","Takım Taç Atışı","İY Toplam 17+")).toMatchObject({status:"matched",marketId:"team-throw-ins",threshold:17,subjectType:"match",period:"first_half"});
+    expect(registry.resolve("nesine","Takım Kale Vuruşu","Galatasaray 7+")).toMatchObject({status:"matched",marketId:"team-goal-kicks",selectionId:"at-least",threshold:7,subjectName:"Galatasaray",subjectType:"team"});
+    expect(registry.resolve("nesine","Takım Kale Vuruşu","Toplam 16+")).toMatchObject({status:"matched",marketId:"team-goal-kicks",selectionId:"at-least",threshold:16,subjectType:"match"});
     expect(registry.resolve("nesine","Takım Şut","Toplam 31.5").status).toBe("unknown");
   });
 
