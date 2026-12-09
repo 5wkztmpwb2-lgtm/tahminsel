@@ -29,3 +29,10 @@ test("provider match IDs are namespaced by provider", () => {
     engine.identity.providerIdentityKey("Maçkolik", "123")
   );
 });
+
+test("goal totals use only approved European half-goal lines", () => {
+  const goalTotals = engine.MARKETS.filter(m => /_GOL_AU_/.test(m.market_id));
+  assert.ok(goalTotals.length > 0);
+  assert.ok(goalTotals.every(m => /_(0\.5|1\.5|2\.5|3\.5)$/.test(m.market_id)));
+  assert.equal(goalTotals.some(m => /_(4\.5|5\.5|6\.5|1\.75|2\.25)$/.test(m.market_id)), false);
+});
