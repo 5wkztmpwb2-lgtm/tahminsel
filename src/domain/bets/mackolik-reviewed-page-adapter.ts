@@ -27,6 +27,7 @@ function isMackolikPublicPageUrl(value: unknown): value is string {
   try {
     const url = new URL(value);
     return url.protocol === "https:" &&
+      !url.username && !url.password &&
       (url.hostname === "mackolik.com" || url.hostname.endsWith(".mackolik.com"));
   } catch {
     return false;
@@ -51,44 +52,44 @@ export function mapMackolikReviewedPagesToObservations(
 
   const validRecords: ImportedArchiveMatch[] = [];
   const rejectedRecords: MackolikReviewedPageResult["rejectedRecords"] = [];
-  const evidenceUrls = new Map<string, string>();
+  const evidenceUrls = new Set<string>();
   const sourceEvidenceByArchiveMatchId = new Map<string, { sourcePageUrl: string; reviewedAt: string }>();
 
   for (const record of records) {
+    const sourceEventId = typeof record?.sourceEventId === "string" ? record.sourceEventId.trim() : "";
+    const matchId = typeof record?.matchId === "string" ? record.matchId.trim() : "";
+
     if (!isMackolikPublicPageUrl(record?.sourcePageUrl) ||
         typeof record?.reviewedAt !== "string" ||
-        !Number.isFinite(Date.parse(record.reviewedAt))) {
+        !Number.isFinite(Date.parse(record.reviewedAt)) ||
+        !sourceEventId || !matchId) {
       rejectedRecords.push({
-        ...(typeof record?.sourceEventId === "string" ? { sourceEventId: record.sourceEventId } : {}),
-        reason: "mackolik_source_url_or_review_timestamp_invalid",
+        ...(sourceEventId ? { sourceEventId } : {}),
+        reason: "mackolik_source_url_timestamp_or_identity_invalid",
       });
       continue;
     }
 
-    const sourceEventKey = String(record.sourceEventId ?? "").trim();
-    if (!sourceEventKey) {
-      rejectedRecords.push({ reason: "mackolik_source_event_id_missing" });
-      continue;
-    }
-
-    const evidenceKey = `${sourceEventKey}::${record.matchId}`;
+    const evidenceKey = `${sourceEventId}::${matchId}`;
     if (evidenceUrls.has(evidenceKey)) {
       rejectedRecords.push({
-        sourceEventId: sourceEventKey,
+        sourceEventId,
         reason: "duplicate_mackolik_reviewed_page_match",
       });
       continue;
     }
 
-    evidenceUrls.set(evidenceKey, record.sourcePageUrl);
+    evidenceUrls.add(evidenceKey);
     const { sourcePageUrl: _sourcePageUrl, reviewedAt: _reviewedAt, ...match } = record;
     const sourceId = "mackolik-public-page-manual-review";
     validRecords.push({
       ...match,
+      sourceEventId,
+      matchId,
       sourceId,
     });
     sourceEvidenceByArchiveMatchId.set(
-      `archive:${sourceId}::${record.sourceEventId.trim()}:${record.matchId.trim()}`,
+      `archive:${sourceId}::${sourceEventId}:${matchId}`,
       { sourcePageUrl: record.sourcePageUrl, reviewedAt: new Date(record.reviewedAt).toISOString() },
     );
   }
