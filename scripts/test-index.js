@@ -342,7 +342,7 @@ assert.ok(discoveryWorkflow.includes("workflow_dispatch:") && !discoveryWorkflow
 const liveWorkflow = fs.readFileSync(".github/workflows/mackolik-live.yml", "utf8");
 assert.ok(watchdogSource.includes('dispatch(repository, "update-data.yml")'), "Veri güncellik gözcüsü gerektiğinde ana veri hattını başlatmalı.");
 assert.ok(watchdogSource.includes('dispatch(repository, "mackolik-live.yml")'), "Veri güncellik gözcüsü gerektiğinde Maçkolik canlı akışını başlatmalı.");
-assert.ok(liveWorkflow.includes('cron: "1,6,11,16,21,26,31,36,41,46,51,56 * * * *"'), "Canlı skorlar uygulama kapalıyken beş dakikada bir yenilenmeli.");
+assert.ok(liveWorkflow.includes("workflow_dispatch:") && liveWorkflow.includes("if: ${{ false }}") && !liveWorkflow.includes("cron:"), "Maçkolik canlı toplama yazılı izin veya lisanslı akış doğrulanana kadar kapalı kalmalı.");
 assert.ok(liveWorkflow.includes("tahminsel-data-write-pipeline"), "Canlı skor yazımı ana veri hattıyla aynı sırayı kullanmalı.");
 for (const workflow of ["bot-performance.yml","market-odds.yml","update-data.yml"]) {
   const content = fs.readFileSync(".github/workflows/" + workflow, "utf8");
