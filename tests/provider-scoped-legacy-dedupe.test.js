@@ -116,7 +116,7 @@ test("Maçkolik fixture ID mapping merges only when fixture facts agree", () => 
   const existing = {
     id: "mackolik-123", mackolikId: "123", sourceProvider: "Maçkolik",
     leagueSlug: "eng.1", home: "Manchester United", away: "Liverpool",
-    date: "2026-12-10T20:00:00Z"
+    season: "2026-2027", date: "2026-12-10T20:00:00Z"
   };
   const result = applyFixtures({
     latest: { matches: [existing], history: [] },
