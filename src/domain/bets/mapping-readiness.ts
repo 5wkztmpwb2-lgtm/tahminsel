@@ -53,7 +53,7 @@ export function buildMarketMappingReadiness(
         ["nesine", "iddaa", "bilyoner", "oley", "misli"].includes(bookmaker),
       ))]
     : [];
-  const conflicts = findConflictingRawLabels(safeMappings);
+  const conflicts = findConflictingRawLabels(safeMappings,catalog);
   const catalogIssues = auditCanonicalMarketCatalog(safeCatalog);
   const invalidMarketIds = new Set(catalogIssues.flatMap((issue) => issue.marketId ? [issue.marketId] : []));
   const marketIdCounts = new Map<string, number>();
