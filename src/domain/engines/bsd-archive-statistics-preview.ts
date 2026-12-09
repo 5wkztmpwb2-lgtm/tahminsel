@@ -16,7 +16,8 @@ export interface BsdArchiveStatisticsPreview {
 
 /**
  * Diagnostic-only interpretation of secondary BSD archive observations.
- * This deliberately does not create ExpertBotOutput or production-ready forecasts.
+ * The BSD-backed pipeline supplies already-classified selections. This helper
+ * deliberately does not create ExpertBotOutput or production-ready forecasts.
  */
 export function previewBsdArchiveStatistics(
   match: Pick<ExpertMatchIdentity, "matchId" | "homeTeamId" | "awayTeamId">,
