@@ -67,10 +67,11 @@ describe("Maçkolik manually reviewed public-page adapter", () => {
       "http://www.mackolik.com/match/1",
       "https://mackolik.example/match/1",
       "https://example.com/match/1",
+      "https://user:pass@www.mackolik.com/match/1",
     ]) {
       const result = mapMackolikReviewedPagesToObservations([{ ...reviewedPage, sourcePageUrl }]);
       expect(result.acceptedRecords).toBe(0);
-      expect(result.rejectedRecords[0]?.reason).toBe("mackolik_source_url_or_review_timestamp_invalid");
+      expect(result.rejectedRecords[0]?.reason).toBe("mackolik_source_url_timestamp_or_identity_invalid");
     }
   });
 
@@ -81,7 +82,24 @@ describe("Maçkolik manually reviewed public-page adapter", () => {
     }]);
 
     expect(result.acceptedRecords).toBe(0);
-    expect(result.rejectedRecords[0]?.reason).toBe("mackolik_source_url_or_review_timestamp_invalid");
+    expect(result.rejectedRecords[0]?.reason).toBe("mackolik_source_url_timestamp_or_identity_invalid");
+  });
+
+  it("rejects malformed source-event and match identities without throwing", () => {
+    const malformedEvent = {
+      ...reviewedPage,
+      sourceEventId: 44,
+    } as unknown as MackolikReviewedPageMatch;
+    const malformedMatch = {
+      ...reviewedPage,
+      matchId: null,
+    } as unknown as MackolikReviewedPageMatch;
+
+    for (const record of [malformedEvent, malformedMatch]) {
+      const result = mapMackolikReviewedPagesToObservations([record]);
+      expect(result.acceptedRecords).toBe(0);
+      expect(result.rejectedRecords[0]?.reason).toBe("mackolik_source_url_timestamp_or_identity_invalid");
+    }
   });
 
   it("never promotes Maçkolik observations to official authority", () => {
