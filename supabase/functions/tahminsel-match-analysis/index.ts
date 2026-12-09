@@ -600,10 +600,15 @@ Deno.serve(async (req:Request)=>{
  if(req.method==="OPTIONS")return new Response("ok",{headers:cors});
  if(req.method!=="POST")return new Response(JSON.stringify({error:"POST required"}),{status:405,headers:cors});
  try{
-  const body=await req.json();const snapshotId=String(body.snapshotId??"");const sourceEventId=String(body.sourceEventId??"");
+  const body=await req.json();let snapshotId=String(body.snapshotId??"");const sourceEventId=String(body.sourceEventId??"");
   if(!snapshotId||!sourceEventId)return new Response(JSON.stringify({error:"snapshotId and sourceEventId required"}),{status:400,headers:cors});
-  const {data:snapshot,error:snapshotError}=await db.from("nesine_bulletin_snapshots").select("id,status,captured_at").eq("id",snapshotId).eq("status","complete").maybeSingle();
-  if(snapshotError||!snapshot)return new Response(JSON.stringify({error:"Valid completed bulletin snapshot not found"}),{status:404,headers:cors});
+  let {data:snapshot,error:snapshotError}=await db.from("nesine_bulletin_snapshots").select("id,status,captured_at").eq("id",snapshotId).eq("status","complete").maybeSingle();
+  if(snapshotError)throw new Error("Could not validate the supplied bulletin snapshot: "+snapshotError.message);
+  if(!snapshot){
+   const {data:latestSnapshot,error:latestSnapshotError}=await db.from("nesine_bulletin_snapshots").select("id,status,captured_at").eq("status","complete").order("captured_at",{ascending:false}).limit(1).maybeSingle();
+   if(latestSnapshotError||!latestSnapshot)return new Response(JSON.stringify({error:"No completed bulletin snapshot is available"}),{status:404,headers:cors});
+   snapshot=latestSnapshot;snapshotId=String(latestSnapshot.id);
+  }
   const {data:fixture,error:fixtureError}=await db.from("nesine_fixtures").select("snapshot_id,source_event_id,fixture_date,kickoff,home_team,away_team,league_name").eq("snapshot_id",snapshotId).eq("source_event_id",sourceEventId).maybeSingle();
   if(fixtureError||!fixture)return new Response(JSON.stringify({error:"Fixture not found in supplied snapshot"}),{status:404,headers:cors});
   const [{data:markets,error:marketError},{data:quotes,error:quoteError}]=await Promise.all([
