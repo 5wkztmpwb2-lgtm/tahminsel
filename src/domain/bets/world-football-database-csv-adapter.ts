@@ -97,11 +97,12 @@ export function importWorldFootballDatabaseCsv(
       rejectedRows.push({ row, reason: "unresolved_mapping_result_or_cc0_provenance" });
       return;
     }
-    if (seen.has(matchId)) {
-      rejectedRows.push({ row, reason: "duplicate_match_id_within_dataset_release" });
+    const scopedMatchKey = competitionId + "::" + matchId;
+    if (seen.has(scopedMatchKey)) {
+      rejectedRows.push({ row, reason: "duplicate_match_id_within_competition_release" });
       return;
     }
-    seen.add(matchId);
+    seen.add(scopedMatchKey);
     const htHomeRaw = csvCell(cells, indexes, "ht_home_goals");
     const htAwayRaw = csvCell(cells, indexes, "ht_away_goals");
     const halfTimeScore = htHomeRaw.trim() === "" && htAwayRaw.trim() === ""
