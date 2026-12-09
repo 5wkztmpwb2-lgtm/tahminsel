@@ -126,10 +126,19 @@ function resolveLeague(match,leagues){
  if(exact)return exact;
  return (leagues||[]).find(item=>normalizeCountry(item.country)===country&&(LEAGUE_ALIASES[item.slug]||[]).some(alias=>name===alias||(alias.length>=7&&name.includes(alias))))||null;
 }
+function providerScopedRecordId(item){
+ const id=item&&item.id!==null&&item.id!==undefined?String(item.id):"";
+ if(!id)return "";
+ const provider=item.sourceProvider||item.fixtureSource||
+  (Array.isArray(item.sourceProviders)&&item.sourceProviders.length===1?item.sourceProviders[0]:null);
+ if(!provider)return "";
+ return normalize(provider)+":"+id;
+}
 function deduplicateMatchesById(rows){
  const result=[],positions=new Map();
  for(const item of Array.isArray(rows)?rows:[]){
-  const id=item&&item.mackolikId!==null&&item.mackolikId!==undefined?"mackolik:"+String(item.mackolikId):(item&&item.id!==null&&item.id!==undefined?"id:"+String(item.id):"");
+  const mackolikId=item&&item.mackolikId!==null&&item.mackolikId!==undefined?"mackolik:"+String(item.mackolikId):"";
+  const id=mackolikId||providerScopedRecordId(item);
   if(!id){result.push(item);continue;}
   if(!positions.has(id)){positions.set(id,result.length);result.push(item);continue;}
   const index=positions.get(id),previous=result[index];
@@ -276,4 +285,4 @@ async function main(){
  console.log("Maçkolik kaynak durumu:",JSON.stringify(health,null,2));return health;
 }
 if(require.main===module)main().catch(error=>{console.error(error);process.exitCode=1;});
-module.exports={normalize,kickoffISO,parseMatchRow,parseLivedata,resolveLeague,sameFixture,deduplicateMatchesById,dedupeMatches:deduplicateMatchesById,applyFixtures,dateRange,fetchDate,main};
+module.exports={normalize,kickoffISO,parseMatchRow,parseLivedata,resolveLeague,providerScopedRecordId,sameFixture,deduplicateMatchesById,dedupeMatches:deduplicateMatchesById,deduplicateArchiveRecords,applyFixtures,dateRange,fetchDate,main};
