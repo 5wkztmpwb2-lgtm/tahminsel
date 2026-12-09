@@ -260,7 +260,7 @@ export function importElevenFootyCsv(
       delete awayValues.corners; delete awayValues.fouls;
     }
     records.push({
-      sourceId: "11footy", sourceEventId: match.matchId, matchId: match.matchId,
+      sourceId: "11footy", sourceEventId: match.matchId, sourceEventIdKind: "provider", matchId: match.matchId,
       playedAt: match.playedAt, homeTeamId, awayTeamId, fullTimeScore: match.fullTimeScore,
       ...(match.halfTimeScore ? { halfTimeScore: match.halfTimeScore } : {}),
       ...((Object.keys(homeValues).length || Object.keys(awayValues).length) ? {
