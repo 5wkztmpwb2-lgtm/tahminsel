@@ -64,7 +64,7 @@ test("quarantines ambiguous candidate matches instead of guessing", () => {
 });
 
 test("uses an existing provider-ID mapping before fuzzy fixture resolution", () => {
-  const result = resolveFixtureIdentity({ ...base, kickoffAt: "2027-01-01T00:00:00Z" }, {
+  const result = resolveFixtureIdentity({ ...base, kickoffAt: "2026-12-10T20:00:00Z" }, {
     matches: [canonical],
     providerIds: { "espn:991": "canonical-1" }
   });
