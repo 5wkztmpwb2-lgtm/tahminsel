@@ -137,16 +137,21 @@ describe("external archive identity pairing and persistence", () => {
     expect(result.persistence.persistedCount).toBe(1);
   });
 
-  it("reports metadata conflicts quarantined by the database upsert", async () => {
+  it("quarantines metadata conflicts without overwriting an existing archive snapshot", async () => {
+    const calls: string[] = [];
     const executor: ExternalArchivePostgresExecutor = {
       async query(sql) {
-        return sql.includes("upsert_tahminsel_source_match_identity")
-          ? { rows: [{ identity_uuid: "identity-uuid-2", identity_status: "quarantined" }] }
-          : { rows: [{ archive_record_uuid: "archive-uuid-2" }] };
+        calls.push(sql);
+        return { rows: [{ identity_uuid: "identity-uuid-2", identity_status: "quarantined" }] };
       },
     };
     const result = await createPostgresExternalArchivePersistence(executor).persist([{ identity, record }]);
-    expect(result.quarantinedCount).toBe(1);
+    expect(result).toEqual({
+      persistedCount: 0, quarantinedCount: 1, identityUuids: ["identity-uuid-2"],
+    });
+    expect(calls).toHaveLength(1);
+    expect(calls[0]).toContain("upsert_tahminsel_source_match_identity");
+    expect(calls.some(sql => sql.includes("INSERT INTO public.tahminsel_external_archive_records"))).toBe(false);
   });
 
   it("uses the supplied transaction boundary when available", async () => {
