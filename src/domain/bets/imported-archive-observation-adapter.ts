@@ -21,9 +21,13 @@ export interface ImportedArchiveTeamStats {
 }
 
 export interface ImportedArchiveMatch {
-  /** Original archive provider or file identity; never treated as official proof. */
+  /** Stable source namespace; never itself a Tahminsel match ID. */
   sourceId: string;
+  /** Provider ID or source-local row key, always scoped by sourceId. */
   sourceEventId: string;
+  /** Identifies whether sourceEventId is a true provider ID or a derived row key. */
+  sourceEventIdKind?: "provider" | "derived";
+  /** Source-local observation grouping key; never Tahminsel's canonical UUID. */
   matchId: string;
   playedAt: string;
   homeTeamId: string;
