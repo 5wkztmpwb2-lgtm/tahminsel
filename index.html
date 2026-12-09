@@ -121,13 +121,20 @@ function renderAnalysis(data){
   if(!(bot.forecasts||[]).length)target.append(node('div','empty','Bu bot için yeterli doğrulanmış veri bulunmadığından tahmin gösterilmiyor.'));
  }
  const picks=bots.flatMap(bot=>(bot.forecasts||[]).filter(f=>f.status==="estimated"&&typeof f.probability==="number"&&Number.isFinite(f.probability)).map(f=>({...f,botName:bot.name})))
-  .sort((a,b)=>b.probability-a.probability);
+  .sort((a,b)=>{
+   const rank={oyna:0,takip:1,uzak_dur:2,veri_yetersiz:3};
+   return (rank[a.decision]??4)-(rank[b.decision]??4) || b.probability-a.probability;
+  });
  const panel=$('recommendations'),target=$('recommendation-list');target.replaceChildren();
  if(picks.length){
   panel.classList.remove('hidden');
   for(const pick of picks.slice(0,8)){
-   const row=node('div','recommendation'),left=node('div',''),right=node('strong','percent',Math.round(pick.probability*100)+'%');
+   const row=node('div','recommendation'),left=node('div',''),right=node('div','forecast-side');
    left.append(node('b','',pick.marketLabel||'Market'),node('small','',(pick.selectionLabel||'')+' · '+(pick.botName||'Uzman bot')));
+   right.append(node('strong','percent',Math.round(pick.probability*100)+'%'));
+   const decision=String(pick.decision||'takip');
+   const label=decision==='oyna'?'Oyna önerisi':decision==='uzak_dur'?'Uzak dur':'Takip et';
+   right.append(node('span','decision '+(decision==='uzak_dur'?'avoid':decision==='takip'?'wait':''),label));
    row.append(left,right);target.append(row);
   }
  }else panel.classList.add('hidden');
