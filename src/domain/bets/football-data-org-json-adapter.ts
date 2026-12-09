@@ -70,7 +70,8 @@ export function importFootballDataOrgMatches(payload: unknown, options: Football
     seen.add(sourceKey);
     const kickoff = new Date(match.utcDate).toISOString();
     const fullTime = match.score!.fullTime!;
-    const halfTime = pair(match.score?.halfTime) ? match.score.halfTime : undefined;
+    const halfTimeRaw = match.score?.halfTime;
+    const halfTime = pair(halfTimeRaw) ? halfTimeRaw : undefined;
     if (halfTime && (halfTime.home > fullTime.home! || halfTime.away > fullTime.away!)) {
       rejectedRows.push({ row, reason: "half_time_score_exceeds_full_time_score" }); return;
     }
