@@ -67,3 +67,4 @@ export * from "./source-match-identity-persistence.js";
 export * from "./external-archive-persistence.js";
 export * from "./statsbomb-open-data-adapter.js";
 export * from "./nesine-canonical-seed.js";
+export * from "./football-data-org-json-adapter.js";
