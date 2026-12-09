@@ -5,7 +5,8 @@ const assert = require("node:assert/strict");
 const {
   providerScopedRecordId,
   deduplicateMatchesById,
-  deduplicateArchiveRecords
+  deduplicateArchiveRecords,
+  sameFixture
 } = require("../scripts/mackolik-fixtures");
 
 test("legacy fixture dedupe keeps equal raw IDs from different providers separate", () => {
