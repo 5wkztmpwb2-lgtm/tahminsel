@@ -837,12 +837,12 @@ Deno.serve(async (req:Request)=>{
   }));
   const recommendations=bots.flatMap(b=>b.forecasts.filter((f:any)=>f.status==="estimated"&&f.sampleSize>=8).map((f:any)=>({...f,botName:b.name,matchLabel:f.marketLabel})))
    .sort((a:any,b:any)=>(b.probability??0)-(a.probability??0)).slice(0,8);
-  console.log("match analysis complete",{sourceEventId,teamHistory:archive.length,baselineHistory:leagueArchive.length,open:counts.open,mapped:counts.mapped,unmapped:counts.unmapped,excludedPlayers:counts.excludedPlayers,recommendations:recommendations.length});
+  console.log("match analysis complete",{sourceEventId,teamHistory:teamHistory.length,baselineHistory:leagueArchive.length,open:counts.open,mapped:counts.mapped,unmapped:counts.unmapped,excludedPlayers:counts.excludedPlayers,recommendations:recommendations.length});
   return new Response(JSON.stringify({
    match:{sourceEventId,homeTeam:fixture.home_team,awayTeam:fixture.away_team,league:fixture.league_name},
    generatedAt:new Date().toISOString(),model:{id:"historical-team-form-poisson",version:"0.2.0",calibrationStatus:"mixed_backtested"},
    scorePredictions,
-   coverage:{...counts,teamHistoryMatches:archive.length,baselineMatches:ctx.baselineRows.length,homeHistory:ctx.home?.sample??0,awayHistory:ctx.away?.sample??0},
+   coverage:{...counts,teamHistoryMatches:teamHistory.length,baselineMatches:ctx.baselineRows.length,homeHistory:ctx.home?.sample??0,awayHistory:ctx.away?.sample??0},
    unmappedSamples,bots,recommendations
   }),{status:200,headers:cors});
  }catch(error){
