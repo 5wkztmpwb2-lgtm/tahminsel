@@ -2897,6 +2897,8 @@ function selectMatch(id) {
   renderMatch();
 }
 async function reviewSelectedMatchWithMackolik() {
+  if (selectedMatch === null) return;
+  await refreshOddsData();
   const match = getMatches().find(item => String(item.id) === String(selectedMatch));
   if (!match || !window.TahminselMackolikReview) return;
   await window.TahminselMackolikReview.review(match);
