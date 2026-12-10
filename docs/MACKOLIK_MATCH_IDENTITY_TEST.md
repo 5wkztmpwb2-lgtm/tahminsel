@@ -75,4 +75,8 @@ Candidate discovered for a future single-match click test:
   - Chelsea fixtures: https://www.mackolik.com/takim/chelsea/ma%C3%A7lar/9q0arba2kbnywth8bkxlhgmdr
 - Both indexed team fixture listings show the same 12 December pairing.
 
-Pilot status: **candidate only; not yet a verified Maçkolik match-detail ID, not yet confirmed in the current Nesine bulletin, and no selected-match data request has succeeded**. Do not create a cross-provider identity link or claim data availability until the user selects the actual Nesine fixture and the exact Maçkolik match-detail page/ID is resolved.
+Official fixture cross-check (club source, checked 2026-12-10):
+- Manchester City official fixture page confirms Saturday 12 December 2026, 17:30 GMT at Etihad Stadium: https://www.mancity.com/tickets/mens/man-city-v-chelsea-12-dec-2026
+- This confirms the real-world fixture and kickoff only. It does **not** confirm the current Nesine event ID or a Maçkolik match-detail ID.
+
+Pilot status: **candidate only; real-world fixture confirmed, but not yet confirmed in the current Nesine bulletin, no exact Maçkolik match-detail ID resolved, and no selected-match data request has succeeded**. Do not create a cross-provider identity link or claim data availability until the user selects the actual Nesine fixture and the exact Maçkolik match-detail page/ID is resolved. Do not create a cross-provider identity link or claim data availability until the user selects the actual Nesine fixture and the exact Maçkolik match-detail page/ID is resolved.
