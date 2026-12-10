@@ -48,10 +48,13 @@ describe("Tahminsel four-view app shell", () => {
     expect(appHtml).not.toContain("kanıt bekliyor");
     expect(appHtml).toContain("Maçkolik istatistik akışı doğrulanmadı");
     expect(appHtml).toContain("Doğrulanmış tarihsel kanıt bekleniyor");
-    expect(appHtml).toContain("Kupon seçenekleri sabit kurallarla sınırlandırılmaz.");
+    expect(appHtml).toContain("İzin verilen marketler: Her İki Yarı KG Var, İY/MS ve +6 Gol.");
+    expect(appHtml).toContain("2’li, 3’lü ve 4’lü sistemler");
+    expect(appHtml).toContain("kupon başına en fazla 10 maç");
+    expect(appHtml).toContain("Manuel veya karma kupon oluşturulmaz.");
     expect(appHtml).not.toContain("Kupon kuralları");
-    expect(appHtml).not.toContain("Her iki yarı KG · İY/MS · +6 gol");
-    expect(appHtml).not.toContain("En fazla 10");
+    expect(appHtml).not.toContain("Serbest seçim");
+    expect(appHtml).toContain("Tahmin motoru doğrulanmadan kupon üretilmez.");
     expect(appHtml).toContain("/(oyuncu|player)/i");
   });
 });
