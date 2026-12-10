@@ -605,11 +605,11 @@ async function main() {
     }
     const record = {
       sourceProvider: "Nesine",
-      league: match.leagueSlug,
-      leagueSlug: match.leagueSlug || null,
+      league: match.leagueSlug || ("nesine-" + normalize(eventCountry || "unresolved") + "-" + normalize(eventLeagueName || "unresolved").slice(0, 30)),
+      leagueSlug: match.leagueSlug || ("nesine-" + normalize(eventCountry || "unresolved") + "-" + normalize(eventLeagueName || "unresolved").slice(0, 30)),
       leagueName: match.leagueName || eventLeagueName || null,
       country: match.country || eventCountry || null,
-      competition: match.league,
+      competition: match.league || ((eventCountry ? eventCountry + " · " : "") + (eventLeagueName || "Lig adı doğrulanıyor")),
       match: match.home + " - " + match.away,
       home: match.home,
       away: match.away,
