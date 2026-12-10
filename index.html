@@ -139,6 +139,7 @@ function renderAnalysis(data){
  coverageSummary.replaceChildren();unmappedList.replaceChildren();
  const chip=(label,value)=>coverageSummary.append(node('span','coverage-chip',label+': '+(Number.isFinite(Number(value))?fmt.format(Number(value)): '—')));
  chip('Açık seçim',coverage.open);chip('Eşleşen seçim',coverage.mapped);chip('Eşleşmeyen seçim',coverage.unmapped);chip('Oyuncu marketi (hariç)',coverage.excludedPlayers);
+ chip('Ev sahibi geçmişi',coverage.homeHistory);chip('Deplasman geçmişi',coverage.awayHistory);chip('Takım geçmişi toplam',coverage.teamHistoryMatches);chip('Lig tabanı',coverage.baselineMatches);
  const unmatched=Array.isArray(data.unmappedSamples)?data.unmappedSamples:[];
  $('market-coverage-note').textContent=Number(coverage.unmapped||0)===0?'Açık ve desteklenen seçimlerde eşleşmeyen market bulunmadı.':'Eşleşmeyen marketler tahmin gibi gösterilmedi; aşağıdaki örnekler için market tanımı doğrulaması gerekiyor.';
  if(unmatched.length){
