@@ -19,7 +19,7 @@ async function run(rows,detail){
 }
 (async()=>{
  assert.equal(normalize("Beşiktaş"),normalize("Besiktas"));
- function normalize(value){return String(value||"").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]/g,"");}
+ function normalize(value){return String(value||"").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]/g,"");}
  const ok=await run([fixture],{...fixture,statistics:stats});
  assert.equal(ok.result.status,"matched_with_statistics");
  assert.equal(ok.result.mackolikId,"987654");
