@@ -106,7 +106,7 @@ async function loadMatches(){
   const snapshots=await db('nesine_bulletin_snapshots?select=id,captured_at,fixture_count&status=eq.complete&order=captured_at.desc&limit=1');
   if(!snapshots.length)throw new Error('Tamamlanmış maç bülteni bulunamadı');
   const snapshot=snapshots[0];
-  const rows=await dbAll('nesine_fixtures?select=snapshot_id,source_event_id,event_name,fixture_date,kickoff,home_team,away_team,league_name,country&snapshot_id=eq.'+snapshot.id+'&order=fixture_date.asc,kickoff.asc');
+  const rows=await dbAll('nesine_fixtures?select=snapshot_id,source_event_id,event_name,fixture_date,kickoff,home_team,away_team,league_name,country&snapshot_id=eq.'+snapshot.id+'&order=fixture_date.asc,kickoff.asc,source_event_id.asc');
   if(Number.isFinite(Number(snapshot.fixture_count))&&Number(snapshot.fixture_count)>0&&rows.length<Number(snapshot.fixture_count)){
    throw new Error('Bülten eksik yüklendi ('+rows.length+'/'+snapshot.fixture_count+'); eksik maç listesi gösterilmiyor.');
   }
