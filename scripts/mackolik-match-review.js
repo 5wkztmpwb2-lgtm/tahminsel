@@ -75,8 +75,17 @@
         const manualResponse=await fetch("data/mackolik-manual-crosswalk.json?mackolikReview="+Date.now(),{cache:"no-store"});
         if(manualResponse.ok){
           const manualPayload=await manualResponse.json();
+          const nesineProviderIds=Object.entries(match.providerEventIds||{})
+            .filter(([provider])=>normalize(provider).includes("nesine"))
+            .map(([,providerId])=>String(providerId));
+          const hasNesineSource=nesineProviderIds.length>0||
+            (Array.isArray(match.oddsProviders)&&match.oddsProviders.some(provider=>normalize(provider).includes("nesine")))||
+            normalize(match.sourceProvider||"").includes("nesine")||
+            normalize(match.fixtureSource||"").includes("nesine")||
+            String(match.id||"").startsWith("odds-nesine-");
+          if(!nesineProviderIds.length&&hasNesineSource&&match.eventId)nesineProviderIds.push(String(match.eventId));
           manualRows=(Array.isArray(manualPayload.matches)?manualPayload.matches:[])
-            .filter(row=>String(row.nesineEventId||"")===String(match.eventId||"")||
+            .filter(row=>nesineProviderIds.includes(String(row.nesineEventId||""))||
               String(row.nesineFixtureId||"")===String(match.id||""))
             .map(row=>({...row,manualVerified:true}));
         }
