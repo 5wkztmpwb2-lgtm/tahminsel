@@ -828,13 +828,20 @@ function getMatches() {
     const kickoffMs = Date.parse(kickoff);
     if (!home || !away || !Number.isFinite(kickoffMs) ||
         kickoffMs < Date.now() || kickoffMs > Date.now() + UPCOMING_FIXTURE_DAYS * 86400000) continue;
-    const matches = [...merged.values()].filter(item =>
-      normalizeTeam(item.home) === normalizeTeam(home) &&
-      normalizeTeam(item.away) === normalizeTeam(away) &&
-      Number.isFinite(Date.parse(item.date)) &&
-      Math.abs(Date.parse(item.date) - kickoffMs) <= 4 * 60 * 60 * 1000
-    );
-    const sourceLeague = String(result.league || "");
+    const competitionParts = String(result.competition || "").split(" · ");
+    const candidate = {
+      home,
+      away,
+      date: kickoff,
+      leagueSlug: String(result.leagueSlug || result.league || ""),
+      leagueName: String(result.leagueName || (competitionParts.length > 1 ? competitionParts.slice(1).join(" · ") : competitionParts[0] || "")),
+      country: String(result.country || (competitionParts.length > 1 ? competitionParts[0] : "") || "")
+    };
+    const sameFixture = window.TahminselMackolikReview?.sameFixture;
+    const matches = typeof sameFixture === "function"
+      ? [...merged.values()].filter(item => sameFixture(item, candidate))
+      : [];
+    const sourceLeague = String(result.leagueSlug || result.league || "");
     const sourceProvider = String(result.sourceProvider || "unknown");
     const providerKey = sourceProvider.toLowerCase().replace(/[^a-z0-9]/g, "") || "unknown";
     if (matches.length === 1) {
