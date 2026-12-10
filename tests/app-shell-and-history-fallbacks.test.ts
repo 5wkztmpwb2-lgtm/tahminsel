@@ -30,6 +30,7 @@ describe("Tahminsel V2 app shell", () => {
     expect(appHtml).toContain("async function dbAll(path,pageSize=500)");
     expect(appHtml).toContain("'Range':offset+'-'+(offset+pageSize-1)");
     expect(appHtml).toContain("rows.length<Number(snapshot.fixture_count)");
+    expect(appHtml).toContain("source_event_id.asc");
     expect(appHtml).not.toContain("&limit=600");
   });
 
