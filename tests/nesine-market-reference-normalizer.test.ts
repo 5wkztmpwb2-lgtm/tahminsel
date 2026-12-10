@@ -28,4 +28,11 @@ describe("Nesine period market normalization", () => {
     expect(extractNesineMarketPeriodLine({ SOV: "0", SOV2: "1", SOV3: "0" }))
       .toEqual({ line: "0", period: "1" });
   });
+
+  it("extracts European decimal lines embedded in localized market labels", () => {
+    expect(extractNesineMarketPeriodLine({ MN: "Toplam Gol 2,5 Üst" }))
+      .toEqual({ line: "2.5", period: null });
+    expect(extractNesineMarketPeriodLine({ MN: "Toplam Korner -1.5 Handikap" }))
+      .toEqual({ line: "-1.5", period: null });
+  });
 });

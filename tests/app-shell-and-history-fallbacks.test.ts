@@ -15,15 +15,17 @@ const leagueHistoryMigration = readFileSync(
   "utf8",
 );
 
-describe("Tahminsel V2 app shell", () => {
-  it("keeps a visible football logo and a searchable fixture list", () => {
-    expect(appHtml).toContain('aria-label="Tahminsel futbol logosu"');
-    expect(appHtml).toContain('id="fixture-search"');
-    expect(appHtml).toContain('id="clear-search"');
-    expect(appHtml).toContain("Takım ara");
-    expect(appHtml).not.toContain("Veri yok");
-    expect(appHtml).toContain("visibleFixtures=fixtures.filter");
-    expect(appHtml).toContain("normalizeSearch(value).includes(query)");
+describe("Tahminsel four-view app shell", () => {
+  it("keeps the football logo, four primary views, and searchable fixture list", () => {
+    expect(appHtml).toContain('aria-label="Tahminsel futbol topu"');
+    expect(appHtml).toContain('id="search"');
+    expect(appHtml).toContain('data-view="matches"');
+    expect(appHtml).toContain('data-view="bot"');
+    expect(appHtml).toContain('data-view="coupons"');
+    expect(appHtml).toContain('data-view="system"');
+    expect(appHtml).toContain("önümüzdeki 48 saat");
+    expect(appHtml).toContain("Nesine");
+    expect(appHtml).toContain("Maçkolik geçmiş performans");
   });
 
   it("parses every inline application script", () => {
@@ -31,6 +33,13 @@ describe("Tahminsel V2 app shell", () => {
     for (const source of appScripts) {
       expect(() => new Script(source)).not.toThrow();
     }
+  });
+
+  it("keeps unsupported predictions and coupons fail-closed without verified Maçkolik evidence", () => {
+    expect(appHtml).toContain("Doğrulanmış tarihsel kanıt bekleniyor");
+    expect(appHtml).toContain("Maçkolik istatistik akışı doğrulanmadı");
+    expect(appHtml).toContain("Sahte kupon gösterilmez");
+    expect(appHtml).toContain("/(oyuncu|player)/i");
   });
 });
 
