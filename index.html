@@ -836,10 +836,15 @@ function getMatches() {
     );
     const sourceLeague = String(result.league || "");
     const sourceProvider = String(result.sourceProvider || "unknown");
+    const providerKey = sourceProvider.toLowerCase().replace(/[^a-z0-9]/g, "") || "unknown";
     if (matches.length === 1) {
       const existing = matches[0];
       existing.oddsSourceLeagues = [...new Set([...(existing.oddsSourceLeagues || []), sourceLeague].filter(Boolean))];
       existing.oddsProviders = [...new Set([...(existing.oddsProviders || []), sourceProvider])];
+      if (result.eventId) existing.providerEventIds = {
+        ...(existing.providerEventIds || {}),
+        [providerKey]: String(result.eventId)
+      };
       if (!existing.leagueName && result.leagueName) existing.leagueName = result.leagueName;
       if (!existing.country && result.country) existing.country = result.country;
       continue;
@@ -864,6 +869,7 @@ function getMatches() {
       markets: [],
       oddsSourceLeagues: sourceLeague ? [sourceLeague] : [],
       oddsProviders: [sourceProvider],
+      providerEventIds: result.eventId ? { [providerKey]: String(result.eventId) } : {},
       fixtureSource: "market-odds"
     });
   }
