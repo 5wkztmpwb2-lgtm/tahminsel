@@ -73,7 +73,7 @@ const COUNTRY_ALIASES={
  "norvec":["norvec","norway"],
  "danimarka":["danimarka","denmark"],
  "iskocya":["iskocya","scotland"],
- "avrupa":["avrupa","europe","uefa","uefachampionsleague","uefaeuropaleague","uefaeuropaconferenceleague"]
+ "avrupa":["avrupa","europe","uefa","uluslararasi","international","uefachampionsleague","uefaeuropaleague","uefaeuropaconferenceleague"]
 };
 function normalizeCountry(value){
  const key=normalize(value);
@@ -344,4 +344,4 @@ async function main(){
  console.log("Maçkolik kaynak durumu:",JSON.stringify(health,null,2));return health;
 }
 if(require.main===module)main().catch(error=>{console.error(error);process.exitCode=1;});
-module.exports={normalize,kickoffISO,parseMatchRow,parseLivedata,resolveLeague,providerScopedRecordId,sameFixture,deduplicateMatchesById,dedupeMatches:deduplicateMatchesById,deduplicateArchiveRecords,applyFixtures,dateRange,fetchDate,main};
+module.exports={normalize,kickoffISO,parseMatchRow,parseLivedata,resolveLeague,canonicalLeagueSlug,providerScopedRecordId,sameFixture,deduplicateMatchesById,dedupeMatches:deduplicateMatchesById,deduplicateArchiveRecords,applyFixtures,dateRange,fetchDate,main};
