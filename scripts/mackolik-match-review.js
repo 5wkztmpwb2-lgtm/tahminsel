@@ -117,7 +117,7 @@
         state.set(key,result);return result;
       }
       const statistics=detail.statistics&&detail.statistics.available===true?detail.statistics:null;
-      const result={status:statistics?"matched_with_statistics":"matched_without_statistics",matchId:key,mackolikId,mackolikUrl:detail.mackolikUrl||"https://arsiv.mackolik.com/Futbol-Mac/"+encodeURIComponent(mackolikId),fixture:{home:detail.home,away:detail.away,leagueSlug:detail.leagueSlug,date:detail.date||detail.kickoff},statistics,statisticsSource:statistics?(statistics.source||"Kaynak belirtilmemiş"):null,detailSource:detailPath||(fixture.manualVerified?"data/mackolik-manual-crosswalk.json":"data/latest-lite.json"),manualVerified:fixture.manualVerified===true,checkedAt:new Date().toISOString(),message:statistics?"Maçkolik ID doğrulandı; bu maça bağlı istatistikler alındı. İstatistik sağlayıcısı: "+(statistics.source||"belirtilmemiş")+".":"Maçkolik ID doğrulandı; ancak bu maç için kullanılabilir istatistik kaydı yok. Eksik alanlar tahmin edilmedi."};
+      const result={status:statistics?"matched_with_statistics":"matched_without_statistics",matchId:key,mackolikId,mackolikUrl:detail.mackolikUrl||"https://arsiv.mackolik.com/Futbol-Mac/"+encodeURIComponent(mackolikId),fixture:{home:detail.home,away:detail.away,leagueSlug:detail.leagueSlug,date:detail.date||detail.kickoff},statistics,statisticsSource:statistics?(statistics.source||"Kaynak belirtilmemiş"):null,detailSource:detailPath||(fixture.manualVerified?"data/mackolik-manual-crosswalk.json":"data/latest-lite.json"),manualVerified:fixture.manualVerified===true,mackolikIdType:fixture.idType||"archive_id",checkedAt:new Date().toISOString(),message:statistics?"Maçkolik ID doğrulandı; bu maça bağlı istatistikler alındı. İstatistik sağlayıcısı: "+(statistics.source||"belirtilmemiş")+".":"Maçkolik ID doğrulandı; ancak bu maç için kullanılabilir istatistik kaydı yok. Eksik alanlar tahmin edilmedi."};
       state.set(key,result);return result;
     }catch(error){
       const result={status:"error",matchId:key,checkedAt:new Date().toISOString(),message:"Maçkolik kontrolü tamamlanamadı: "+String(error?.message||error)};
@@ -137,7 +137,7 @@
     const result=state.get(String(match?.id||""));
     const button='<button type="button" class="mackolik-review-button" onclick="reviewSelectedMatchWithMackolik()">MAÇKOLİK ID İLE DOĞRULA VE İNCELE</button>';
     if(!result)return '<section class="mackolik-review-panel"><div><b>MAÇKOLİK MAÇ DOĞRULAMASI</b><p>Yalnızca bu maç için kontrol başlatılır. Lig, takımların saha sırası ve başlama saati doğrulanmadan istatistik kullanılmaz.</p></div>'+button+'</section>';
-    const statusLabel=result.manualVerified?(result.statistics?"MANUEL ID DOĞRULANDI · İSTATİSTİK VAR":"MANUEL ID DOĞRULANDI · İSTATİSTİK YOK"):{checking:"MAÇKOLİK KAYDI KONTROL EDİLİYOR",not_found:"EŞLEŞME BULUNAMADI",ambiguous:"BİRDEN FAZLA EŞLEŞME",identity_conflict:"KİMLİK ÇAKIŞMASI",matched_with_statistics:"ID DOĞRULANDI · İSTATİSTİK VAR",matched_without_statistics:"ID DOĞRULANDI · İSTATİSTİK YOK",error:"KONTROL HATASI"}[result.status]||"KONTROL";
+    const statusLabel=result.manualVerified?(result.statistics?"MANUEL SAYFA ID DOĞRULANDI · İSTATİSTİK VAR":"MANUEL SAYFA ID DOĞRULANDI · İSTATİSTİK YOK"):{checking:"MAÇKOLİK KAYDI KONTROL EDİLİYOR",not_found:"EŞLEŞME BULUNAMADI",ambiguous:"BİRDEN FAZLA EŞLEŞME",identity_conflict:"KİMLİK ÇAKIŞMASI",matched_with_statistics:"ID DOĞRULANDI · İSTATİSTİK VAR",matched_without_statistics:"ID DOĞRULANDI · İSTATİSTİK YOK",error:"KONTROL HATASI"}[result.status]||"KONTROL";
     let stats="";
     if(result.statistics){
       const rows=(result.statistics.teamStatistics||[]).map(team=>{
@@ -147,7 +147,7 @@
       stats=rows||'<p>İstatistik kaydı mevcut olarak işaretli, ancak gösterilebilir takım satırı yok.</p>';
     }
     return '<section class="mackolik-review-panel"><div class="mackolik-review-head"><b>MAÇKOLİK MAÇ DOĞRULAMASI</b><strong>'+statusLabel+'</strong></div><p>'+escapeHtml(result.message||"")+'</p>'+
-      (result.mackolikId?'<p><b>Maçkolik ID:</b> '+escapeHtml(result.mackolikId)+' · <a href="'+escapeHtml(result.mackolikUrl)+'" target="_blank" rel="noopener noreferrer">Maçkolik maç kaydı</a></p>':"")+
+      (result.mackolikId?'<p><b>'+(result.manualVerified?"Maçkolik sayfa ID:":"Maçkolik ID:")+'</b> '+escapeHtml(result.mackolikId)+' · <a href="'+escapeHtml(result.mackolikUrl)+'" target="_blank" rel="noopener noreferrer">Maçkolik maç kaydı</a></p>':"")+
       (result.statisticsSource?'<p><b>İstatistik sağlayıcısı:</b> '+escapeHtml(result.statisticsSource)+'</p>':"")+
       (stats?'<div class="mackolik-statistics">'+stats+'</div>':"")+button+'</section>';
   }
