@@ -85,8 +85,8 @@
             String(match.id||"").startsWith("odds-nesine-");
           if(!nesineProviderIds.length&&hasNesineSource&&match.eventId)nesineProviderIds.push(String(match.eventId));
           manualRows=(Array.isArray(manualPayload.matches)?manualPayload.matches:[])
-            .filter(row=>nesineProviderIds.includes(String(row.nesineEventId||""))||
-              String(row.nesineFixtureId||"")===String(match.id||""))
+            .filter(row=>row.manualVerified===true&&(nesineProviderIds.includes(String(row.nesineEventId||""))||
+              String(row.nesineFixtureId||"")===String(match.id||"")))
             .map(row=>({...row,manualVerified:true}));
         }
       }catch(_error){}
