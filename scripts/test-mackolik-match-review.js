@@ -5,11 +5,12 @@ const source=fs.readFileSync(require.resolve("./mackolik-match-review.js"),"utf8
 const base={id:"nesine-1",eventId:"3366001",leagueSlug:"nesine-turkiye-superlig",leagueName:"Süper Lig",country:"Türkiye",home:"Beşiktaş",away:"Galatasaray",date:"2026-12-10T18:00:00Z"};
 const fixture={id:"mackolik-987654",leagueSlug:"tur.1",leagueName:"Süper Lig",country:"Türkiye",home:"Besiktas",away:"Galatasaray",date:base.date,path:"data/match-pool/tur.1/mackolik-987654.json"};
 const stats={available:true,source:"ESPN public soccer summary API",teamStatistics:[{team:"Beşiktaş",statistics:[{name:"Korner",displayValue:"5"}]},{team:"Galatasaray",statistics:[{name:"Korner",displayValue:"3"}]}]};
-async function run(rows,detail,match=base){
+async function run(rows,detail,match=base,liveRows=[]){
  const calls=[];
  const context={window:{},Date,encodeURIComponent,fetch:async url=>{
   calls.push(String(url));
   if(String(url).startsWith("data/match-pool/index.json"))return {ok:true,json:async()=>({matches:rows})};
+  if(String(url).startsWith("data/latest-lite.json"))return {ok:true,json:async()=>({matches:liveRows})};
   if(typeof detail==="function")return {ok:true,json:async()=>detail(String(url))};
   return {ok:true,json:async()=>detail};
  }};
@@ -25,17 +26,17 @@ const vm=require("node:vm");
  assert.equal(ok.result.statistics.teamStatistics[0].statistics[0].displayValue,"5");
  assert.equal(ok.result.statisticsSource,"ESPN public soccer summary API");
  assert.match(ok.api.renderAnalysis(base),/DOĞRULANMIŞ MAÇ İSTATİSTİKLERİ/);
- assert.equal(ok.calls.length,2);
+ assert.equal(ok.calls.length,3);
  assert.match(ok.calls[0],/^data\/match-pool\/index\.json/);
  assert.match(ok.calls[1],/^data\/match-pool\/tur\.1\/mackolik-987654\.json/);
 
  const ambiguous=await run([fixture,{...fixture,id:"mackolik-987655"}],{...fixture,mackolikId:"987654",statistics:stats});
  assert.equal(ambiguous.result.status,"ambiguous");
- assert.equal(ambiguous.calls.length,1,"ambiguous fixture must not request detail");
+ assert.equal(ambiguous.calls.length,2,"ambiguous fixture must not request detail");
 
  const missing=await run([],{}); 
  assert.equal(missing.result.status,"not_found");
- assert.equal(missing.calls.length,1);
+ assert.equal(missing.calls.length,2);
 
  const wrongLeague=await run([{...fixture,leagueSlug:"eng.1"}],{...fixture,mackolikId:"987654",statistics:stats});
  assert.equal(wrongLeague.result.status,"not_found","same teams/time in a different league must not match");
@@ -52,6 +53,19 @@ const vm=require("node:vm");
 
  const noStats=await run([fixture],{...fixture,id:"mackolik-987654",mackolikId:"987654",statistics:{available:false}});
  assert.equal(noStats.result.status,"matched_without_statistics");
+
+ // Current/live Maçkolik fixtures are searched as well as the historical detail index.
+ const liveFixture={...fixture,id:"mackolik-987654",mackolikId:"987654",path:undefined};
+ const liveOnly=await run([],{},{...base},[liveFixture]);
+ assert.equal(liveOnly.result.status,"matched_without_statistics");
+ assert.equal(liveOnly.result.mackolikId,"987654");
+ assert.equal(liveOnly.calls.length,2,"live fixture identity is verified without requesting a nonexistent archive detail file");
+ const liveWithStats=await run([],{},{...base},[{...liveFixture,statistics:stats}]);
+ assert.equal(liveWithStats.result.status,"matched_with_statistics");
+ assert.equal(liveWithStats.result.statistics.teamStatistics[1].statistics[0].displayValue,"3");
+ const sameIdBothSources=await run([fixture],{...fixture,id:"mackolik-987654",mackolikId:"987654",statistics:stats},base,[liveFixture]);
+ assert.equal(sameIdBothSources.result.status,"matched_with_statistics","same Maçkolik ID in live and archive sources must be treated as one fixture");
+ assert.equal(sameIdBothSources.result.mackolikId,"987654");
 
  // Historical real Nesine/Maçkolik crosswalk: Vålerenga - Rosenborg,
  // Nesine competition label "Norveç Eliteserien" vs Maçkolik canonical slug nor.1.
