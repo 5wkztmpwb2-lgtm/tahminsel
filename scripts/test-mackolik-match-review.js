@@ -72,7 +72,7 @@ const vm=require("node:vm");
 
  // Manually curated current fixture: only an individually checked public Maçkolik page is accepted.
  const manualNesine={id:"nesine-3366060",eventId:"3366060",leagueSlug:"nesine-unresolved-uefakonferansligi",leagueName:"UEFA Konferans Ligi",country:"Uluslararası",home:"Brighton",away:"Monaco",date:"2026-12-10T20:00:00.000Z"};
- const manualCandidate={nesineEventId:"3366060",mackolikId:"d74i82bnu0og1ln4xe5kt2olw",home:"Brighton",away:"Monaco",country:"Uluslararası",leagueName:"UEFA Konferans Ligi",leagueSlug:"uefa.europa.conf",date:"2026-12-10T20:00:00.000Z",mackolikUrl:"https://www.mackolik.com/mac/brighton-hove-albion-vs-monaco/d74i82bnu0og1ln4xe5kt2olw"};
+ const manualCandidate={nesineEventId:"3366060",idType:"url_slug",mackolikId:"d74i82bnu0og1ln4xe5kt2olw",home:"Brighton",away:"Monaco",country:"Uluslararası",leagueName:"UEFA Konferans Ligi",leagueSlug:"uefa.europa.conf",date:"2026-12-10T20:00:00.000Z",mackolikUrl:"https://www.mackolik.com/mac/brighton-hove-albion-vs-monaco/d74i82bnu0og1ln4xe5kt2olw"};
  const manual=await run([],{},manualNesine,[],[manualCandidate]);
  assert.equal(manual.result.status,"matched_without_statistics");
  assert.equal(manual.result.mackolikId,"d74i82bnu0og1ln4xe5kt2olw");
