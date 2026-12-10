@@ -18,6 +18,7 @@ on:
     paths:
       - "scripts/lib/canonical-match-identity.js"
       - "scripts/mackolik-fixtures.js"
+      - "scripts/test-mackolik-fixtures.js"
       - "scripts/mackolik-match-review.js"
       - "scripts/test-mackolik-match-review.js"
       - "scripts/merge-bsd-fixtures.js"
@@ -43,5 +44,7 @@ jobs:
         run: node --test tests/canonical-match-identity.test.js tests/provider-scoped-legacy-dedupe.test.js
       - name: Run strict cross-provider fixture matching tests
         run: node scripts/test-merge-bsd-fixtures.js
+      - name: Run Maçkolik fixture ingestion and canonical league matching tests
+        run: node scripts/test-mackolik-fixtures.js
       - name: Run Nesine to Maçkolik selected-match identity tests
         run: node scripts/test-mackolik-match-review.js
