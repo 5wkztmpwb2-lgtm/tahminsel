@@ -598,6 +598,7 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 .bot-search-empty,.bot-search-no-results{margin-top:10px}
 .bot-search-empty[hidden],.bot-search-no-results[hidden],.bot-league-group[hidden],.bot-match-section[hidden],.bot-match-card[hidden]{display:none!important}
 @media(max-width:520px){.bot-search-toolbar{gap:6px}.bot-search-input{font-size:11px;padding:9px}.bot-search-clear{padding:0 10px}}
+.mackolik-review-panel{margin:14px 0;padding:14px;border:1px solid rgba(140,170,205,.28);border-radius:14px;background:rgba(8,22,40,.72);color:#eaf1fb}.mackolik-review-panel p{font-size:12px;line-height:1.55;color:#bdcce0}.mackolik-review-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.mackolik-review-head strong{font-size:10px;color:#f0d28b}.mackolik-review-button{margin-top:8px;padding:11px 14px;border:1px solid rgba(240,210,139,.5);border-radius:9px;background:#182d46;color:#ffe6ae;font-weight:800;letter-spacing:.3px}.mackolik-statistics{display:grid;gap:10px;margin:10px 0}.mackolik-stat-team{padding:10px;border-radius:9px;background:rgba(255,255,255,.04)}.mackolik-stat-team>div{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px}.mackolik-stat-team span{font-size:11px;color:#c5d2e2;padding:4px 7px;background:rgba(255,255,255,.05);border-radius:6px}.mackolik-review-panel a{color:#f0d28b}
 </style>
 </head>
 
@@ -637,6 +638,7 @@ button:focus-visible,.tab:focus-visible,.selection:focus-visible{
 <script src="scripts/prediction-engine-v3-ui.js"></script>
 <script src="scripts/coupon-engine.js"></script>
 <script src="scripts/coupon-ui.js"></script>
+<script src="scripts/mackolik-match-review.js"></script>
 <script>
 "use strict";
 
@@ -3184,6 +3186,7 @@ function renderMatch() {
       <div class="notice">
         ${hasRealOdds ? "Gerçek bahis oranları mevcut." : "Bu maç için sağlayıcıdan henüz gerçek bahis seçeneği ve oran alınmadı. Yeni seçenek yayımlandığında burada gösterilir."}
       </div>
+      ${window.TahminselMackolikReview ? window.TahminselMackolikReview.render(match) : ""}
 
       <nav class="detail-section-tabs" aria-label="Maç detay bölümleri">
         <button class="detail-section-tab ${selectedDetailSection === "markets" ? "active" : ""}" onclick="selectDetailSection('markets')">BAHİS KATEGORİLERİ</button>
