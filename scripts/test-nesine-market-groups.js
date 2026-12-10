@@ -10,7 +10,8 @@ const {
   fallbackMarketName,
   backfillStoredMarketNames,
   countryFromLeagueName,
-  buildNesineOpenFixtures
+  buildNesineOpenFixtures,
+  findExistingFixture
 } = require("./nesine-market-odds.js");
 
 const index = buildMarketGroupIndex({
@@ -159,6 +160,44 @@ const openFixtures = buildNesineOpenFixtures([
 assert.equal(openFixtures.length, 1, "Yalnızca gerçek Nesine oranı bulunan gelecek maçlar fikstüre eklenmeli.");
 assert.equal(openFixtures[0].eventId, "open");
 assert.equal(openFixtures[0].leagueName, "Süper Lig");
+
+const exactExisting = {
+  id: "uefa.europa.conf-existing",
+  leagueSlug: "uefa.europa.conf",
+  leagueName: "UEFA Konferans Ligi",
+  country: "Uluslararası",
+  home: "Brighton",
+  away: "Monaco",
+  date: "2026-12-10T20:00:00.000Z"
+};
+const exactNesineEvent = { HN: "Brighton", AN: "Monaco" };
+const exactKickoff = Date.parse(exactExisting.date);
+assert.equal(
+  findExistingFixture([exactExisting], exactNesineEvent, "Uluslararası", "UEFA Konferans Ligi", exactKickoff),
+  exactExisting,
+  "Nesine event must map to the same canonical UEFA competition, ordered teams and exact kickoff"
+);
+assert.equal(
+  findExistingFixture([{ ...exactExisting, leagueSlug: "eng.1", country: "İngiltere", leagueName: "Premier League" }], exactNesineEvent, "Uluslararası", "UEFA Konferans Ligi", exactKickoff),
+  null,
+  "same teams and kickoff in a different competition must not be merged"
+);
+assert.equal(
+  findExistingFixture([{ ...exactExisting, date: "2026-12-10T20:06:00.000Z" }], exactNesineEvent, "Uluslararası", "UEFA Konferans Ligi", exactKickoff),
+  null,
+  "Nesine fixture merge must reject kickoff differences beyond five minutes"
+);
+assert.equal(
+  findExistingFixture([{ ...exactExisting, home: "Monaco", away: "Brighton" }], exactNesineEvent, "Uluslararası", "UEFA Konferans Ligi", exactKickoff),
+  null,
+  "Nesine fixture merge must preserve home/away order"
+);
+assert.equal(
+  findExistingFixture([exactExisting, { ...exactExisting, id: "duplicate-candidate" }], exactNesineEvent, "Uluslararası", "UEFA Konferans Ligi", exactKickoff),
+  null,
+  "multiple candidates must be quarantined instead of selecting the first"
+);
+
 
 const exactExisting = {
   id: "uefa.europa.conf-existing",
