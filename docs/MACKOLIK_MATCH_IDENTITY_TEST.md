@@ -46,3 +46,20 @@ These are screenshot-transcribed values, not a machine-readable provider payload
 - When a permitted structured record exists, test the source ID against the complete identity tuple before importing any statistic.
 - Test decimals and units without coercion (xG, km, PPDA), team-side vs match-level scope, period-specific values only when explicitly present, and missing-vs-zero semantics.
 - Keep shot-location events separate from aggregate shot totals.
+
+
+## Product interaction requirement — user-triggered single-match fetch
+
+The intended product behavior is **not background automation and not bulk crawling**.
+
+1. The user selects/taps one fixture in Tahminsel.
+2. Tahminsel resolves that fixture to exactly one Maçkolik match using the identity rules above.
+3. Only after the tap, Tahminsel requests the selected match's permitted Maçkolik page/data.
+4. The response is scoped to that single source match ID. No neighboring fixtures, league-wide lists, scheduled polling, or background collection are part of this flow.
+5. The UI shows the retrieval state: `not_requested`, `loading`, `available`, `partial`, `unavailable`, or `identity_mismatch`.
+6. On mismatch or denied access, stop and show the reason; never attach data to a different match.
+7. Cache only the selected match's successfully retrieved, permitted response with retrieval timestamp and source provenance. A later user tap may refresh it.
+
+Implementation constraint: use only a documented, permitted public page/export/interface. Do not reverse engineer hidden/private endpoints, reuse app sessions, or evade access controls. If the public page cannot be fetched from the app's runtime (for example due to CORS), that is a technical blocker to report—not permission to bypass it.
+
+Acceptance test: tapping the Manchester City–Sunderland fixture sends one request for Maçkolik ID `4c25rlhvkcbs10hrimy0g04d0`, verifies the complete identity tuple, and returns only that match's available statistics. No request should occur before the user taps the fixture.
