@@ -332,7 +332,11 @@ assert.ok(centralDataWorkflow.includes("node scripts/audit-league-metadata.js"),
 for (const script of ["update-data.js","nesine-market-odds.js","the-odds-api.js","record-provider-health.js","report-market-counts.js","sofascore-player-data.js","build-player-insights.js","build-match-features.js","test-build-match-features.js","report-data-health.js","dedupe-latest-matches.js","audit-league-metadata.js","update-bot-performance.js","fetch-nesine-popularity.js","generate-coupons.js","validate-data.js data","build-client-data.js","system-status.js","compact-large-data-json.js"]) {
   assert.ok(centralDataWorkflow.includes("node scripts/" + script), script + " merkezi veri hattında çalışmalı.");
 }
-assert.doesNotMatch(centralDataWorkflow, /^\s*run:\s*node scripts\/(?:mackolik-fixtures|merge-bsd-fixtures|bsd-market-odds)\.js\s*$/m, "Maçkolik ve BSD kolektörleri izin/kota onayı olmadan merkezi hatta çalışmamalı.");
+const mackolikStepStart = centralDataWorkflow.indexOf("- name: Yetkilendirilmiş Maçkolik fikstür ve ID eşleştirmesini yenile");
+const mackolikStepEnd = centralDataWorkflow.indexOf(String.fromCharCode(10) + "      - name:", mackolikStepStart + 1);
+const mackolikStep = centralDataWorkflow.slice(mackolikStepStart, mackolikStepEnd < 0 ? undefined : mackolikStepEnd);
+assert.ok(mackolikStep.includes("MACKOLIK_FEED_AUTHORIZED") && mackolikStep.includes("run: node scripts/mackolik-fixtures.js"), "Maçkolik fikstür toplayıcısı yalnızca açık yetkilendirme değişkeniyle çalışmalı.");
+assert.doesNotMatch(centralDataWorkflow, /run: node scripts\/(?:merge-bsd-fixtures|bsd-market-odds)\.js/, "BSD kolektörleri izin/kota onayı olmadan merkezi hatta çalışmamalı.");
 const marketOddsWorkflow = fs.readFileSync(".github/workflows/market-odds.yml", "utf8");
 const performanceWorkflow = fs.readFileSync(".github/workflows/bot-performance.yml", "utf8");
 const discoveryWorkflow = fs.readFileSync(".github/workflows/discover-markets.yml", "utf8");
