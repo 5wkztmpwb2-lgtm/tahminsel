@@ -3,9 +3,33 @@
   const state=new Map();
   const normalize=value=>String(value||"").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]/g,"");
   const kickoff=match=>Date.parse(match?.date||match?.kickoff||"");
+  const LEAGUE_ALIASES={
+    uefaavrupaligi:"uefa.europa",uefaeuropa:"uefa.europa",uefaeuropaleague:"uefa.europa",europaleague:"uefa.europa",
+    nesineuefauefaavrupaligi:"uefa.europa",nesineuluslararasiuefaavrupaligi:"uefa.europa",
+    uefakonferansligi:"uefa.europa.conf",uefaeuropakonferansligi:"uefa.europa.conf",uefaeuropaconferenceleague:"uefa.europa.conf",europaconferenceleague:"uefa.europa.conf",
+    nesineuluslararasiuefakonferansligi:"uefa.europa.conf",nesineuefakonferansligi:"uefa.europa.conf",
+    uefasampiyonlarligi:"uefa.champions",uefachampionsleague:"uefa.champions",championsleague:"uefa.champions",
+    nesineuefasampiyonlarligi:"uefa.champions",nesineuluslararasiuefasampiyonlarligi:"uefa.champions",
+    trendyolsuperlig:"tur.1",turkishsuperlig:"tur.1",nesineturkiyetrendyolsuperlig:"tur.1",nesineturkiyesuperlig:"tur.1",
+    premierleague:"eng.1",nesineingilterepremierlig:"eng.1",laliga:"esp.1",nesineispanyalaliga:"esp.1",
+    bundesliga:"ger.1",nesinealmanyabundesliga:"ger.1",seriea:"ita.1",nesineitalyaseriea:"ita.1",
+    ligue1:"fra.1",nesinefransaligue1:"fra.1",eredivisie:"ned.1",nesinehollandayeredivisie:"ned.1",
+    proleague:"bel.1",jupilerproleague:"bel.1",nesinebelcikaproleague:"bel.1"
+  };
+  function competitionIdentity(match){
+    const fields=[match?.leagueSlug,match?.leagueName,match?.competition,match?.league];
+    for(const value of fields){
+      const token=normalize(value);
+      if(token&&LEAGUE_ALIASES[token])return LEAGUE_ALIASES[token];
+    }
+    const slug=String(match?.leagueSlug||"").trim().toLowerCase();
+    if(/^[a-z]{2,5}\.[a-z0-9._-]+$/.test(slug))return slug;
+    return normalize(match?.leagueSlug||match?.leagueName||match?.competition||match?.league);
+  }
   function sameFixture(nesine,mackolik){
     if(!nesine||!mackolik)return false;
-    if(String(nesine.leagueSlug||"")!==String(mackolik.leagueSlug||""))return false;
+    const aLeague=competitionIdentity(nesine),bLeague=competitionIdentity(mackolik);
+    if(!aLeague||aLeague!==bLeague)return false;
     if(normalize(nesine.home)!==normalize(mackolik.home)||normalize(nesine.away)!==normalize(mackolik.away))return false;
     const a=kickoff(nesine),b=kickoff(mackolik);
     return Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=5*60*1000;
@@ -22,7 +46,7 @@
       const rows=Array.isArray(payload.matches)?payload.matches:[];
       const candidates=rows.filter(row=>row.mackolikId&&sameFixture(match,row));
       if(candidates.length===0){
-        const result={status:"not_found",matchId:key,checkedAt:new Date().toISOString(),message:"Bu Nesine maçı için Maçkolik'te aynı lig, ev/deplasman sırası ve ±5 dakika başlama saatiyle eşleşen kayıt bulunamadı. İstatistikler analize aktarılmadı."};
+        const result={status:"not_found",matchId:key,checkedAt:new Date().toISOString(),message:"Bu Nesine maçı için Maçkolik'te aynı kanonik lig, ev/deplasman sırası ve ±5 dakika başlama saatiyle eşleşen kayıt bulunamadı. İstatistikler analize aktarılmadı."};
         state.set(key,result);return result;
       }
       if(candidates.length!==1){
@@ -31,8 +55,7 @@
       }
       const fixture=candidates[0],mackolikId=String(fixture.mackolikId);
       const slug=String(fixture.leagueSlug||"").replace(/[^a-zA-Z0-9._-]/g,"_");
-      let detail=fixture;
-      let detailSource="latest-lite";
+      let detail=fixture,detailSource="latest-lite";
       const detailResponse=await fetch("data/match-pool/"+encodeURIComponent(slug)+"/mackolik-"+encodeURIComponent(mackolikId)+".json?review="+Date.now(),{cache:"no-store"});
       if(detailResponse.ok){detail=await detailResponse.json();detailSource="match-pool";}
       if(String(detail.mackolikId||"")!==mackolikId||!sameFixture(match,detail)){
@@ -74,5 +97,5 @@
       (stats?'<div class="mackolik-statistics">'+stats+'</div>':"")+button+'</section>';
   }
   function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
-  root.TahminselMackolikReview={review,render,renderAnalysis,sameFixture,normalize,getState:matchId=>state.get(String(matchId||""))||null};
+  root.TahminselMackolikReview={review,render,renderAnalysis,sameFixture,normalize,competitionIdentity,getState:matchId=>state.get(String(matchId||""))||null};
 })(window);
