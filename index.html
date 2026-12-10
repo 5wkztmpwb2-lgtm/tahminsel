@@ -3031,6 +3031,7 @@ function renderMatch() {
   })();
   const rows = getStatsRows(match);
   const v3Result = TahminselPredictionV3.analyze(match, rows, visibleMarkets, Date.now());
+  const mackolikAnalysisHtml = window.TahminselMackolikReview?.renderAnalysis(match) || "";
   const botDecisionGroups = TahminselPredictionV3UI.buildDecisionGroups(v3Result);
   const hasRealOdds = (marketOddsData.results || []).some(result =>
     result.league === match.leagueSlug &&
@@ -3264,6 +3265,7 @@ ${
 
       <section class="detail-section-content" style="display:${selectedDetailSection === "analysis" ? "block" : "none"}">
       <section class="analysis-drawer"><div class="analysis-drawer-content">
+      ${mackolikAnalysisHtml}
       ${
         model
           ? `
