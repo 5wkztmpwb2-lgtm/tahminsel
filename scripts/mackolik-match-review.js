@@ -62,7 +62,7 @@
       if(!response.ok)throw new Error("Maçkolik maç havuzu indeksi HTTP "+response.status);
       const payload=await response.json();
       const archiveRows=Array.isArray(payload.matches)?payload.matches:[];
-      let liveRows=[];
+      let liveRows=[],manualRows=[];
       try{
         const liveResponse=await fetch("data/latest-lite.json?mackolikReview="+Date.now(),{cache:"no-store"});
         if(liveResponse.ok){
@@ -70,9 +70,20 @@
           liveRows=Array.isArray(livePayload.matches)?livePayload.matches:[];
         }
       }catch(_error){}
-// Upcoming/live IDs come from latest-lite; completed IDs and full statistics come from the archive index.
+      // This crosswalk is curated one fixture at a time after a human checks the public Maçkolik match page.
+      try{
+        const manualResponse=await fetch("data/mackolik-manual-crosswalk.json?mackolikReview="+Date.now(),{cache:"no-store"});
+        if(manualResponse.ok){
+          const manualPayload=await manualResponse.json();
+          manualRows=(Array.isArray(manualPayload.matches)?manualPayload.matches:[])
+            .filter(row=>String(row.nesineEventId||"")===String(match.eventId||"")||
+              String(row.nesineFixtureId||"")===String(match.id||""))
+            .map(row=>({...row,manualVerified:true}));
+        }
+      }catch(_error){}
+// Archive, live fixture and manually verified crosswalk candidates are checked together; no provider feed is collected here.
       const byId=new Map();
-      for(const row of [...archiveRows,...liveRows]){
+      for(const row of [...archiveRows,...liveRows,...manualRows]){
         const id=mackolikIdOf(row);
         if(!id||!sameFixture(match,row))continue;
         const previous=byId.get(id);
@@ -106,7 +117,7 @@
         state.set(key,result);return result;
       }
       const statistics=detail.statistics&&detail.statistics.available===true?detail.statistics:null;
-      const result={status:statistics?"matched_with_statistics":"matched_without_statistics",matchId:key,mackolikId,mackolikUrl:detail.mackolikUrl||"https://arsiv.mackolik.com/Futbol-Mac/"+encodeURIComponent(mackolikId),fixture:{home:detail.home,away:detail.away,leagueSlug:detail.leagueSlug,date:detail.date||detail.kickoff},statistics,statisticsSource:statistics?(statistics.source||"Kaynak belirtilmemiş"):null,detailSource:detailPath||"data/latest-lite.json",checkedAt:new Date().toISOString(),message:statistics?"Maçkolik ID doğrulandı; bu maça bağlı istatistikler alındı. İstatistik sağlayıcısı: "+(statistics.source||"belirtilmemiş")+".":"Maçkolik ID doğrulandı; ancak bu maç için kullanılabilir istatistik kaydı yok. Eksik alanlar tahmin edilmedi."};
+      const result={status:statistics?"matched_with_statistics":"matched_without_statistics",matchId:key,mackolikId,mackolikUrl:detail.mackolikUrl||"https://arsiv.mackolik.com/Futbol-Mac/"+encodeURIComponent(mackolikId),fixture:{home:detail.home,away:detail.away,leagueSlug:detail.leagueSlug,date:detail.date||detail.kickoff},statistics,statisticsSource:statistics?(statistics.source||"Kaynak belirtilmemiş"):null,detailSource:detailPath||(fixture.manualVerified?"data/mackolik-manual-crosswalk.json":"data/latest-lite.json"),manualVerified:fixture.manualVerified===true,checkedAt:new Date().toISOString(),message:statistics?"Maçkolik ID doğrulandı; bu maça bağlı istatistikler alındı. İstatistik sağlayıcısı: "+(statistics.source||"belirtilmemiş")+".":"Maçkolik ID doğrulandı; ancak bu maç için kullanılabilir istatistik kaydı yok. Eksik alanlar tahmin edilmedi."};
       state.set(key,result);return result;
     }catch(error){
       const result={status:"error",matchId:key,checkedAt:new Date().toISOString(),message:"Maçkolik kontrolü tamamlanamadı: "+String(error?.message||error)};
