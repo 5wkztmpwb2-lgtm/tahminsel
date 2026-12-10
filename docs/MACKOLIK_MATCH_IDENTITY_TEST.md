@@ -63,3 +63,16 @@ The intended product behavior is **not background automation and not bulk crawli
 Implementation constraint: use only a documented, permitted public page/export/interface. Do not reverse engineer hidden/private endpoints, reuse app sessions, or evade access controls. If the public page cannot be fetched from the app's runtime (for example due to CORS), that is a technical blocker to report—not permission to bypass it.
 
 Acceptance test: tapping the Manchester City–Sunderland fixture sends one request for Maçkolik ID `4c25rlhvkcbs10hrimy0g04d0`, verifies the complete identity tuple, and returns only that match's available statistics. No request should occur before the user taps the fixture.
+
+
+## Upcoming-fixture candidate for user-triggered pilot
+
+Candidate discovered for a future single-match click test:
+- Fixture: Manchester City (home) vs Chelsea (away)
+- Scheduled date: 2026-12-12
+- Maçkolik team fixture references:
+  - Manchester City fixtures: https://www.mackolik.com/takim/manchester-city/ma%C3%A7lar/a3nyxabgsqlnqfkeg41m6tnpp
+  - Chelsea fixtures: https://www.mackolik.com/takim/chelsea/ma%C3%A7lar/9q0arba2kbnywth8bkxlhgmdr
+- Both indexed team fixture listings show the same 12 December pairing.
+
+Pilot status: **candidate only; not yet a verified Maçkolik match-detail ID, not yet confirmed in the current Nesine bulletin, and no selected-match data request has succeeded**. Do not create a cross-provider identity link or claim data availability until the user selects the actual Nesine fixture and the exact Maçkolik match-detail page/ID is resolved.
