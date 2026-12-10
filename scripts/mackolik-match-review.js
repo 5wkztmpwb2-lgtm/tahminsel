@@ -137,7 +137,7 @@
     const result=state.get(String(match?.id||""));
     const button='<button type="button" class="mackolik-review-button" onclick="reviewSelectedMatchWithMackolik()">MAÇKOLİK ID İLE DOĞRULA VE İNCELE</button>';
     if(!result)return '<section class="mackolik-review-panel"><div><b>MAÇKOLİK MAÇ DOĞRULAMASI</b><p>Yalnızca bu maç için kontrol başlatılır. Lig, takımların saha sırası ve başlama saati doğrulanmadan istatistik kullanılmaz.</p></div>'+button+'</section>';
-    const statusLabel={checking:"MAÇKOLİK KAYDI KONTROL EDİLİYOR",not_found:"EŞLEŞME BULUNAMADI",ambiguous:"BİRDEN FAZLA EŞLEŞME",identity_conflict:"KİMLİK ÇAKIŞMASI",matched_with_statistics:"ID DOĞRULANDI · İSTATİSTİK VAR",matched_without_statistics:"ID DOĞRULANDI · İSTATİSTİK YOK",error:"KONTROL HATASI"}[result.status]||"KONTROL";
+    const statusLabel=result.manualVerified?(result.statistics?"MANUEL ID DOĞRULANDI · İSTATİSTİK VAR":"MANUEL ID DOĞRULANDI · İSTATİSTİK YOK"):{checking:"MAÇKOLİK KAYDI KONTROL EDİLİYOR",not_found:"EŞLEŞME BULUNAMADI",ambiguous:"BİRDEN FAZLA EŞLEŞME",identity_conflict:"KİMLİK ÇAKIŞMASI",matched_with_statistics:"ID DOĞRULANDI · İSTATİSTİK VAR",matched_without_statistics:"ID DOĞRULANDI · İSTATİSTİK YOK",error:"KONTROL HATASI"}[result.status]||"KONTROL";
     let stats="";
     if(result.statistics){
       const rows=(result.statistics.teamStatistics||[]).map(team=>{
