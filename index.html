@@ -2905,12 +2905,11 @@ function selectMatch(id) {
 }
 async function reviewSelectedMatchWithMackolik() {
   if (selectedMatch === null) return;
-  const selectedId = String(selectedMatch);
-  const match = getMatches().find(item => String(item.id) === selectedId);
+  await refreshOddsData();
+  const match = getMatches().find(item => String(item.id) === String(selectedMatch));
   if (!match || !window.TahminselMackolikReview) return;
-  // This lookup must not refresh odds or spend any BSD/API quota.
   await window.TahminselMackolikReview.review(match);
-  if (String(selectedMatch) === selectedId) renderMatch();
+  if (String(selectedMatch) === String(match.id)) renderMatch();
 }
 
 function selectDetailSection(section) {
