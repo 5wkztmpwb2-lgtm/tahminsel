@@ -71,7 +71,7 @@ const vm=require("node:vm");
  assert.equal(sameIdBothSources.result.mackolikId,"987654");
 
  // Manually curated current fixture: only an individually checked public Maçkolik page is accepted.
- const manualNesine={id:"nesine-3366060",eventId:"3366060",leagueSlug:"nesine-unresolved-uefakonferansligi",leagueName:"UEFA Konferans Ligi",country:"Uluslararası",home:"Brighton",away:"Monaco",date:"2026-12-10T20:00:00.000Z"};
+ const manualNesine={id:"sofascore-3366060",eventId:"sofascore-3366060",providerEventIds:{nesine:"3366060"},oddsProviders:["Nesine","SofaScore"],leagueSlug:"nesine-unresolved-uefakonferansligi",leagueName:"UEFA Konferans Ligi",country:"Uluslararası",home:"Brighton",away:"Monaco",date:"2026-12-10T20:00:00.000Z"};
  const manualCandidate={nesineEventId:"3366060",idType:"url_slug",mackolikId:"d74i82bnu0og1ln4xe5kt2olw",home:"Brighton",away:"Monaco",country:"Uluslararası",leagueName:"UEFA Konferans Ligi",leagueSlug:"uefa.europa.conf",date:"2026-12-10T20:00:00.000Z",mackolikUrl:"https://www.mackolik.com/mac/brighton-hove-albion-vs-monaco/d74i82bnu0og1ln4xe5kt2olw"};
  const manual=await run([],{},manualNesine,[],[manualCandidate]);
  assert.equal(manual.result.status,"matched_without_statistics");
@@ -81,11 +81,13 @@ const vm=require("node:vm");
  assert.match(manual.result.mackolikUrl,/d74i82bnu0og1ln4xe5kt2olw/);
  assert.match(manual.api.render(manualNesine),/MANUEL SAYFA ID DOĞRULANDI/);
  assert.equal(manual.calls.length,3,"manual crosswalk review must not request external provider data or a nonexistent detail file");
+ const unscoped=await run([],{}, {...manualNesine,providerEventIds:{sofascore:"3366060"},oddsProviders:["SofaScore"],sourceProvider:"SofaScore",fixtureSource:"SofaScore"},[],[manualCandidate]);
+ assert.equal(unscoped.result.status,"not_found","an identical raw event ID from a different provider must not activate the Nesine crosswalk");
 
  // Every currently curated manual record must pass exact team order, league and kickoff checks.
  const curated=JSON.parse(fs.readFileSync("data/mackolik-manual-crosswalk.json","utf8"));
  for(const row of curated.matches){
-  const selected={id:"nesine-"+row.nesineEventId,eventId:row.nesineEventId,leagueSlug:"nesine-unresolved-"+row.leagueName.toLocaleLowerCase("tr-TR").replace(/[^a-z0-9]+/g,""),leagueName:row.leagueName,country:row.country,home:row.home,away:row.away,date:row.date};
+  const selected={id:"sofascore-"+row.nesineEventId,eventId:"sofascore-"+row.nesineEventId,providerEventIds:{nesine:row.nesineEventId},oddsProviders:["Nesine","SofaScore"],leagueSlug:"nesine-unresolved-"+row.leagueName.toLocaleLowerCase("tr-TR").replace(/[^a-z0-9]+/g,""),leagueName:row.leagueName,country:row.country,home:row.home,away:row.away,date:row.date};
   const reviewed=await run([],{},selected,[],[row]);
   assert.equal(reviewed.result.status,"matched_without_statistics",row.home+" - "+row.away+" should match its manually curated Maçkolik ID");
   assert.equal(reviewed.result.mackolikId,row.mackolikId);
