@@ -54,6 +54,8 @@ describe("team history identity fallback", () => {
       "utf8",
     );
     expect(migration).toContain("where a.source_id='bsd'");
+    expect(migration).toContain("where h.source_id='bsd'");
+    expect(migration).toContain("where e.source_id='bsd'");
     expect(migration).toContain("distinct on (r.source_event_id)");
   });
 
