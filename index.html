@@ -837,7 +837,7 @@ function getMatches() {
       leagueName: String(result.leagueName || (competitionParts.length > 1 ? competitionParts.slice(1).join(" · ") : competitionParts[0] || "")),
       country: String(result.country || (competitionParts.length > 1 ? competitionParts[0] : "") || "")
     };
-    const sameFixture = window.TahminselMackolikReview?.sameFixture;
+    const sameFixture = globalThis.TahminselMackolikReview?.sameFixture;
     const matches = typeof sameFixture === "function"
       ? [...merged.values()].filter(item => sameFixture(item, candidate))
       : [];
