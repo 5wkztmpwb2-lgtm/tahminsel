@@ -34,6 +34,18 @@ describe("team history identity fallback", () => {
     expect(filter).not.toContain("ilike");
   });
 
+  it("builds isolated exact-name filters for home and away history queries", () => {
+    const homeFilter = buildTeamHistoryNameFilter("B. Leverkusen", "");
+    const awayFilter = buildTeamHistoryNameFilter("", "Beşiktaş");
+
+    expect(homeFilter).toContain('home_team.eq."B. Leverkusen"');
+    expect(homeFilter).toContain('away_team.eq."Bayer 04 Leverkusen"');
+    expect(homeFilter).not.toContain("Beşiktaş");
+    expect(awayFilter).toContain('home_team.eq."Beşiktaş"');
+    expect(awayFilter).toContain('away_team.eq."Beşiktaş JK"');
+    expect(awayFilter).not.toContain("Leverkusen");
+  });
+
   it("keeps preferred duplicate rows but quarantines conflicting event identities", () => {
     const preferred = [{
       id: "event-1", date: 100, leagueId: "league-1", homeId: "85",
