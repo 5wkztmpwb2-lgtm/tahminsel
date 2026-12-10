@@ -2,6 +2,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const { canonicalLeagueSlug } = require("./mackolik-fixtures.js");
 
 const ROOT = path.join(__dirname, "..", "data");
 const LATEST_PATH = path.join(ROOT, "latest.json");
@@ -22,6 +23,27 @@ function normalize(value) {
     .replace(/[ø]/g, "o").replace(/[æ]/g, "ae").replace(/[å]/g, "aa").replace(/[ä]/g, "a").replace(/[ö]/g, "o").replace(/[ð]/g, "d").replace(/[þ]/g, "th").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/ı/g, "i").replace(/[^a-z0-9]/g, "");
   return ({ besiktasjk: "besiktas", besiktasjkfootballclub: "besiktas" })[name] || name;
+}
+function findExistingFixture(matches, event, eventCountry, eventLeagueName, kickoff) {
+  const incoming = {
+    home: String(event?.HN || ""),
+    away: String(event?.AN || ""),
+    country: String(eventCountry || ""),
+    leagueName: String(eventLeagueName || ""),
+    leagueSlug: "nesine-" + normalize(eventCountry || "unresolved") + "-" + normalize(eventLeagueName || "unresolved").slice(0, 30),
+    date: new Date(kickoff).toISOString()
+  };
+  const incomingLeague = canonicalLeagueSlug(incoming);
+  if (!incomingLeague || !incoming.home || !incoming.away || !Number.isFinite(kickoff)) return null;
+  return (Array.isArray(matches) ? matches : []).find(item => {
+    const existingLeague = canonicalLeagueSlug(item);
+    const existingKickoff = Date.parse(item?.date || item?.kickoff || "");
+    return existingLeague === incomingLeague &&
+      normalize(item?.home) === normalize(incoming.home) &&
+      normalize(item?.away) === normalize(incoming.away) &&
+      Number.isFinite(existingKickoff) &&
+      Math.abs(existingKickoff - kickoff) <= 5 * 60 * 1000;
+  }) || null;
 }
 function kickoffOf(event) {
   const timestamp = Number(event.ESD || event.ED);
@@ -508,13 +530,7 @@ async function main() {
         leagueCatalogEntry
       });
     }
-    const home = normalize(event.HN);
-    const away = normalize(event.AN);
-    let match = matches.find(item =>
-      normalize(item.home) === home &&
-      normalize(item.away) === away &&
-      Math.abs(Date.parse(item.date) - kickoff) < 4 * 60 * 60 * 1000
-    );
+    let match = findExistingFixture(matches, event, eventCountry, eventLeagueName, kickoff);
     if (!match) {
       const country = eventCountry;
       const leagueName = eventLeagueName;
