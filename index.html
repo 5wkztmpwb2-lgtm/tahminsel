@@ -62,9 +62,17 @@ let fixtureSearch='';
 const normalizeSearch=value=>String(value??'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
 const esc=value=>String(value??'');
 function parseKickoff(date,time){
- const p=String(date||'').split('.').map(Number),t=String(time||'').split(':').map(Number);
- if(p.length!==3||t.length<2||!p[0]||!p[1]||!p[2]||!Number.isFinite(t[0])||!Number.isFinite(t[1]))return null;
- const d=new Date(p[2],p[1]-1,p[0],t[0],t[1]);return Number.isNaN(d.getTime())?null:d;
+ const raw=String(date??'').trim(),clock=String(time??'').trim();
+ if(!raw)return null;
+ const iso=/^\\d{4}-\\d{2}-\\d{2}(?:T.*)?$/.test(raw);
+ if(iso){
+  const d=new Date(raw.length===10&&clock?raw+'T'+clock+':00':raw);
+  return Number.isNaN(d.getTime())?null:d;
+ }
+ const p=raw.split(/[.\\/]/).map(Number),t=clock.split(':').map(Number);
+ if(p.length!==3||!p[0]||!p[1]||!p[2]||t.length<2||!Number.isFinite(t[0])||!Number.isFinite(t[1]))return null;
+ const d=p[0]>31?new Date(p[0],p[1]-1,p[2],t[0],t[1]):new Date(p[2],p[1]-1,p[0],t[0],t[1]);
+ return Number.isNaN(d.getTime())?null:d;
 }
 function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
 async function getBulletin(){const r=await fetch('./nesine-football-bulletin.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('Nesine bülteni yüklenemedi ('+r.status+')');return r.json()}
@@ -170,8 +178,12 @@ async function openMatch(f){
  for(const market of markets){
   const card=node('div','bot'),head=node('div','bot-button'),copy=node('span','bot-copy');
   copy.append(node('b','',market.marketDisplayName||market.name||'Tanımlanamayan Nesine marketi'),node('small','',(market.marketTypeGroup||market.category||'Kategori doğrulanmadı')+' · '+(market.period||'Periyot belirtilmemiş')+' · '+(market.line?'Çizgi '+market.line:'Çizgi yok')));
-  head.append(copy);card.append(head);
+  head.append(copy);head.setAttribute('role','button');head.setAttribute('tabindex','0');
   const body=node('div','bot-body');
+  const toggle=()=>body.classList.toggle('hidden');
+  head.addEventListener('click',toggle);
+  head.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle()}});
+  card.append(head);
   for(const selection of (market.selections||[])){
    const row=node('div','forecast'),left=node('div',''),right=node('div','forecast-side');
    left.append(node('b','',selection.name||'Tanımlanamayan seçim'));
