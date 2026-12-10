@@ -3,7 +3,7 @@ name: Tahminsel Nesine-Maçkolik Pages
 on:
   push:
     branches:
-      - rebuild/nesine-mackolik-only-20261210
+      - v2-clean-start
     paths:
       - index.html
       - scripts/capture-nesine-full-bulletin.mjs
@@ -32,7 +32,7 @@ jobs:
       - name: Checkout Tahminsel
         uses: actions/checkout@v4
         with:
-          ref: rebuild/nesine-mackolik-only-20261210
+          ref: v2-clean-start
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
