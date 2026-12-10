@@ -827,7 +827,7 @@ function getMatches() {
     const kickoff = String(result.kickoff || "");
     const kickoffMs = Date.parse(kickoff);
     if (!home || !away || !Number.isFinite(kickoffMs) ||
-        kickoffMs < Date.now() || kickoffMs > Date.now() + UPCOMING_FIXTURE_DAYS * 86400000) continue;
+        kickoffMs < Date.now() - 4 * 60 * 60 * 1000 || kickoffMs > Date.now() + UPCOMING_FIXTURE_DAYS * 86400000) continue;
     const competitionParts = String(result.competition || "").split(" · ");
     const candidate = {
       home,
