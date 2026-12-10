@@ -53,6 +53,10 @@ jobs:
         run: node scripts/test-istanbul-day-window.js
       - name: Maçkolik canlı fikstür ve yinelenen kimlik testleri
         run: node scripts/test-mackolik-fixtures.js
+      - name: Maç tıklamasında otomatik Maçkolik kontrolü
+        run: node scripts/test-mackolik-auto-review.js
+      - name: Maçkolik eşleştirme ve istatistik kabul testleri
+        run: node scripts/test-mackolik-match-review.js
       - name: Yinelenen maç onarım betiği sözdizimi
         run: node --check scripts/dedupe-latest-matches.js
       - name: Yinelenen maç kayıtlarını güvenle birleştir
