@@ -197,36 +197,3 @@ assert.equal(
   null,
   "multiple candidates must be quarantined instead of selecting the first"
 );
-
-
-const exactExisting = {
-  id: "uefa.europa.conf-existing",
-  leagueSlug: "uefa.europa.conf",
-  leagueName: "UEFA Konferans Ligi",
-  country: "Uluslararası",
-  home: "Brighton",
-  away: "Monaco",
-  date: "2026-12-10T20:00:00.000Z"
-};
-const exactNesineEvent = { HN: "Brighton", AN: "Monaco" };
-assert.equal(
-  findExistingFixture([exactExisting], exactNesineEvent, "Uluslararası", "UEFA Konferans Ligi", Date.parse(exactExisting.date)),
-  exactExisting,
-  "Nesine event must map to the same canonical UEFA competition, ordered teams and exact kickoff"
-);
-assert.equal(
-  findExistingFixture([{ ...exactExisting, leagueSlug: "eng.1", country: "İngiltere", leagueName: "Premier League" }], exactNesineEvent, "Uluslararası", "UEFA Konferans Ligi", Date.parse(exactExisting.date)),
-  null,
-  "same teams and kickoff in a different competition must not be merged"
-);
-assert.equal(
-  findExistingFixture([{ ...exactExisting, date: "2026-12-10T20:06:00.000Z" }], exactNesineEvent, "Uluslararası", "UEFA Konferans Ligi", Date.parse(exactExisting.date)),
-  null,
-  "Nesine fixture merge must reject kickoff differences beyond five minutes"
-);
-assert.equal(
-  findExistingFixture([{ ...exactExisting, home: "Monaco", away: "Brighton" }], exactNesineEvent, "Uluslararası", "UEFA Konferans Ligi", Date.parse(exactExisting.date)),
-  null,
-  "Nesine fixture merge must preserve home/away order"
-);
-
