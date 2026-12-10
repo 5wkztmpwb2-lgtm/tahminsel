@@ -1,7 +1,7 @@
 "use strict";
 (function(root){
   const state=new Map();
-  const normalize=value=>String(value||"").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]/g,"");
+  const normalize=value=>String(value||"").toLocaleLowerCase("tr-TR").replace(/[ø]/g,"o").replace(/[æ]/g,"ae").replace(/[å]/g,"aa").replace(/[ä]/g,"a").replace(/[ö]/g,"o").replace(/[ð]/g,"d").replace(/[þ]/g,"th").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]/g,"");
   const kickoff=match=>Date.parse(match?.date||match?.kickoff||"");
   const COMPETITIONS=[
     {slug:"tur.1",country:["turkiye","turkey"],aliases:["superlig","trendyolsuperlig","turkishsuperlig","turkishsuperleague"]},
