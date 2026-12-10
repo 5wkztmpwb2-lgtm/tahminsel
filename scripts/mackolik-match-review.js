@@ -3,28 +3,39 @@
   const state=new Map();
   const normalize=value=>String(value||"").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]/g,"");
   const kickoff=match=>Date.parse(match?.date||match?.kickoff||"");
-  const LEAGUE_ALIASES={
-    uefaavrupaligi:"uefa.europa",uefaeuropa:"uefa.europa",uefaeuropaleague:"uefa.europa",europaleague:"uefa.europa",
-    nesineuefauefaavrupaligi:"uefa.europa",nesineuluslararasiuefaavrupaligi:"uefa.europa",
-    uefakonferansligi:"uefa.europa.conf",uefaeuropakonferansligi:"uefa.europa.conf",uefaeuropaconferenceleague:"uefa.europa.conf",europaconferenceleague:"uefa.europa.conf",
-    nesineuluslararasiuefakonferansligi:"uefa.europa.conf",nesineuefakonferansligi:"uefa.europa.conf",
-    uefasampiyonlarligi:"uefa.champions",uefachampionsleague:"uefa.champions",championsleague:"uefa.champions",
-    nesineuefasampiyonlarligi:"uefa.champions",nesineuluslararasiuefasampiyonlarligi:"uefa.champions",
-    trendyolsuperlig:"tur.1",turkishsuperlig:"tur.1",nesineturkiyetrendyolsuperlig:"tur.1",nesineturkiyesuperlig:"tur.1",
-    premierleague:"eng.1",nesineingilterepremierlig:"eng.1",laliga:"esp.1",nesineispanyalaliga:"esp.1",
-    bundesliga:"ger.1",nesinealmanyabundesliga:"ger.1",seriea:"ita.1",nesineitalyaseriea:"ita.1",
-    ligue1:"fra.1",nesinefransaligue1:"fra.1",eredivisie:"ned.1",nesinehollandayeredivisie:"ned.1",
-    proleague:"bel.1",jupilerproleague:"bel.1",nesinebelcikaproleague:"bel.1"
-  };
+  const COMPETITIONS=[
+    {slug:"tur.1",country:["turkiye","turkey"],aliases:["superlig","trendyolsuperlig","turkishsuperlig","turkishsuperleague"]},
+    {slug:"tur.2",country:["turkiye","turkey"],aliases:["1lig","tff1lig","turkiye1lig","turkey1lig"]},
+    {slug:"eng.1",country:["ingiltere","england","unitedkingdom"],aliases:["premierleague","ingilterepremierleague","englishpremierleague"]},
+    {slug:"eng.2",country:["ingiltere","england","unitedkingdom"],aliases:["championship","eflchampionship"]},
+    {slug:"esp.1",country:["ispanya","spain"],aliases:["laliga","primera","primeradivision"]},
+    {slug:"esp.2",country:["ispanya","spain"],aliases:["laliga2","segundadivision"]},
+    {slug:"ger.1",country:["almanya","germany"],aliases:["bundesliga"]},
+    {slug:"ger.2",country:["almanya","germany"],aliases:["2bundesliga","zweitebundesliga"]},
+    {slug:"ita.1",country:["italya","italy"],aliases:["seriea"]},
+    {slug:"ita.2",country:["italya","italy"],aliases:["serieb"]},
+    {slug:"fra.1",country:["fransa","france"],aliases:["ligue1"]},
+    {slug:"fra.2",country:["fransa","france"],aliases:["ligue2"]},
+    {slug:"ned.1",country:["hollanda","netherlands"],aliases:["eredivisie"]},
+    {slug:"ned.2",country:["hollanda","netherlands"],aliases:["eerstedivisie"]},
+    {slug:"bel.1",country:["belcika","belgium"],aliases:["proleague","jupilerproleague"]},
+    {slug:"den.1",country:["danimarka","denmark"],aliases:["superliga","danishsuperliga"]},
+    {slug:"fin.1",country:["finlandiya","finland"],aliases:["veikkausliiga"]},
+    {slug:"isl.1",country:["izlanda","iceland"],aliases:["bestadeildkarla","urvalsdeild"]},
+    {slug:"uefa.champions",country:["uefa","avrupa","uluslararasi","international"],aliases:["uefachampionsleague","sampiyonlarligi","championsleague"]},
+    {slug:"uefa.europa",country:["uefa","avrupa","uluslararasi","international"],aliases:["uefaeuropaleague","uefaavrupaligi","europaleague","avrupaligi"]},
+    {slug:"uefa.europa.conf",country:["uefa","avrupa","uluslararasi","international"],aliases:["uefaeuropaconferenceleague","uefakonferansligi","europaconferenceleague","konferansligi"]}
+  ];
   function competitionIdentity(match){
-    const fields=[match?.leagueSlug,match?.leagueName,match?.competition,match?.league];
-    for(const value of fields){
-      const token=normalize(value);
-      if(token&&LEAGUE_ALIASES[token])return LEAGUE_ALIASES[token];
-    }
-    const slug=String(match?.leagueSlug||"").trim().toLowerCase();
-    if(/^[a-z]{2,5}\.[a-z0-9._-]+$/.test(slug))return slug;
-    return normalize(match?.leagueSlug||match?.leagueName||match?.competition||match?.league);
+    const direct=String(match?.leagueSlug||"").trim();
+    if(direct&&!/^(nesine-|odds-)/i.test(direct))return direct;
+    const country=normalize(match?.country||"");
+    const names=[match?.leagueName,match?.competition,match?.league].map(normalize).filter(Boolean);
+    const candidates=COMPETITIONS.filter(item=>{
+      if(!item.country.includes(country))return false;
+      return names.some(name=>item.aliases.some(alias=>name===alias||name.endsWith(alias)));
+    });
+    return candidates.length===1?candidates[0].slug:null;
   }
   function sameFixture(nesine,mackolik){
     if(!nesine||!mackolik)return false;
@@ -34,36 +45,46 @@
     const a=kickoff(nesine),b=kickoff(mackolik);
     return Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=5*60*1000;
   }
+  function mackolikIdOf(row){
+    const explicit=String(row?.mackolikId||"").trim();
+    if(explicit)return explicit;
+    const id=String(row?.id||"");
+    return id.startsWith("mackolik-")?id.slice("mackolik-".length):"";
+  }
   async function review(match){
     const key=String(match?.id||"");
     if(!key)throw new Error("Seçili maç kimliği bulunamadı.");
     const pending={status:"checking",matchId:key,updatedAt:new Date().toISOString()};
     state.set(key,pending);
     try{
-      const response=await fetch("data/latest-lite.json?mackolikReview="+Date.now(),{cache:"no-store"});
-      if(!response.ok)throw new Error("Maçkolik fikstür indeksi HTTP "+response.status);
+      const response=await fetch("data/match-pool/index.json?mackolikReview="+Date.now(),{cache:"no-store"});
+      if(!response.ok)throw new Error("Maçkolik maç havuzu indeksi HTTP "+response.status);
       const payload=await response.json();
       const rows=Array.isArray(payload.matches)?payload.matches:[];
-      const candidates=rows.filter(row=>row.mackolikId&&sameFixture(match,row));
+      const candidates=rows.filter(row=>mackolikIdOf(row)&&sameFixture(match,row));
       if(candidates.length===0){
-        const result={status:"not_found",matchId:key,checkedAt:new Date().toISOString(),message:"Bu Nesine maçı için Maçkolik'te aynı kanonik lig, ev/deplasman sırası ve ±5 dakika başlama saatiyle eşleşen kayıt bulunamadı. İstatistikler analize aktarılmadı."};
+        const result={status:"not_found",matchId:key,checkedAt:new Date().toISOString(),message:"Bu Nesine maçı için Maçkolik havuzunda aynı doğrulanmış lig, ev/deplasman sırası ve ±5 dakika başlama saatiyle eşleşen kayıt bulunamadı. İstatistikler analize aktarılmadı."};
         state.set(key,result);return result;
       }
       if(candidates.length!==1){
         const result={status:"ambiguous",matchId:key,candidateCount:candidates.length,checkedAt:new Date().toISOString(),message:"Birden fazla Maçkolik kaydı eşleşti. Yanlış maç verisi kullanılmaması için işlem durduruldu."};
         state.set(key,result);return result;
       }
-      const fixture=candidates[0],mackolikId=String(fixture.mackolikId);
-      const slug=String(fixture.leagueSlug||"").replace(/[^a-zA-Z0-9._-]/g,"_");
-      let detail=fixture,detailSource="latest-lite";
-      const detailResponse=await fetch("data/match-pool/"+encodeURIComponent(slug)+"/mackolik-"+encodeURIComponent(mackolikId)+".json?review="+Date.now(),{cache:"no-store"});
-      if(detailResponse.ok){detail=await detailResponse.json();detailSource="match-pool";}
-      if(String(detail.mackolikId||"")!==mackolikId||!sameFixture(match,detail)){
+      const fixture=candidates[0],mackolikId=mackolikIdOf(fixture);
+      const detailPath=String(fixture.path||"");
+      if(!detailPath.startsWith("data/match-pool/")||detailPath.includes("..")){
+        const result={status:"identity_conflict",matchId:key,mackolikId,checkedAt:new Date().toISOString(),message:"Maçkolik havuzundaki detay dosyası yolu güvenli ve doğrulanabilir değil. Veri reddedildi."};
+        state.set(key,result);return result;
+      }
+      const detailResponse=await fetch(detailPath+"?review="+Date.now(),{cache:"no-store"});
+      if(!detailResponse.ok)throw new Error("Maçkolik maç detay kaydı HTTP "+detailResponse.status);
+      const detail=await detailResponse.json();
+      if(mackolikIdOf(detail)!==mackolikId||!sameFixture(match,detail)){
         const result={status:"identity_conflict",matchId:key,mackolikId,checkedAt:new Date().toISOString(),message:"Maçkolik ID kaydının maç bilgileri tekrar doğrulanamadı. Veri reddedildi."};
         state.set(key,result);return result;
       }
       const statistics=detail.statistics&&detail.statistics.available===true?detail.statistics:null;
-      const result={status:statistics?"matched_with_statistics":"matched_without_statistics",matchId:key,mackolikId,mackolikUrl:"https://arsiv.mackolik.com/Futbol-Mac/"+encodeURIComponent(mackolikId),fixture:{home:detail.home,away:detail.away,leagueSlug:detail.leagueSlug,date:detail.date},statistics,detailSource,checkedAt:new Date().toISOString(),message:statistics?"Maçkolik ID doğrulandı; mevcut istatistikler aynı maç analizine eklendi.":"Maçkolik ID doğrulandı; ancak bu maç için Maçkolik istatistik verisi mevcut değil. Eksik alanlar tahmin edilmedi."};
+      const result={status:statistics?"matched_with_statistics":"matched_without_statistics",matchId:key,mackolikId,mackolikUrl:detail.mackolikUrl||"https://arsiv.mackolik.com/Futbol-Mac/"+encodeURIComponent(mackolikId),fixture:{home:detail.home,away:detail.away,leagueSlug:detail.leagueSlug,date:detail.date},statistics,statisticsSource:statistics?(statistics.source||"Kaynak belirtilmemiş"):null,detailSource:detailPath,checkedAt:new Date().toISOString(),message:statistics?"Maçkolik ID doğrulandı; bu maça bağlı istatistikler alındı. İstatistik sağlayıcısı: "+(statistics.source||"belirtilmemiş")+".":"Maçkolik ID doğrulandı; ancak bu maç için kullanılabilir istatistik kaydı yok. Eksik alanlar tahmin edilmedi."};
       state.set(key,result);return result;
     }catch(error){
       const result={status:"error",matchId:key,checkedAt:new Date().toISOString(),message:"Maçkolik kontrolü tamamlanamadı: "+String(error?.message||error)};
@@ -77,7 +98,7 @@
       const values=(team.statistics||[]).map(item=>'<span>'+escapeHtml(item.name||item.abbreviation||"İstatistik")+': <b>'+escapeHtml(item.displayValue??item.value??"—")+'</b></span>').join("");
       return '<div class="mackolik-stat-team"><strong>'+escapeHtml(team.team||"Takım")+'</strong><div>'+values+'</div></div>';
     }).join("");
-    return '<section class="mackolik-review-panel"><div class="mackolik-review-head"><b>MAÇKOLİK · DOĞRULANMIŞ MAÇ İSTATİSTİKLERİ</b><strong>ID '+escapeHtml(result.mackolikId)+'</strong></div><p>Bu bölüm yalnızca seçili maçın doğrulanmış Maçkolik ID kaydından alınan gözlemleri gösterir. Canlı/maç sonu gözlemleri maç önü olasılıklarını geriye dönük değiştirmez.</p>'+(teams||'<p>Gösterilebilir takım istatistiği bulunamadı.</p>')+'</section>';
+    return '<section class="mackolik-review-panel"><div class="mackolik-review-head"><b>DOĞRULANMIŞ MAÇ İSTATİSTİKLERİ</b><strong>MAÇKOLİK ID '+escapeHtml(result.mackolikId)+'</strong></div><p>Maç kimliği ve fikstür bilgileri doğrulandı. İstatistik sağlayıcısı: '+escapeHtml(result.statisticsSource||"Belirtilmemiş")+'. Maç sonu gözlemleri maç önü olasılıklarını geriye dönük değiştirmez.</p>'+(teams||'<p>Gösterilebilir takım istatistiği bulunamadı.</p>')+'</section>';
   }
   function render(match){
     const result=state.get(String(match?.id||""));
@@ -94,6 +115,7 @@
     }
     return '<section class="mackolik-review-panel"><div class="mackolik-review-head"><b>MAÇKOLİK MAÇ DOĞRULAMASI</b><strong>'+statusLabel+'</strong></div><p>'+escapeHtml(result.message||"")+'</p>'+
       (result.mackolikId?'<p><b>Maçkolik ID:</b> '+escapeHtml(result.mackolikId)+' · <a href="'+escapeHtml(result.mackolikUrl)+'" target="_blank" rel="noopener noreferrer">Maçkolik maç kaydı</a></p>':"")+
+      (result.statisticsSource?'<p><b>İstatistik sağlayıcısı:</b> '+escapeHtml(result.statisticsSource)+'</p>':"")+
       (stats?'<div class="mackolik-statistics">'+stats+'</div>':"")+button+'</section>';
   }
   function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
