@@ -1,59 +1,76 @@
 "use strict";
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
-const vm=require("node:vm");
 const source=fs.readFileSync(require.resolve("./mackolik-match-review.js"),"utf8");
-const base={id:"nesine-1",leagueSlug:"tur.1",home:"Beşiktaş",away:"Galatasaray",date:"2026-12-10T18:00:00Z"};
-const fixture={leagueSlug:"tur.1",home:"Besiktas",away:"Galatasaray",date:base.date,mackolikId:"987654"};
-const stats={available:true,teamStatistics:[{team:"Beşiktaş",statistics:[{name:"Korner",displayValue:"5"}]},{team:"Galatasaray",statistics:[{name:"Korner",displayValue:"3"}]}]};
-async function run(rows,detail,selected=base){
+const base={id:"nesine-1",eventId:"3366001",leagueSlug:"nesine-turkiye-superlig",leagueName:"Süper Lig",country:"Türkiye",home:"Beşiktaş",away:"Galatasaray",date:"2026-12-10T18:00:00Z"};
+const fixture={id:"mackolik-987654",leagueSlug:"tur.1",leagueName:"Süper Lig",country:"Türkiye",home:"Besiktas",away:"Galatasaray",date:base.date,path:"data/match-pool/tur.1/mackolik-987654.json"};
+const stats={available:true,source:"ESPN public soccer summary API",teamStatistics:[{team:"Beşiktaş",statistics:[{name:"Korner",displayValue:"5"}]},{team:"Galatasaray",statistics:[{name:"Korner",displayValue:"3"}]}]};
+async function run(rows,detail,match=base){
  const calls=[];
  const context={window:{},Date,encodeURIComponent,fetch:async url=>{
   calls.push(String(url));
-  if(String(url).startsWith("data/latest-lite.json"))return {ok:true,json:async()=>({matches:rows})};
+  if(String(url).startsWith("data/match-pool/index.json"))return {ok:true,json:async()=>({matches:rows})};
+  if(typeof detail==="function")return {ok:true,json:async()=>detail(String(url))};
   return {ok:true,json:async()=>detail};
  }};
  vm.runInNewContext(source,context);
- const result=await context.window.TahminselMackolikReview.review(selected);
+ const result=await context.window.TahminselMackolikReview.review(match);
  return {result,calls,api:context.window.TahminselMackolikReview};
 }
+const vm=require("node:vm");
 (async()=>{
- const normalizerContext={window:{},Date};
- vm.runInNewContext(source,normalizerContext);
- const api=normalizerContext.window.TahminselMackolikReview;
- assert.equal(api.normalize("Beşiktaş"),api.normalize("Besiktas"));
- assert.equal(api.sameFixture(base,fixture),true);
- assert.equal(api.sameFixture(base,{...fixture,away:"Beşiktaş",home:"Galatasaray"}),false);
- assert.equal(api.sameFixture(base,{...fixture,leagueSlug:"uefa.europa"}),false);
- assert.equal(api.sameFixture(base,{...fixture,date:"2026-12-10T18:06:00Z"}),false);
- assert.equal(api.sameFixture(base,{...fixture,date:"not-a-date"}),false);
-
- // Gerçek Nesine bültenindeki 10.12.2026 UEFA Avrupa Ligi fikstürü:
- // NK Celje - Olympiakos, 17:45 UTC. Maçkolik lig kodu uefa.europa,
- // Nesine tarafındaki lig kodu ise nesine-uefa-uefaavrupaligi.
- const realNesineFixture={id:"nesine-3365827",eventId:"3365827",leagueSlug:"nesine-uefa-uefaavrupaligi",leagueName:"UEFA Avrupa Ligi",country:"UEFA",home:"NK Celje",away:"Olympiakos",kickoff:"2026-12-10T17:45:00.000Z"};
- const realMackolikFixture={leagueSlug:"uefa.europa",leagueName:"UEFA Avrupa Ligi",country:"Avrupa",home:"NK Celje",away:"Olympiakos",date:"2026-12-10T17:45:00.000Z",mackolikId:"mackolik-fixture-test-uel"};
- assert.equal(api.competitionIdentity(realNesineFixture),"uefa.europa");
- assert.equal(api.competitionIdentity(realMackolikFixture),"uefa.europa");
- assert.equal(api.sameFixture(realNesineFixture,realMackolikFixture),true,"Nesine and Maçkolik league aliases must resolve to one canonical competition");
-
- const ok=await run([fixture],{...fixture,statistics:stats});
+ const ok=await run([fixture],{...fixture,id:"mackolik-987654",mackolikId:"987654",statistics:stats});
  assert.equal(ok.result.status,"matched_with_statistics");
  assert.equal(ok.result.mackolikId,"987654");
  assert.equal(ok.result.statistics.teamStatistics[0].statistics[0].displayValue,"5");
+ assert.equal(ok.result.statisticsSource,"ESPN public soccer summary API");
  assert.match(ok.api.renderAnalysis(base),/DOĞRULANMIŞ MAÇ İSTATİSTİKLERİ/);
  assert.equal(ok.calls.length,2);
- const real=await run([realMackolikFixture],{...realMackolikFixture,statistics:stats},realNesineFixture);
- assert.equal(real.result.status,"matched_with_statistics");
- assert.equal(real.result.mackolikId,"mackolik-fixture-test-uel");
- const ambiguous=await run([fixture,{...fixture,mackolikId:"987655"}],{...fixture,statistics:stats});
+ assert.match(ok.calls[0],/^data\/match-pool\/index\.json/);
+ assert.match(ok.calls[1],/^data\/match-pool\/tur\.1\/mackolik-987654\.json/);
+
+ const ambiguous=await run([fixture,{...fixture,id:"mackolik-987655"}],{...fixture,mackolikId:"987654",statistics:stats});
  assert.equal(ambiguous.result.status,"ambiguous");
  assert.equal(ambiguous.calls.length,1,"ambiguous fixture must not request detail");
- const missing=await run([],{});
+
+ const missing=await run([],{}); 
  assert.equal(missing.result.status,"not_found");
  assert.equal(missing.calls.length,1);
- const conflict=await run([fixture],{...fixture,mackolikId:"111111",statistics:stats});
+
+ const wrongLeague=await run([{...fixture,leagueSlug:"eng.1"}],{...fixture,mackolikId:"987654",statistics:stats});
+ assert.equal(wrongLeague.result.status,"not_found","same teams/time in a different league must not match");
+
+ const wrongKickoff=await run([{...fixture,date:"2026-12-10T18:06:00Z"}],{...fixture,mackolikId:"987654",statistics:stats});
+ assert.equal(wrongKickoff.result.status,"not_found","kickoff outside five minutes must not match");
+
+ const reversed=await run([{...fixture,home:"Galatasaray",away:"Besiktas"}],{...fixture,mackolikId:"987654",statistics:stats});
+ assert.equal(reversed.result.status,"not_found","reversed home/away must not match");
+
+ const conflict=await run([fixture],{...fixture,id:"mackolik-111111",mackolikId:"111111",statistics:stats});
  assert.equal(conflict.result.status,"identity_conflict");
  assert.equal(conflict.result.statistics,undefined);
- console.log("OK: strict identity, real Nesine UEFA fixture league normalization, ambiguity, ID conflict and statistics transfer tests passed.");
+
+ const noStats=await run([fixture],{...fixture,id:"mackolik-987654",mackolikId:"987654",statistics:{available:false}});
+ assert.equal(noStats.result.status,"matched_without_statistics");
+
+ // Repository-backed fixture: verify a real stored Maçkolik match ID and its detail file.
+ const index=JSON.parse(fs.readFileSync("data/match-pool/index.json","utf8"));
+ const realFixture=index.matches.find(row=>row.id==="mackolik-4549537");
+ assert.ok(realFixture,"known Maçkolik fixture must exist in the checked-in match pool");
+ const realDetail=JSON.parse(fs.readFileSync(realFixture.path,"utf8"));
+ const realNesineSelection={
+  id:"nesine-historical-fixture-check",eventId:"historical-check",
+  leagueSlug:"nesine-uefa-sampiyonlar-ligi",leagueName:"UEFA Şampiyonlar Ligi",country:"UEFA",
+  home:realFixture.home,away:realFixture.away,date:realFixture.date
+ };
+ const real=await run(index.matches,url=>url.startsWith(realFixture.path)?realDetail:{},realNesineSelection);
+ assert.equal(real.result.status,"matched_with_statistics");
+ assert.equal(real.result.mackolikId,"4549537");
+ assert.equal(real.result.fixture.home,"Barcelona");
+ assert.equal(real.result.fixture.away,"Manchester City");
+ assert.ok(real.result.statistics.teamStatistics.length>=2);
+ assert.equal(real.result.statisticsSource,"ESPN public soccer summary API");
+ assert.equal(real.calls.length,2);
+
+ console.log("OK: Nesine lig aliası, Maçkolik ID, ±5 dk, ev/deplasman, belirsizlik, çakışma, eksik istatistik ve gerçek arşiv maçının detay aktarımı doğrulandı.");
 })().catch(error=>{console.error(error);process.exitCode=1;});
