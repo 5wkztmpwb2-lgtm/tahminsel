@@ -61,31 +61,51 @@
       const response=await fetch("data/match-pool/index.json?mackolikReview="+Date.now(),{cache:"no-store"});
       if(!response.ok)throw new Error("Maçkolik maç havuzu indeksi HTTP "+response.status);
       const payload=await response.json();
-      const rows=Array.isArray(payload.matches)?payload.matches:[];
-      const candidates=rows.filter(row=>mackolikIdOf(row)&&sameFixture(match,row));
+      const archiveRows=Array.isArray(payload.matches)?payload.matches:[];
+      let liveRows=[];
+      try{
+        const liveResponse=await fetch("data/latest-lite.json?mackolikReview="+Date.now(),{cache:"no-store"});
+        if(liveResponse.ok){
+          const livePayload=await liveResponse.json();
+          liveRows=Array.isArray(livePayload.matches)?livePayload.matches:[];
+        }
+      }catch(_error){}
+      const byId=new Map();
+      for(const row of [...archiveRows,...liveRows]){
+        const id=mackolikIdOf(row);
+        if(!id||!sameFixture(match,row))continue;
+        const previous=byId.get(id);
+        if(!previous||(row.path&&!previous.path)||(row.statistics?.available===true&&previous.statistics?.available!==true))byId.set(id,row);
+      }
+      const candidates=[...byId.values()];
       if(candidates.length===0){
-        const result={status:"not_found",matchId:key,checkedAt:new Date().toISOString(),message:"Bu Nesine maçı için Maçkolik havuzunda aynı doğrulanmış lig, ev/deplasman sırası ve ±5 dakika başlama saatiyle eşleşen kayıt bulunamadı. İstatistikler analize aktarılmadı."};
+        const result={status:"not_found",matchId:key,checkedAt:new Date().toISOString(),message:"Bu Nesine maçı için Maçkolik fikstür veya arşivinde aynı doğrulanmış lig, ev/deplasman sırası ve ±5 dakika başlama saatiyle eşleşen kayıt bulunamadı. İstatistikler analize aktarılmadı."};
         state.set(key,result);return result;
       }
       if(candidates.length!==1){
-        const result={status:"ambiguous",matchId:key,candidateCount:candidates.length,checkedAt:new Date().toISOString(),message:"Birden fazla Maçkolik kaydı eşleşti. Yanlış maç verisi kullanılmaması için işlem durduruldu."};
+        const result={status:"ambiguous",matchId:key,candidateCount:candidates.length,checkedAt:new Date().toISOString(),message:"Birden fazla farklı Maçkolik ID'si eşleşti. Yanlış maç verisi kullanılmaması için işlem durduruldu."};
         state.set(key,result);return result;
       }
       const fixture=candidates[0],mackolikId=mackolikIdOf(fixture);
-      const detailPath=String(fixture.path||"");
-      if(!detailPath.startsWith("data/match-pool/")||detailPath.includes("..")){
-        const result={status:"identity_conflict",matchId:key,mackolikId,checkedAt:new Date().toISOString(),message:"Maçkolik havuzundaki detay dosyası yolu güvenli ve doğrulanabilir değil. Veri reddedildi."};
-        state.set(key,result);return result;
-      }
-      const detailResponse=await fetch(detailPath+"?review="+Date.now(),{cache:"no-store"});
-      if(!detailResponse.ok)throw new Error("Maçkolik maç detay kaydı HTTP "+detailResponse.status);
-      const detail=await detailResponse.json();
-      if(mackolikIdOf(detail)!==mackolikId||!sameFixture(match,detail)){
-        const result={status:"identity_conflict",matchId:key,mackolikId,checkedAt:new Date().toISOString(),message:"Maçkolik ID kaydının maç bilgileri tekrar doğrulanamadı. Veri reddedildi."};
+      let detail=fixture,detailPath=String(fixture.path||"");
+      if(detailPath){
+        if(!detailPath.startsWith("data/match-pool/")||detailPath.includes("..")){
+          const result={status:"identity_conflict",matchId:key,mackolikId,checkedAt:new Date().toISOString(),message:"Maçkolik havuzundaki detay dosyası yolu güvenli ve doğrulanabilir değil. Veri reddedildi."};
+          state.set(key,result);return result;
+        }
+        const detailResponse=await fetch(detailPath+"?review="+Date.now(),{cache:"no-store"});
+        if(!detailResponse.ok)throw new Error("Maçkolik maç detay kaydı HTTP "+detailResponse.status);
+        detail=await detailResponse.json();
+        if(mackolikIdOf(detail)!==mackolikId||!sameFixture(match,detail)){
+          const result={status:"identity_conflict",matchId:key,mackolikId,checkedAt:new Date().toISOString(),message:"Maçkolik ID kaydının maç bilgileri tekrar doğrulanamadı. Veri reddedildi."};
+          state.set(key,result);return result;
+        }
+      }else if(!sameFixture(match,detail)){
+        const result={status:"identity_conflict",matchId:key,mackolikId,checkedAt:new Date().toISOString(),message:"Canlı Maçkolik fikstüründeki maç bilgileri tekrar doğrulanamadı. Veri reddedildi."};
         state.set(key,result);return result;
       }
       const statistics=detail.statistics&&detail.statistics.available===true?detail.statistics:null;
-      const result={status:statistics?"matched_with_statistics":"matched_without_statistics",matchId:key,mackolikId,mackolikUrl:detail.mackolikUrl||"https://arsiv.mackolik.com/Futbol-Mac/"+encodeURIComponent(mackolikId),fixture:{home:detail.home,away:detail.away,leagueSlug:detail.leagueSlug,date:detail.date},statistics,statisticsSource:statistics?(statistics.source||"Kaynak belirtilmemiş"):null,detailSource:detailPath,checkedAt:new Date().toISOString(),message:statistics?"Maçkolik ID doğrulandı; bu maça bağlı istatistikler alındı. İstatistik sağlayıcısı: "+(statistics.source||"belirtilmemiş")+".":"Maçkolik ID doğrulandı; ancak bu maç için kullanılabilir istatistik kaydı yok. Eksik alanlar tahmin edilmedi."};
+      const result={status:statistics?"matched_with_statistics":"matched_without_statistics",matchId:key,mackolikId,mackolikUrl:detail.mackolikUrl||"https://arsiv.mackolik.com/Futbol-Mac/"+encodeURIComponent(mackolikId),fixture:{home:detail.home,away:detail.away,leagueSlug:detail.leagueSlug,date:detail.date||detail.kickoff},statistics,statisticsSource:statistics?(statistics.source||"Kaynak belirtilmemiş"):null,detailSource:detailPath||"data/latest-lite.json",checkedAt:new Date().toISOString(),message:statistics?"Maçkolik ID doğrulandı; bu maça bağlı istatistikler alındı. İstatistik sağlayıcısı: "+(statistics.source||"belirtilmemiş")+".":"Maçkolik ID doğrulandı; ancak bu maç için kullanılabilir istatistik kaydı yok. Eksik alanlar tahmin edilmedi."};
       state.set(key,result);return result;
     }catch(error){
       const result={status:"error",matchId:key,checkedAt:new Date().toISOString(),message:"Maçkolik kontrolü tamamlanamadı: "+String(error?.message||error)};
