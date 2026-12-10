@@ -1,6 +1,12 @@
 name: Canonical Match Identity Tests
 
 on:
+  push:
+    paths:
+      - "index.html"
+      - "scripts/mackolik-match-review.js"
+      - "scripts/test-mackolik-match-review.js"
+      - ".github/workflows/canonical-match-identity-tests.yml"
   pull_request:
     paths:
       - "scripts/lib/canonical-match-identity.js"
