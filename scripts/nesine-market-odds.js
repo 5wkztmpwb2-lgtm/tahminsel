@@ -588,6 +588,9 @@ async function main() {
     const record = {
       sourceProvider: "Nesine",
       league: match.leagueSlug,
+      leagueSlug: match.leagueSlug || null,
+      leagueName: match.leagueName || eventLeagueName || null,
+      country: match.country || eventCountry || null,
       competition: match.league,
       match: match.home + " - " + match.away,
       home: match.home,
