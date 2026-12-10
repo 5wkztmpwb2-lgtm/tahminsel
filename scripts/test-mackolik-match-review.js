@@ -84,12 +84,16 @@ const vm=require("node:vm");
  const unscoped=await run([],{}, {...manualNesine,providerEventIds:{sofascore:"3366060"},oddsProviders:["SofaScore"],sourceProvider:"SofaScore",fixtureSource:"SofaScore"},[],[manualCandidate]);
  assert.equal(unscoped.result.status,"not_found","an identical raw event ID from a different provider must not activate the Nesine crosswalk");
 
- // Every currently curated manual record must pass exact team order, league and kickoff checks.
+ // Every manually curated record must resolve to a real Nesine fixture row before it can be tested.
+ // This prevents a crosswalk row from validating itself with copied team/date/league values.
  const curated=JSON.parse(fs.readFileSync("data/mackolik-manual-crosswalk.json","utf8"));
+ const nesineFixtureData=JSON.parse(fs.readFileSync("data/nesine-open-fixtures.json","utf8"));
  for(const row of curated.matches){
-  const selected={id:"sofascore-"+row.nesineEventId,eventId:"sofascore-"+row.nesineEventId,providerEventIds:{nesine:row.nesineEventId},oddsProviders:["Nesine","SofaScore"],leagueSlug:"nesine-unresolved-"+row.leagueName.toLocaleLowerCase("tr-TR").replace(/[^a-z0-9]+/g,""),leagueName:row.leagueName,country:row.country,home:row.home,away:row.away,date:row.date};
+  const source=nesineFixtureData.fixtures.find(item=>String(item.eventId)===String(row.nesineEventId));
+  assert.ok(source,"Nesine event "+row.nesineEventId+" must exist in the actual open-fixtures file");
+  const selected={id:"nesine-"+source.eventId,eventId:String(source.eventId),providerEventIds:{nesine:String(source.eventId)},oddsProviders:["Nesine"],leagueSlug:source.leagueSlug,leagueName:source.leagueName,country:source.country||row.country,home:source.home,away:source.away,date:source.kickoff};
   const reviewed=await run([],{},selected,[],[row]);
-  assert.equal(reviewed.result.status,"matched_without_statistics",row.home+" - "+row.away+" should match its manually curated Maçkolik ID");
+  assert.equal(reviewed.result.status,"matched_without_statistics",source.home+" - "+source.away+" should match its manually curated Maçkolik ID");
   assert.equal(reviewed.result.mackolikId,row.mackolikId);
   assert.equal(reviewed.result.manualVerified,true);
  }
