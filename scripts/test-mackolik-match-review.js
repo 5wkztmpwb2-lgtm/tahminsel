@@ -59,6 +59,18 @@ const vm=require("node:vm");
  const norwegianMackolik={id:"mackolik-4428380",mackolikId:"4428380",leagueSlug:"nor.1",leagueName:"Eliteserien",country:"Norveç",home:"Vålerenga",away:"Rosenborg",date:"2026-12-05T17:00:00.000Z"};
  assert.equal(ok.api.sameFixture(norwegianNesine,norwegianMackolik),true,"real Norwegian Nesine/Maçkolik fixture must match despite provider league aliases and diacritics");
 
+ const index=JSON.parse(fs.readFileSync("data/match-pool/index.json","utf8"));
+ const norwegianFixture=index.matches.find(row=>row.id==="mackolik-4428380");
+ assert.ok(norwegianFixture,"real Maçkolik ID 4428380 must exist in the match pool");
+ const norwegianDetail=JSON.parse(fs.readFileSync(norwegianFixture.path,"utf8"));
+ const norwegianReal=await run(index.matches,url=>url.startsWith(norwegianFixture.path)?norwegianDetail:{},norwegianNesine);
+ assert.equal(norwegianReal.result.status,"matched_with_statistics");
+ assert.equal(norwegianReal.result.mackolikId,"4428380");
+ assert.equal(norwegianReal.result.fixture.home,"Valerenga");
+ assert.equal(norwegianReal.result.fixture.away,"Rosenborg");
+ assert.ok(norwegianReal.result.statistics.teamStatistics.length>=2);
+ assert.equal(norwegianReal.result.statisticsSource,"ESPN public soccer summary API");
+
  // Repository-backed fixture: verify a real stored Maçkolik match ID and its detail file.
  const index=JSON.parse(fs.readFileSync("data/match-pool/index.json","utf8"));
  const realFixture=index.matches.find(row=>row.id==="mackolik-4549537");
