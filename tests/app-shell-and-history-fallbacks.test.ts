@@ -6,6 +6,8 @@ const appHtml = readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const appScripts = appHtml.split("<script>").slice(1)
   .map((part) => part.split("</script>")[0] ?? "")
   .filter((source) => source.trim().length > 0);
+const appManifest = readFileSync(new URL("../manifest.webmanifest", import.meta.url), "utf8");
+const appIcon = readFileSync(new URL("../tahminsel-icon.svg", import.meta.url), "utf8");
 const analysisSource = readFileSync(
   new URL("../supabase/functions/tahminsel-match-analysis/index.ts", import.meta.url),
   "utf8",
@@ -25,6 +27,11 @@ describe("Tahminsel four-view app shell", () => {
     expect(appHtml).toContain('data-view="system"');
     expect(appHtml).toContain("önümüzdeki 48 saat");
     expect(appHtml).toContain("Nesine");
+    expect(appHtml).toContain('rel="apple-touch-icon"');
+    expect(appHtml).toContain('rel="manifest"');
+    expect(appManifest).toContain('"display": "standalone"');
+    expect(appManifest).toContain("./tahminsel-icon.svg");
+    expect(appIcon).toContain("#13e89a");
     expect(appHtml).toContain("Maçkolik geçmiş performans");
   });
 
@@ -38,7 +45,11 @@ describe("Tahminsel four-view app shell", () => {
   it("keeps unsupported predictions and coupons fail-closed without verified Maçkolik evidence", () => {
     expect(appHtml).toContain("Doğrulanmış tarihsel kanıt bekleniyor");
     expect(appHtml).toContain("Maçkolik istatistik akışı doğrulanmadı");
-    expect(appHtml).toContain("Sahte kupon gösterilmez");
+    expect(appHtml).toContain("Doğrulanmış tarihsel kanıt bekleniyor");
+    expect(appHtml).toContain("Kupon seçenekleri sabit kurallarla sınırlandırılmaz.");
+    expect(appHtml).not.toContain("Kupon kuralları");
+    expect(appHtml).not.toContain("Her iki yarı KG · İY/MS · +6 gol");
+    expect(appHtml).not.toContain("En fazla 10");
     expect(appHtml).toContain("/(oyuncu|player)/i");
   });
 });
