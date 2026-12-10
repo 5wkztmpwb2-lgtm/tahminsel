@@ -7,6 +7,8 @@ on:
       - "index.html"
       - "scripts/mackolik-match-review.js"
       - "scripts/test-mackolik-match-review.js"
+      - "scripts/nesine-market-odds.js"
+      - "scripts/test-nesine-market-groups.js"
       - "scripts/mackolik-fixtures.js"
       - "scripts/test-mackolik-fixtures.js"
       - "scripts/merge-bsd-fixtures.js"
@@ -48,3 +50,5 @@ jobs:
         run: node scripts/test-mackolik-fixtures.js
       - name: Run Nesine to Maçkolik selected-match identity tests
         run: node scripts/test-mackolik-match-review.js
+      - name: Run strict Nesine league/team/kickoff identity tests
+        run: node scripts/test-nesine-market-groups.js
