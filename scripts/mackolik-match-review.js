@@ -19,6 +19,7 @@
     {slug:"ned.1",country:["hollanda","netherlands"],aliases:["eredivisie"]},
     {slug:"ned.2",country:["hollanda","netherlands"],aliases:["eerstedivisie"]},
     {slug:"bel.1",country:["belcika","belgium"],aliases:["proleague","jupilerproleague"]},
+    {slug:"nor.1",country:["norvec","norway"],aliases:["eliteserien","norveceliteserien"]},
     {slug:"den.1",country:["danimarka","denmark"],aliases:["superliga","danishsuperliga"]},
     {slug:"fin.1",country:["finlandiya","finland"],aliases:["veikkausliiga"]},
     {slug:"isl.1",country:["izlanda","iceland"],aliases:["bestadeildkarla","urvalsdeild"]},
