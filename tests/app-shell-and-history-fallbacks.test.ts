@@ -43,7 +43,9 @@ describe("Tahminsel four-view app shell", () => {
   });
 
   it("keeps unsupported predictions and coupons fail-closed without verified Maçkolik evidence", () => {
-    expect(appHtml).toContain("Doğrulanmış tarihsel kanıt bekleniyor");
+    expect(appHtml).toContain("Maçkolik geçmiş veri bağlantısı kurulmadı.");
+    expect(appHtml).toContain("Maçkolik bağlantısı yok");
+    expect(appHtml).not.toContain("kanıt bekliyor");
     expect(appHtml).toContain("Maçkolik istatistik akışı doğrulanmadı");
     expect(appHtml).toContain("Doğrulanmış tarihsel kanıt bekleniyor");
     expect(appHtml).toContain("Kupon seçenekleri sabit kurallarla sınırlandırılmaz.");
