@@ -688,16 +688,21 @@ Deno.serve(async (req:Request)=>{
   const kickoffMs=Date.parse(fixture.fixture_date.split(".").reverse().join("-")+"T"+fixture.kickoff+":00+03:00");
   let directHistory:ArchiveMatch[]=[];
   if(Number.isFinite(kickoffMs)){
-   const historyFilter=buildTeamHistoryNameFilter(fixture.home_team,fixture.away_team);
-   const {data:directRows,error:directHistoryError}=await db.from("tahminsel_match_history_index")
-    .select("source_event_id,league_id,fetched_at,home_team,away_team,home_team_id,away_team_id,event_date,home_score,away_score,home_score_ht,away_score_ht,stats")
-    .eq("source_id","bsd")
-    .lt("event_date",new Date(kickoffMs).toISOString())
-    .or(historyFilter)
-    .order("event_date",{ascending:false})
-    .limit(200);
-   if(directHistoryError)throw new Error("Direct team history lookup failed: "+directHistoryError.message);
-   directHistory=toArchive(directRows??[]);
+   const historyColumns="source_event_id,league_id,fetched_at,home_team,away_team,home_team_id,away_team_id,event_date,home_score,away_score,home_score_ht,away_score_ht,stats";
+   const beforeKickoff=new Date(kickoffMs).toISOString();
+   const [homeHistoryResult,awayHistoryResult]=await Promise.all([
+    db.from("tahminsel_match_history_index").select(historyColumns)
+     .eq("source_id","bsd").lt("event_date",beforeKickoff)
+     .or(buildTeamHistoryNameFilter(fixture.home_team,""))
+     .order("event_date",{ascending:false}).limit(200),
+    db.from("tahminsel_match_history_index").select(historyColumns)
+     .eq("source_id","bsd").lt("event_date",beforeKickoff)
+     .or(buildTeamHistoryNameFilter(fixture.away_team,""))
+     .order("event_date",{ascending:false}).limit(200)
+   ]);
+   if(homeHistoryResult.error)throw new Error("Home team history lookup failed: "+homeHistoryResult.error.message);
+   if(awayHistoryResult.error)throw new Error("Away team history lookup failed: "+awayHistoryResult.error.message);
+   directHistory=toArchive([...(homeHistoryResult.data??[]),...(awayHistoryResult.data??[])]);
   }
   const teamHistory=mergeTeamHistoryRows(archive,directHistory);
   const preliminaryContext=buildContext(fixture,teamHistory,[]);
