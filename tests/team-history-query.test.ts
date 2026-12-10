@@ -46,6 +46,17 @@ describe("team history identity fallback", () => {
     expect(awayFilter).not.toContain("Leverkusen");
   });
 
+
+  it("scopes the history RPC before raw event IDs are deduplicated", async () => {
+    const { readFile } = await import("node:fs/promises");
+    const migration = await readFile(
+      "supabase/migrations/20261210010000_scope_match_history_to_bsd_provider.sql",
+      "utf8",
+    );
+    expect(migration).toContain("where a.source_id='bsd'");
+    expect(migration).toContain("distinct on (r.source_event_id)");
+  });
+
   it("keeps preferred duplicate rows but quarantines conflicting event identities", () => {
     const preferred = [{
       id: "event-1", date: 100, leagueId: "league-1", homeId: "85",
