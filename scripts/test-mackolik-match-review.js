@@ -72,7 +72,7 @@ const vm=require("node:vm");
 
  // Manually curated current fixture: only an individually checked public Maçkolik page is accepted.
  const manualNesine={id:"sofascore-3366060",eventId:"sofascore-3366060",providerEventIds:{nesine:"3366060"},oddsProviders:["Nesine","SofaScore"],leagueSlug:"nesine-unresolved-uefakonferansligi",leagueName:"UEFA Konferans Ligi",country:"Uluslararası",home:"Brighton",away:"Monaco",date:"2026-12-10T20:00:00.000Z"};
- const manualCandidate={nesineEventId:"3366060",idType:"url_slug",mackolikId:"d74i82bnu0og1ln4xe5kt2olw",home:"Brighton",away:"Monaco",country:"Uluslararası",leagueName:"UEFA Konferans Ligi",leagueSlug:"uefa.europa.conf",date:"2026-12-10T20:00:00.000Z",mackolikUrl:"https://www.mackolik.com/mac/brighton-hove-albion-vs-monaco/d74i82bnu0og1ln4xe5kt2olw"};
+ const manualCandidate={nesineEventId:"3366060",manualVerified:true,idType:"url_slug",mackolikId:"d74i82bnu0og1ln4xe5kt2olw",home:"Brighton",away:"Monaco",country:"Uluslararası",leagueName:"UEFA Konferans Ligi",leagueSlug:"uefa.europa.conf",date:"2026-12-10T20:00:00.000Z",mackolikUrl:"https://www.mackolik.com/mac/brighton-hove-albion-vs-monaco/d74i82bnu0og1ln4xe5kt2olw"};
  const manual=await run([],{},manualNesine,[],[manualCandidate]);
  assert.equal(manual.result.status,"matched_without_statistics");
  assert.equal(manual.result.mackolikId,"d74i82bnu0og1ln4xe5kt2olw");
@@ -83,6 +83,8 @@ const vm=require("node:vm");
  assert.equal(manual.calls.length,3,"manual crosswalk review must not request external provider data or a nonexistent detail file");
  const unscoped=await run([],{}, {...manualNesine,providerEventIds:{sofascore:"3366060"},oddsProviders:["SofaScore"],sourceProvider:"SofaScore",fixtureSource:"SofaScore"},[],[manualCandidate]);
  assert.equal(unscoped.result.status,"not_found","an identical raw event ID from a different provider must not activate the Nesine crosswalk");
+ const unverified=await run([],{},manualNesine,[],[{...manualCandidate,manualVerified:false}]);
+ assert.equal(unverified.result.status,"not_found","unverified manual rows must never attach a Maçkolik ID");
 
  // Every manually curated record must resolve to a real Nesine fixture row before it can be tested.
  // This prevents a crosswalk row from validating itself with copied team/date/league values.
