@@ -55,7 +55,7 @@ const vm=require("node:vm");
  const noStats=await run([fixture],{...fixture,id:"mackolik-987654",mackolikId:"987654",statistics:{available:false}});
  assert.equal(noStats.result.status,"matched_without_statistics");
 
- // Current/live Maçkolik fixtures are searched as well as the historical detail index.
+ // Current/live Maçkolik fixtures are searched as well as the historical detail index, with duplicate IDs collapsed across sources.
  const liveFixture={...fixture,id:"mackolik-987654",mackolikId:"987654",path:undefined};
  const liveOnly=await run([],{},{...base},[liveFixture]);
  assert.equal(liveOnly.result.status,"matched_without_statistics");
