@@ -5,12 +5,13 @@ const source=fs.readFileSync(require.resolve("./mackolik-match-review.js"),"utf8
 const base={id:"nesine-1",eventId:"3366001",leagueSlug:"nesine-turkiye-superlig",leagueName:"Süper Lig",country:"Türkiye",home:"Beşiktaş",away:"Galatasaray",date:"2026-12-10T18:00:00Z"};
 const fixture={id:"mackolik-987654",leagueSlug:"tur.1",leagueName:"Süper Lig",country:"Türkiye",home:"Besiktas",away:"Galatasaray",date:base.date,path:"data/match-pool/tur.1/mackolik-987654.json"};
 const stats={available:true,source:"ESPN public soccer summary API",teamStatistics:[{team:"Beşiktaş",statistics:[{name:"Korner",displayValue:"5"}]},{team:"Galatasaray",statistics:[{name:"Korner",displayValue:"3"}]}]};
-async function run(rows,detail,match=base,liveRows=[]){
+async function run(rows,detail,match=base,liveRows=[],manualRows=[]){
  const calls=[];
  const context={window:{},Date,encodeURIComponent,fetch:async url=>{
   calls.push(String(url));
   if(String(url).startsWith("data/match-pool/index.json"))return {ok:true,json:async()=>({matches:rows})};
   if(String(url).startsWith("data/latest-lite.json"))return {ok:true,json:async()=>({matches:liveRows})};
+  if(String(url).startsWith("data/mackolik-manual-crosswalk.json"))return {ok:true,json:async()=>({matches:manualRows})};
   if(typeof detail==="function")return {ok:true,json:async()=>detail(String(url))};
   return {ok:true,json:async()=>detail};
  }};
@@ -26,18 +27,18 @@ const vm=require("node:vm");
  assert.equal(ok.result.statistics.teamStatistics[0].statistics[0].displayValue,"5");
  assert.equal(ok.result.statisticsSource,"ESPN public soccer summary API");
  assert.match(ok.api.renderAnalysis(base),/DOĞRULANMIŞ MAÇ İSTATİSTİKLERİ/);
- assert.equal(ok.calls.length,3);
+ assert.equal(ok.calls.length,4);
  assert.match(ok.calls[0],/^data\/match-pool\/index\.json/);
  assert.match(ok.calls[1],/^data\/latest-lite\.json/);
  assert.match(ok.calls[2],/^data\/match-pool\/tur.1\/mackolik-987654.json/);
 
  const ambiguous=await run([fixture,{...fixture,id:"mackolik-987655"}],{...fixture,mackolikId:"987654",statistics:stats});
  assert.equal(ambiguous.result.status,"ambiguous");
- assert.equal(ambiguous.calls.length,2,"ambiguous fixture must not request detail");
+ assert.equal(ambiguous.calls.length,3,"ambiguous fixture must not request detail");
 
  const missing=await run([],{}); 
  assert.equal(missing.result.status,"not_found");
- assert.equal(missing.calls.length,2);
+ assert.equal(missing.calls.length,3);
 
  const wrongLeague=await run([{...fixture,leagueSlug:"eng.1"}],{...fixture,mackolikId:"987654",statistics:stats});
  assert.equal(wrongLeague.result.status,"not_found","same teams/time in a different league must not match");
@@ -60,13 +61,23 @@ const vm=require("node:vm");
  const liveOnly=await run([],{},{...base},[liveFixture]);
  assert.equal(liveOnly.result.status,"matched_without_statistics");
  assert.equal(liveOnly.result.mackolikId,"987654");
- assert.equal(liveOnly.calls.length,2,"live fixture identity is verified without requesting a nonexistent archive detail file");
+ assert.equal(liveOnly.calls.length,3,"live fixture identity is verified without requesting a nonexistent archive detail file");
  const liveWithStats=await run([],{},{...base},[{...liveFixture,statistics:stats}]);
  assert.equal(liveWithStats.result.status,"matched_with_statistics");
  assert.equal(liveWithStats.result.statistics.teamStatistics[1].statistics[0].displayValue,"3");
  const sameIdBothSources=await run([fixture],{...fixture,id:"mackolik-987654",mackolikId:"987654",statistics:stats},base,[liveFixture]);
  assert.equal(sameIdBothSources.result.status,"matched_with_statistics","same Maçkolik ID in live and archive sources must be treated as one fixture");
  assert.equal(sameIdBothSources.result.mackolikId,"987654");
+
+ // Manually curated current fixture: only an individually checked public Maçkolik page is accepted.
+ const manualNesine={id:"nesine-3366060",eventId:"3366060",leagueSlug:"nesine-unresolved-uefakonferansligi",leagueName:"UEFA Konferans Ligi",country:"Uluslararası",home:"Brighton",away:"Monaco",date:"2026-12-10T20:00:00.000Z"};
+ const manualCandidate={nesineEventId:"3366060",mackolikId:"d74i82bnu0og1ln4xe5kt2olw",home:"Brighton",away:"Monaco",country:"Uluslararası",leagueName:"UEFA Konferans Ligi",leagueSlug:"uefa.europa.conf",date:"2026-12-10T20:00:00.000Z",mackolikUrl:"https://www.mackolik.com/mac/brighton-hove-albion-vs-monaco/d74i82bnu0og1ln4xe5kt2olw"};
+ const manual=await run([],{},manualNesine,[],[manualCandidate]);
+ assert.equal(manual.result.status,"matched_without_statistics");
+ assert.equal(manual.result.mackolikId,"d74i82bnu0og1ln4xe5kt2olw");
+ assert.equal(manual.result.manualVerified,true);
+ assert.match(manual.result.mackolikUrl,/d74i82bnu0og1ln4xe5kt2olw/);
+ assert.equal(manual.calls.length,3,"manual crosswalk review must not request external provider data or a nonexistent detail file");
 
  // Historical real Nesine/Maçkolik crosswalk: Vålerenga - Rosenborg,
  // Nesine competition label "Norveç Eliteserien" vs Maçkolik canonical slug nor.1.
@@ -103,7 +114,7 @@ const vm=require("node:vm");
  assert.equal(real.result.fixture.away,"Manchester City");
  assert.ok(real.result.statistics.teamStatistics.length>=2);
  assert.equal(real.result.statisticsSource,"ESPN public soccer summary API");
- assert.equal(real.calls.length,3,"historical review must inspect the archive, live fixture list and exact detail file");
+ assert.equal(real.calls.length,4,"historical review must inspect archive, live fixtures, manual crosswalk and exact detail file");
  assert.ok(real.calls[0].startsWith("data/match-pool/index.json"));
  assert.ok(real.calls[1].startsWith("data/latest-lite.json"));
  assert.ok(real.calls[2].startsWith(realFixture.path));
