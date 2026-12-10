@@ -77,8 +77,9 @@ const vm=require("node:vm");
  assert.equal(manual.result.status,"matched_without_statistics");
  assert.equal(manual.result.mackolikId,"d74i82bnu0og1ln4xe5kt2olw");
  assert.equal(manual.result.manualVerified,true);
+ assert.equal(manual.result.mackolikIdType,"url_slug");
  assert.match(manual.result.mackolikUrl,/d74i82bnu0og1ln4xe5kt2olw/);
- assert.match(manual.api.render(manualNesine),/MANUEL ID DOĞRULANDI/);
+ assert.match(manual.api.render(manualNesine),/MANUEL SAYFA ID DOĞRULANDI/);
  assert.equal(manual.calls.length,3,"manual crosswalk review must not request external provider data or a nonexistent detail file");
 
  // Every currently curated manual record must pass exact team order, league and kickoff checks.
