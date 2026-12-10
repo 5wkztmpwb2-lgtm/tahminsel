@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-10T07:59:54.847Z",
+  "generatedAt": "2026-12-10T09:56:59.602Z",
   "overallStatus": "warning",
   "freshness": [
     {
@@ -9,12 +9,12 @@
       "updatedAt": "2026-12-09T19:17:07.629Z",
       "maxAgeHours": 12,
       "status": "stale",
-      "ageMinutes": 763
+      "ageMinutes": 880
     },
     {
       "id": "odds",
       "label": "Gerçek bahis oranları",
-      "updatedAt": "2026-12-10T07:59:51.179Z",
+      "updatedAt": "2026-12-10T09:56:54.872Z",
       "maxAgeHours": 2,
       "status": "success",
       "ageMinutes": 0
@@ -22,7 +22,7 @@
     {
       "id": "bot",
       "label": "Bot tahmin ve başarı verisi",
-      "updatedAt": "2026-12-10T07:59:52.119Z",
+      "updatedAt": "2026-12-10T09:56:56.236Z",
       "maxAgeHours": 2,
       "status": "success",
       "ageMinutes": 0
@@ -30,7 +30,7 @@
     {
       "id": "coupons",
       "label": "Sistem kupon havuzu",
-      "updatedAt": "2026-12-10T07:59:52.251Z",
+      "updatedAt": "2026-12-10T09:56:56.460Z",
       "maxAgeHours": 26,
       "status": "success",
       "ageMinutes": 0
@@ -55,46 +55,58 @@
       "id": "nesine",
       "label": "Nesine bahis oranları",
       "status": "success",
-      "checkedAt": "2026-12-10T07:59:51.179Z",
+      "checkedAt": "2026-12-10T09:56:54.872Z",
       "detail": "Oranlar yalnızca Nesine verisinden alınır; oran uydurulmaz."
     }
   ],
   "operations": [
     {
-      "id": 48500441673,
+      "id": 48519778967,
       "name": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
       "label": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
       "branch": "main",
       "event": "schedule",
       "status": "in_progress",
       "conclusion": null,
-      "createdAt": "2026-12-10T07:59:33Z",
-      "updatedAt": "2026-12-10T07:59:36Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/48500441673"
+      "createdAt": "2026-12-10T09:56:35Z",
+      "updatedAt": "2026-12-10T09:56:39Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/48519778967"
     },
     {
-      "id": 48488381350,
+      "id": 48508266738,
       "name": "Tahminsel Otomatik Veri Güncelleme",
       "label": "Maç verileri ve arşiv",
       "branch": "main",
       "event": "schedule",
       "status": "completed",
       "conclusion": "success",
-      "createdAt": "2026-12-10T06:33:57Z",
-      "updatedAt": "2026-12-10T06:35:31Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/48488381350"
+      "createdAt": "2026-12-10T08:49:16Z",
+      "updatedAt": "2026-12-10T08:51:21Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/48508266738"
     },
     {
-      "id": 48487056440,
+      "id": 48507522337,
       "name": "Tahminsel Veri Güncellik Gözcüsü",
       "label": "Tahminsel Veri Güncellik Gözcüsü",
       "branch": "main",
       "event": "schedule",
       "status": "completed",
       "conclusion": "success",
-      "createdAt": "2026-12-10T06:24:13Z",
-      "updatedAt": "2026-12-10T06:24:41Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/48487056440"
+      "createdAt": "2026-12-10T08:44:43Z",
+      "updatedAt": "2026-12-10T08:45:10Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/48507522337"
+    },
+    {
+      "id": 48505757672,
+      "name": "Tahminsel Harici Veri Kaynakları Bağlantı Denetimi",
+      "label": "Veri sağlayıcı bağlantıları",
+      "branch": "main",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-10T08:33:40Z",
+      "updatedAt": "2026-12-10T08:34:04Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/48505757672"
     },
     {
       "id": 48479667263,
@@ -157,5 +169,5 @@
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/48479655720"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-09T19:17:07.629Z\",\"stale\"],[\"odds\",\"2026-12-10T07:59:51.179Z\",\"success\"],[\"bot\",\"2026-12-10T07:59:52.119Z\",\"success\"],[\"coupons\",\"2026-12-10T07:59:52.251Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-09T19:17:07.725Z\",\"669 maç eşleştirildi; geçmişi ayrı Maçkolik arşivinde.\"],[\"bsd\",\"warning\",\"2026-12-09T19:17:07.629Z\",\"1.446 arşiv maçı · 625 istatistikli (%43.22) · backfill 1.445 / 138.728 · 439 sezon bekliyor.\"],[\"nesine\",\"success\",\"2026-12-10T07:59:51.179Z\",\"Oranlar yalnızca Nesine verisinden alınır; oran uydurulmaz.\"]],\"operations\":[[48500441673,\"in_progress\",null,\"2026-12-10T07:59:36Z\"],[48488381350,\"completed\",\"success\",\"2026-12-10T06:35:31Z\"],[48487056440,\"completed\",\"success\",\"2026-12-10T06:24:41Z\"],[48479667263,\"completed\",\"success\",\"2026-12-10T05:27:46Z\"],[48479667261,\"completed\",\"failure\",\"2026-12-10T05:28:08Z\"],[48479655909,\"completed\",\"failure\",\"2026-12-10T05:27:47Z\"],[48479655803,\"completed\",\"success\",\"2026-12-10T05:29:03Z\"],[48479655720,\"completed\",\"success\",\"2026-12-10T05:27:39Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-09T19:17:07.629Z\",\"stale\"],[\"odds\",\"2026-12-10T09:56:54.872Z\",\"success\"],[\"bot\",\"2026-12-10T09:56:56.236Z\",\"success\"],[\"coupons\",\"2026-12-10T09:56:56.460Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-09T19:17:07.725Z\",\"669 maç eşleştirildi; geçmişi ayrı Maçkolik arşivinde.\"],[\"bsd\",\"warning\",\"2026-12-09T19:17:07.629Z\",\"1.446 arşiv maçı · 625 istatistikli (%43.22) · backfill 1.445 / 138.728 · 439 sezon bekliyor.\"],[\"nesine\",\"success\",\"2026-12-10T09:56:54.872Z\",\"Oranlar yalnızca Nesine verisinden alınır; oran uydurulmaz.\"]],\"operations\":[[48519778967,\"in_progress\",null,\"2026-12-10T09:56:39Z\"],[48508266738,\"completed\",\"success\",\"2026-12-10T08:51:21Z\"],[48507522337,\"completed\",\"success\",\"2026-12-10T08:45:10Z\"],[48505757672,\"completed\",\"success\",\"2026-12-10T08:34:04Z\"],[48479667263,\"completed\",\"success\",\"2026-12-10T05:27:46Z\"],[48479667261,\"completed\",\"failure\",\"2026-12-10T05:28:08Z\"],[48479655909,\"completed\",\"failure\",\"2026-12-10T05:27:47Z\"],[48479655803,\"completed\",\"success\",\"2026-12-10T05:29:03Z\"],[48479655720,\"completed\",\"success\",\"2026-12-10T05:27:39Z\"]]}"
 }
