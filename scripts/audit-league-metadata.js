@@ -110,7 +110,7 @@ function audit(latestData, leagueData, now = Date.now()) {
     const prefix = slug.split(/[.-]/)[0].toLowerCase();
     const expectedCountry = COUNTRY_BY_PREFIX[prefix] || null;
     const sourceHint = (slug + " " + rawLeague + " " + match.home + " " + match.away).toLocaleLowerCase("tr");
-    const sourceCountry = /afc|asya/.test(sourceHint) ? "Asya"
+    const sourceCountry = /afc|asya|asean|southeast.?asia/.test(sourceHint) ? "Asya"
       : /uluslararasi|dunya.?kup|world.?cup|fifa.*qualif|kadinlar.*kup|women.*world.?cup/.test(sourceHint) ? "Uluslararası"
       : /venezuela/.test(sourceHint) ? "Venezuela"
       : /filipinler|philippines/.test(sourceHint) ? "Filipinler"
