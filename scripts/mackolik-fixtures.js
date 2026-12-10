@@ -173,6 +173,7 @@ const COMPETITION_ALIASES={
  "uefa.europa":["uefaeuropaleague","uefaavrupaligi","europaleague","avrupaligi"],
  "uefa.europa.conf":["uefaeuropaconferenceleague","uefakonferansligi","europaconferenceleague","konferansligi"]
 };
+// Provider league IDs are canonicalized before cross-source matching; the kickoff and ordered teams remain mandatory.
 function canonicalLeagueSlug(match){
  const direct=String(match&&match.leagueSlug||"").trim();
  if(Object.prototype.hasOwnProperty.call(LEAGUE_ALIASES,direct)||Object.prototype.hasOwnProperty.call(COMPETITION_ALIASES,direct))return direct;
