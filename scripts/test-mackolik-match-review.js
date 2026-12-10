@@ -53,6 +53,12 @@ const vm=require("node:vm");
  const noStats=await run([fixture],{...fixture,id:"mackolik-987654",mackolikId:"987654",statistics:{available:false}});
  assert.equal(noStats.result.status,"matched_without_statistics");
 
+ // Historical real Nesine/Maçkolik crosswalk: Vålerenga - Rosenborg,
+ // Nesine competition label "Norveç Eliteserien" vs Maçkolik canonical slug nor.1.
+ const norwegianNesine={id:"nesine-3355974",eventId:"3355974",leagueSlug:"nesine-norvec-norveceliteserien",leagueName:"Norveç Eliteserien",country:"Norveç",home:"Valerenga",away:"Rosenborg",kickoff:"2026-12-05T17:00:00.000Z"};
+ const norwegianMackolik={id:"mackolik-4428380",mackolikId:"4428380",leagueSlug:"nor.1",leagueName:"Eliteserien",country:"Norveç",home:"Vålerenga",away:"Rosenborg",date:"2026-12-05T17:00:00.000Z"};
+ assert.equal(ok.api.sameFixture(norwegianNesine,norwegianMackolik),true,"real Norwegian Nesine/Maçkolik fixture must match despite provider league aliases and diacritics");
+
  // Repository-backed fixture: verify a real stored Maçkolik match ID and its detail file.
  const index=JSON.parse(fs.readFileSync("data/match-pool/index.json","utf8"));
  const realFixture=index.matches.find(row=>row.id==="mackolik-4549537");
