@@ -212,4 +212,19 @@ assert.equal(
   turkishExisting,
   "provider league aliases must resolve to the same canonical Turkish league"
 );
+const danishExisting = {
+  id: "den.1-existing",
+  leagueSlug: "den.1",
+  leagueName: "Superliga",
+  country: "Danimarka",
+  home: "Sønderjyske",
+  away: "AGF Aarhus",
+  date: "2026-12-10T18:00:00.000Z"
+};
+assert.equal(
+  findExistingFixture([danishExisting], { HN: "Sonderjyske", AN: "AGF Aarhus" }, "Danimarka", "Superliga", Date.parse(danishExisting.date)),
+  danishExisting,
+  "Nesine and Maçkolik Nordic team spelling variants must match safely"
+);
+
 
