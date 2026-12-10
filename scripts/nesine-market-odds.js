@@ -25,6 +25,7 @@ function normalize(value) {
   return ({ besiktasjk: "besiktas", besiktasjkfootballclub: "besiktas" })[name] || name;
 }
 function findExistingFixture(matches, event, eventCountry, eventLeagueName, kickoff) {
+  if (!Number.isFinite(kickoff)) return null;
   const incoming = {
     home: String(event?.HN || ""),
     away: String(event?.AN || ""),
@@ -34,8 +35,8 @@ function findExistingFixture(matches, event, eventCountry, eventLeagueName, kick
     date: new Date(kickoff).toISOString()
   };
   const incomingLeague = canonicalLeagueSlug(incoming);
-  if (!incomingLeague || !incoming.home || !incoming.away || !Number.isFinite(kickoff)) return null;
-  return (Array.isArray(matches) ? matches : []).find(item => {
+  if (!incomingLeague || !incoming.home || !incoming.away) return null;
+  const candidates = (Array.isArray(matches) ? matches : []).filter(item => {
     const existingLeague = canonicalLeagueSlug(item);
     const existingKickoff = Date.parse(item?.date || item?.kickoff || "");
     return existingLeague === incomingLeague &&
@@ -43,7 +44,8 @@ function findExistingFixture(matches, event, eventCountry, eventLeagueName, kick
       normalize(item?.away) === normalize(incoming.away) &&
       Number.isFinite(existingKickoff) &&
       Math.abs(existingKickoff - kickoff) <= 5 * 60 * 1000;
-  }) || null;
+  });
+  return candidates.length === 1 ? candidates[0] : null;
 }
 function kickoffOf(event) {
   const timestamp = Number(event.ESD || event.ED);
