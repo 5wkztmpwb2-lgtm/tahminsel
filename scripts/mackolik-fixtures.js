@@ -163,13 +163,42 @@ function deduplicateMatchesById(rows){
  }
  return result;
 }
+const LEAGUE_COUNTRIES={
+ tur:"turkiye",eng:"ingiltere",esp:"ispanya",ger:"almanya",ita:"italya",fra:"fransa",
+ ned:"hollanda",por:"portekiz",bel:"belcika",nor:"norvec",den:"danimarka",
+ sco:"iskocya",usa:"abd",chn:"cin",fin:"finlandiya",isl:"izlanda"
+};
+const COMPETITION_ALIASES={
+ "uefa.champions":["uefachampionsleague","uefasampiyonlarligi","sampiyonlarligi","championsleague"],
+ "uefa.europa":["uefaeuropaleague","uefaavrupaligi","europaleague","avrupaligi"],
+ "uefa.europa.conf":["uefaeuropaconferenceleague","uefakonferansligi","europaconferenceleague","konferansligi"]
+};
+function canonicalLeagueSlug(match){
+ const direct=String(match&&match.leagueSlug||"").trim();
+ if(Object.prototype.hasOwnProperty.call(LEAGUE_ALIASES,direct)||Object.prototype.hasOwnProperty.call(COMPETITION_ALIASES,direct))return direct;
+ const country=normalizeCountry(match&&match.country);
+ const names=[match&&match.leagueName,match&&match.competition,match&&match.league,direct].map(normalize).filter(Boolean);
+ const candidates=[];
+ for(const [slug,aliases] of Object.entries(LEAGUE_ALIASES)){
+  const prefix=slug.split(".")[0];
+  if(LEAGUE_COUNTRIES[prefix]!==country)continue;
+  if(names.some(name=>aliases.some(alias=>name===alias||name.includes(alias))))candidates.push(slug);
+ }
+ if(country==="avrupa"){
+  for(const [slug,aliases] of Object.entries(COMPETITION_ALIASES)){
+   if(names.some(name=>aliases.some(alias=>name===alias||name.includes(alias))))candidates.push(slug);
+  }
+ }
+ const unique=[...new Set(candidates)];
+ return unique.length===1?unique[0]:null;
+}
 function sameFixture(a,b){
- if(!a||!b||!a.leagueSlug||a.leagueSlug!==b.leagueSlug)return false;
+ if(!a||!b)return false;
+ const aLeague=canonicalLeagueSlug(a),bLeague=canonicalLeagueSlug(b);
+ if(!aLeague||aLeague!==bLeague)return false;
  if(normalize(a.home)!==normalize(b.home)||normalize(a.away)!==normalize(b.away))return false;
- const aKickoff=Date.parse(a.date),bKickoff=Date.parse(b.date);
+ const aKickoff=Date.parse(a.date||a.kickoff||""),bKickoff=Date.parse(b.date||b.kickoff||"");
  if(!Number.isFinite(aKickoff)||!Number.isFinite(bKickoff))return false;
- if(!a.season||!b.season||!normalize(a.season)||!normalize(b.season))return false;
- if(normalize(a.season)!==normalize(b.season))return false;
  return Math.abs(aKickoff-bKickoff)<=5*60*1000;
 }
 function archiveStatsWeight(stats){
