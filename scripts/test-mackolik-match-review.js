@@ -105,6 +105,8 @@ const vm=require("node:vm");
  const danishNesine={country:"Danimarka",leagueName:"Superliga",leagueSlug:"nesine-danimarka-superliga",home:"Sonderjyske",away:"AGF Aarhus",date:"2026-12-10T18:00:00Z"};
  const danishMackolik={country:"Danimarka",leagueName:"Superliga",leagueSlug:"den.1",home:"Sønderjyske",away:"AGF Aarhus",date:"2026-12-10T18:00:00Z"};
  assert.equal(ok.api.sameFixture(danishNesine,danishMackolik),true,"Nordic diacritics must normalize without changing home/away identity");
+ assert.equal(ok.api.normalize("Ålesund"),ok.api.normalize("Aalesund"),"Å must match the provider's Aa spelling");
+ assert.equal(ok.api.normalize("Vålerenga"),ok.api.normalize("Valerenga"),"known Vålerenga/Valerenga provider spelling must match");
 
  const norwegianIndex=JSON.parse(fs.readFileSync("data/match-pool/index.json","utf8"));
  const norwegianFixture=norwegianIndex.matches.find(row=>row.id==="mackolik-4428380");
