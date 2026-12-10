@@ -697,4 +697,4 @@ if (require.main === module) main().catch(error => {
   process.exitCode = 1;
 });
 
-module.exports = { normalize, kickoffOf, buildMarkets, buildNesineOpenFixtures, buildNesineOpenFixtures, countryOf, leagueNameOf, countryFromLeagueName, countryFromTeams, buildMarketGroupIndex, buildObservedMarketNameIndex, marketGroupName, marketNameOf, fallbackMarketName, isGenericMarketName, backfillStoredMarketNames };
+module.exports = { normalize, kickoffOf, findExistingFixture, buildMarkets, buildNesineOpenFixtures, countryOf, leagueNameOf, countryFromLeagueName, countryFromTeams, buildMarketGroupIndex, buildObservedMarketNameIndex, marketGroupName, marketNameOf, fallbackMarketName, isGenericMarketName, backfillStoredMarketNames };
