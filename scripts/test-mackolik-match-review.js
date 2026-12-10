@@ -117,7 +117,8 @@ const vm=require("node:vm");
  assert.equal(real.calls.length,4,"historical review must inspect archive, live fixtures, manual crosswalk and exact detail file");
  assert.ok(real.calls[0].startsWith("data/match-pool/index.json"));
  assert.ok(real.calls[1].startsWith("data/latest-lite.json"));
- assert.ok(real.calls[2].startsWith(realFixture.path));
+ assert.ok(real.calls[2].startsWith("data/mackolik-manual-crosswalk.json"));
+ assert.ok(real.calls[3].startsWith(realFixture.path));
 
  console.log("OK: Nesine lig aliası, Maçkolik ID, ±5 dk, ev/deplasman, belirsizlik, çakışma, eksik istatistik ve gerçek arşiv maçının detay aktarımı doğrulandı.");
 })().catch(error=>{console.error(error);process.exitCode=1;});
