@@ -2890,6 +2890,12 @@ function selectMatch(id) {
   selectedDetailSection = "markets";
   renderMatch();
 }
+async function reviewSelectedMatchWithMackolik() {
+  const match = getMatches().find(item => String(item.id) === String(selectedMatch));
+  if (!match || !window.TahminselMackolikReview) return;
+  await window.TahminselMackolikReview.review(match);
+  if (String(selectedMatch) === String(match.id)) renderMatch();
+}
 
 function selectDetailSection(section) {
   selectedDetailSection = section;
