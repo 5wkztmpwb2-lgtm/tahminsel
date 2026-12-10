@@ -80,6 +80,15 @@ const vm=require("node:vm");
  assert.match(manual.result.mackolikUrl,/d74i82bnu0og1ln4xe5kt2olw/);
  assert.equal(manual.calls.length,3,"manual crosswalk review must not request external provider data or a nonexistent detail file");
 
+ // Every currently curated manual record must pass exact team order, league and kickoff checks.
+ const curated=JSON.parse(fs.readFileSync("data/mackolik-manual-crosswalk.json","utf8"));
+ for(const row of curated.matches){
+  const selected={id:"nesine-"+row.nesineEventId,eventId:row.nesineEventId,leagueSlug:"nesine-unresolved-"+row.leagueName.toLocaleLowerCase("tr-TR").replace(/[^a-z0-9]+/g,""),leagueName:row.leagueName,country:row.country,home:row.home,away:row.away,date:row.date};
+  const reviewed=await run([],{},selected,[],[row]);
+  assert.equal(reviewed.result.status,"matched_without_statistics",row.home+" - "+row.away+" should match its manually curated Maçkolik ID");
+  assert.equal(reviewed.result.mackolikId,row.mackolikId);
+  assert.equal(reviewed.result.manualVerified,true);
+ }
  // Historical real Nesine/Maçkolik crosswalk: Vålerenga - Rosenborg,
  // Nesine competition label "Norveç Eliteserien" vs Maçkolik canonical slug nor.1.
  const norwegianNesine={id:"nesine-3355974",eventId:"3355974",leagueSlug:"nesine-norvec-norveceliteserien",leagueName:"Norveç Eliteserien",country:"Norveç",home:"Valerenga",away:"Rosenborg",kickoff:"2026-12-05T17:00:00.000Z"};
