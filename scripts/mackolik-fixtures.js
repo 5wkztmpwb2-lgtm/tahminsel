@@ -17,7 +17,7 @@ const FILES={
 };
 function readJson(file,fallback){try{return JSON.parse(fs.readFileSync(file,"utf8"));}catch{return fallback;}}
 function writeJson(file,value){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,JSON.stringify(value,null,2)+"\n","utf8");}
-function normalize(value){return String(value||"").toLocaleLowerCase("tr-TR").replace(/[ø]/g,"o").replace(/[æ]/g,"ae").replace(/[å]/g,"a").replace(/[ä]/g,"a").replace(/[ö]/g,"o").replace(/[ð]/g,"d").replace(/[þ]/g,"th").replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");}
+function normalize(value){const normalized=String(value||"").toLocaleLowerCase("tr-TR").replace(/[ø]/g,"o").replace(/[æ]/g,"ae").replace(/[å]/g,"aa").replace(/[ä]/g,"a").replace(/[ö]/g,"o").replace(/[ð]/g,"d").replace(/[þ]/g,"th").replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"");return ({vaalerenga:"valerenga"})[normalized]||normalized;}
 function datePartsTR(value){const m=String(value||"").match(/^(\d{2})\/(\d{2})\/(\d{4})$/);return m?{day:Number(m[1]),month:Number(m[2]),year:Number(m[3])}:null;}
 function kickoffISO(dateValue,timeValue){
  const p=datePartsTR(dateValue),t=String(timeValue||"").match(/^(\d{1,2}):(\d{2})$/);
