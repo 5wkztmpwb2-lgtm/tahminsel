@@ -47,6 +47,15 @@
       state.set(key,result);return result;
     }
   }
+  function renderAnalysis(match){
+    const result=state.get(String(match?.id||""));
+    if(!result||result.status!=="matched_with_statistics"||!result.statistics)return "";
+    const teams=(result.statistics.teamStatistics||[]).map(team=>{
+      const values=(team.statistics||[]).map(item=>'<span>'+escapeHtml(item.name||item.abbreviation||"İstatistik")+': <b>'+escapeHtml(item.displayValue??item.value??"—")+'</b></span>').join("");
+      return '<div class="mackolik-stat-team"><strong>'+escapeHtml(team.team||"Takım")+'</strong><div>'+values+'</div></div>';
+    }).join("");
+    return '<section class="mackolik-review-panel"><div class="mackolik-review-head"><b>MAÇKOLİK · DOĞRULANMIŞ MAÇ İSTATİSTİKLERİ</b><strong>ID '+escapeHtml(result.mackolikId)+'</strong></div><p>Bu bölüm yalnızca seçili maçın doğrulanmış Maçkolik ID kaydından alınan gözlemleri gösterir. Canlı/maç sonu gözlemleri maç önü olasılıklarını geriye dönük değiştirmez.</p>'+(teams||'<p>Gösterilebilir takım istatistiği bulunamadı.</p>')+'</section>';
+  }
   function render(match){
     const result=state.get(String(match?.id||""));
     const button='<button type="button" class="mackolik-review-button" onclick="reviewSelectedMatchWithMackolik()">MAÇKOLİK ID İLE DOĞRULA VE İNCELE</button>';
@@ -65,5 +74,5 @@
       (stats?'<div class="mackolik-statistics">'+stats+'</div>':"")+button+'</section>';
   }
   function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
-  root.TahminselMackolikReview={review,render,sameFixture,normalize,getState:matchId=>state.get(String(matchId||""))||null};
+  root.TahminselMackolikReview={review,render,renderAnalysis,sameFixture,normalize,getState:matchId=>state.get(String(matchId||""))||null};
 })(window);
