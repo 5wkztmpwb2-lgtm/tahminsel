@@ -42,6 +42,7 @@ footer{margin-top:26px;border-top:1px solid #1f3148;padding-top:12px;color:#7187
 <div class="eyebrow">Tahminsel karar merkezi</div><h2 style="font-size:22px;margin-bottom:5px">Botların Tahminleri</h2><p class="sub">Üç uzman botun değerlendirmeleri ve en güçlü tercihleri.</p>
 <div id="score-predictions" class="recommendations hidden"><h3>En Olası Maç Skorları</h3><p class="sub">Gol beklentisinden hesaplanan skor olasılıkları · düşük güvenli ön tahmin</p><div id="score-prediction-list"></div></div>
 <div id="recommendations" class="recommendations hidden"><h3>En Yüksek Model Olasılıkları</h3><p class="sub">Tahmin üretilen açık marketler içinde olasılık sırası. Yüzde tek başına bahis değeri anlamına gelmez.</p><div id="recommendation-list"></div></div>
+<div class="section-title">Nesine Açık Marketleri</div><div id="market-inventory" class="bot-list"></div><div class="section-title">Maçkolik Veri Durumu</div><div id="mackolik-status" class="empty">Bu maç için Maçkolik geçmiş performans ve istatistik kanıtı henüz alınmadı. Kanıt gelmeden tahmin yüzdesi veya bahis önerisi üretilmez.</div>
 <div class="section-title">Uzman Botlar</div>
 <div class="bot-list" id="bot-list">
 <div class="bot" data-bot="goals-and-result"><button class="bot-button"><span class="bot-icon">⚽</span><span class="bot-copy"><b>Gol ve Maç Sonucu Botu</b><small>İY/MS · KG · Her iki yarı KG · Gol marketleri</small></span><span class="bot-arrow">›</span></button><div class="bot-body hidden"><div class="bot-status">Tahminler yükleniyor…</div><div class="forecasts"></div></div></div>
@@ -53,9 +54,6 @@ footer{margin-top:26px;border-top:1px solid #1f3148;padding-top:12px;color:#7187
 <footer>Tahminsel · Oyna önerisi yalnızca geriye dönük test edilmiş, yeterli örneklemli ve oran karşılaştırmasında avantaj gösteren marketlerde sunulur.</footer>
 </div>
 <script>
-const SUPABASE_URL='https://jgobbtvdczeurbeoojsv.supabase.co';
-const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Impnb2JidHZkY3pldXJiZW9vanN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTMzMzUsImV4cCI6MjExMTk2OTMzNX0.svWpOZ4AkVSkvtGFdN4h25L9JR9S5YzwCnDAyjzz3IU';
-const headers={apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY};
 const $=id=>document.getElementById(id);
 const list=$('match-list');
 let fixtures=[],currentFixture=null,currentAnalysis=null;
@@ -69,7 +67,7 @@ function parseKickoff(date,time){
  const d=new Date(p[2],p[1]-1,p[0],t[0],t[1]);return Number.isNaN(d.getTime())?null:d;
 }
 function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el}
-async function db(path){const r=await fetch(SUPABASE_URL+'/rest/v1/'+path,{headers,cache:'no-store'});if(!r.ok)throw new Error('Maç akışı alınamadı ('+r.status+')');return r.json()}
+async function getBulletin(){const r=await fetch('./nesine-football-bulletin.json?ts='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('Nesine bülteni yüklenemedi ('+r.status+')');return r.json()}
 function showMatches(){ $('matches-view').classList.remove('hidden');$('detail-view').classList.add('hidden');currentFixture=null; }
 function renderMatches(){
  list.replaceChildren();
@@ -91,14 +89,12 @@ function renderMatches(){
  }
 }
 async function loadMatches(){
- list.replaceChildren(node('div','loading','Maç akışı yenileniyor…'));
+ list.replaceChildren(node('div','loading','Nesine maç bülteni yenileniyor…'));
  try{
-  const snapshots=await db('nesine_bulletin_snapshots?select=id,captured_at,fixture_count&status=eq.complete&order=captured_at.desc&limit=1');
-  if(!snapshots.length)throw new Error('Tamamlanmış maç bülteni bulunamadı');
-  const snapshot=snapshots[0];
-  const rows=await db('nesine_fixtures?select=snapshot_id,source_event_id,event_name,fixture_date,kickoff,home_team,away_team,league_name,country&snapshot_id=eq.'+snapshot.id+'&order=fixture_date.asc,kickoff.asc&limit=600');
+  const snapshot=await getBulletin();
+  if(!Array.isArray(snapshot.fixtures)||!snapshot.fixtures.length)throw new Error('Nesine bülteninde maç bulunamadı; boş veri gösterilmiyor.');
   const now=Date.now(),end=now+48*60*60*1000;
-  fixtures=rows.map(f=>({...f,startsAt:parseKickoff(f.fixture_date,f.kickoff)})).filter(f=>f.startsAt&&f.startsAt.getTime()>=now&&f.startsAt.getTime()<=end&&f.home_team&&f.away_team).sort((a,b)=>a.startsAt-b.startsAt);
+  fixtures=snapshot.fixtures.map(f=>({...f,source_event_id:String(f.sourceEventId||''),home_team:f.homeTeam,away_team:f.awayTeam,league_name:f.league?.name||'Diğer Ligler',country:f.league?.country||'',fixture_date:f.date,kickoff:f.kickoff,markets:Array.isArray(f.markets)?f.markets:[],startsAt:parseKickoff(f.date,f.kickoff)})).filter(f=>f.startsAt&&f.startsAt.getTime()>=now&&f.startsAt.getTime()<=end&&f.home_team&&f.away_team).sort((a,b)=>a.startsAt-b.startsAt);
   renderMatches();
  }catch(error){list.replaceChildren(node('div','empty',error.message))}
 }
@@ -169,15 +165,29 @@ async function openMatch(f){
  $('detail-time').textContent=f.startsAt.toLocaleDateString('tr-TR',{weekday:'long',day:'2-digit',month:'long'})+' · '+f.startsAt.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});
  $('detail-teams').textContent=f.home_team+' – '+f.away_team;$('detail-league').textContent=f.league_name||'';
  currentAnalysis=null;$('recommendations').classList.add('hidden');
- for(const card of document.querySelectorAll('.bot')){card.querySelector('.bot-body').classList.add('hidden');card.querySelector('.bot-status').textContent='Tahminler yükleniyor…';card.querySelector('.forecasts').replaceChildren()}
- const first=document.querySelector('.bot[data-bot="goals-and-result"] .bot-body');first.classList.remove('hidden');
- try{
-  const response=await fetch(SUPABASE_URL+'/functions/v1/tahminsel-match-analysis',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({snapshotId:f.snapshot_id,sourceEventId:f.source_event_id})});
-  if(!response.ok)throw new Error('Tahmin servisi henüz hazır değil ('+response.status+')');
-  const data=await response.json();renderAnalysis(data);
- }catch(error){
-  for(const card of document.querySelectorAll('.bot')){card.querySelector('.bot-status').textContent='Bu maçın bot analizi henüz üretime bağlanmadı.';card.querySelector('.forecasts').replaceChildren(node('div','empty','Analiz servisi şu anda yanıt vermedi. Biraz sonra tekrar deneyebilirsin.'))}
+ const inventory=$('market-inventory');inventory.replaceChildren();
+ const markets=Array.isArray(f.markets)?f.markets:[];
+ for(const market of markets){
+  const card=node('div','bot'),head=node('div','bot-button'),copy=node('span','bot-copy');
+  copy.append(node('b','',market.marketDisplayName||market.name||'Tanımlanamayan Nesine marketi'),node('small','',(market.marketTypeGroup||market.category||'Kategori doğrulanmadı')+' · '+(market.period||'Periyot belirtilmemiş')+' · '+(market.line?'Çizgi '+market.line:'Çizgi yok')));
+  head.append(copy);card.append(head);
+  const body=node('div','bot-body');
+  for(const selection of (market.selections||[])){
+   const row=node('div','forecast'),left=node('div',''),right=node('div','forecast-side');
+   left.append(node('b','',selection.name||'Tanımlanamayan seçim'));
+   right.append(node('span','forecast-pct',selection.oddsAvailability==='open'?'Oran '+selection.odds:'Oran açık değil'));
+   row.append(left,right);body.append(row);
+  }
+  if(!(market.selections||[]).length)body.append(node('div','empty','Bu markette seçim verisi yok.'));
+  card.append(body);inventory.append(card);
  }
+ if(!markets.length)inventory.append(node('div','empty','Nesine bu maç için açık market bilgisi sağlamadı.'));
+ for(const card of document.querySelectorAll('.bot')){
+  card.querySelector('.bot-body').classList.add('hidden');
+  card.querySelector('.bot-status').textContent='Maçkolik doğrulanmış geçmiş verisi bekleniyor.';
+  card.querySelector('.forecasts').replaceChildren(node('div','empty','Maçkolik verisi olmadan tahmin üretilmez. Eksik veri, tahmin gibi gösterilmez.'));
+ }
+ $('mackolik-status').textContent='Maçkolik eşleşmesi ve geçmiş istatistik kanıtı henüz doğrulanmadı. Nesine maç kimliği tek başına Maçkolik maç kimliği kabul edilmez.';
 }
 $('back').addEventListener('click',showMatches);
 $('refresh').addEventListener('click',loadMatches);
