@@ -37,6 +37,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install and validate Tahminsel
+        run: |
+          npm install --no-audit --no-fund
+          npm run typecheck
+          npm test
       - name: Capture public Nesine football bulletin
         run: node scripts/capture-nesine-full-bulletin.mjs
       - name: Prepare static app
