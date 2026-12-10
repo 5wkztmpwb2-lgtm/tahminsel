@@ -26,6 +26,13 @@ describe("Tahminsel V2 app shell", () => {
     expect(appHtml).toContain("normalizeSearch(value).includes(query)");
   });
 
+  it("loads the entire selected bulletin with range pagination, not a fixed 600-row cap", () => {
+    expect(appHtml).toContain("async function dbAll(path,pageSize=500)");
+    expect(appHtml).toContain("'Range':offset+'-'+(offset+pageSize-1)");
+    expect(appHtml).toContain("rows.length<Number(snapshot.fixture_count)");
+    expect(appHtml).not.toContain("&limit=600");
+  });
+
   it("parses every inline application script", () => {
     expect(appScripts.length).toBeGreaterThan(0);
     for (const source of appScripts) {
@@ -35,6 +42,11 @@ describe("Tahminsel V2 app shell", () => {
 });
 
 describe("historical match analysis fallbacks", () => {
+  it("never switches to a different bulletin snapshot during match analysis", () => {
+    expect(analysisSource).toContain("Supplied bulletin snapshot is missing or incomplete");
+    expect(analysisSource).not.toContain("latestSnapshot");
+  });
+
   it("uses historical league observations when team stat samples are sparse", () => {
     expect(analysisSource).toContain("function statValuesForSide");
     expect(analysisSource).toContain("ctx.baselineRows");
