@@ -197,3 +197,19 @@ assert.equal(
   null,
   "multiple candidates must be quarantined instead of selecting the first"
 );
+
+const turkishExisting = {
+  id: "tur.1-existing",
+  leagueSlug: "tur.1",
+  leagueName: "Süper Lig",
+  country: "Türkiye",
+  home: "Beşiktaş",
+  away: "Galatasaray",
+  date: "2026-12-10T18:00:00.000Z"
+};
+assert.equal(
+  findExistingFixture([turkishExisting], { HN: "Beşiktaş", AN: "Galatasaray" }, "Türkiye", "Trendyol Süper Lig", Date.parse(turkishExisting.date)),
+  turkishExisting,
+  "provider league aliases must resolve to the same canonical Turkish league"
+);
+
