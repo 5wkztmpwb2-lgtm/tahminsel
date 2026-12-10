@@ -28,7 +28,8 @@ const vm=require("node:vm");
  assert.match(ok.api.renderAnalysis(base),/DOĞRULANMIŞ MAÇ İSTATİSTİKLERİ/);
  assert.equal(ok.calls.length,3);
  assert.match(ok.calls[0],/^data\/match-pool\/index\.json/);
- assert.match(ok.calls[1],/^data\/match-pool\/tur\.1\/mackolik-987654\.json/);
+ assert.match(ok.calls[1],/^data\\/latest-lite\\.json/);
+ assert.match(ok.calls[2],/^data\\/match-pool\\/tur.1\\/mackolik-987654.json/);
 
  const ambiguous=await run([fixture,{...fixture,id:"mackolik-987655"}],{...fixture,mackolikId:"987654",statistics:stats});
  assert.equal(ambiguous.result.status,"ambiguous");
