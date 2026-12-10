@@ -26,6 +26,13 @@ describe("Tahminsel V2 app shell", () => {
     expect(appHtml).toContain("normalizeSearch(value).includes(query)");
   });
 
+  it("shows market coverage and unmapped selections instead of hiding them", () => {
+    expect(appHtml).toContain('id="market-coverage"');
+    expect(appHtml).toContain("coverage.unmapped");
+    expect(appHtml).toContain("data.unmappedSamples");
+    expect(appHtml).toContain("Eşleşmeyen seçim");
+  });
+
   it("loads the entire selected bulletin with range pagination, not a fixed 600-row cap", () => {
     expect(appHtml).toContain("async function dbAll(path,pageSize=500)");
     expect(appHtml).toContain("'Range':offset+'-'+(offset+pageSize-1)");
