@@ -6,6 +6,12 @@ on:
       - "index.html"
       - "scripts/mackolik-match-review.js"
       - "scripts/test-mackolik-match-review.js"
+      - "scripts/mackolik-fixtures.js"
+      - "scripts/test-mackolik-fixtures.js"
+      - "scripts/merge-bsd-fixtures.js"
+      - "scripts/test-merge-bsd-fixtures.js"
+      - "tests/canonical-match-identity.test.js"
+      - "tests/provider-scoped-legacy-dedupe.test.js"
       - ".github/workflows/canonical-match-identity-tests.yml"
   pull_request:
     paths:
