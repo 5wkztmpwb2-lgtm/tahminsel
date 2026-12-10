@@ -1,0 +1,18 @@
+"use strict";
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const navigation=fs.readFileSync("scripts/navigation.js","utf8");
+const app=fs.readFileSync("index.html","utf8");
+const selectStart=navigation.indexOf("root.selectMatch=function(id)");
+const selectEnd=navigation.indexOf("root.openPerformance=function",selectStart);
+assert.ok(selectStart>=0&&selectEnd>selectStart,"Nesine match selection handler must exist");
+const handler=navigation.slice(selectStart,selectEnd);
+assert.match(handler,/root\.reviewSelectedMatchWithMackolik\(\)/,"clicking a match must automatically start Maçkolik review");
+assert.match(handler,/selectedMatch=matchId/,"review must be scoped to the clicked match");
+const reviewStart=app.indexOf("async function reviewSelectedMatchWithMackolik()");
+const reviewEnd=app.indexOf("\n}",reviewStart)+2;
+assert.ok(reviewStart>=0&&reviewEnd>reviewStart,"Maçkolik review bridge must exist");
+const review=app.slice(reviewStart,reviewEnd);
+assert.match(review,/TahminselMackolikReview\.review\(match\)/,"review bridge must invoke the verified match lookup");
+assert.doesNotMatch(review,/refreshOddsData/,"Maçkolik lookup must not trigger odds refresh or spend BSD quota");
+console.log("Maç seçimi → otomatik Maçkolik doğrulaması → kota koruması: OK");
