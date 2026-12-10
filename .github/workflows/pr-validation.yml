@@ -1,12 +1,19 @@
 name: Tahminsel PR Doğrulama
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "scripts/**"
+      - ".github/workflows/**"
   pull_request:
     branches: [main]
     paths:
       - "index.html"
       - "scripts/**"
       - ".github/workflows/**"
+  workflow_dispatch:
 
 permissions:
   contents: read
