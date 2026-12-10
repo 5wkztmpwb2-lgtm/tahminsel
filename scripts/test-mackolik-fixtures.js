@@ -122,12 +122,12 @@ assert.deepEqual(duplicateArchiveMerge.archive.matches[0].sourceProviders,["ESPN
 
 assert.equal(sameFixture(baseMatch,{...baseMatch,home:"Fenerbahçe",away:"Galatasaray"}),false,
   "Home/away order must never be reversed.");
-const nesineLeagueAlias={...baseMatch,id:"nesine-3366001",leagueSlug:"nesine-turkiye-superlig",leagueName:"Türkiye Süper Lig",season:"",sourceProvider:"Nesine"};
+const nesineLeagueAlias={...baseMatch,id:"nesine-3366001",leagueSlug:"nesine-turkiye-superlig",leagueName:"Türkiye Süper Lig",season:"2026/2027",sourceProvider:"Nesine"};
 const mackolikCanonical={...parsed,leagueSlug:"tur.1",leagueName:"Süper Lig",country:"Türkiye"};
 assert.equal(sameFixture(nesineLeagueAlias,mackolikCanonical),true,
   "Nesine prefixed league aliases and Maçkolik canonical league IDs must resolve to the same competition.");
-assert.equal(sameFixture({...nesineLeagueAlias,season:undefined},mackolikCanonical),true,
-  "A missing provider season label must not block an exact league/team/kickoff match.");
+assert.equal(sameFixture({...nesineLeagueAlias,season:undefined},mackolikCanonical),false,
+  "A missing season label must remain quarantined rather than weakening fixture identity safeguards.");
 assert.equal(sameFixture({...nesineLeagueAlias,country:"Almanya"},mackolikCanonical),false,
   "A league alias under a conflicting country must never match.");
 const aliasMerge=applyFixtures({
