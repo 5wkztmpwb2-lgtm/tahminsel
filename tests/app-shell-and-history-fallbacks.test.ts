@@ -23,7 +23,7 @@ describe("Tahminsel four-view app shell", () => {
     expect(appHtml).toContain('data-view="bot"');
     expect(appHtml).toContain('data-view="coupons"');
     expect(appHtml).toContain('data-view="system"');
-    expect(appHtml).toContain("Önümüzdeki 48 saat");
+    expect(appHtml).toContain("önümüzdeki 48 saat");
     expect(appHtml).toContain("Nesine");
     expect(appHtml).toContain("Maçkolik geçmiş performans");
   });
