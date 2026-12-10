@@ -232,15 +232,10 @@
     selectedCategory="Tümü";
     selectedDetailSection="markets";
     setActive();
-    // Önce ayrıntıyı ekrana getir; ardından yalnızca kullanıcının tıkladığı
-    // bu Nesine maçı için Maçkolik kimlik/istatistik kontrolünü otomatik başlat.
+    // Önce ayrıntıyı ekrana getir; oran yenilemesi ekranı açmayı engellemesin.
     root.render();
-    if(typeof root.reviewSelectedMatchWithMackolik==="function"){
-      Promise.resolve(root.reviewSelectedMatchWithMackolik()).catch(error=>
-        console.warn("Seçilen maçın Maçkolik kontrolü tamamlanamadı.",error)
-      );
-    }
     ensureDetailData(match).then(()=>{if(selectedMatch===matchId&&activeMainView==="bot")root.render();});
+    if(typeof root.refreshOddsData==="function")root.refreshOddsData();
   };
   root.openPerformance=function(){
     activeMainView="performance";selectedMatch=null;setActive();
