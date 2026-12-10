@@ -103,7 +103,10 @@ const vm=require("node:vm");
  assert.equal(real.result.fixture.away,"Manchester City");
  assert.ok(real.result.statistics.teamStatistics.length>=2);
  assert.equal(real.result.statisticsSource,"ESPN public soccer summary API");
- assert.equal(real.calls.length,2);
+ assert.equal(real.calls.length,3,"historical review must inspect the archive, live fixture list and exact detail file");
+ assert.match(real.calls[0],/^data\\/match-pool\\/index\\.json/);
+ assert.match(real.calls[1],/^data\\/latest-lite\\.json/);
+ assert.ok(real.calls[2].startsWith(realFixture.path));
 
  console.log("OK: Nesine lig aliası, Maçkolik ID, ±5 dk, ev/deplasman, belirsizlik, çakışma, eksik istatistik ve gerçek arşiv maçının detay aktarımı doğrulandı.");
 })().catch(error=>{console.error(error);process.exitCode=1;});
