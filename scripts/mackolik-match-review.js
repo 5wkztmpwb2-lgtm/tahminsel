@@ -70,6 +70,7 @@
           liveRows=Array.isArray(livePayload.matches)?livePayload.matches:[];
         }
       }catch(_error){}
+// Upcoming/live IDs come from latest-lite; completed IDs and full statistics come from the archive index.
       const byId=new Map();
       for(const row of [...archiveRows,...liveRows]){
         const id=mackolikIdOf(row);
