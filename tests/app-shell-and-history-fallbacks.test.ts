@@ -39,6 +39,7 @@ describe("Tahminsel four-view app shell", () => {
     expect(appHtml).toContain("Doğrulanmış tarihsel kanıt bekleniyor");
     expect(appHtml).toContain("Maçkolik istatistik akışı doğrulanmadı");
     expect(appHtml).toContain("Sahte kupon gösterilmez");
+    expect(appHtml).toContain("/(oyuncu|player)/i");
   });
 });
 
