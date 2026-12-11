@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-11T20:08:47.802Z",
+  "generatedAt": "2026-12-11T21:20:50.009Z",
   "overallStatus": "warning",
   "freshness": [
     {
@@ -9,7 +9,7 @@
       "updatedAt": "2026-12-10T12:16:04.951Z",
       "maxAgeHours": 0.5,
       "status": "stale",
-      "ageMinutes": 1913
+      "ageMinutes": 1985
     },
     {
       "id": "odds",
@@ -17,7 +17,7 @@
       "updatedAt": "2026-12-10T12:16:12.847Z",
       "maxAgeHours": 2,
       "status": "stale",
-      "ageMinutes": 1913
+      "ageMinutes": 1985
     },
     {
       "id": "bot",
@@ -25,7 +25,7 @@
       "updatedAt": "2026-12-10T12:16:48.821Z",
       "maxAgeHours": 2,
       "status": "stale",
-      "ageMinutes": 1912
+      "ageMinutes": 1984
     },
     {
       "id": "coupons",
@@ -33,7 +33,7 @@
       "updatedAt": "2026-12-10T12:16:56.894Z",
       "maxAgeHours": 26,
       "status": "stale",
-      "ageMinutes": 1912
+      "ageMinutes": 1984
     }
   ],
   "sources": [
@@ -68,6 +68,42 @@
   ],
   "operations": [
     {
+      "id": 48872941757,
+      "name": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
+      "label": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
+      "branch": "main",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-11T20:50:09Z",
+      "updatedAt": "2026-12-11T20:50:42Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/48872941757"
+    },
+    {
+      "id": 48868092707,
+      "name": "Tahminsel Otomatik Veri Güncelleme",
+      "label": "Maç verileri ve arşiv",
+      "branch": "main",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "failure",
+      "createdAt": "2026-12-11T20:22:22Z",
+      "updatedAt": "2026-12-11T20:23:59Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/48868092707"
+    },
+    {
+      "id": 48868024381,
+      "name": "Tahminsel Veri Güncellik Gözcüsü",
+      "label": "Tahminsel Veri Güncellik Gözcüsü",
+      "branch": "main",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-11T20:21:59Z",
+      "updatedAt": "2026-12-11T20:22:26Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/48868024381"
+    },
+    {
       "id": 48862385231,
       "name": "Tahminsel Harici Veri Kaynakları Bağlantı Denetimi",
       "label": "Veri sağlayıcı bağlantıları",
@@ -78,43 +114,7 @@
       "createdAt": "2026-12-11T19:50:11Z",
       "updatedAt": "2026-12-11T19:50:48Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/48862385231"
-    },
-    {
-      "id": 48860367735,
-      "name": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
-      "label": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
-      "branch": "main",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-11T19:38:38Z",
-      "updatedAt": "2026-12-11T19:39:10Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/48860367735"
-    },
-    {
-      "id": 48852318904,
-      "name": "Tahminsel Otomatik Veri Güncelleme",
-      "label": "Maç verileri ve arşiv",
-      "branch": "main",
-      "event": "workflow_dispatch",
-      "status": "completed",
-      "conclusion": "failure",
-      "createdAt": "2026-12-11T18:53:51Z",
-      "updatedAt": "2026-12-11T18:55:25Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/48852318904"
-    },
-    {
-      "id": 48852255823,
-      "name": "Tahminsel Veri Güncellik Gözcüsü",
-      "label": "Tahminsel Veri Güncellik Gözcüsü",
-      "branch": "main",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-11T18:53:30Z",
-      "updatedAt": "2026-12-11T18:53:55Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/48852255823"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-10T12:16:04.951Z\",\"stale\"],[\"odds\",\"2026-12-10T12:16:12.847Z\",\"stale\"],[\"bot\",\"2026-12-10T12:16:48.821Z\",\"stale\"],[\"coupons\",\"2026-12-10T12:16:56.894Z\",\"stale\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-09T03:11:46.230Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"espn\",\"warning\",\"2026-12-10T12:16:04.951Z\",\"ESPN: güncellik veya istek başarı kontrolü başarısız\"],[\"bsd\",\"warning\",\"2026-12-06T01:52:53.913Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-10T12:16:15.468Z\",\"2984 maç · 90137 pazar · 412170 seçenek · 895 beklenen maç · çalışma: success\"]],\"operations\":[[48862385231,\"completed\",\"success\",\"2026-12-11T19:50:48Z\"],[48860367735,\"completed\",\"success\",\"2026-12-11T19:39:10Z\"],[48852318904,\"completed\",\"failure\",\"2026-12-11T18:55:25Z\"],[48852255823,\"completed\",\"success\",\"2026-12-11T18:53:55Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-10T12:16:04.951Z\",\"stale\"],[\"odds\",\"2026-12-10T12:16:12.847Z\",\"stale\"],[\"bot\",\"2026-12-10T12:16:48.821Z\",\"stale\"],[\"coupons\",\"2026-12-10T12:16:56.894Z\",\"stale\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-09T03:11:46.230Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"espn\",\"warning\",\"2026-12-10T12:16:04.951Z\",\"ESPN: güncellik veya istek başarı kontrolü başarısız\"],[\"bsd\",\"warning\",\"2026-12-06T01:52:53.913Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-10T12:16:15.468Z\",\"2984 maç · 90137 pazar · 412170 seçenek · 895 beklenen maç · çalışma: success\"]],\"operations\":[[48872941757,\"completed\",\"success\",\"2026-12-11T20:50:42Z\"],[48868092707,\"completed\",\"failure\",\"2026-12-11T20:23:59Z\"],[48868024381,\"completed\",\"success\",\"2026-12-11T20:22:26Z\"],[48862385231,\"completed\",\"success\",\"2026-12-11T19:50:48Z\"]]}"
 }
