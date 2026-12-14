@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const { compactDataFiles } = require("./compact-large-data-json.js");
+const { compactDataFiles, trimOldestResults } = require("./compact-large-data-json.js");
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "tahminsel-compact-"));
 try {
@@ -29,4 +29,13 @@ try {
 } finally {
   fs.rmSync(root, {recursive:true,force:true});
 }
+const trimmed = JSON.parse(trimOldestResults({
+  version: 1,
+  results: Array.from({length:50}, (_, index) => ({
+    kickoff: new Date(Date.UTC(2026, 11, 1 + index % 28)).toISOString(), id: index, pad: "x".repeat(200)
+  }))
+}, 5000));
+assert.ok(trimmed.results.length > 0 && trimmed.results.length < 50, "Sınırı aşan dosyada en eski maçlar atılmalı.");
+const newest = Math.max(...trimmed.results.map(row => Date.parse(row.kickoff)));
+assert.equal(newest, Date.UTC(2026, 11, 28), "En yeni maçlar korunmalı.");
 console.log("Large JSON compaction tests passed.");

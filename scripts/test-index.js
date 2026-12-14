@@ -407,6 +407,9 @@ const matchContext = {
   UPCOMING_FIXTURE_DAYS: 30,
   normalizeTeam: value => String(value || "").toLowerCase().replace(/[^a-z0-9]/g, "")
 };
+// getMatches() delegates fixture identity to the Maçkolik review module, which attaches to `window`.
+matchContext.window = matchContext;
+vm.runInNewContext(fs.readFileSync("scripts/mackolik-match-review.js", "utf8"), matchContext);
 vm.runInNewContext(getMatchesSource + "; this.getMatchesForTest = getMatches;", matchContext);
 const mergedOddsFixtures = matchContext.getMatchesForTest();
 assert.equal(mergedOddsFixtures.length, 2, "Aynı maç iki kez eklenmemeli; oran-only fikstür eklenmeli.");
