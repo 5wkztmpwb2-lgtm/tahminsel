@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-14T19:56:07.928Z",
+  "generatedAt": "2026-12-14T20:22:41.462Z",
   "overallStatus": "warning",
   "freshness": [
     {
       "id": "fixtures",
       "label": "Fikstür ve maç arşivi",
-      "updatedAt": "2026-12-14T19:55:24.338Z",
+      "updatedAt": "2026-12-14T20:21:57.327Z",
       "maxAgeHours": 0.5,
       "status": "success",
       "ageMinutes": 1
@@ -14,7 +14,7 @@
     {
       "id": "odds",
       "label": "Gerçek bahis oranları",
-      "updatedAt": "2026-12-14T19:55:31.427Z",
+      "updatedAt": "2026-12-14T20:22:01.447Z",
       "maxAgeHours": 2,
       "status": "success",
       "ageMinutes": 1
@@ -22,7 +22,7 @@
     {
       "id": "bot",
       "label": "Bot tahmin ve başarı verisi",
-      "updatedAt": "2026-12-14T19:55:55.678Z",
+      "updatedAt": "2026-12-14T20:22:27.722Z",
       "maxAgeHours": 2,
       "status": "success",
       "ageMinutes": 0
@@ -30,7 +30,7 @@
     {
       "id": "coupons",
       "label": "Sistem kupon havuzu",
-      "updatedAt": "2026-12-14T19:56:01.414Z",
+      "updatedAt": "2026-12-14T20:22:34.490Z",
       "maxAgeHours": 26,
       "status": "success",
       "ageMinutes": 0
@@ -48,7 +48,7 @@
       "id": "espn",
       "label": "ESPN yedek maç kaynağı",
       "status": "success",
-      "checkedAt": "2026-12-14T19:55:24.338Z",
+      "checkedAt": "2026-12-14T20:21:57.327Z",
       "detail": "ESPN: 506 istekte 0 hata"
     },
     {
@@ -62,21 +62,33 @@
       "id": "odds_nesine",
       "label": "Nesine bahis sağlayıcısı",
       "status": "success",
-      "checkedAt": "2026-12-14T19:55:32.637Z",
-      "detail": "1341 maç · 44623 pazar · 190697 seçenek · 181 beklenen maç · çalışma: success"
+      "checkedAt": "2026-12-14T20:22:03.054Z",
+      "detail": "1338 maç · 44449 pazar · 188895 seçenek · 178 beklenen maç · çalışma: success"
     }
   ],
   "operations": [
+    {
+      "id": 49383788657,
+      "name": "Tahminsel Otomatik Veri Güncelleme",
+      "label": "Maç verileri ve arşiv",
+      "branch": "main",
+      "event": "schedule",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-14T20:21:35Z",
+      "updatedAt": "2026-12-14T20:21:39Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49383788657"
+    },
     {
       "id": 49378324326,
       "name": "V3 Prediction Engine Tests",
       "label": "V3 Prediction Engine Tests",
       "branch": "main",
       "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "createdAt": "2026-12-14T19:54:52Z",
-      "updatedAt": "2026-12-14T19:54:56Z",
+      "updatedAt": "2026-12-14T19:57:10Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49378324326"
     },
     {
@@ -102,18 +114,6 @@
       "createdAt": "2026-12-14T19:54:52Z",
       "updatedAt": "2026-12-14T19:55:12Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49378324181"
-    },
-    {
-      "id": 49378324143,
-      "name": "Tahminsel Otomatik Veri Güncelleme",
-      "label": "Maç verileri ve arşiv",
-      "branch": "main",
-      "event": "push",
-      "status": "in_progress",
-      "conclusion": null,
-      "createdAt": "2026-12-14T19:54:52Z",
-      "updatedAt": "2026-12-14T19:54:55Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49378324143"
     },
     {
       "id": 49378324122,
@@ -164,5 +164,5 @@
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49367089117"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-14T19:55:24.338Z\",\"success\"],[\"odds\",\"2026-12-14T19:55:31.427Z\",\"success\"],[\"bot\",\"2026-12-14T19:55:55.678Z\",\"success\"],[\"coupons\",\"2026-12-14T19:56:01.414Z\",\"success\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-09T03:11:46.230Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"espn\",\"success\",\"2026-12-14T19:55:24.338Z\",\"ESPN: 506 istekte 0 hata\"],[\"bsd\",\"warning\",\"2026-12-06T01:52:53.913Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-14T19:55:32.637Z\",\"1341 maç · 44623 pazar · 190697 seçenek · 181 beklenen maç · çalışma: success\"]],\"operations\":[[49378324326,\"in_progress\",null,\"2026-12-14T19:54:56Z\"],[49378324306,\"completed\",\"success\",\"2026-12-14T19:55:46Z\"],[49378324181,\"completed\",\"success\",\"2026-12-14T19:55:12Z\"],[49378324143,\"in_progress\",null,\"2026-12-14T19:54:55Z\"],[49378324122,\"completed\",\"success\",\"2026-12-14T19:55:16Z\"],[49376811722,\"completed\",\"success\",\"2026-12-14T19:47:52Z\"],[49370780660,\"completed\",\"success\",\"2026-12-14T19:18:20Z\"],[49367089117,\"completed\",\"success\",\"2026-12-14T19:00:53Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-14T20:21:57.327Z\",\"success\"],[\"odds\",\"2026-12-14T20:22:01.447Z\",\"success\"],[\"bot\",\"2026-12-14T20:22:27.722Z\",\"success\"],[\"coupons\",\"2026-12-14T20:22:34.490Z\",\"success\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-09T03:11:46.230Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"espn\",\"success\",\"2026-12-14T20:21:57.327Z\",\"ESPN: 506 istekte 0 hata\"],[\"bsd\",\"warning\",\"2026-12-06T01:52:53.913Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-14T20:22:03.054Z\",\"1338 maç · 44449 pazar · 188895 seçenek · 178 beklenen maç · çalışma: success\"]],\"operations\":[[49383788657,\"in_progress\",null,\"2026-12-14T20:21:39Z\"],[49378324326,\"completed\",\"success\",\"2026-12-14T19:57:10Z\"],[49378324306,\"completed\",\"success\",\"2026-12-14T19:55:46Z\"],[49378324181,\"completed\",\"success\",\"2026-12-14T19:55:12Z\"],[49378324122,\"completed\",\"success\",\"2026-12-14T19:55:16Z\"],[49376811722,\"completed\",\"success\",\"2026-12-14T19:47:52Z\"],[49370780660,\"completed\",\"success\",\"2026-12-14T19:18:20Z\"],[49367089117,\"completed\",\"success\",\"2026-12-14T19:00:53Z\"]]}"
 }
