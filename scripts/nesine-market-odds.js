@@ -1,5 +1,7 @@
 "use strict";
 
+const NESINE_RESULT_RETENTION_DAYS = 7;
+
 const fs = require("node:fs");
 const path = require("node:path");
 const { canonicalLeagueSlug } = require("./mackolik-fixtures.js");
@@ -638,7 +640,15 @@ async function main() {
   latest.updatedAt = latest.updatedAt || new Date().toISOString();
   odds.updatedAt = new Date().toISOString();
   odds.source = "Nesine + iddaa.com + The Odds API";
-  odds.results = [...existingNesine, ...results];
+  // Finished matches are no longer needed for upcoming picks; without pruning this file
+  // grows past GitHub's 100 MB limit and the whole data-update workflow fails.
+  const retentionCutoff = Date.now() - NESINE_RESULT_RETENTION_DAYS * 24 * 60 * 60 * 1000;
+  const mergedResults = [...existingNesine, ...results];
+  odds.results = mergedResults.filter(row => {
+    const kickoffMs = Date.parse(row?.kickoff || "");
+    return !Number.isFinite(kickoffMs) || kickoffMs >= retentionCutoff;
+  });
+  console.log("Saklama süresi dışındaki eski maç oranları temizlendi:", mergedResults.length - odds.results.length);
   const genericNesineMarketNamesRemaining = existingNesine.reduce((total, row) =>
     total + (row.bookmakers || []).reduce((bookTotal, book) =>
       bookTotal + (book.markets || []).filter(market => isGenericMarketName(market.name || "")).length, 0), 0);
