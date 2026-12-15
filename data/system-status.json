@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-15T06:38:56.255Z",
+  "generatedAt": "2026-12-15T07:12:42.266Z",
   "overallStatus": "warning",
   "freshness": [
     {
       "id": "fixtures",
       "label": "Fikstür ve maç arşivi",
-      "updatedAt": "2026-12-15T06:38:05.887Z",
+      "updatedAt": "2026-12-15T07:11:58.844Z",
       "maxAgeHours": 0.5,
       "status": "success",
       "ageMinutes": 1
@@ -14,7 +14,7 @@
     {
       "id": "odds",
       "label": "Gerçek bahis oranları",
-      "updatedAt": "2026-12-15T06:38:10.285Z",
+      "updatedAt": "2026-12-15T07:12:02.184Z",
       "maxAgeHours": 2,
       "status": "success",
       "ageMinutes": 1
@@ -22,7 +22,7 @@
     {
       "id": "bot",
       "label": "Bot tahmin ve başarı verisi",
-      "updatedAt": "2026-12-15T06:38:40.997Z",
+      "updatedAt": "2026-12-15T07:12:29.229Z",
       "maxAgeHours": 2,
       "status": "success",
       "ageMinutes": 0
@@ -30,7 +30,7 @@
     {
       "id": "coupons",
       "label": "Sistem kupon havuzu",
-      "updatedAt": "2026-12-15T06:38:48.210Z",
+      "updatedAt": "2026-12-15T07:12:35.425Z",
       "maxAgeHours": 26,
       "status": "success",
       "ageMinutes": 0
@@ -48,7 +48,7 @@
       "id": "espn",
       "label": "ESPN yedek maç kaynağı",
       "status": "success",
-      "checkedAt": "2026-12-15T06:38:05.887Z",
+      "checkedAt": "2026-12-15T07:11:58.844Z",
       "detail": "ESPN: 506 istekte 0 hata"
     },
     {
@@ -62,22 +62,46 @@
       "id": "odds_nesine",
       "label": "Nesine bahis sağlayıcısı",
       "status": "success",
-      "checkedAt": "2026-12-15T06:38:11.856Z",
-      "detail": "1343 maç · 44521 pazar · 189126 seçenek · 186 beklenen maç · çalışma: success"
+      "checkedAt": "2026-12-15T07:12:04.016Z",
+      "detail": "1347 maç · 44560 pazar · 189219 seçenek · 190 beklenen maç · çalışma: success"
     }
   ],
   "operations": [
     {
-      "id": 49480858660,
+      "id": 49485780885,
+      "name": "Tahminsel Maçkolik Canlı Maç Güncelleme",
+      "label": "Tahminsel Maçkolik Canlı Maç Güncelleme",
+      "branch": "main",
+      "event": "workflow_dispatch",
+      "status": "pending",
+      "conclusion": null,
+      "createdAt": "2026-12-15T07:11:37Z",
+      "updatedAt": "2026-12-15T07:11:40Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49485780885"
+    },
+    {
+      "id": 49485777058,
       "name": "Tahminsel Otomatik Veri Güncelleme",
       "label": "Maç verileri ve arşiv",
       "branch": "main",
-      "event": "schedule",
+      "event": "workflow_dispatch",
       "status": "in_progress",
       "conclusion": null,
-      "createdAt": "2026-12-15T06:37:41Z",
-      "updatedAt": "2026-12-15T06:37:45Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49480858660"
+      "createdAt": "2026-12-15T07:11:36Z",
+      "updatedAt": "2026-12-15T07:11:40Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49485777058"
+    },
+    {
+      "id": 49485723488,
+      "name": "Tahminsel Veri Güncellik Gözcüsü",
+      "label": "Tahminsel Veri Güncellik Gözcüsü",
+      "branch": "main",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-15T07:11:14Z",
+      "updatedAt": "2026-12-15T07:11:42Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49485723488"
     },
     {
       "id": 49476448734,
@@ -92,18 +116,6 @@
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49476448734"
     },
     {
-      "id": 49470530204,
-      "name": "Tahminsel Veri Güncellik Gözcüsü",
-      "label": "Tahminsel Veri Güncellik Gözcüsü",
-      "branch": "main",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-15T05:22:57Z",
-      "updatedAt": "2026-12-15T05:23:22Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49470530204"
-    },
-    {
       "id": 49443684232,
       "name": "Tahminsel Harici Veri Kaynakları Bağlantı Denetimi",
       "label": "Veri sağlayıcı bağlantıları",
@@ -114,19 +126,7 @@
       "createdAt": "2026-12-15T02:04:37Z",
       "updatedAt": "2026-12-15T02:05:00Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49443684232"
-    },
-    {
-      "id": 49402107184,
-      "name": "Tahminsel Gece Yedekleme",
-      "label": "Gece yedeklemesi",
-      "branch": "main",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-14T21:52:58Z",
-      "updatedAt": "2026-12-14T21:53:39Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49402107184"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-15T06:38:05.887Z\",\"success\"],[\"odds\",\"2026-12-15T06:38:10.285Z\",\"success\"],[\"bot\",\"2026-12-15T06:38:40.997Z\",\"success\"],[\"coupons\",\"2026-12-15T06:38:48.210Z\",\"success\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-09T03:11:46.230Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"espn\",\"success\",\"2026-12-15T06:38:05.887Z\",\"ESPN: 506 istekte 0 hata\"],[\"bsd\",\"warning\",\"2026-12-06T01:52:53.913Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-15T06:38:11.856Z\",\"1343 maç · 44521 pazar · 189126 seçenek · 186 beklenen maç · çalışma: success\"]],\"operations\":[[49480858660,\"in_progress\",null,\"2026-12-15T06:37:45Z\"],[49476448734,\"completed\",\"success\",\"2026-12-15T06:07:07Z\"],[49470530204,\"completed\",\"success\",\"2026-12-15T05:23:22Z\"],[49443684232,\"completed\",\"success\",\"2026-12-15T02:05:00Z\"],[49402107184,\"completed\",\"success\",\"2026-12-14T21:53:39Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-15T07:11:58.844Z\",\"success\"],[\"odds\",\"2026-12-15T07:12:02.184Z\",\"success\"],[\"bot\",\"2026-12-15T07:12:29.229Z\",\"success\"],[\"coupons\",\"2026-12-15T07:12:35.425Z\",\"success\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-09T03:11:46.230Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"espn\",\"success\",\"2026-12-15T07:11:58.844Z\",\"ESPN: 506 istekte 0 hata\"],[\"bsd\",\"warning\",\"2026-12-06T01:52:53.913Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-15T07:12:04.016Z\",\"1347 maç · 44560 pazar · 189219 seçenek · 190 beklenen maç · çalışma: success\"]],\"operations\":[[49485780885,\"pending\",null,\"2026-12-15T07:11:40Z\"],[49485777058,\"in_progress\",null,\"2026-12-15T07:11:40Z\"],[49485723488,\"completed\",\"success\",\"2026-12-15T07:11:42Z\"],[49476448734,\"completed\",\"success\",\"2026-12-15T06:07:07Z\"],[49443684232,\"completed\",\"success\",\"2026-12-15T02:05:00Z\"]]}"
 }
