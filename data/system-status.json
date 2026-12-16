@@ -1,39 +1,39 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-16T06:33:45.417Z",
+  "generatedAt": "2026-12-16T06:56:52.951Z",
   "overallStatus": "warning",
   "freshness": [
     {
       "id": "fixtures",
       "label": "Fikstür ve maç arşivi",
-      "updatedAt": "2026-12-16T06:14:24.026Z",
+      "updatedAt": "2026-12-16T06:56:04.881Z",
       "maxAgeHours": 0.5,
       "status": "success",
-      "ageMinutes": 19
+      "ageMinutes": 1
     },
     {
       "id": "odds",
       "label": "Gerçek bahis oranları",
-      "updatedAt": "2026-12-16T06:14:27.358Z",
+      "updatedAt": "2026-12-16T06:56:08.179Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 19
+      "ageMinutes": 1
     },
     {
       "id": "bot",
       "label": "Bot tahmin ve başarı verisi",
-      "updatedAt": "2026-12-16T06:14:56.988Z",
+      "updatedAt": "2026-12-16T06:56:38.226Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 19
+      "ageMinutes": 0
     },
     {
       "id": "coupons",
       "label": "Sistem kupon havuzu",
-      "updatedAt": "2026-12-16T06:15:03.677Z",
+      "updatedAt": "2026-12-16T06:56:45.193Z",
       "maxAgeHours": 26,
       "status": "success",
-      "ageMinutes": 19
+      "ageMinutes": 0
     }
   ],
   "sources": [
@@ -48,7 +48,7 @@
       "id": "espn",
       "label": "ESPN yedek maç kaynağı",
       "status": "success",
-      "checkedAt": "2026-12-16T06:14:24.026Z",
+      "checkedAt": "2026-12-16T06:56:04.881Z",
       "detail": "ESPN: 506 istekte 0 hata"
     },
     {
@@ -62,47 +62,47 @@
       "id": "odds_nesine",
       "label": "Nesine bahis sağlayıcısı",
       "status": "success",
-      "checkedAt": "2026-12-16T06:14:29.179Z",
-      "detail": "1281 maç · 40608 pazar · 168032 seçenek · 178 beklenen maç · çalışma: success"
+      "checkedAt": "2026-12-16T06:56:09.583Z",
+      "detail": "1281 maç · 40608 pazar · 168028 seçenek · 178 beklenen maç · çalışma: success"
     }
   ],
   "operations": [
     {
-      "id": 49733042319,
+      "id": 49739109413,
       "name": "Tahminsel Otomatik Veri Güncelleme",
       "label": "Maç verileri ve arşiv",
       "branch": "main",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-16T06:14:02Z",
-      "updatedAt": "2026-12-16T06:15:29Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49733042319"
+      "event": "workflow_dispatch",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-16T06:55:39Z",
+      "updatedAt": "2026-12-16T06:55:47Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49739109413"
     },
     {
-      "id": 49730936544,
+      "id": 49739065364,
       "name": "Tahminsel Veri Güncellik Gözcüsü",
       "label": "Tahminsel Veri Güncellik Gözcüsü",
       "branch": "main",
       "event": "schedule",
       "status": "completed",
       "conclusion": "success",
-      "createdAt": "2026-12-16T05:59:38Z",
-      "updatedAt": "2026-12-16T06:00:05Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49730936544"
+      "createdAt": "2026-12-16T06:55:20Z",
+      "updatedAt": "2026-12-16T06:55:43Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49739065364"
     },
     {
-      "id": 49730935569,
+      "id": 49737448862,
       "name": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
       "label": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
       "branch": "main",
       "event": "schedule",
       "status": "completed",
       "conclusion": "success",
-      "createdAt": "2026-12-16T05:59:38Z",
-      "updatedAt": "2026-12-16T06:00:08Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49730935569"
+      "createdAt": "2026-12-16T06:44:10Z",
+      "updatedAt": "2026-12-16T06:44:40Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/49737448862"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-16T06:14:24.026Z\",\"success\"],[\"odds\",\"2026-12-16T06:14:27.358Z\",\"success\"],[\"bot\",\"2026-12-16T06:14:56.988Z\",\"success\"],[\"coupons\",\"2026-12-16T06:15:03.677Z\",\"success\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-09T03:11:46.230Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"espn\",\"success\",\"2026-12-16T06:14:24.026Z\",\"ESPN: 506 istekte 0 hata\"],[\"bsd\",\"warning\",\"2026-12-06T01:52:53.913Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-16T06:14:29.179Z\",\"1281 maç · 40608 pazar · 168032 seçenek · 178 beklenen maç · çalışma: success\"]],\"operations\":[[49733042319,\"completed\",\"success\",\"2026-12-16T06:15:29Z\"],[49730936544,\"completed\",\"success\",\"2026-12-16T06:00:05Z\"],[49730935569,\"completed\",\"success\",\"2026-12-16T06:00:08Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-16T06:56:04.881Z\",\"success\"],[\"odds\",\"2026-12-16T06:56:08.179Z\",\"success\"],[\"bot\",\"2026-12-16T06:56:38.226Z\",\"success\"],[\"coupons\",\"2026-12-16T06:56:45.193Z\",\"success\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-09T03:11:46.230Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"espn\",\"success\",\"2026-12-16T06:56:04.881Z\",\"ESPN: 506 istekte 0 hata\"],[\"bsd\",\"warning\",\"2026-12-06T01:52:53.913Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-16T06:56:09.583Z\",\"1281 maç · 40608 pazar · 168028 seçenek · 178 beklenen maç · çalışma: success\"]],\"operations\":[[49739109413,\"in_progress\",null,\"2026-12-16T06:55:47Z\"],[49739065364,\"completed\",\"success\",\"2026-12-16T06:55:43Z\"],[49737448862,\"completed\",\"success\",\"2026-12-16T06:44:40Z\"]]}"
 }
