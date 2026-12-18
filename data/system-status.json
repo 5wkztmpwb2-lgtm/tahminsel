@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T17:36:27.718Z",
+  "generatedAt": "2026-12-18T17:50:20.029Z",
   "overallStatus": "warning",
   "freshness": [
     {
       "id": "fixtures",
       "label": "Fikstür ve maç arşivi",
-      "updatedAt": "2026-12-18T17:35:24.289Z",
+      "updatedAt": "2026-12-18T17:49:32.580Z",
       "maxAgeHours": 0.5,
       "status": "success",
       "ageMinutes": 1
@@ -14,7 +14,7 @@
     {
       "id": "odds",
       "label": "Gerçek bahis oranları",
-      "updatedAt": "2026-12-18T17:35:31.245Z",
+      "updatedAt": "2026-12-18T17:49:38.691Z",
       "maxAgeHours": 2,
       "status": "success",
       "ageMinutes": 1
@@ -22,7 +22,7 @@
     {
       "id": "bot",
       "label": "Bot tahmin ve başarı verisi",
-      "updatedAt": "2026-12-18T17:36:09.931Z",
+      "updatedAt": "2026-12-18T17:50:07.684Z",
       "maxAgeHours": 2,
       "status": "success",
       "ageMinutes": 0
@@ -30,7 +30,7 @@
     {
       "id": "coupons",
       "label": "Sistem kupon havuzu",
-      "updatedAt": "2026-12-18T17:36:18.337Z",
+      "updatedAt": "2026-12-18T17:50:13.835Z",
       "maxAgeHours": 26,
       "status": "success",
       "ageMinutes": 0
@@ -48,7 +48,7 @@
       "id": "espn",
       "label": "ESPN yedek maç kaynağı",
       "status": "success",
-      "checkedAt": "2026-12-18T17:35:24.289Z",
+      "checkedAt": "2026-12-18T17:49:32.580Z",
       "detail": "ESPN: 506 istekte 0 hata"
     },
     {
@@ -62,34 +62,34 @@
       "id": "odds_nesine",
       "label": "Nesine bahis sağlayıcısı",
       "status": "success",
-      "checkedAt": "2026-12-18T17:35:33.241Z",
-      "detail": "1872 maç · 58366 pazar · 230654 seçenek · 751 beklenen maç · çalışma: success"
+      "checkedAt": "2026-12-18T17:49:41.279Z",
+      "detail": "1877 maç · 58425 pazar · 231438 seçenek · 756 beklenen maç · çalışma: success"
     }
   ],
   "operations": [
     {
-      "id": 50350938600,
-      "name": "Tahminsel Maçkolik Canlı Maç Güncelleme",
-      "label": "Tahminsel Maçkolik Canlı Maç Güncelleme",
-      "branch": "main",
-      "event": "workflow_dispatch",
-      "status": "pending",
-      "conclusion": null,
-      "createdAt": "2026-12-18T17:34:57Z",
-      "updatedAt": "2026-12-18T17:34:59Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/50350938600"
-    },
-    {
-      "id": 50350933343,
+      "id": 50353545967,
       "name": "Tahminsel Otomatik Veri Güncelleme",
       "label": "Maç verileri ve arşiv",
       "branch": "main",
-      "event": "workflow_dispatch",
+      "event": "schedule",
       "status": "in_progress",
       "conclusion": null,
-      "createdAt": "2026-12-18T17:34:56Z",
-      "updatedAt": "2026-12-18T17:35:05Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/50350933343"
+      "createdAt": "2026-12-18T17:49:06Z",
+      "updatedAt": "2026-12-18T17:49:12Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/50353545967"
+    },
+    {
+      "id": 50351968106,
+      "name": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
+      "label": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
+      "branch": "main",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "createdAt": "2026-12-18T17:40:31Z",
+      "updatedAt": "2026-12-18T17:41:12Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/50351968106"
     },
     {
       "id": 50350805172,
@@ -102,19 +102,7 @@
       "createdAt": "2026-12-18T17:34:15Z",
       "updatedAt": "2026-12-18T17:35:01Z",
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/50350805172"
-    },
-    {
-      "id": 50344339076,
-      "name": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
-      "label": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
-      "branch": "main",
-      "event": "schedule",
-      "status": "completed",
-      "conclusion": "success",
-      "createdAt": "2026-12-18T17:00:15Z",
-      "updatedAt": "2026-12-18T17:00:57Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/50344339076"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-18T17:35:24.289Z\",\"success\"],[\"odds\",\"2026-12-18T17:35:31.245Z\",\"success\"],[\"bot\",\"2026-12-18T17:36:09.931Z\",\"success\"],[\"coupons\",\"2026-12-18T17:36:18.337Z\",\"success\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-09T03:11:46.230Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"espn\",\"success\",\"2026-12-18T17:35:24.289Z\",\"ESPN: 506 istekte 0 hata\"],[\"bsd\",\"warning\",\"2026-12-06T01:52:53.913Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-18T17:35:33.241Z\",\"1872 maç · 58366 pazar · 230654 seçenek · 751 beklenen maç · çalışma: success\"]],\"operations\":[[50350938600,\"pending\",null,\"2026-12-18T17:34:59Z\"],[50350933343,\"in_progress\",null,\"2026-12-18T17:35:05Z\"],[50350805172,\"completed\",\"success\",\"2026-12-18T17:35:01Z\"],[50344339076,\"completed\",\"success\",\"2026-12-18T17:00:57Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-18T17:49:32.580Z\",\"success\"],[\"odds\",\"2026-12-18T17:49:38.691Z\",\"success\"],[\"bot\",\"2026-12-18T17:50:07.684Z\",\"success\"],[\"coupons\",\"2026-12-18T17:50:13.835Z\",\"success\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-09T03:11:46.230Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"espn\",\"success\",\"2026-12-18T17:49:32.580Z\",\"ESPN: 506 istekte 0 hata\"],[\"bsd\",\"warning\",\"2026-12-06T01:52:53.913Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-18T17:49:41.279Z\",\"1877 maç · 58425 pazar · 231438 seçenek · 756 beklenen maç · çalışma: success\"]],\"operations\":[[50353545967,\"in_progress\",null,\"2026-12-18T17:49:12Z\"],[50351968106,\"completed\",\"success\",\"2026-12-18T17:41:12Z\"],[50350805172,\"completed\",\"success\",\"2026-12-18T17:35:01Z\"]]}"
 }
