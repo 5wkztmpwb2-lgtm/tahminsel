@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T08:05:11.311Z",
+  "generatedAt": "2026-12-20T08:47:19.772Z",
   "overallStatus": "warning",
   "freshness": [
     {
@@ -9,12 +9,12 @@
       "updatedAt": "2026-12-09T19:17:07.629Z",
       "maxAgeHours": 12,
       "status": "stale",
-      "ageMinutes": 15168
+      "ageMinutes": 15210
     },
     {
       "id": "odds",
       "label": "Gerçek bahis oranları",
-      "updatedAt": "2026-12-20T08:05:06.804Z",
+      "updatedAt": "2026-12-20T08:47:15.117Z",
       "maxAgeHours": 2,
       "status": "success",
       "ageMinutes": 0
@@ -22,7 +22,7 @@
     {
       "id": "bot",
       "label": "Bot tahmin ve başarı verisi",
-      "updatedAt": "2026-12-20T08:05:08.201Z",
+      "updatedAt": "2026-12-20T08:47:16.508Z",
       "maxAgeHours": 2,
       "status": "success",
       "ageMinutes": 0
@@ -30,7 +30,7 @@
     {
       "id": "coupons",
       "label": "Sistem kupon havuzu",
-      "updatedAt": "2026-12-20T08:05:08.346Z",
+      "updatedAt": "2026-12-20T08:47:16.657Z",
       "maxAgeHours": 26,
       "status": "success",
       "ageMinutes": 0
@@ -55,46 +55,46 @@
       "id": "nesine",
       "label": "Nesine bahis oranları",
       "status": "success",
-      "checkedAt": "2026-12-20T08:05:06.804Z",
+      "checkedAt": "2026-12-20T08:47:15.117Z",
       "detail": "Oranlar yalnızca Nesine verisinden alınır; oran uydurulmaz."
     }
   ],
   "operations": [
     {
-      "id": 50599737335,
+      "id": 50603678574,
       "name": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
       "label": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
       "branch": "main",
       "event": "schedule",
       "status": "in_progress",
       "conclusion": null,
-      "createdAt": "2026-12-20T08:04:43Z",
-      "updatedAt": "2026-12-20T08:04:51Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/50599737335"
+      "createdAt": "2026-12-20T08:46:51Z",
+      "updatedAt": "2026-12-20T08:46:59Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/50603678574"
     },
     {
-      "id": 50599624464,
+      "id": 50603293476,
       "name": "Tahminsel Otomatik Veri Güncelleme",
       "label": "Maç verileri ve arşiv",
       "branch": "main",
       "event": "schedule",
       "status": "completed",
       "conclusion": "success",
-      "createdAt": "2026-12-20T08:03:26Z",
-      "updatedAt": "2026-12-20T08:04:55Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/50599624464"
+      "createdAt": "2026-12-20T08:42:46Z",
+      "updatedAt": "2026-12-20T08:44:31Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/50603293476"
     },
     {
-      "id": 50597262549,
+      "id": 50601491175,
       "name": "Tahminsel Veri Güncellik Gözcüsü",
       "label": "Tahminsel Veri Güncellik Gözcüsü",
       "branch": "main",
       "event": "schedule",
       "status": "completed",
       "conclusion": "success",
-      "createdAt": "2026-12-20T07:36:24Z",
-      "updatedAt": "2026-12-20T07:36:55Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/50597262549"
+      "createdAt": "2026-12-20T08:23:25Z",
+      "updatedAt": "2026-12-20T08:23:57Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/50601491175"
     },
     {
       "id": 50595768351,
@@ -109,5 +109,5 @@
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/50595768351"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-09T19:17:07.629Z\",\"stale\"],[\"odds\",\"2026-12-20T08:05:06.804Z\",\"success\"],[\"bot\",\"2026-12-20T08:05:08.201Z\",\"success\"],[\"coupons\",\"2026-12-20T08:05:08.346Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-09T19:17:07.725Z\",\"669 maç eşleştirildi; geçmişi ayrı Maçkolik arşivinde.\"],[\"bsd\",\"warning\",\"2026-12-09T19:17:07.629Z\",\"1.446 arşiv maçı · 625 istatistikli (%43.22) · backfill 1.445 / 138.728 · 439 sezon bekliyor.\"],[\"nesine\",\"success\",\"2026-12-20T08:05:06.804Z\",\"Oranlar yalnızca Nesine verisinden alınır; oran uydurulmaz.\"]],\"operations\":[[50599737335,\"in_progress\",null,\"2026-12-20T08:04:51Z\"],[50599624464,\"completed\",\"success\",\"2026-12-20T08:04:55Z\"],[50597262549,\"completed\",\"success\",\"2026-12-20T07:36:55Z\"],[50595768351,\"completed\",\"success\",\"2026-12-20T07:20:03Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-09T19:17:07.629Z\",\"stale\"],[\"odds\",\"2026-12-20T08:47:15.117Z\",\"success\"],[\"bot\",\"2026-12-20T08:47:16.508Z\",\"success\"],[\"coupons\",\"2026-12-20T08:47:16.657Z\",\"success\"]],\"sources\":[[\"mackolik\",\"success\",\"2026-12-09T19:17:07.725Z\",\"669 maç eşleştirildi; geçmişi ayrı Maçkolik arşivinde.\"],[\"bsd\",\"warning\",\"2026-12-09T19:17:07.629Z\",\"1.446 arşiv maçı · 625 istatistikli (%43.22) · backfill 1.445 / 138.728 · 439 sezon bekliyor.\"],[\"nesine\",\"success\",\"2026-12-20T08:47:15.117Z\",\"Oranlar yalnızca Nesine verisinden alınır; oran uydurulmaz.\"]],\"operations\":[[50603678574,\"in_progress\",null,\"2026-12-20T08:46:59Z\"],[50603293476,\"completed\",\"success\",\"2026-12-20T08:44:31Z\"],[50601491175,\"completed\",\"success\",\"2026-12-20T08:23:57Z\"],[50595768351,\"completed\",\"success\",\"2026-12-20T07:20:03Z\"]]}"
 }
