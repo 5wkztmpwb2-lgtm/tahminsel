@@ -1,10 +1,50 @@
 {
-  "updated_at": "2026-12-23T19:43:14.276Z",
+  "updated_at": "2026-12-23T20:12:52.281Z",
   "source": "ESPN public soccer API",
   "description": "Uygulama için hafifletilmiş arşiv görünümü; tam arşiv ayrıca korunur.",
   "total_matches": 2722,
   "matches_with_statistics": 2067,
   "matches": [
+    {
+      "id": "gre.1-401896717",
+      "eventId": "401896717",
+      "league": "Yunanistan · Super League",
+      "country": "Yunanistan",
+      "leagueName": "Super League",
+      "leagueSlug": "gre.1",
+      "home": "Olympiacos",
+      "away": "AEK Athens",
+      "homeTeamId": "435",
+      "awayTeamId": "887",
+      "date": "2026-12-23T18:00Z",
+      "completedAt": "2026-11-30T20:11:34.582Z",
+      "archivedAt": "2026-11-30T20:11:34.582Z",
+      "status": "Full Time",
+      "completed": true,
+      "homeScore": 1,
+      "awayScore": 1,
+      "winner": "draw",
+      "archived": true,
+      "statistics": {
+        "available": false,
+        "statisticsStatus": "not_returned",
+        "source": "ESPN public soccer summary API",
+        "fetchedAt": "2026-11-30T01:37:13.288Z",
+        "teamStatistics": [
+          {
+            "teamId": "435",
+            "team": "Olympiacos",
+            "statistics": []
+          },
+          {
+            "teamId": "887",
+            "team": "AEK Athens",
+            "statistics": []
+          }
+        ]
+      },
+      "lastUpdatedAt": "2026-12-23T20:12:52.272Z"
+    },
     {
       "id": "por.1-401885358",
       "eventId": "401885358",
@@ -209106,46 +209146,6 @@
         "teamStatistics": []
       },
       "lastUpdatedAt": null
-    },
-    {
-      "id": "gre.1-401896717",
-      "eventId": "401896717",
-      "league": "Yunanistan · Super League",
-      "country": "Yunanistan",
-      "leagueName": "Super League",
-      "leagueSlug": "gre.1",
-      "home": "Olympiacos",
-      "away": "AEK Athens",
-      "homeTeamId": "435",
-      "awayTeamId": "887",
-      "date": "2026-12-05T18:00Z",
-      "completedAt": "2026-11-30T20:11:34.582Z",
-      "archivedAt": "2026-11-30T20:11:34.582Z",
-      "status": "Postponed",
-      "completed": true,
-      "homeScore": 0,
-      "awayScore": 0,
-      "winner": "draw",
-      "archived": true,
-      "statistics": {
-        "available": false,
-        "statisticsStatus": "not_returned",
-        "source": "ESPN public soccer summary API",
-        "fetchedAt": "2026-11-30T01:37:13.288Z",
-        "teamStatistics": [
-          {
-            "teamId": "435",
-            "team": "Olympiacos",
-            "statistics": []
-          },
-          {
-            "teamId": "887",
-            "team": "AEK Athens",
-            "statistics": []
-          }
-        ]
-      },
-      "lastUpdatedAt": "2026-11-30T20:11:34.582Z"
     },
     {
       "id": "por.1-401885377",
