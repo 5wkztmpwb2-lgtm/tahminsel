@@ -1,12 +1,12 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T23:16:40.921Z",
+  "generatedAt": "2026-12-26T23:37:05.700Z",
   "overallStatus": "warning",
   "freshness": [
     {
       "id": "fixtures",
       "label": "Fikstür ve maç arşivi",
-      "updatedAt": "2026-12-26T23:15:12.779Z",
+      "updatedAt": "2026-12-26T23:36:24.245Z",
       "maxAgeHours": 0.5,
       "status": "success",
       "ageMinutes": 1
@@ -14,7 +14,7 @@
     {
       "id": "odds",
       "label": "Gerçek bahis oranları",
-      "updatedAt": "2026-12-26T23:15:16.150Z",
+      "updatedAt": "2026-12-26T23:36:29.289Z",
       "maxAgeHours": 2,
       "status": "success",
       "ageMinutes": 1
@@ -22,18 +22,18 @@
     {
       "id": "bot",
       "label": "Bot tahmin ve başarı verisi",
-      "updatedAt": "2026-12-26T23:15:41.482Z",
+      "updatedAt": "2026-12-26T23:36:53.741Z",
       "maxAgeHours": 2,
       "status": "success",
-      "ageMinutes": 1
+      "ageMinutes": 0
     },
     {
       "id": "coupons",
       "label": "Sistem kupon havuzu",
-      "updatedAt": "2026-12-26T23:15:47.776Z",
+      "updatedAt": "2026-12-26T23:36:59.785Z",
       "maxAgeHours": 26,
       "status": "success",
-      "ageMinutes": 1
+      "ageMinutes": 0
     }
   ],
   "sources": [
@@ -48,7 +48,7 @@
       "id": "espn",
       "label": "ESPN yedek maç kaynağı",
       "status": "success",
-      "checkedAt": "2026-12-26T23:15:12.779Z",
+      "checkedAt": "2026-12-26T23:36:24.245Z",
       "detail": "ESPN: 506 istekte 0 hata"
     },
     {
@@ -62,46 +62,34 @@
       "id": "odds_nesine",
       "label": "Nesine bahis sağlayıcısı",
       "status": "success",
-      "checkedAt": "2026-12-26T23:15:16.968Z",
-      "detail": "1030 maç · 26185 pazar · 119943 seçenek · 119 beklenen maç · çalışma: success"
+      "checkedAt": "2026-12-26T23:36:30.434Z",
+      "detail": "1030 maç · 26185 pazar · 119941 seçenek · 119 beklenen maç · çalışma: success"
     }
   ],
   "operations": [
+    {
+      "id": 52025823289,
+      "name": "Tahminsel Otomatik Veri Güncelleme",
+      "label": "Maç verileri ve arşiv",
+      "branch": "main",
+      "event": "schedule",
+      "status": "in_progress",
+      "conclusion": null,
+      "createdAt": "2026-12-26T23:35:56Z",
+      "updatedAt": "2026-12-26T23:36:02Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/52025823289"
+    },
     {
       "id": 52023620653,
       "name": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
       "label": "Tahminsel V1 - V1 Son Veri Havuzu ve Sistem Durumu Yenilemesi",
       "branch": "main",
       "event": "schedule",
-      "status": "queued",
-      "conclusion": null,
-      "createdAt": "2026-12-26T23:16:33Z",
-      "updatedAt": "2026-12-26T23:16:33Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/52023620653"
-    },
-    {
-      "id": 52023403926,
-      "name": "Tahminsel Maçkolik Canlı Maç Güncelleme",
-      "label": "Tahminsel Maçkolik Canlı Maç Güncelleme",
-      "branch": "main",
-      "event": "workflow_dispatch",
-      "status": "pending",
-      "conclusion": null,
-      "createdAt": "2026-12-26T23:14:39Z",
-      "updatedAt": "2026-12-26T23:14:42Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/52023403926"
-    },
-    {
-      "id": 52023401825,
-      "name": "Tahminsel Otomatik Veri Güncelleme",
-      "label": "Maç verileri ve arşiv",
-      "branch": "main",
-      "event": "workflow_dispatch",
       "status": "completed",
       "conclusion": "success",
-      "createdAt": "2026-12-26T23:14:38Z",
-      "updatedAt": "2026-12-26T23:16:11Z",
-      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/52023401825"
+      "createdAt": "2026-12-26T23:16:33Z",
+      "updatedAt": "2026-12-26T23:17:04Z",
+      "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/52023620653"
     },
     {
       "id": 52023347297,
@@ -128,5 +116,5 @@
       "url": "https://github.com/5wkztmpwb2-lgtm/tahminsel/actions/runs/52010722021"
     }
   ],
-  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-26T23:15:12.779Z\",\"success\"],[\"odds\",\"2026-12-26T23:15:16.150Z\",\"success\"],[\"bot\",\"2026-12-26T23:15:41.482Z\",\"success\"],[\"coupons\",\"2026-12-26T23:15:47.776Z\",\"success\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-09T03:11:46.230Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"espn\",\"success\",\"2026-12-26T23:15:12.779Z\",\"ESPN: 506 istekte 0 hata\"],[\"bsd\",\"warning\",\"2026-12-06T01:52:53.913Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-26T23:15:16.968Z\",\"1030 maç · 26185 pazar · 119943 seçenek · 119 beklenen maç · çalışma: success\"]],\"operations\":[[52023620653,\"queued\",null,\"2026-12-26T23:16:33Z\"],[52023403926,\"pending\",null,\"2026-12-26T23:14:42Z\"],[52023401825,\"completed\",\"success\",\"2026-12-26T23:16:11Z\"],[52023347297,\"completed\",\"success\",\"2026-12-26T23:14:42Z\"],[52010722021,\"completed\",\"success\",\"2026-12-26T21:24:38Z\"]]}"
+  "signature": "{\"freshness\":[[\"fixtures\",\"2026-12-26T23:36:24.245Z\",\"success\"],[\"odds\",\"2026-12-26T23:36:29.289Z\",\"success\"],[\"bot\",\"2026-12-26T23:36:53.741Z\",\"success\"],[\"coupons\",\"2026-12-26T23:36:59.785Z\",\"success\"]],\"sources\":[[\"mackolik\",\"warning\",\"2026-12-09T03:11:46.230Z\",\"Maçkolik kontrolü başarısız veya 30 dakikadan eski; yedek akış kontrol ediliyor.\"],[\"espn\",\"success\",\"2026-12-26T23:36:24.245Z\",\"ESPN: 506 istekte 0 hata\"],[\"bsd\",\"warning\",\"2026-12-06T01:52:53.913Z\",\"BSD bağlantı veya fikstür kontrolü güncel değil.\"],[\"odds_nesine\",\"success\",\"2026-12-26T23:36:30.434Z\",\"1030 maç · 26185 pazar · 119941 seçenek · 119 beklenen maç · çalışma: success\"]],\"operations\":[[52025823289,\"in_progress\",null,\"2026-12-26T23:36:02Z\"],[52023620653,\"completed\",\"success\",\"2026-12-26T23:17:04Z\"],[52023347297,\"completed\",\"success\",\"2026-12-26T23:14:42Z\"],[52010722021,\"completed\",\"success\",\"2026-12-26T21:24:38Z\"]]}"
 }
